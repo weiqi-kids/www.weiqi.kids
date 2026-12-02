@@ -234,7 +234,7 @@ const config = {
               { to: '/impact-report/2026/', label: '年度成果報告' },
               { to: '/docs/about', label: '關於協會' },
               { to: '/faq/', label: '常見問題' },
-              { href: 'mailto:lightman.chang@gmail.com?subject=%E3%80%90%E5%90%88%E4%BD%9C%E6%8F%90%E6%A1%88%E3%80%91', label: '合作提案' },
+              { href: 'mailto:admin@weiqi.kids?subject=%E3%80%90%E5%90%88%E4%BD%9C%E6%8F%90%E6%A1%88%E3%80%91', label: '合作提案' },
             ],
           },
           { to: '/apps/', label: 'AI 工具', position: 'left' },
@@ -274,7 +274,7 @@ const config = {
               { to: '/impact-report/2026/', label: '年度成果報告' },
               { to: '/docs/about', label: '關於協會' },
               { to: '/faq/', label: '常見問題' },
-              { href: 'mailto:lightman.chang@gmail.com?subject=%E3%80%90%E5%90%88%E4%BD%9C%E6%8F%90%E6%A1%88%E3%80%91', label: '合作提案' },
+              { href: 'mailto:admin@weiqi.kids?subject=%E3%80%90%E5%90%88%E4%BD%9C%E6%8F%90%E6%A1%88%E3%80%91', label: '合作提案' },
             ],
           },
           {
@@ -295,7 +295,7 @@ const config = {
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} 台灣好棋寶寶協會. Built with Docusaurus.`,
+        copyright: `Copyright © ${new Date().getFullYear()} 社團法人台灣好棋寶寶協會. Built with Docusaurus.`,
       },
       prism: {
         theme: prismThemes.github,

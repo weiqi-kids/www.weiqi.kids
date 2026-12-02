@@ -8,7 +8,7 @@ export const site = {
   alternateName: 'Good Move Association',
   youtube: 'https://www.youtube.com/@GoodMoveAssociation',
   url: 'https://www.weiqi.kids',
-  email: 'lightman.chang@gmail.com',
+  email: 'admin@weiqi.kids',
   logo: { url: 'https://www.weiqi.kids/media/brand/logo-stacked.png', width: 704, height: 590 },
   // 協會 LINE@（好棋寶寶，@685hqmrm）：提交匯款紀錄與私密資料。
   lineOfficialUrl: 'https://line.me/R/ti/p/@685hqmrm',
