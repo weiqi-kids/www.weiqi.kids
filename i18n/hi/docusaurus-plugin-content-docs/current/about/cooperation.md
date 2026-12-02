@@ -10,7 +10,7 @@ description: दो उद्देश्य, दोनों स्वागत
 
 यदि आप पहले से जानते हैं कि कौन सा डोमेन ज्ञान साझा करना चाहते हैं, या कोई विशेष AI अनुप्रयोग दिशा सोची है, तो सीधे हमें लिखें।
 
-**[सहयोग प्रस्ताव](mailto:lightman.chang@gmail.com?subject=%5BProposal%5D%20My%20collaboration%20idea)**（mailto विषय में स्वचालित रूप से «[Proposal]» भरा जाता है）
+**[सहयोग प्रस्ताव](mailto:admin@weiqi.kids?subject=%5BProposal%5D%20My%20collaboration%20idea)**（mailto विषय में स्वचालित रूप से «[Proposal]» भरा जाता है）
 
 > उत्तर समय: 3 कार्य दिवसों के भीतर
 
@@ -18,7 +18,7 @@ description: दो उद्देश्य, दोनों स्वागत
 
 यदि आपके पास अभी कोई विशेष दिशा नहीं है, लेकिन एसोसिएशन को जानना और हम क्या कर रहे हैं इस पर बात करना चाहते हैं, तो भी हमें लिखें। अध्यक्ष 1:1 कॉफी या ऑनलाइन वार्ता आयोजित करेंगे।
 
-**[पहले मिलकर बात करें](mailto:lightman.chang@gmail.com?subject=%5BMeet%5D%20Want%20to%20get%20acquainted)**（mailto विषय में स्वचालित रूप से «[Meet]» भरा जाता है）
+**[पहले मिलकर बात करें](mailto:admin@weiqi.kids?subject=%5BMeet%5D%20Want%20to%20get%20acquainted)**（mailto विषय में स्वचालित रूप से «[Meet]» भरा जाता है）
 
 > उत्तर समय: 3 कार्य दिवसों के भीतर
 

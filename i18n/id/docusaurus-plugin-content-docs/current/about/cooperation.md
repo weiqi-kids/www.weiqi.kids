@@ -10,7 +10,7 @@ description: Dua tujuan, keduanya disambut. Kami tidak memungut biaya. Ketua men
 
 Jika Anda sudah tahu pengetahuan domain apa yang ingin disumbangkan, atau memikirkan arah aplikasi AI menarik, langsung kirim email kepada kami.
 
-**[Ajukan kolaborasi](mailto:lightman.chang@gmail.com?subject=%5BProposal%5D%20My%20collaboration%20idea)**（subjek mailto otomatis terisi «[Proposal]»）
+**[Ajukan kolaborasi](mailto:admin@weiqi.kids?subject=%5BProposal%5D%20My%20collaboration%20idea)**（subjek mailto otomatis terisi «[Proposal]»）
 
 > Waktu balasan: dalam 3 hari kerja
 
@@ -18,7 +18,7 @@ Jika Anda sudah tahu pengetahuan domain apa yang ingin disumbangkan, atau memiki
 
 Jika Anda belum memikirkan arah spesifik, tetapi ingin mengenal asosiasi dan mengobrol tentang apa yang kami lakukan, juga disambut. Ketua akan mengatur 1:1 (kopi atau panggilan online).
 
-**[Mari bertemu dulu](mailto:lightman.chang@gmail.com?subject=%5BMeet%5D%20Want%20to%20get%20acquainted)**（subjek mailto otomatis terisi «[Meet]»）
+**[Mari bertemu dulu](mailto:admin@weiqi.kids?subject=%5BMeet%5D%20Want%20to%20get%20acquainted)**（subjek mailto otomatis terisi «[Meet]»）
 
 > Waktu balasan: dalam 3 hari kerja
 

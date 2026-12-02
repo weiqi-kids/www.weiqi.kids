@@ -10,7 +10,7 @@ description: 두 가지 목적, 모두 환영합니다. 우리는 무료이며, 
 
 이미 어떤 영역 지식을 가져올지, 어떤 흥미로운 AI 응용 방향을 떠올렸는지 알고 있다면 직접 메일을 보내주세요.
 
-**[협력 제안](mailto:lightman.chang@gmail.com?subject=%E3%80%90Proposal%E3%80%91My%20collaboration%20idea)**（mailto 제목 「【Proposal】」 자동 입력）
+**[협력 제안](mailto:admin@weiqi.kids?subject=%E3%80%90Proposal%E3%80%91My%20collaboration%20idea)**（mailto 제목 「【Proposal】」 자동 입력）
 
 > 답신 기간: 3 영업일 이내
 
@@ -18,7 +18,7 @@ description: 두 가지 목적, 모두 환영합니다. 우리는 무료이며, 
 
 구체적인 방향이 아직 정해지지 않았지만, 협회를 알고 싶고 우리가 무엇을 하는지 듣고 싶다면 메일을 보내주세요. 이사장이 1:1 커피 또는 온라인 대화를 마련해 드립니다.
 
-**[먼저 만나서 얘기](mailto:lightman.chang@gmail.com?subject=%E3%80%90Meet%E3%80%91Want%20to%20get%20acquainted)**（mailto 제목 「【Meet】」 자동 입력）
+**[먼저 만나서 얘기](mailto:admin@weiqi.kids?subject=%E3%80%90Meet%E3%80%91Want%20to%20get%20acquainted)**（mailto 제목 「【Meet】」 자동 입력）
 
 > 답신 기간: 3 영업일 이내
 

@@ -157,8 +157,8 @@ member_data_pending: 廖宜鋒 James 創始會員資料待用戶上傳；其餘 
 | 標題 H1 | **「商界夥伴 × AI × 圍棋」**（≤ 14 字）|
 | Subtitle | **「把產業 know-how 變成開源 AI 工具」**（≤ 22 字）|
 | Stats line | **「11 位跨域夥伴 · 41+ 開源 AI 工具 · 全部免費 · 每日自動更新」**（41+ 數字以實際為準）|
-| 主 CTA | **「合作提案」** → `mailto:lightman.chang@gmail.com?subject=【合作提案】` |
-| 次 CTA | **「先見面聊聊」** → `mailto:lightman.chang@gmail.com?subject=【先聊聊】` |
+| 主 CTA | **「合作提案」** → `mailto:admin@weiqi.kids?subject=【合作提案】` |
+| 次 CTA | **「先見面聊聊」** → `mailto:admin@weiqi.kids?subject=【先聊聊】` |
 | 第三 CTA（弱）| **「認識夥伴」** → `/about/members/founding/` |
 | 視覺背景 | 維持現有（無需大改）|
 
@@ -267,7 +267,7 @@ Stats: 11 cross-domain partners · 41+ open-source AI tools · 100% free · Upda
     "name": "台灣好棋寶寶協會",
     "url": "https://www.weiqi.kids/",
     "logo": { "@type": "ImageObject", "url": "...", "width": 512, "height": 512 },
-    "contactPoint": { "@type": "ContactPoint", "email": "lightman.chang@gmail.com", "contactType": "customer support" }
+    "contactPoint": { "@type": "ContactPoint", "email": "admin@weiqi.kids", "contactType": "customer support" }
   },
   {
     "@type": "BreadcrumbList",
@@ -355,7 +355,7 @@ Stats: 11 cross-domain partners · 41+ open-source AI tools · 100% free · Upda
 
 如果你已經知道想用什麼領域知識合作、或想到有趣的 AI 應用方向，直接來信告訴我們。
 
-→ [合作提案] mailto:lightman.chang@gmail.com?subject=【合作提案】我想合作的方向
+→ [合作提案] mailto:admin@weiqi.kids?subject=【合作提案】我想合作的方向
 
 期待回信時程：3 個工作日內
 
@@ -363,7 +363,7 @@ Stats: 11 cross-domain partners · 41+ open-source AI tools · 100% free · Upda
 
 如果你還沒想清楚具體方向，但想先認識協會、聊聊我們在做什麼，也歡迎來信。理事長會 1:1 安排咖啡或線上對談。
 
-→ [先見面聊聊] mailto:lightman.chang@gmail.com?subject=【先聊聊】我想先見面認識
+→ [先見面聊聊] mailto:admin@weiqi.kids?subject=【先聊聊】我想先見面認識
 
 期待回信時程：3 個工作日內
 ```

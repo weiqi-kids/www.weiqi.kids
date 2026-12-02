@@ -22,7 +22,7 @@ import FAQ from '@site/src/components/SEO/FAQ';
   description="An integrator working at the intersection of problem analysis, root-cause investigation, method design, systems integration, and knowledge translation. Specializes in AI / digital health product design and FHIR / SMART on FHIR healthcare interoperability, with a long-standing commitment to Go education and structured thinking."
   slug="about/members/founding/lightman-chang"
   inLanguage="en"
-  email="lightman.chang@gmail.com"
+  email="admin@weiqi.kids"
   telephone="+886-988-911679"
   knowsAbout={[
     'AI / Digital Health Product Design',
@@ -66,7 +66,7 @@ import FAQ from '@site/src/components/SEO/FAQ';
     color: 'oklch(50% 0.13 280)',
   }}
   links={[
-    { label: 'Email', href: 'mailto:lightman.chang@gmail.com', icon: '✉', external: true },
+    { label: 'Email', href: 'mailto:admin@weiqi.kids', icon: '✉', external: true },
     { label: 'yao.care', href: 'https://www.yao.care', icon: '🌐', external: true },
     { label: 'GitHub', href: 'https://github.com/yao-care/TwTxGNN', icon: '💻', external: true },
     { label: 'Facebook', href: 'https://www.facebook.com/lightman.chang/', icon: '👤', external: true },
@@ -145,7 +145,7 @@ He serves as **AI Integration Engineer** and **Lead Author**, leading the develo
   title="Frequently Asked Questions"
   items={[
     { question: 'What are Lightman Chang\'s areas of expertise?', answer: 'AI / digital health product design, healthcare information systems integration, FHIR / SMART on FHIR application design, and Go education and structured thinking.' },
-    { question: 'How can I collaborate with Lightman Chang or the association?', answer: 'Email lightman.chang@gmail.com. Good fits include associations seeking visibility, pharmaceutical companies raising competitive barriers, healthcare startups, and teams working on FHIR / clinical workflow integration.' },
+    { question: 'How can I collaborate with Lightman Chang or the association?', answer: 'Email admin@weiqi.kids. Good fits include associations seeking visibility, pharmaceutical companies raising competitive barriers, healthcare startups, and teams working on FHIR / clinical workflow integration.' },
     { question: 'What is his role at the Taiwan Good Go Baby Association?', answer: 'He is the founder and AI Integration Engineer, leading the development of most of the association\'s open-source AI tools and handling cross-domain technical integration and quality review.' },
     { question: 'What does "problem, cause, method, best" mean?', answer: 'It is his thinking methodology — first define the real problem, trace its causes, propose actionable methods, then compare which approach is better and prevent the problem from recurring at its root.' },
   ]}

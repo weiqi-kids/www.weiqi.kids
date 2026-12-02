@@ -406,12 +406,12 @@ export default function ImpactReport2026() {
               </p>
               <div className={styles.ctaButtons}>
                 <a
-                  href="mailto:lightman.chang@gmail.com?subject=%E3%80%90%E5%90%88%E4%BD%9C%E6%8F%90%E6%A1%88%E3%80%91"
+                  href="mailto:admin@weiqi.kids?subject=%E3%80%90%E5%90%88%E4%BD%9C%E6%8F%90%E6%A1%88%E3%80%91"
                   className={styles.ctaPrimary}>
                   <Translate id="impact.cta.proposal">合作提案</Translate>
                 </a>
                 <a
-                  href="mailto:lightman.chang@gmail.com?subject=%E3%80%90%E5%85%88%E8%81%8A%E8%81%8A%E3%80%91"
+                  href="mailto:admin@weiqi.kids?subject=%E3%80%90%E5%85%88%E8%81%8A%E8%81%8A%E3%80%91"
                   className={styles.ctaSecondary}>
                   <Translate id="impact.cta.meet">先見面聊聊</Translate>
                 </a>

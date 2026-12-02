@@ -22,7 +22,7 @@ import FAQ from '@site/src/components/SEO/FAQ';
   description="問題分析、根本原因の追究、方法設計、システム統合、知識翻訳の交差点に立つインテグレーター。AI／デジタルヘルス製品設計と FHIR／SMART on FHIR 医療情報連携を専門とし、囲碁教育と構造化思考の普及に長年取り組んでいる。"
   slug="about/members/founding/lightman-chang"
   inLanguage="ja"
-  email="lightman.chang@gmail.com"
+  email="admin@weiqi.kids"
   telephone="+886-988-911679"
   knowsAbout={[
     'AI／デジタルヘルス製品設計',
@@ -66,7 +66,7 @@ import FAQ from '@site/src/components/SEO/FAQ';
     color: 'oklch(50% 0.13 280)',
   }}
   links={[
-    { label: 'Email', href: 'mailto:lightman.chang@gmail.com', icon: '✉', external: true },
+    { label: 'Email', href: 'mailto:admin@weiqi.kids', icon: '✉', external: true },
     { label: 'yao.care', href: 'https://www.yao.care', icon: '🌐', external: true },
     { label: 'GitHub', href: 'https://github.com/yao-care/TwTxGNN', icon: '💻', external: true },
     { label: 'Facebook', href: 'https://www.facebook.com/lightman.chang/', icon: '👤', external: true },
@@ -145,7 +145,7 @@ import FAQ from '@site/src/components/SEO/FAQ';
   title="よくある質問"
   items={[
     { question: '張饒輝の専門領域は何ですか？', answer: 'AI／デジタルヘルス製品設計、医療情報システム統合、FHIR／SMART on FHIR アプリケーション設計、そして囲碁教育と構造化思考です。' },
-    { question: '張饒輝や協会とどう協働できますか？', answer: 'lightman.chang@gmail.com までご連絡ください。認知度を高めたい団体、競争障壁を高めたい製薬企業、医療スタートアップ、FHIR／臨床ワークフロー統合に取り組むチームが適しています。' },
+    { question: '張饒輝や協会とどう協働できますか？', answer: 'admin@weiqi.kids までご連絡ください。認知度を高めたい団体、競争障壁を高めたい製薬企業、医療スタートアップ、FHIR／臨床ワークフロー統合に取り組むチームが適しています。' },
     { question: '台湾好棋ベビー協会での役割は何ですか？', answer: '創設者兼 AI 統合エンジニアとして、協会のオープンソース AI ツールの多くを主導開発し、分野横断の技術統合と品質レビューを担当しています。' },
     { question: '「問題・原因・方法・最善」とは何ですか？', answer: '彼の思考方法論です——まず本当の問題を定義し、その原因を掘り下げ、実行可能な方法を提示し、どのやり方がより良いかを比較して、問題を根本から再発防止します。' },
   ]}

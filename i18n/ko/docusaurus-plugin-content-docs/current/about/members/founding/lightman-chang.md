@@ -22,7 +22,7 @@ import FAQ from '@site/src/components/SEO/FAQ';
   description="문제 분석, 근본 원인 추적, 방법 설계, 시스템 통합, 지식 번역의 교차점에 선 통합가. AI／디지털 헬스 제품 설계와 FHIR／SMART on FHIR 의료정보 연계를 전문으로 하며, 바둑 교육과 구조화 사고 확산에 오랫동안 힘써 왔다."
   slug="about/members/founding/lightman-chang"
   inLanguage="ko"
-  email="lightman.chang@gmail.com"
+  email="admin@weiqi.kids"
   telephone="+886-988-911679"
   knowsAbout={[
     'AI／디지털 헬스 제품 설계',
@@ -66,7 +66,7 @@ import FAQ from '@site/src/components/SEO/FAQ';
     color: 'oklch(50% 0.13 280)',
   }}
   links={[
-    { label: 'Email', href: 'mailto:lightman.chang@gmail.com', icon: '✉', external: true },
+    { label: 'Email', href: 'mailto:admin@weiqi.kids', icon: '✉', external: true },
     { label: 'yao.care', href: 'https://www.yao.care', icon: '🌐', external: true },
     { label: 'GitHub', href: 'https://github.com/yao-care/TwTxGNN', icon: '💻', external: true },
     { label: 'Facebook', href: 'https://www.facebook.com/lightman.chang/', icon: '👤', external: true },
@@ -145,7 +145,7 @@ import FAQ from '@site/src/components/SEO/FAQ';
   title="자주 묻는 질문"
   items={[
     { question: '장라오후이의 전문 분야는 무엇인가요？', answer: 'AI／디지털 헬스 제품 설계, 의료정보 시스템 통합, FHIR／SMART on FHIR 애플리케이션 설계, 그리고 바둑 교육과 구조화 사고입니다.' },
-    { question: '장라오후이나 협회와 어떻게 협업할 수 있나요？', answer: 'lightman.chang@gmail.com 으로 연락 주세요. 인지도를 높이고 싶은 단체, 경쟁 장벽을 높이려는 제약사, 의료 스타트업, FHIR／임상 워크플로 통합 팀이 적합합니다.' },
+    { question: '장라오후이나 협회와 어떻게 협업할 수 있나요？', answer: 'admin@weiqi.kids 으로 연락 주세요. 인지도를 높이고 싶은 단체, 경쟁 장벽을 높이려는 제약사, 의료 스타트업, FHIR／임상 워크플로 통합 팀이 적합합니다.' },
     { question: '대만 호치베이비협회에서의 역할은 무엇인가요？', answer: '창립자 겸 AI 통합 엔지니어로서 협회의 오픈소스 AI 도구 대부분을 주도 개발하고, 분야 횡단 기술 통합과 품질 검토를 담당합니다.' },
     { question: '「문제·원인·방법·최선」이란 무엇인가요？', answer: '그의 사고 방법론입니다——먼저 진짜 문제를 정의하고, 원인을 추적하며, 실행 가능한 방법을 제시하고, 어떤 방식이 더 나은지 비교하여 근본에서 재발을 막습니다.' },
   ]}

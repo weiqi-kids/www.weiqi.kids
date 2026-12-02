@@ -30,12 +30,12 @@ function HomepageHeader() {
         <div className={styles.buttons}>
           <Link
             className="button button--secondary button--lg"
-            to="mailto:lightman.chang@gmail.com?subject=%E3%80%90%E5%90%88%E4%BD%9C%E6%8F%90%E6%A1%88%E3%80%91">
+            to="mailto:admin@weiqi.kids?subject=%E3%80%90%E5%90%88%E4%BD%9C%E6%8F%90%E6%A1%88%E3%80%91">
             <Translate id="homepage.cta.proposal">合作提案</Translate>
           </Link>
           <Link
             className="button button--outline button--secondary button--lg"
-            to="mailto:lightman.chang@gmail.com?subject=%E3%80%90%E5%85%88%E8%81%8A%E8%81%8A%E3%80%91">
+            to="mailto:admin@weiqi.kids?subject=%E3%80%90%E5%85%88%E8%81%8A%E8%81%8A%E3%80%91">
             <Translate id="homepage.cta.meet">先見面聊聊</Translate>
           </Link>
           <Link

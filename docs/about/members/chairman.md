@@ -19,7 +19,7 @@ title: 理事長
 
 ### 聯繫方式
 
-- Email：lightman.chang@gmail.com
+- Email：admin@weiqi.kids
 - 電話：0988-911679
 
 👉 [查看完整介紹](/docs/about/members/founding/lightman-chang)

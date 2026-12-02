@@ -10,7 +10,7 @@ description: غرضان، كلاهما مرحب بهما. نحن لا نتقاض
 
 إذا كنت تعرف بالفعل ما هي معرفة المجال التي تريد تقديمها، أو لديك توجه تطبيق ذكاء اصطناعي مثير للاهتمام، راسلنا مباشرة.
 
-**[اقتراح تعاون](mailto:lightman.chang@gmail.com?subject=%5BProposal%5D%20My%20collaboration%20idea)** (يتم تعبئة موضوع mailto تلقائياً بـ «[Proposal]»)
+**[اقتراح تعاون](mailto:admin@weiqi.kids?subject=%5BProposal%5D%20My%20collaboration%20idea)** (يتم تعبئة موضوع mailto تلقائياً بـ «[Proposal]»)
 
 > مدة الرد: خلال 3 أيام عمل
 
@@ -18,7 +18,7 @@ description: غرضان، كلاهما مرحب بهما. نحن لا نتقاض
 
 إذا لم تحدد توجهاً معيناً بعد، لكنك تريد التعرف على الجمعية والتحدث عما نفعله، نرحب بك أيضاً. سيرتب الرئيس لقاءً 1:1 (قهوة أو مكالمة فيديو).
 
-**[لنلتقي أولاً](mailto:lightman.chang@gmail.com?subject=%5BMeet%5D%20Want%20to%20get%20acquainted)** (يتم تعبئة موضوع mailto تلقائياً بـ «[Meet]»)
+**[لنلتقي أولاً](mailto:admin@weiqi.kids?subject=%5BMeet%5D%20Want%20to%20get%20acquainted)** (يتم تعبئة موضوع mailto تلقائياً بـ «[Meet]»)
 
 > مدة الرد: خلال 3 أيام عمل
 

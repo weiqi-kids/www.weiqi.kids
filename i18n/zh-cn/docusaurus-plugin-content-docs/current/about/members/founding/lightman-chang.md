@@ -22,7 +22,7 @@ import FAQ from '@site/src/components/SEO/FAQ';
   description="站在问题分析、根因追查、方法设计、系统整合与知识转译交界处的整合者。专长 AI／数字健康产品设计、FHIR／SMART on FHIR 医疗信息整合，并投入围棋教育与结构化思考推广。"
   slug="about/members/founding/lightman-chang"
   inLanguage="zh-CN"
-  email="lightman.chang@gmail.com"
+  email="admin@weiqi.kids"
   telephone="+886-988-911679"
   knowsAbout={[
     'AI／数字健康产品设计',
@@ -66,7 +66,7 @@ import FAQ from '@site/src/components/SEO/FAQ';
     color: 'oklch(50% 0.13 280)',
   }}
   links={[
-    { label: 'Email', href: 'mailto:lightman.chang@gmail.com', icon: '✉', external: true },
+    { label: 'Email', href: 'mailto:admin@weiqi.kids', icon: '✉', external: true },
     { label: 'yao.care', href: 'https://www.yao.care', icon: '🌐', external: true },
     { label: 'GitHub', href: 'https://github.com/yao-care/TwTxGNN', icon: '💻', external: true },
     { label: 'Facebook', href: 'https://www.facebook.com/lightman.chang/', icon: '👤', external: true },
@@ -145,7 +145,7 @@ import FAQ from '@site/src/components/SEO/FAQ';
   title="常见问题"
   items={[
     { question: '张饶辉的专业领域是什么？', answer: 'AI／数字健康产品设计、医疗信息系统整合、FHIR／SMART on FHIR 应用设计，以及围棋教育与结构化思考。' },
-    { question: '如何与张饶辉或协会合作？', answer: '欢迎来信 lightman.chang@gmail.com。适合的合作对象包含想增加曝光的协会、想提高竞争门槛的药厂、医疗新创，以及在 FHIR／临床工作流整合方面的团队。' },
+    { question: '如何与张饶辉或协会合作？', answer: '欢迎来信 admin@weiqi.kids。适合的合作对象包含想增加曝光的协会、想提高竞争门槛的药厂、医疗新创，以及在 FHIR／临床工作流整合方面的团队。' },
     { question: '他在台湾好棋宝宝协会负责什么？', answer: '担任创办人与 AI 整合工程师，主导协会大部分开源 AI 工具的开发，并负责跨域技术整合与质量审阅。' },
     { question: '「问题、原因、方法、最好」是什么？', answer: '这是他的思考方法论——先定义真正的问题，追出形成问题的原因，提出可执行的方法，再比较哪种做法更好，并从源头预防问题再次发生。' },
   ]}

@@ -21,7 +21,7 @@ import FAQ from '@site/src/components/SEO/FAQ';
   jobTitle="台灣好棋寶寶協會創辦人／藥提醒科技技術長／圍棋人科技創始股東"
   description="站在問題分析、根因追查、方法設計、系統整合與知識轉譯交界處的整合者。專長 AI／數位健康產品設計、FHIR／SMART on FHIR 醫療資訊整合，並投入圍棋教育與結構化思考推廣。"
   slug="about/members/founding/lightman-chang"
-  email="lightman.chang@gmail.com"
+  email="admin@weiqi.kids"
   telephone="+886-988-911679"
   knowsAbout={[
     'AI／數位健康產品設計',
@@ -65,7 +65,7 @@ import FAQ from '@site/src/components/SEO/FAQ';
     color: 'oklch(50% 0.13 280)',
   }}
   links={[
-    { label: 'Email', href: 'mailto:lightman.chang@gmail.com', icon: '✉', external: true },
+    { label: 'Email', href: 'mailto:admin@weiqi.kids', icon: '✉', external: true },
     { label: 'yao.care', href: 'https://www.yao.care', icon: '🌐', external: true },
     { label: 'GitHub', href: 'https://github.com/yao-care/TwTxGNN', icon: '💻', external: true },
     { label: 'Facebook', href: 'https://www.facebook.com/lightman.chang/', icon: '👤', external: true },
@@ -143,7 +143,7 @@ import FAQ from '@site/src/components/SEO/FAQ';
 <FAQ
   items={[
     { question: '張饒輝的專業領域是什麼？', answer: 'AI／數位健康產品設計、醫療資訊系統整合、FHIR／SMART on FHIR 應用設計，以及圍棋教育與結構化思考。' },
-    { question: '如何與張饒輝或協會合作？', answer: '歡迎來信 lightman.chang@gmail.com。適合的合作對象包含想增加曝光的協會、想提高競爭門檻的藥廠、醫療新創，以及在 FHIR／臨床工作流整合方面的團隊。' },
+    { question: '如何與張饒輝或協會合作？', answer: '歡迎來信 admin@weiqi.kids。適合的合作對象包含想增加曝光的協會、想提高競爭門檻的藥廠、醫療新創，以及在 FHIR／臨床工作流整合方面的團隊。' },
     { question: '他在台灣好棋寶寶協會負責什麼？', answer: '擔任創辦人與 AI 整合工程師，主導協會大部分開源 AI 工具的開發，並負責跨域技術整合與品質審閱。' },
     { question: '「問題、原因、方法、最好」是什麼？', answer: '這是他的思考方法論——先定義真正的問題，追出形成問題的原因，提出可執行的方法，再比較哪種做法更好，並從源頭預防問題再次發生。' },
   ]}

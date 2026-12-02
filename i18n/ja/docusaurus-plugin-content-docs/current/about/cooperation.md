@@ -10,7 +10,7 @@ description: 二つの目的、どちらも歓迎。私たちは無料、理事�
 
 どんな領域知識を提供したいか、面白い AI 応用方向を思いついた方は、直接ご連絡ください。
 
-**[コラボを提案](mailto:lightman.chang@gmail.com?subject=%E3%80%90Proposal%E3%80%91My%20collaboration%20idea)**（mailto 件名「【Proposal】」自動入力）
+**[コラボを提案](mailto:admin@weiqi.kids?subject=%E3%80%90Proposal%E3%80%91My%20collaboration%20idea)**（mailto 件名「【Proposal】」自動入力）
 
 > 返信時期：3 営業日以内
 
@@ -18,7 +18,7 @@ description: 二つの目的、どちらも歓迎。私たちは無料、理事�
 
 具体的な方向がまだ決まっていなくても、協会を知りたい・私たちが何をしているか聞きたい方も歓迎です。理事長が 1:1 でコーヒーやオンライン対談をアレンジします。
 
-**[まず会ってお話](mailto:lightman.chang@gmail.com?subject=%E3%80%90Meet%E3%80%91Want%20to%20get%20acquainted)**（mailto 件名「【Meet】」自動入力）
+**[まず会ってお話](mailto:admin@weiqi.kids?subject=%E3%80%90Meet%E3%80%91Want%20to%20get%20acquainted)**（mailto 件名「【Meet】」自動入力）
 
 > 返信時期：3 営業日以内
 

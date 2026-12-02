@@ -10,7 +10,7 @@ description: Dos propósitos, ambos bienvenidos. No cobramos tarifas. El preside
 
 Si ya sabes qué conocimiento de dominio quieres aportar, o tienes una aplicación IA específica en mente, escríbenos directamente.
 
-**[Proponer colaboración](mailto:lightman.chang@gmail.com?subject=%5BProposal%5D%20My%20collaboration%20idea)** (asunto del mailto se rellena con «[Proposal]»)
+**[Proponer colaboración](mailto:admin@weiqi.kids?subject=%5BProposal%5D%20My%20collaboration%20idea)** (asunto del mailto se rellena con «[Proposal]»)
 
 > Plazo de respuesta: 3 días laborables
 
@@ -18,7 +18,7 @@ Si ya sabes qué conocimiento de dominio quieres aportar, o tienes una aplicaci�
 
 Si aún no tienes una dirección específica, pero quieres conocer la asociación y charlar sobre lo que hacemos, también te invitamos. El presidente organizará un 1:1 (café o videollamada).
 
-**[Conozcámonos primero](mailto:lightman.chang@gmail.com?subject=%5BMeet%5D%20Want%20to%20get%20acquainted)** (asunto del mailto se rellena con «[Meet]»)
+**[Conozcámonos primero](mailto:admin@weiqi.kids?subject=%5BMeet%5D%20Want%20to%20get%20acquainted)** (asunto del mailto se rellena con «[Meet]»)
 
 > Plazo de respuesta: 3 días laborables
 

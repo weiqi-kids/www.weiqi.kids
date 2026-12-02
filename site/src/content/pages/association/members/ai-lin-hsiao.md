@@ -35,4 +35,4 @@ heroCaption: "職業二段的對局現場：棋鐘、棋罐與正式規格的棋
 ## 資料來源
 
 公開來源整理；如本人希望更新介紹，歡迎來信
-[lightman.chang@gmail.com](mailto:lightman.chang@gmail.com?subject=%E3%80%90%E5%A4%A5%E4%BC%B4%E4%BB%8B%E7%B4%B9%E6%9B%B4%E6%96%B0%E3%80%91%E8%95%AD%E6%84%9B%E9%9C%96)。
+[admin@weiqi.kids](mailto:admin@weiqi.kids?subject=%E3%80%90%E5%A4%A5%E4%BC%B4%E4%BB%8B%E7%B4%B9%E6%9B%B4%E6%96%B0%E3%80%91%E8%95%AD%E6%84%9B%E9%9C%96)。

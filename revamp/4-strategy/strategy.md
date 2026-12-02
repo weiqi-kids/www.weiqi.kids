@@ -225,8 +225,8 @@ based_on:
 | 頁面目標 | 5 秒讓主受眾判斷「值得花時間了解」；30 秒讓他們點 CTA |
 | 目標受眾 | Persona A（二代接班型）為主、Persona B（退休專業型）次之 |
 | 關鍵訊息 | 1. 11 位跨域夥伴 × 40+ 開源 AI 工具<br>2. 完全免費、無會員費、全部開源<br>3. 商界 × AI × 圍棋三位一體 |
-| 主要 CTA | 「合作提案」`mailto:lightman.chang@gmail.com?subject=【合作提案】...` |
-| 次要 CTA | 「先見面聊聊」`mailto:lightman.chang@gmail.com?subject=【先聊聊】...`（**§9 無棋會分支**，取代原「實體棋會邀請」）|
+| 主要 CTA | 「合作提案」`mailto:admin@weiqi.kids?subject=【合作提案】...` |
+| 次要 CTA | 「先見面聊聊」`mailto:admin@weiqi.kids?subject=【先聊聊】...`（**§9 無棋會分支**，取代原「實體棋會邀請」）|
 | 第三 CTA | 「認識夥伴」`/about/members/` |
 
 #### 內容大綱
@@ -453,7 +453,7 @@ ai_tools: [專案 slug 列表]
 | 依賴項目 | 影響範圍 | 處理方式 |
 |----------|----------|----------|
 | Umami Website ID（CLAUDE.md 已記載）| Phase 1 G6 | 直接複製 ID `a4b64b22-906d-4918-934a-7da72b5aced9` |
-| `lightman.chang@gmail.com` 信箱 SPAM 過濾規則 | Phase 1 G1 mailto 可用性 | 改版上線前 1 週用戶手動驗證 inbox 規則 |
+| `admin@weiqi.kids` 信箱 SPAM 過濾規則 | Phase 1 G1 mailto 可用性 | 改版上線前 1 週用戶手動驗證 inbox 規則 |
 | 11 位會員的 testimonial 引言 | Phase 2 G11 | 改版前 2 週由理事長個別徵詢 |
 | GSC 已驗證網站所有權 | KPI 量測 | 改版前 1 週確認；若未驗證，加 verification meta tag |
 
@@ -521,8 +521,8 @@ ai_tools: [專案 slug 列表]
 **首頁 hero CTA 區塊**（取代 §4.1 原 CTA）：
 
 ```
-主 CTA：合作提案 → mailto:lightman.chang@gmail.com?subject=【合作提案】我想合作的方向
-次 CTA：先見面聊聊 → mailto:lightman.chang@gmail.com?subject=【先聊聊】我想先見面認識
+主 CTA：合作提案 → mailto:admin@weiqi.kids?subject=【合作提案】我想合作的方向
+次 CTA：先見面聊聊 → mailto:admin@weiqi.kids?subject=【先聊聊】我想先見面認識
 第三 CTA（弱）：認識夥伴 → /about/members/
 ```
 

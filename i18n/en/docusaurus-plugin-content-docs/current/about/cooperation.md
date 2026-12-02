@@ -10,7 +10,7 @@ description: Two purposes, both welcome. We don't charge fees. The chairman hand
 
 If you already know what domain knowledge you want to bring, or have a particular AI application in mind, write to us directly.
 
-**[Propose a collaboration](mailto:lightman.chang@gmail.com?subject=%5BProposal%5D%20My%20collaboration%20idea)** (mailto subject auto-fills with "[Proposal]")
+**[Propose a collaboration](mailto:admin@weiqi.kids?subject=%5BProposal%5D%20My%20collaboration%20idea)** (mailto subject auto-fills with "[Proposal]")
 
 > Reply timeframe: within 3 business days
 
@@ -18,7 +18,7 @@ If you already know what domain knowledge you want to bring, or have a particula
 
 If you haven't decided on a specific direction yet, but want to get to know the association and chat about what we're doing, write us too. The chairman will arrange a 1:1 coffee or video call.
 
-**[Let's meet first](mailto:lightman.chang@gmail.com?subject=%5BMeet%5D%20Want%20to%20get%20acquainted)** (mailto subject auto-fills with "[Meet]")
+**[Let's meet first](mailto:admin@weiqi.kids?subject=%5BMeet%5D%20Want%20to%20get%20acquainted)** (mailto subject auto-fills with "[Meet]")
 
 > Reply timeframe: within 3 business days
 
