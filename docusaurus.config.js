@@ -295,7 +295,7 @@ const config = {
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} 社團法人台灣好棋寶寶協會. Built with Docusaurus.`,
+        copyright: 'Copyright © 2026 社團法人台灣好棋寶寶協會｜臺中市西區臺灣大道二段 220 號 12 樓｜admin@weiqi.kids',
       },
       prism: {
         theme: prismThemes.github,
