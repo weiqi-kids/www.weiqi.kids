@@ -1,7 +1,7 @@
 ---
 sidebar_position: 16
-title: "PUCT Formula: AlphaGo's MCTS Selection Rule Explained"
-description: "PUCT in MCTS: UCT plus a policy-network prior. Full formula, c_puct tuning, and AlphaGo Zero's 1,600 simulations per move, with Python code."
+title: "PUCT in MCTS: Q + c·P·√N/(1+N), the AlphaGo Formula"
+description: "PUCT picks the move with the highest Q(s,a) + c_puct·P(s,a)·√N(s)/(1+N(s,a)): average value plus a prior-weighted bonus that shrinks as visits grow."
 ---
 
 import Head from '@docusaurus/Head';
@@ -17,12 +17,12 @@ import { KeyAnswer, KeyTakeaway, FAQ } from '@site/src/components/SEO';
           "@type": "WebPage",
           "@id": "https://www.weiqi.kids/en/docs/alphago/puct-formula/#webpage",
           "url": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
-          "name": "PUCT Formula: AlphaGo's MCTS Selection Rule Explained",
-          "description": "PUCT in MCTS: UCT plus a policy-network prior. Full formula, c_puct tuning, and AlphaGo Zero's 1,600 simulations per move, with Python code.",
+          "name": "PUCT in MCTS: Q + c·P·√N/(1+N), the AlphaGo Formula",
+          "description": "PUCT picks the move with the highest Q(s,a) + c_puct·P(s,a)·√N(s)/(1+N(s,a)): average value plus a prior-weighted bonus that shrinks as visits grow.",
           "isPartOf": { "@id": "https://www.weiqi.kids/#website" },
           "primaryImageOfPage": { "@type": "ImageObject", "url": "https://www.weiqi.kids/img/social-card.png" },
           "datePublished": "2024-01-15",
-          "dateModified": "2026-10-02",
+          "dateModified": "2026-12-05",
           "inLanguage": "en",
           "speakable": {
             "@type": "SpeakableSpecification",
@@ -33,13 +33,13 @@ import { KeyAnswer, KeyTakeaway, FAQ } from '@site/src/components/SEO';
           "@type": "Article",
           "@id": "https://www.weiqi.kids/en/docs/alphago/puct-formula/#article",
           "mainEntityOfPage": { "@id": "https://www.weiqi.kids/en/docs/alphago/puct-formula/#webpage" },
-          "headline": "PUCT Formula: AlphaGo's MCTS Selection Rule Explained",
-          "description": "PUCT in MCTS: UCT plus a policy-network prior. Full formula, c_puct tuning, and AlphaGo Zero's 1,600 simulations per move, with Python code.",
+          "headline": "PUCT in MCTS: Q + c·P·√N/(1+N), the AlphaGo Formula",
+          "description": "PUCT picks the move with the highest Q(s,a) + c_puct·P(s,a)·√N(s)/(1+N(s,a)): average value plus a prior-weighted bonus that shrinks as visits grow.",
           "image": { "@type": "ImageObject", "url": "https://www.weiqi.kids/img/social-card.png", "width": 1200, "height": 630 },
           "author": { "@id": "https://www.weiqi.kids/#organization" },
           "publisher": { "@id": "https://www.weiqi.kids/#organization" },
           "datePublished": "2024-01-15",
-          "dateModified": "2026-10-02",
+          "dateModified": "2026-12-05",
           "isAccessibleForFree": true,
           "inLanguage": "en",
           "isPartOf": { "@type": "WebSite", "@id": "https://www.weiqi.kids/#website" }
@@ -49,7 +49,7 @@ import { KeyAnswer, KeyTakeaway, FAQ } from '@site/src/components/SEO';
   </script>
 </Head>
 
-# PUCT Formula Explained
+# PUCT Formula in MCTS, Explained
 
 <KeyAnswer question="What is the PUCT formula?">
 PUCT is UCT with a policy-network prior: at each node of AlphaGo's MCTS, the move is chosen by maximizing Q(s,a) + U(s,a), where U(s,a) = c_puct · P(s,a) · √(ΣN) / (1 + N(s,a)). Q is the move's average result from past simulations, P(s,a) is the Policy Network's prior, ΣN is the parent's total visit count, and c_puct is the exploration constant. The AlphaGo Zero paper gives this formula but does not publish a value for c_puct; its self-play search runs 1,600 simulations per move.
