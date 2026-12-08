@@ -76,7 +76,13 @@ const config = {
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
-    v4: true, // Improve compatibility with the upcoming Docusaurus v4
+    // 3.10 的 `v4: true` 另外開了 fasterByDefault（Rspack，需另裝 @docusaurus/faster）、
+    // mdx1CompatDisabledByDefault（`:::tip 標題` 舊寫法不再轉成提示框）、siteStorageNamespacing。
+    // 為了輸出與 3.9 一致，只明列 3.9 時 v4: true 代表的兩項。
+    v4: {
+      removeLegacyPostBuildHeadAttribute: true,
+      useCssCascadeLayers: true,
+    },
   },
 
   // Set the production url of your site here
@@ -175,6 +181,8 @@ const config = {
       'classic',
       /** @type {import('@docusaurus/preset-classic').Options} */
       ({
+        // 沒有 blog 目錄；3.10 起不關掉會多產一個空的 /blog/ 頁並進 sitemap。
+        blog: false,
         docs: {
           // 工程技能設定與架構決策不產生公開文件頁面。
           exclude: [...GlobExcludeDefault, 'agents/**', 'adr/**'],

@@ -18,39 +18,42 @@
     "build:production": "SITE_ENV=production pnpm build"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.3.2",
-    "@astrojs/markdown-remark": "^7.3.1",
-    "@astrojs/mdx": "^8.0.1",
-    "@astrojs/react": "^6.0.6",
-    "@astrojs/sitemap": "^3.7.4",
-    "@cloudflare/workers-oauth-provider": "^1.2.3",
-    "@modelcontextprotocol/sdk": "^1.32.1",
-    "astro": "^7.3.3",
-    "d3": "^7.9.0",
-    "katex": "^0.18.7",
-    "mermaid": "^12.0.0",
-    "micromark": "^4.0.2",
+    "@astrojs/cloudflare": "^14.4.10",
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/react": "^7.1.9",
+    "@astrojs/sitemap": "^3.7.7",
+    "@cloudflare/workers-oauth-provider": "^1.4.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "astro": "^7.4.14",
+    "d3": "^7.9.2",
+    "katex": "^0.19.1",
+    "mermaid": "^12.4.1",
+    "micromark": "^4.0.3",
     "micromark-extension-gfm": "^3.0.0",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "rehype-katex": "^7.0.1",
     "remark-directive": "^4.0.0",
     "remark-math": "^6.0.0",
-    "unist-util-visit": "^5.1.0",
-    "zod": "^4.6.6"
+    "unist-util-visit": "^5.2.0",
+    "zod": "^4.6.7"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
       "esbuild",
       "workerd",
       "sharp"
-    ]
+    ],
+    "overrides": {
+      "katex": "^0.19.1"
+    }
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
-    "@cloudflare/workers-types": "^5.20260922.1",
+    "@astrojs/check": "^0.9.12",
+    "@cloudflare/workers-types": "^5.20261207.1",
     "typescript": "^6.0.3",
-    "vitest": "^5.0.1",
-    "wrangler": "^4.136.1"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.171.1"
   }
 }
