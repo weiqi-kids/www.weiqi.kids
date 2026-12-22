@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunktemp_docusaurus)?globalThis.webpackChunktemp_docusaurus:globalThis.webpackChunktemp_docusaurus=[]).push([[252],{252(u,s,a){a.d(s,{createArchitectureServices:()=>e.S});var e=a(34561);a(30508)}}]);
