@@ -26,17 +26,17 @@ brew install katago
 
 # 確認安裝成功
 katago version
-# 輸出：1.15.3 或更新版本
+# 輸出：1.19.0 或更新版本
 ```
 
 ### Linux
 
 ```bash
 # 下載預編譯版本
-wget https://github.com/lightvector/KataGo/releases/download/v1.15.3/katago-v1.15.3-opencl-linux-x64.zip
+wget https://github.com/lightvector/KataGo/releases/download/v1.19.0/katago-v1.19.0-opencl-linux-x64.zip
 
 # 解壓縮
-unzip katago-v1.15.3-opencl-linux-x64.zip
+unzip katago-v1.19.0-opencl-linux-x64.zip
 
 # 賦予執行權限
 chmod +x katago
@@ -48,7 +48,7 @@ chmod +x katago
 ### Windows
 
 1. 前往 [KataGo Releases](https://github.com/lightvector/KataGo/releases)
-2. 下載 `katago-v1.15.3-opencl-windows-x64.zip`
+2. 下載 `katago-v1.19.0-opencl-windows-x64.zip`
 3. 解壓縮到任意目錄
 4. 在命令提示字元中測試：`katago.exe version`
 
@@ -74,6 +74,9 @@ Invoke-WebRequest -Uri "https://media.katagotraining.org/uploaded/networks/model
 | b10c128 | ~20 MB | 中等 | 最快 |
 | **b18c384** | ~140 MB | 強 | 快 |
 | b40c256 | ~250 MB | 很強 | 中 |
+| b11c768（Transformer） | ~250 MB | 目前最強 | 看顯卡 |
+
+想用最新、最強的模型，到 [KataGo 官方模型頁](https://katagotraining.org/networks/) 下載標示 Strongest 的那一個，要搭配 v1.17 以上的 KataGo。
 
 ---
 
@@ -98,7 +101,7 @@ name
 = KataGo
 
 version
-= 1.15.3
+= 1.19.0
 
 boardsize 9
 =

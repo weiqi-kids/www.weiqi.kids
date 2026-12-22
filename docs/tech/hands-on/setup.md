@@ -1,14 +1,15 @@
 ---
 sidebar_position: 2
-title: 完整安裝指南
-description: 各平台詳細安裝步驟、模型選擇與設定檔說明
+title: KataGo 下載與安裝：Windows、macOS、Linux
+sidebar_label: 完整安裝指南
+description: KataGo v1.19.0 下載與安裝步驟：先看顯卡選版本（NVIDIA 用 CUDA、AMD 用 ROCm、Mac 用 Homebrew），再下載模型、寫設定檔，附 Windows、macOS、Linux 指令。
 ---
 
-# KataGo 完整安裝指南
+# KataGo 下載與安裝：Windows、macOS、Linux
 
-本文詳細介紹在各平台上安裝 KataGo 的完整步驟。
+安裝分三步：下載 KataGo 程式、下載模型、寫設定檔。本頁依 2026 年 12 月 17 日發布的 v1.19.0 整理。
 
-<p className="key-answer" data-question="如何安裝 KataGo？">安裝 KataGo 需先依硬體選擇後端：NVIDIA 顯卡用 CUDA、AMD 與 Intel 內顯用 OpenCL、Apple Silicon 用 Metal，無 GPU 則用 Eigen 純 CPU 後端；接著安裝 KataGo 執行檔、下載神經網路模型並準備設定檔即可運行。</p>
+<p className="key-answer" data-question="如何安裝 KataGo？">先依硬體選版本：NVIDIA 顯卡用 CUDA，AMD 顯卡用 ROCm，Intel 內顯用 ONNX（OpenVINO），Mac 用 Homebrew 安裝的 Metal 版，沒有顯卡用 Eigen AVX2。不確定就先試 OpenCL，相容性最好但較慢。接著下載模型檔、準備設定檔就能執行。</p>
 
 ## 系統需求
 
@@ -18,15 +19,15 @@ description: 各平台詳細安裝步驟、模型選擇與設定檔說明
 
 | GPU 類型 | 支援狀態 | 建議後端 |
 |---------|---------|---------|
-| NVIDIA（CUDA） | 最佳支援 | CUDA |
-| NVIDIA（無 CUDA） | 良好支援 | OpenCL |
-| AMD | 良好支援 | OpenCL |
-| Intel 內顯 | 基本支援 | OpenCL |
-| Apple Silicon | 良好支援 | Metal / OpenCL |
+| NVIDIA（可裝 CUDA） | 最佳支援 | CUDA＋cuDNN 9.8 以上，或 TensorRT |
+| NVIDIA（不想裝 CUDA） | 良好支援 | OpenCL |
+| AMD | 良好支援 | ROCm（裝不起來再用 OpenCL） |
+| Intel 內顯 | 基本支援 | ONNX（OpenVINO） |
+| Apple Silicon | 良好支援 | Metal |
 
 #### CPU 模式
 
-如果沒有合適的 GPU，可以使用 Eigen 後端純 CPU 運行：
+如果沒有合適的 GPU，可以下載 Eigen AVX2 版，只用 CPU 運行：
 - 效能較低（約 10-30 playouts/sec）
 - 適合學習、測試和低強度使用
 - 需要 AVX2 指令集支援
@@ -37,9 +38,12 @@ description: 各平台詳細安裝步驟、模型選擇與設定檔說明
 flowchart TD
     Q1{"你有 NVIDIA GPU？"}
     Q1 -->|是| CUDA["使用 CUDA 後端<br/>（最佳效能）"]
-    Q1 -->|否| Q2{"你有其他 GPU？<br/>（AMD/Intel/Apple）"}
-    Q2 -->|是| OpenCL["使用 OpenCL 後端"]
-    Q2 -->|否| Eigen["使用 Eigen 後端<br/>（純 CPU）"]
+    Q1 -->|否| Q2{"你有哪種 GPU？"}
+    Q2 -->|AMD| ROCm["使用 ROCm 後端"]
+    Q2 -->|Intel| ONNX["使用 ONNX 後端<br/>（OpenVINO）"]
+    Q2 -->|Mac| Metal["使用 Metal 後端<br/>（Homebrew）"]
+    Q2 -->|其他或舊顯卡| OpenCL["使用 OpenCL 後端"]
+    Q2 -->|沒有| Eigen["使用 Eigen AVX2<br/>（純 CPU）"]
 ```
 
 ---
@@ -57,16 +61,16 @@ katago version
 
 ```bash
 # 安裝依賴
-brew install cmake
+brew install cmake ninja protobuf abseil
 
 # 克隆原始碼
 git clone https://github.com/lightvector/KataGo.git
 cd KataGo/cpp
 mkdir build && cd build
 
-# OpenCL 後端（推薦）
-cmake .. -DUSE_BACKEND=OPENCL
-make -j$(sysctl -n hw.ncpu)
+# Metal 後端（推薦）
+cmake .. -G Ninja -DUSE_BACKEND=METAL
+ninja
 
 # 測試
 ./katago version
@@ -74,16 +78,10 @@ make -j$(sysctl -n hw.ncpu)
 
 #### Apple Silicon 特別說明
 
-M1/M2/M3 Mac 建議使用 OpenCL 後端：
+M 系列晶片的 Mac 用 Metal 版。Homebrew 裝好的就能直接用；只有 Metal 跑不起來時，才改編譯 OpenCL 版：
 
 ```bash
 cmake .. -DUSE_BACKEND=OPENCL
-```
-
-Metal 後端（實驗性）：
-
-```bash
-cmake .. -DUSE_BACKEND=METAL
 ```
 
 ---
@@ -94,12 +92,12 @@ cmake .. -DUSE_BACKEND=METAL
 
 ```bash
 # OpenCL 版本（通用）
-wget https://github.com/lightvector/KataGo/releases/download/v1.15.3/katago-v1.15.3-opencl-linux-x64.zip
-unzip katago-v1.15.3-opencl-linux-x64.zip
+wget https://github.com/lightvector/KataGo/releases/download/v1.19.0/katago-v1.19.0-opencl-linux-x64.zip
+unzip katago-v1.19.0-opencl-linux-x64.zip
 chmod +x katago
 
 # CUDA 版本（NVIDIA GPU）
-wget https://github.com/lightvector/KataGo/releases/download/v1.15.3/katago-v1.15.3-cuda11.1-linux-x64.zip
+wget https://github.com/lightvector/KataGo/releases/download/v1.19.0/katago-v1.19.0-cuda12.8-cudnn9.8.0-linux-x64.zip
 ```
 
 ### 方法 2：從原始碼編譯
@@ -148,9 +146,11 @@ make -j$(nproc)
 
 1. 前往 [KataGo Releases](https://github.com/lightvector/KataGo/releases)
 2. 下載適合的版本：
-   - CUDA：`katago-v1.15.3-cuda11.1-windows-x64.zip`
-   - OpenCL：`katago-v1.15.3-opencl-windows-x64.zip`
-   - CPU：`katago-v1.15.3-eigen-windows-x64.zip`
+   - NVIDIA（CUDA）：`katago-v1.19.0-cuda12.8-cudnn9.8.0-windows-x64.zip`，另外要裝 CUDA 12.8 和 cuDNN 9.8
+   - AMD（ROCm，不必另裝 ROCm）：RX 9000 系列選 `gfx120X`、RX 7000 系列選 `gfx110X`、RX 6000 系列選 `gfx103X`
+   - Intel（ONNX）：`katago-v1.19.0-onnx-openvino2026.2.1-windows-x64.zip`
+   - 其他顯卡或不想裝 CUDA（OpenCL）：`katago-v1.19.0-opencl-windows-x64.zip`
+   - 沒有顯卡（CPU）：`katago-v1.19.0-eigenavx2-windows-x64.zip`
 3. 解壓縮並測試：`katago.exe version`
 
 ### 方法 2：從原始碼編譯
@@ -194,6 +194,9 @@ curl -L -o kata-b40c256.bin.gz \
 | b18c384 | ~140 MB | 職業水準 | 一般 GPU |
 | b40c256 | ~250 MB | 超人水準 | 高階 GPU |
 | b60c320 | ~500 MB | 頂級超人 | 頂級 GPU |
+| b11c768（Transformer） | ~250 MB | 目前最強 | 較新的 GPU，KataGo v1.17 以上 |
+
+最新模型看 [官方模型頁](https://katagotraining.org/networks/)，標示 Strongest 的那一個棋力最高。Transformer 模型用 OpenCL 跑會明顯變慢，NVIDIA 顯卡請用 CUDA 搭配 cuDNN 9.8 以上。
 
 ---
 

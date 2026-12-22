@@ -43,7 +43,7 @@ name
 = KataGo
 
 version
-= 1.15.3
+= 1.19.0
 
 list_commands
 = name
