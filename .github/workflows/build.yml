@@ -59,6 +59,10 @@ jobs:
           # Fail on any broken links
           NODE_OPTIONS: '--max-old-space-size=4096'
 
+      # 大量加頁分批開放收錄（站主 2026-12-22）：規則在 scripts/page-gate.mjs 檔頭，設定在 page-gate.json
+      - name: 大量加頁分批開放收錄
+        run: node scripts/page-gate.mjs build --site https://www.weiqi.kids
+
       - name: Deploy to gh-pages
         if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
         uses: peaceiris/actions-gh-pages@v4
