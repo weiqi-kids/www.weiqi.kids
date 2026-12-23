@@ -71,10 +71,10 @@ Invoke-WebRequest -Uri "https://media.katagotraining.org/uploaded/networks/model
 
 | 模型 | 檔案大小 | 棋力 | 速度 |
 |------|---------|------|------|
-| b10c128 | ~20 MB | 中等 | 最快 |
-| **b18c384** | ~140 MB | 強 | 快 |
-| b40c256 | ~250 MB | 很強 | 中 |
-| b11c768（Transformer） | ~250 MB | 目前最強 | 看顯卡 |
+| b10c128 | ~11 MB | 中等 | 最快 |
+| **b18c384** | ~98 MB | 強 | 快 |
+| b40c256 | ~174 MB | 很強 | 中 |
+| b11c768（Transformer） | ~262 MB | 目前最強 | 看顯卡 |
 
 想用最新、最強的模型，到 [KataGo 官方模型頁](https://katagotraining.org/networks/) 下載標示 Strongest 的那一個，要搭配 v1.17 以上的 KataGo。
 
@@ -86,11 +86,17 @@ Invoke-WebRequest -Uri "https://media.katagotraining.org/uploaded/networks/model
 
 ```bash
 # macOS (Homebrew)
-katago gtp -model kata-b18c384.bin.gz
+katago gtp -model kata-b18c384.bin.gz \
+  -config "$(brew --prefix)/share/katago/configs/gtp_example.cfg"
 
-# Linux / Windows
-./katago gtp -model kata-b18c384.bin.gz
+# Linux
+./katago gtp -model kata-b18c384.bin.gz -config default_gtp.cfg
+
+# Windows
+katago.exe gtp -model kata-b18c384.bin.gz -config default_gtp.cfg
 ```
+
+`default_gtp.cfg` 和後面會用到的 `analysis_example.cfg` 都附在下載的壓縮檔裡，沒有指定設定檔會啟動失敗。用 Homebrew 安裝的，設定檔放在 `$(brew --prefix)/share/katago/configs/`，`default_gtp.cfg` 要換成那裡的 `gtp_example.cfg`。
 
 ### 基本對弈指令
 
@@ -164,10 +170,10 @@ play white D4
 play black Q4
 =
 
-kata-analyze black 500 100
+kata-analyze white 100
 ```
 
-輸出解讀：
+`100` 是回報間隔，單位是 1/100 秒，所以每秒輸出一次；要停止就再輸入任何指令。輸出解讀：
 
 ```
 info move D16 visits 234 winrate 0.5432 scoreMean 2.31 prior 0.1234 pv D16 R14 D10
@@ -188,7 +194,7 @@ info move R14 visits 156 winrate 0.5312 scoreMean 1.82 prior 0.0987 pv R14 D16 R
 Analysis Engine 使用 JSON 格式，更適合程式化使用：
 
 ```bash
-katago analysis -model kata-b18c384.bin.gz
+katago analysis -model kata-b18c384.bin.gz -config analysis_example.cfg
 ```
 
 輸入（一行 JSON）：
@@ -210,7 +216,7 @@ katago analysis -model kata-b18c384.bin.gz
 運行基準測試確認硬體效能：
 
 ```bash
-katago benchmark -model kata-b18c384.bin.gz -v 500
+katago benchmark -model kata-b18c384.bin.gz -config default_gtp.cfg -v 500
 ```
 
 輸出範例：
@@ -237,12 +243,7 @@ Recommended numSearchThreads: 4
 
 ### 找不到 GPU
 
-```bash
-# 列出可用的 GPU
-katago gpuinfo
-```
-
-如果沒有顯示 GPU，可能需要安裝 OpenCL 驅動。
+執行步驟 5 的基準測試，看開頭訊息有沒有印出你的顯卡名稱（OpenCL 版會寫 `Found OpenCL Device`）。沒有的話，可能需要安裝顯卡或 OpenCL 驅動。
 
 ### 模型路徑錯誤
 
@@ -250,7 +251,7 @@ katago gpuinfo
 
 ```bash
 # 使用絕對路徑
-katago gtp -model /full/path/to/kata-b18c384.bin.gz
+katago gtp -model /full/path/to/kata-b18c384.bin.gz -config /full/path/to/default_gtp.cfg
 ```
 
 ### 記憶體不足
@@ -258,7 +259,7 @@ katago gtp -model /full/path/to/kata-b18c384.bin.gz
 使用較小的模型（b10c128）或調整設定：
 
 ```bash
-katago gtp -model model.bin.gz -override-config nnMaxBatchSize=8
+katago gtp -model model.bin.gz -config default_gtp.cfg -override-config nnMaxBatchSize=8
 ```
 
 ---

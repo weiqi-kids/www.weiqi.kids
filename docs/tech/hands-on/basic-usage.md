@@ -94,13 +94,14 @@ showboard
 即時分析當前局面：
 
 ```
-kata-analyze black 1000 100
+kata-analyze black 100
 ```
 
 參數：
 - 顏色（black/white）
-- 搜索次數
-- 報告間隔（1/100 秒）
+- 報告間隔（1/100 秒，`100` 就是每秒一次）
+
+搜索會一直跑到你輸入下一個指令為止。
 
 輸出：
 
@@ -144,7 +145,7 @@ Analysis Engine 使用 JSON 格式通訊，更適合程式化使用。
 ### 啟動
 
 ```bash
-katago analysis -model kata-b18c384.bin.gz -config my_config.cfg
+katago analysis -model kata-b18c384.bin.gz -config analysis_example.cfg
 ```
 
 ### 請求格式
@@ -318,7 +319,7 @@ for i in range(len(moves)):
 ### 即時分析模式
 
 ```
-kata-analyze black 1000 50
+kata-analyze black 50
 ```
 
 每 0.5 秒輸出一次分析結果。

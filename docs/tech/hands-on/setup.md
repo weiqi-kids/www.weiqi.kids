@@ -190,11 +190,11 @@ curl -L -o kata-b40c256.bin.gz \
 
 | 模型 | 檔案大小 | 棋力 | 適用場景 |
 |------|---------|------|---------|
-| b10c128 | ~20 MB | 業餘高段 | CPU、快速測試 |
-| b18c384 | ~140 MB | 職業水準 | 一般 GPU |
-| b40c256 | ~250 MB | 超人水準 | 高階 GPU |
-| b60c320 | ~500 MB | 頂級超人 | 頂級 GPU |
-| b11c768（Transformer） | ~250 MB | 目前最強 | 較新的 GPU，KataGo v1.17 以上 |
+| b10c128 | ~11 MB | 職業水準以上，但比其他模型弱很多 | CPU、快速測試 |
+| b18c384 | ~98 MB | 比舊的小模型強很多 | 一般使用首選，較慢的電腦也適合 |
+| b40c256 | ~174 MB | 超人水準 | 高階 GPU |
+| b60c320 | ~404 MB | 頂級超人 | 頂級 GPU |
+| b11c768（Transformer） | ~262 MB | 目前最強 | 較新的 GPU，KataGo v1.17 以上 |
 
 最新模型看 [官方模型頁](https://katagotraining.org/networks/)，標示 Strongest 的那一個棋力最高。Transformer 模型用 OpenCL 跑會明顯變慢，NVIDIA 顯卡請用 CUDA 搭配 cuDNN 9.8 以上。
 
@@ -204,23 +204,22 @@ curl -L -o kata-b40c256.bin.gz \
 
 ### 重要設定項目
 
-建立 `my_config.cfg`：
+不要從空白檔開始寫，少了必要項目 KataGo 會直接報錯。解壓縮後的資料夾裡有一份 `default_gtp.cfg`，複製成 `my_config.cfg` 再改：
+
+```bash
+# Linux
+cp default_gtp.cfg my_config.cfg
+
+# macOS（Homebrew）
+cp "$(brew --prefix)/share/katago/configs/gtp_example.cfg" my_config.cfg
+```
+
+Windows 直接在檔案總管複製、改名即可。打開 `my_config.cfg`，找到這三行改成你要的值，其他保留原樣：
 
 ```ini
-# 搜索設定
 maxVisits = 500
 numSearchThreads = 4
-
-# 規則
 rules = chinese
-komi = 7.5
-
-# GPU 設定
-nnDeviceIdxs = 0
-
-# 日誌
-logDir = ./logs
-logToStderr = false
 ```
 
 ### 常用設定說明
@@ -228,30 +227,30 @@ logToStderr = false
 | 設定項 | 說明 | 建議值 |
 |--------|------|--------|
 | `maxVisits` | 每手最大搜索次數 | 500-2000 |
-| `numSearchThreads` | CPU 執行緒數 | CPU 核心數 |
-| `nnDeviceIdxs` | GPU 編號 | 0 |
+| `numSearchThreads` | 搜索執行緒數 | 照下方基準測試建議的數字 |
+| `cudaDeviceToUse`、`openclDeviceToUse` | 有多張顯卡時指定用哪一張，依後端選一個 | 0 |
 | `rules` | 圍棋規則 | chinese/japanese |
 
 ---
 
 ## 驗證安裝
 
+下面的指令在 Linux 要寫成 `./katago`，在 Windows 要寫成 `katago.exe`。
+
 ### 基準測試
 
 ```bash
-katago benchmark -model kata-b18c384.bin.gz -v 500
+katago benchmark -model kata-b18c384.bin.gz -config my_config.cfg -v 500
 ```
 
-### 列出 GPU
+### 確認用到哪張 GPU
 
-```bash
-katago gpuinfo
-```
+KataGo 沒有單獨列出 GPU 的指令。執行上面的基準測試，看開頭訊息：OpenCL 版會印出 `Found OpenCL Device` 和顯卡名稱，CPU 版會寫 `Eigen (CPU) version`。
 
 ### 測試 GTP
 
 ```bash
-katago gtp -model kata-b18c384.bin.gz
+katago gtp -model kata-b18c384.bin.gz -config my_config.cfg
 ```
 
 輸入 `name` 和 `version` 確認正常運作。
@@ -265,8 +264,7 @@ katago gtp -model kata-b18c384.bin.gz
 **找不到 GPU**：
 
 ```bash
-clinfo  # 檢查 OpenCL
-katago gpuinfo  # 檢查 KataGo 可見的 GPU
+clinfo  # 檢查系統有沒有抓到 OpenCL 裝置（Linux 要先安裝 clinfo）
 ```
 
 **CUDA 初始化失敗**：
@@ -286,7 +284,7 @@ nnCacheSizePowerOfTwo = 20
 
 **速度太慢**：
 1. 確認使用 GPU 而非 CPU
-2. 減少 `numSearchThreads`
+2. 跑一次基準測試，把 `numSearchThreads` 改成它建議的數字
 3. 使用較小的模型
 
 ---
