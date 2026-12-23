@@ -16,6 +16,7 @@ export const PRACTICE_WEEKS: Record<number, string> = { 1: '第 1 週：題目',
 export const label = (map: Record<string, string>, code: string | null | undefined) => (code && map[code]) || '未知狀態';
 
 export const AUDIT_ACTION: Record<string, string> = {
+  'move.save': '存一手棋草稿', 'move.submit': '送出一手棋',
   'account.create': '建立帳號', 'account.rename': '改顯示名稱', 'identity.link': '綁定登入方式', 'identity.unlink': '解除登入方式',
   'login.email': 'Email 登入', 'login.line': 'LINE 登入', 'magic.sent': '寄出登入信', 'magic.send_failed': '登入信寄送失敗', 'push.subscribe': '開啟推播',
   'dues.submit': '填會費匯款', 'dues.confirm': '會費核款', 'dues.reject': '會費核對不符',

@@ -1,0 +1,141 @@
+---
+import AppLayout from '../../../layouts/AppLayout.astro';
+import { readableNote, saveNote } from '../../../server/move-notes';
+import { parseMoves } from '../../../lib/go';
+import { str } from '../../../server/http';
+export const prerender = false;
+const me = Astro.locals.account;
+if (!me) return Astro.redirect(`/auth/login/?next=${encodeURIComponent(Astro.url.pathname)}`);
+const isNew = Astro.params.id === 'new';
+const saved = isNew ? null : await readableNote(Astro.params.id!, me);
+if (!isNew && !saved) return new Response('Not found', { status: 404 });
+const mine = !saved || saved.author_id === me.id;
+
+let error: string | null = null;
+let v = {
+  situation: saved?.situation ?? '', moves: saved?.moves ?? '[]', key_index: saved?.key_index ?? 0, principle: saved?.principle ?? '',
+  explanation: saved?.explanation ?? '', keywords: saved?.keywords ?? '', status: saved?.status ?? ('draft' as const),
+};
+if (Astro.request.method === 'POST') {
+  if (!mine) return new Response('Forbidden', { status: 403 });
+  const f = await Astro.request.formData();
+  const moves = parseMoves(str(f, 'moves', 10000));
+  const status = str(f, 'action', 10) === 'submit' ? 'submitted' as const : 'draft' as const;
+  v = {
+    situation: str(f, 'situation', 60), moves: JSON.stringify(moves ?? []), key_index: Number(str(f, 'key_index', 5)), principle: str(f, 'principle', 30),
+    explanation: str(f, 'explanation', 1000), keywords: str(f, 'keywords', 100), status,
+  };
+  if (!moves) error = '棋盤上的手順有問題，請重新擺一次。';
+  else if (!Number.isInteger(v.key_index) || v.key_index < 1 || v.key_index > moves.length) error = '請先擺棋，並停在關鍵的那一手。';
+  else if (!v.situation || !v.principle || !v.keywords) error = '處境、道理和關鍵字都要寫。';
+  else {
+    const id = await saveNote(me, saved?.id ?? null, v);
+    if (!id) return new Response('Forbidden', { status: 403 });
+    return Astro.redirect(`/account/moves/${id}/?saved=${status}`, 303);
+  }
+}
+const done = Astro.url.searchParams.get('saved');
+---
+<AppLayout title={mine ? '寫一手棋' : '看一手棋'}>
+  <h1>{mine ? '寫一手棋' : '看一手棋'}</h1>
+  {error && <p class="notice notice-error" role="alert">{error}</p>}
+  {!error && done && <p class="notice" role="status">{done === 'submitted' ? '已送出，協會管理員看得到了。' : '草稿已存好，只有你看得到。'}</p>}
+  <form method="post" class="writer" id="writer" data-editable={mine ? '1' : undefined}>
+    <div class="table">
+      <svg id="goban" class="goban" viewBox="0 0 760 760" role="application" tabindex="0" aria-label="圍棋棋盤。方向鍵移動，Enter 落子。"></svg>
+      <div class="steps">
+        <button type="button" id="prev">上一手</button><button type="button" id="next">下一手</button>
+        {mine && <button type="button" id="cut">刪掉這手之後</button>}
+        <strong id="where" aria-live="polite"></strong>
+      </div>
+      {mine && (
+        <fieldset>
+          <legend>點棋盤時放</legend>
+          <label><input type="radio" name="pen" value="0" checked />黑白輪流</label>
+          <label><input type="radio" name="pen" value="1" />只放黑子</label>
+          <label><input type="radio" name="pen" value="2" />只放白子</label>
+        </fieldset>
+      )}
+      <p id="warn" class="warn" role="alert"></p>
+    </div>
+    <div>
+      <p>畫面停在第幾手，那一手就是關鍵的一手。</p>
+      <input type="hidden" name="moves" id="moves" value={v.moves} />
+      <input type="hidden" name="key_index" id="key_index" value={v.key_index} />
+      <div class="form-field"><label for="situation">這一手像人生的什麼處境？</label><input id="situation" name="situation" maxlength="60" required readonly={!mine} value={v.situation} placeholder="例如：付出這麼多了，現在放手好可惜" /></div>
+      <div class="form-field"><label for="principle">道理叫什麼？</label><input id="principle" name="principle" maxlength="30" required readonly={!mine} value={v.principle} placeholder="例如：逢危須棄" /></div>
+      <div class="form-field"><label for="explanation">用自己的話說明（可以先空著）</label><textarea id="explanation" name="explanation" rows="4" maxlength="1000" readonly={!mine}>{v.explanation}</textarea></div>
+      <div class="form-field"><label for="keywords">關鍵字，用頓號隔開</label><input id="keywords" name="keywords" maxlength="100" required readonly={!mine} value={v.keywords} placeholder="例如：捨不得放手、沉沒成本、停損" /></div>
+      <p><button class="btn btn-ghost" type="button" id="try">看會配到哪些故事</button></p>
+      {mine && <p class="save"><button class="btn" name="action" value="submit" type="submit">送出給協會</button><button class="btn btn-ghost" name="action" value="draft" type="submit">存成草稿</button></p>}
+    </div>
+  </form>
+  <p id="status" class="status" role="status"></p>
+  <ol id="hits" class="story-hits"></ol>
+  <p><a href="/account/moves/">回到清單</a></p>
+</AppLayout>
+
+<script>
+  import { boardSvg, parseMoves, replay, SIZE, UNIT, type Move } from '../../../lib/go';
+  import { storyFinder } from '../../../lib/story-finder';
+  const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
+  const movesField = $<HTMLInputElement>('moves'), keyField = $<HTMLInputElement>('key_index'), goban = $<SVGSVGElement>('goban');
+  const editable = $('writer').dataset.editable === '1';
+  let moves: Move[] = parseMoves(movesField.value) ?? [];
+  let at = Math.min(Number(keyField.value) || 0, moves.length);
+  let cursor: number[] | undefined;
+  function draw() {
+    goban.innerHTML = boardSvg(replay(moves.slice(0, at))!.at(-1)!, { last: at ? moves[at - 1] : undefined, cursor });
+    movesField.value = JSON.stringify(moves);
+    keyField.value = String(at);
+    $('where').textContent = at ? `第 ${at} 手，共 ${moves.length} 手` : '還沒有落子';
+    $<HTMLButtonElement>('prev').disabled = !at;
+    $<HTMLButtonElement>('next').disabled = at >= moves.length;
+    if (editable) $<HTMLButtonElement>('cut').disabled = at >= moves.length;
+  }
+  function put(x: number, y: number) {
+    if (!editable) return;
+    if (at < moves.length) { $('warn').textContent = '後面還有棋。要從這裡改，請先按「刪掉這手之後」。'; return; }
+    const pen = Number(document.querySelector<HTMLInputElement>('[name=pen]:checked')!.value);
+    const color = (pen || (at ? 3 - moves[at - 1][2] : 1)) as 1 | 2;
+    const next: Move[] = [...moves, [x, y, color]];
+    if (next.length > 500 || !replay(next)) { $('warn').textContent = '這裡不能下。'; return; }
+    $('warn').textContent = '';
+    moves = next; at = moves.length; draw();
+  }
+  goban.addEventListener('click', (e) => {
+    const r = goban.getBoundingClientRect(), p = (v: number) => Math.round((v / r.width) * 760 / UNIT) - 1;
+    const x = p(e.clientX - r.left), y = p(e.clientY - r.top);
+    if (x >= 0 && y >= 0 && x < SIZE && y < SIZE) { cursor = undefined; put(x, y); }
+  });
+  goban.addEventListener('keydown', (e) => {
+    const step = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] } as Record<string, number[]>)[e.key];
+    if (step) { const c = cursor ?? [9, 9]; cursor = cursor ? c.map((v, i) => Math.min(SIZE - 1, Math.max(0, v + step[i]))) : c; }
+    else if ((e.key === 'Enter' || e.key === ' ') && cursor) put(cursor[0], cursor[1]);
+    else return;
+    e.preventDefault(); draw();
+  });
+  const go = (n: number) => { at = n; $('warn').textContent = ''; draw(); };
+  $('prev').addEventListener('click', () => go(at - 1));
+  $('next').addEventListener('click', () => go(at + 1));
+  if (editable) $('cut').addEventListener('click', () => { moves = moves.slice(0, at); go(at); });
+  const find = storyFinder($('status'), $('hits'));
+  $('try').addEventListener('click', () => {
+    const q = $<HTMLInputElement>('keywords').value.trim();
+    if (q) find(q); else $('status').textContent = '先寫關鍵字。';
+  });
+  draw();
+</script>
+<style>
+  .writer { display: grid; gap: var(--space-8) var(--space-12); align-items: start; }
+  @media (min-width: 900px) { .writer { grid-template-columns: minmax(0, 34rem) minmax(0, 1fr); } }
+  .writer > div { min-width: 0; }
+  .goban { cursor: crosshair; touch-action: manipulation; }
+  fieldset { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); border: 0; padding: 0; margin: var(--space-4) 0 0; font-size: var(--text-sm); }
+  legend { font-weight: 700; padding: 0; }
+  fieldset label { display: flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; }
+  fieldset input { width: 1.25rem; height: 1.25rem; }
+  .warn { min-height: 1.8em; color: var(--color-danger-line); font-weight: 700; }
+  .save { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .status { font-weight: 700; }
+</style>

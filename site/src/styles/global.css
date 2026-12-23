@@ -378,3 +378,24 @@ a.card:hover { box-shadow: var(--shadow-card-hover); color: inherit; }
   }
 }
 .link-button { background: none; border: 0; padding: 0; color: var(--color-primary); text-decoration: underline; cursor: pointer; font: inherit; }
+
+/* 圍棋棋盤（lib/go.ts 畫的 SVG）與故事清單 */
+.goban { display: block; width: 100%; border-radius: var(--radius-sm); box-shadow: var(--shadow-card-hover); scroll-margin-block: var(--space-3) 5rem; }
+.goban .wood { fill: var(--chart-board); }
+.goban .grid { stroke: var(--color-ink-soft); stroke-width: 1.3; fill: none; }
+.goban .star { fill: var(--color-ink-soft); }
+.goban .black { fill: var(--chart-stone-black); }
+.goban .white { fill: var(--chart-white); stroke: var(--chart-ink-muted); }
+.goban .mark { fill: var(--chart-red); }
+.goban .last { fill: none; stroke: var(--chart-red); stroke-width: 4; }
+.goban .cursor { fill: none; stroke: var(--color-focus); stroke-width: 4; }
+.steps { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-top: var(--space-3); }
+.steps button { font: inherit; font-size: var(--text-xs); min-height: 2.75rem; padding: var(--space-1) var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-text); cursor: pointer; }
+.steps button:disabled { opacity: 0.45; cursor: default; }
+.steps strong { margin-left: auto; color: var(--color-primary); }
+.story-hits { list-style: none; margin: 0; padding: 0; }
+.story-hits li { padding-block: var(--space-6); border-top: 1px solid var(--color-line); max-width: var(--measure); }
+.story-hits h3 { margin: 0 0 var(--space-2); }
+.story-hits p { margin-bottom: var(--space-2); }
+.story-hits .where { color: var(--color-primary); font-weight: 700; }
+.story-hits .note { font-size: var(--text-xs); }

@@ -110,6 +110,11 @@ const DRAFT_KIND: Record<string, string> = { question: '提問', practice: '實�
     </section>
 
     <section>
+      <h2>懂棋的人</h2>
+      <p><a href="/account/moves/">寫一手棋的道理</a>：擺一盤棋，替關鍵的那一手寫道理和關鍵字。</p>
+    </section>
+
+    <section>
       <h2>會員與講師</h2>
       {membership && isMembershipActive(membership)
         ? <p>協會會員，有效到 {d(membership.expires_at)}。<a href="/account/teach/">講師後台</a>（{teaching} 項成果）．<a href="/account/membership/">續會</a></p>

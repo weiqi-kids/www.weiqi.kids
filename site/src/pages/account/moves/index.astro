@@ -1,0 +1,28 @@
+---
+import AppLayout from '../../../layouts/AppLayout.astro';
+import { myNotes, submittedNotes } from '../../../server/move-notes';
+import { fmtDate } from '../../../lib/time';
+export const prerender = false;
+const me = Astro.locals.account;
+if (!me) return Astro.redirect('/auth/login/?next=/account/moves/');
+const mine = await myNotes(me.id);
+const sent = me.is_admin === 1 ? (await submittedNotes()).filter((n) => n.author_id !== me.id) : [];
+---
+<AppLayout title="一手棋的道理">
+  <div class="prose">
+    <h1>一手棋的道理</h1>
+    <p>擺一盤棋，停在最關鍵的那一手，寫下它的道理和關鍵字。系統會用關鍵字，找出意思相近的故事。</p>
+    <p><a class="btn" href="/account/moves/new/">寫一手新的</a></p>
+    {mine.length === 0 ? <p class="muted">還沒有寫過。</p> : (
+      <ul>{mine.map((n) => <li><a href={`/account/moves/${n.id}/`}>{n.principle}：{n.situation}</a>．{n.status === 'draft' ? '草稿' : '已送出'}．{fmtDate(n.updated_at)}</li>)}</ul>
+    )}
+    {me.is_admin === 1 && (
+      <section>
+        <h2>其他人送出的</h2>
+        {sent.length === 0 ? <p class="muted">目前沒有。</p> : (
+          <ul>{sent.map((n) => <li><a href={`/account/moves/${n.id}/`}>{n.principle}：{n.situation}</a>．{n.author}．{fmtDate(n.updated_at)}</li>)}</ul>
+        )}
+      </section>
+    )}
+  </div>
+</AppLayout>

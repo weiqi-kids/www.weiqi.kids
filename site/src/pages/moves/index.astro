@@ -40,7 +40,7 @@ const lines = [
       <p id="result" class="result" aria-live="polite"></p>
     </div>
     <div class="board-box">
-      <svg id="goban" viewBox="0 0 760 760" role="img" aria-label="圍棋棋盤：左上方一顆黑子被三面圍住，只剩一口氣"></svg>
+      <svg id="goban" class="goban" viewBox="0 0 760 760" role="img" aria-label="圍棋棋盤：左上方一顆黑子被三面圍住，只剩一口氣"></svg>
       <div class="steps">
         <button type="button" id="again" disabled>重來</button>
         <button type="button" id="prev" disabled>上一手</button>
@@ -82,7 +82,7 @@ const lines = [
     </form>
     <ul class="presets">{presets.map((p) => <li><button type="button" data-q={p}>{p}</button></li>)}</ul>
     <p id="status" role="status"></p>
-    <ol id="hits"></ol>
+    <ol id="hits" class="story-hits"></ol>
     <p class="muted note">故事庫目前有 {stories.length} 則，每則都附來源。</p>
   </section>
 
@@ -102,49 +102,19 @@ const lines = [
 
 <script>
   import ladder from '../../data/ladder.json';
-  type P = number[];
+  import { boardSvg, group, key, replay, type Board, type Move } from '../../lib/go';
+  import { storyFinder } from '../../lib/story-finder';
   const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
-  const SIZE = 19, U = 38, key = (p: P) => p.join();
-  const plans: P[][] = [ladder.L, [[15, 15], [6, 5], [15, 9]]];
+  const start: Board = new Map([...ladder.B.map((p) => [key(p), 1] as const), ...ladder.W.map((p) => [key(p), 2] as const)]);
+  const turns = (points: number[][]) => points.map(([x, y], i) => [x, y, i % 2 ? 2 : 1] as Move);
+  const plans = [turns(ladder.L), turns([[15, 15], [6, 5], [15, 9]])];
+  const boards = plans.map((m) => replay(m, start)!);
   const results = [`每逃一步，都覺得再撐一下就好。最後從 1 顆，賠成 ${ladder.lost} 顆。`, '只失去 1 顆，換到自己先在別處連下兩手。'];
-  const near = ([x, y]: P) => [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]].filter(([a, b]) => a >= 0 && b >= 0 && a < SIZE && b < SIZE);
-  function group(b: Map<string, number>, p: P) {
-    const stack = [p], seen = new Set([key(p)]), color = b.get(key(p));
-    let free = false;
-    while (stack.length) for (const n of near(stack.pop()!)) {
-      const c = b.get(key(n));
-      if (!c) free = true;
-      else if (c === color && !seen.has(key(n))) { seen.add(key(n)); stack.push(n); }
-    }
-    return { seen, free };
-  }
-  function position(moves: P[], count: number) {
-    const b = new Map<string, number>();
-    ladder.B.forEach((p: P) => b.set(key(p), 1));
-    ladder.W.forEach((p: P) => b.set(key(p), 2));
-    moves.slice(0, count).forEach((m, i) => {
-      const mine = 1 + (i % 2);
-      b.set(key(m), mine);
-      for (const n of near(m)) if (b.get(key(n)) === 3 - mine) {
-        const g = group(b, n);
-        if (!g.free) g.seen.forEach((k) => b.delete(k));
-      }
-    });
-    return b;
-  }
-  let pick = -1, at = 0, timer = 0;
   const target = [5, 5];
+  let pick = -1, at = 0, timer = 0;
   function draw() {
-    const moves = pick < 0 ? [] : plans[pick], b = position(moves, at);
-    let lines = '';
-    for (let i = 1; i <= SIZE; i++) lines += `M${U} ${i * U}H${SIZE * U}M${i * U} ${U}V${SIZE * U}`;
-    let s = `<rect class="wood" width="760" height="760"/><path class="grid" d="${lines}"/>`;
-    for (const x of [4, 10, 16]) for (const y of [4, 10, 16]) s += `<circle class="star" cx="${x * U}" cy="${y * U}" r="4"/>`;
-    b.forEach((c, k) => { const [x, y] = k.split(',').map((v) => (Number(v) + 1) * U); s += `<circle class="${c === 1 ? 'black' : 'white'}" cx="${x}" cy="${y}" r="17.5"/>`; });
-    if (b.has(key(target))) s += `<circle class="mark" cx="${6 * U}" cy="${6 * U}" r="7"/>`;
-    if (at && b.has(key(moves[at - 1]))) { const [x, y] = moves[at - 1]; s += `<circle class="last" cx="${(x + 1) * U}" cy="${(y + 1) * U}" r="19"/>`; }
-    $('goban').innerHTML = s;
-    const done = pick >= 0 && at >= moves.length;
+    const b = pick < 0 ? start : boards[pick][at], done = pick >= 0 && at >= plans[pick].length;
+    $('goban').innerHTML = boardSvg(b, { mark: target, last: at ? plans[pick][at - 1] : undefined });
     $('count').textContent = pick < 0 ? '' : pick ? (at > 1 ? '失去 1 顆' : '') : b.has(key(target)) ? `押上 ${group(b, target).seen.size} 顆` : `賠掉 ${ladder.lost} 顆`;
     $('result').textContent = done ? results[pick] : '';
     $<HTMLButtonElement>('again').disabled = pick < 0;
@@ -169,31 +139,7 @@ const lines = [
   $('next').addEventListener('click', () => step(at + 1));
   draw();
 
-  interface Hit { title: string; kind: string; text: string; score: number; source: { name: string; url: string } }
-  const el = (tag: string, text: string, cls = '') => { const n = document.createElement(tag); n.textContent = text; n.className = cls; return n; };
-  let latest = 0;
-  async function find(q: string) {
-    const mine = ++latest;
-    $('hits').textContent = '';
-    $('status').textContent = '正在找故事……';
-    let message = '現在找不到故事，請稍後再試。', items: Hit[] = [];
-    try {
-      const data = await (await fetch(`/api/moves/search/?q=${encodeURIComponent(q)}`)).json() as { hits?: Hit[]; error?: string };
-      items = data.hits ?? [];
-      message = data.error ?? (items.length ? `找到 ${items.length} 則意思相近的故事` : '故事庫裡還沒有夠像的故事。');
-    } catch { /* 連不上時用預設訊息 */ }
-    if (mine !== latest) return;
-    $('status').textContent = message;
-    items.forEach((h) => {
-      const li = document.createElement('li');
-      for (const n of [el('p', h.kind, 'where'), el('h3', h.title), el('p', h.text)]) li.appendChild(n);
-      const note = el('p', '來源：', 'muted note'), a = document.createElement('a');
-      a.href = h.source.url; a.rel = 'noopener'; a.textContent = h.source.name; note.appendChild(a);
-      note.appendChild(document.createTextNode(`　相近程度 ${h.score}`));
-      li.appendChild(note);
-      $('hits').appendChild(li);
-    });
-  }
+  const find = storyFinder($('status'), $('hits'));
   $('find').addEventListener('submit', (e) => { e.preventDefault(); const q = $<HTMLInputElement>('q').value.trim(); if (q) find(q); });
   document.querySelectorAll<HTMLElement>('[data-q]').forEach((x) => x.addEventListener('click', () => { $<HTMLInputElement>('q').value = x.dataset.q!; find(x.dataset.q!); }));
 </script>
@@ -222,18 +168,7 @@ const lines = [
   .choices button { min-height: 3.5rem; padding: var(--space-3) var(--space-6); text-align: left; border: 2px solid var(--color-accent); border-radius: var(--radius); background: var(--color-surface); color: var(--color-text); font-weight: 700; }
   .choices button[aria-pressed='true'] { background: var(--color-accent); color: var(--color-white); }
   .result { min-height: 3.6em; margin-top: var(--space-4); font-weight: 700; color: var(--color-primary); }
-  #goban { display: block; width: 100%; border-radius: var(--radius-sm); box-shadow: var(--shadow-card-hover); scroll-margin-block: var(--space-3) 5rem; }
-  .board-box :global(.wood) { fill: var(--chart-board); }
-  .board-box :global(.grid) { stroke: var(--color-ink-soft); stroke-width: 1.3; fill: none; }
-  .board-box :global(.star) { fill: var(--color-ink-soft); }
-  .board-box :global(.black) { fill: var(--chart-stone-black); }
-  .board-box :global(.white) { fill: var(--chart-white); stroke: var(--chart-ink-muted); }
-  .board-box :global(.mark) { fill: var(--chart-red); }
-  .board-box :global(.last) { fill: none; stroke: var(--chart-red); stroke-width: 4; }
-  .steps { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-top: var(--space-3); }
-  .steps button, .presets button { min-height: 2.75rem; padding: var(--space-1) var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-text); font-size: var(--text-xs); }
-  .steps button:disabled { opacity: 0.45; cursor: default; }
-  .steps strong { margin-left: auto; color: var(--color-primary); }
+  .presets button { min-height: 2.75rem; padding: var(--space-1) var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-text); font-size: var(--text-xs); }
 
   .finder { background: var(--color-bg-soft); border-radius: var(--radius); padding: clamp(1.25rem, 4vw, 3rem); }
   .finder label { font-weight: 700; }
@@ -242,12 +177,6 @@ const lines = [
   .presets { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin: 0 0 var(--space-4); }
   .presets button { text-align: left; }
   #status { font-weight: 700; min-height: 1.8em; }
-  #hits { list-style: none; margin: 0; padding: 0; }
-  #hits :global(li) { padding-block: var(--space-6); border-top: 1px solid var(--color-line); max-width: var(--measure); }
-  #hits :global(h3) { margin: 0 0 var(--space-2); }
-  #hits :global(p) { margin-bottom: var(--space-2); }
-  #hits :global(.where) { color: var(--color-primary); font-weight: 700; }
-  #hits :global(.note) { font-size: var(--text-xs); }
   .lines { list-style: none; margin: 0; padding: 0; }
   .lines li { display: grid; gap: var(--space-1) var(--space-6); padding-block: var(--space-4); border-top: 1px solid var(--color-line); }
   @media (min-width: 768px) { .lines li { grid-template-columns: 14rem 1fr; } }
