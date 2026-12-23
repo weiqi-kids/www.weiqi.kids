@@ -1,6 +1,6 @@
 // 圖表文字的英文版；英文頁用 lang="en" 切換。
 const EN = {
-  隨機: 'Random play', 發現規則: 'Learns the rules', 發現定式: 'Finds joseki', '超越 Fan Hui': 'Passes Fan Hui', '超越 Lee Sedol': 'Passes Lee Sedol', '超越原版 AlphaGo': 'Passes original AlphaGo',
+  隨機: 'Random play', 發現規則: 'Learns the rules', 發現定式: 'Finds joseki', '超越李世乭版 AlphaGo': 'Passes AlphaGo Lee', '超越原版 AlphaGo': 'Passes original AlphaGo',
   業餘強豪: 'Strong amateur', 'Fan Hui (職業二段)': 'Fan Hui (2 dan pro)', 'Lee Sedol (世界冠軍)': 'Lee Sedol (world champion)', '原版 AlphaGo': 'Original AlphaGo',
   '訓練時間（小時）': 'Training time (hours)', '訓練輪數（Epochs）': 'Training epochs', 自我對弈局數: 'Self-play games', 'ELO 評分': 'Elo rating', 'AlphaGo Zero 訓練曲線': 'AlphaGo Zero training curve',
   監督學習棋力成長: 'Strength from supervised learning', 自我對弈棋力成長: 'Strength from self-play', 監督學習: 'Supervised learning', 自我對弈: 'Self-play', 里程碑: 'Milestones', 人類水平參考線: 'Human reference levels',

@@ -61,7 +61,7 @@ Learn how to effectively use AI tools for improvement:
 
 ## A Word to Amateur Players
 
-:::tip Keep Your Original Intent
+:::tip[Keep Your Original Intent]
 In the AI era, we have unprecedented learning tools. But remember: the joy of Go lies in the process of thinking, the interaction of playing, and the happiness of improvement.
 
 AI is a tool, not the goal. Use it well, but don't let it take away the joy of playing.

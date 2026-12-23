@@ -23,7 +23,7 @@ The main objectives of the opening phase are:
 
 ### Fundamental Go Principle
 
-:::tip Corner, Side, Center
+:::tip[Corner, Side, Center]
 This saying explains the value of different board areas:
 - **Corners** are most efficient (surround the most territory with the fewest stones)
 - **Sides** are next in efficiency
@@ -120,7 +120,7 @@ During the opening, frequently look up to see the entire board:
 - What is the opponent trying to do?
 - Are my stones coordinating well?
 
-:::info Common Beginner Problem
+:::info[Common Beginner Problem]
 Beginners often focus too much on local small fights and neglect big points elsewhere. Remember: in the opening phase, general direction is more important than small techniques.
 :::
 
@@ -171,7 +171,7 @@ Core opening concepts can be summarized as:
 
 There's no "standard answer" in the opening. As your skills improve, your understanding of the opening will continue to deepen. For now, the most important thing is to develop proper whole-board vision rather than memorizing many joseki.
 
-:::tip Final Advice
+:::tip[Final Advice]
 Play more, think more, review more. Opening intuition is gradually developed through actual games.
 :::
 

@@ -1,16 +1,16 @@
 ---
 title: "KataGo's Key Innovations"
-description: "How KataGo surpassed AlphaGo with a 50-fold gain in efficiency"
+description: "How KataGo surpassed ELF OpenGo with about 50 times the training efficiency"
 path: "/en/knowledge/ai-go/how-it-works/katago-innovations/"
 kind: "knowledge"
 order: 3
 datePublished: "2026-02-21"
-dateModified: "2026-06-21"
+dateModified: "2026-12-23"
 ---
 
 KataGo is an open-source Go AI released by David Wu in 2019. It reaches greater strength with fewer resources. This article takes a close look at its technical innovations.
 
-<p class="key-answer" data-question="What did KataGo improve over AlphaGo?">KataGo's key innovations over AlphaGo are that it is fully open source (MIT license), that it surpassed its predecessors through efficient training on about 30 GPUs over 19 days, and that it adds score and territory outputs as well as support for multiple rule sets. Both training efficiency and features improved greatly.</p>
+<p class="key-answer" data-question="What did KataGo improve over AlphaGo?">KataGo's key innovations over AlphaGo are that it is fully open source (MIT license), that it surpassed ELF OpenGo through efficient training on fewer than 30 GPUs over 19 days, and that it adds score and territory outputs as well as support for multiple rule sets. Both training efficiency and features improved greatly.</p>
 
 ## Why do we need KataGo?
 
@@ -19,7 +19,7 @@ KataGo is an open-source Go AI released by David Wu in 2019. It reaches greater 
 | Problem | Details |
 |------|------|
 | **Closed source** | DeepMind never released AlphaGo's code |
-| **Resource demands** | Training required thousands of TPUs |
+| **Resource demands** | Its successor AlphaZero used 5000 TPUs for training |
 | **Not reproducible** | Ordinary developers could not train it themselves |
 | **Limited features** | It outputs only policy and win rate |
 
@@ -28,7 +28,7 @@ KataGo is an open-source Go AI released by David Wu in 2019. It reaches greater 
 | Feature | Details |
 |------|------|
 | **Fully open source** | MIT license, public code |
-| **Efficient training** | 30 GPUs × 19 days = surpassed Leela Zero |
+| **Efficient training** | Fewer than 30 GPUs × 19 days = surpassed ELF OpenGo |
 | **Rich features** | Win rate, score, territory, multiple rule sets |
 | **Continuous updates** | Distributed training by the community keeps improving it |
 
@@ -40,11 +40,12 @@ KataGo is an open-source Go AI released by David Wu in 2019. It reaches greater 
 
 | System | Training resources | Strength reached |
 |------|---------|---------|
-| AlphaGo Zero | 4 TPUs × 3 days | Surpassed AlphaGo |
-| Leela Zero | Distributed community training × 1 year | Close to AlphaGo Zero |
-| KataGo | 30 GPUs × 19 days | Surpassed Leela Zero |
+| AlphaGo Zero | 3 days of self-play training (4 TPUs in match play) | Surpassed AlphaGo |
+| ELF OpenGo | 2000 GPUs × about 2 weeks | Top level |
+| Leela Zero | Distributed community training over several years | Later versions surpassed ELF OpenGo |
+| KataGo | Fewer than 30 GPUs × 19 days | Surpassed ELF OpenGo |
 
-**Efficiency gain**: About **50 times** (relative to Leela Zero)
+**Efficiency gain**: About **50 times** (relative to ELF OpenGo); the paper estimates about 10 times relative to Leela Zero
 
 ### The key innovations at a glance
 
@@ -52,9 +53,9 @@ KataGo is an open-source Go AI released by David Wu in 2019. It reaches greater 
 |------|------|
 | Integrated multi-head network | Less computation, more output information |
 | Auxiliary training targets | Faster learning, better understanding of positions |
-| Playout cap randomization | Better generalization |
+| Playout cap randomization | More games from the same computing power, which improves Value training |
 | Global pooling | Better whole-board judgment |
-| Dynamic batched inference | Better GPU utilization |
+| Dynamic batched inference | Better GPU utilization (AlphaGo Zero also used batched inference) |
 
 ---
 
@@ -87,7 +88,7 @@ flowchart TB
     C --> S["Score Head"]
     C --> O["Ownership Head"]
     C --> X["Other auxiliary heads"]
-    P --> P1["361 probabilities"]
+    P --> P1["362 probabilities<br/>(361 points + pass)"]
     V --> V1["Win rate<br/>(-1~+1)"]
     S --> S1["Score difference<br/>(points)"]
     O --> O1["361 ownership probabilities"]
@@ -155,31 +156,32 @@ loss = (
 ### The problem with the traditional method
 
 When AlphaGo Zero trains:
-- Every game uses a **fixed number** of MCTS playouts (800, for example)
-- The neural network learns only "the best move when 800 playouts are available"
-- It may come to rely too heavily on search
+- Every move uses a **fixed number** of MCTS playouts (1600)
+- A whole game yields only one win-or-loss result, so training data for Value is scarce
+- Fewer playouts would allow more games, which helps Value, but Policy needs more playouts to learn well
 
 ### KataGo's solution
 
-**Randomly vary the number of playouts in each game**:
+**Randomly choose the number of playouts for each move**, with a full search on a small share of moves and a fast search on the rest:
 
 ```python
 def get_playout_cap():
-    # Choose the search depth at random
-    caps = [20, 50, 100, 200, 400, 600, 800, 1000]
-    weights = [0.05, 0.1, 0.15, 0.2, 0.2, 0.15, 0.1, 0.05]
-    return random.choices(caps, weights)[0]
+    # Called once per move; 25% get a full search, the rest a fast search
+    if random.random() < 0.25:
+        return 600  # Full search, recorded as training data
+    return 100      # Fast search, not recorded
 ```
+
+After two days of training, these two numbers rise gradually to 1000 and 200.
 
 ### Effect
 
-| Playouts | What is learned |
+| Search type | Role |
 |---------|---------|
-| Low (20-50) | The neural network has to judge "on its own" |
-| Medium (100-400) | A balance of search and intuition |
-| High (600-1000) | Precise tactics |
+| Fast search (100-200) | Finishes games quickly, giving Value more results to learn from |
+| Full search (600-1000) | Provides high-quality training targets for Policy |
 
-**Result**: The neural network performs well at any search depth and generalizes better.
+**Result**: The paper's ablation experiments estimate that this technique speeds up training by about 1.37 times.
 
 **Related animations**:
 - 🎬 C2: Law of large numbers ↔ Convergence
@@ -242,6 +244,8 @@ class GlobalPoolingBlock(nn.Module):
 
 ## Innovation 5: Dynamic batched inference
 
+AlphaGo Zero already used batched inference and virtual loss, and KataGo builds on the same approach.
+
 ### The MCTS bottleneck
 
 The MCTS search process:
@@ -288,21 +292,24 @@ class ParallelMCTS:
 |------|-------------|--------|
 | **Network architecture** | 2 heads (Policy + Value) | **4+ heads** (adds Score and Ownership) |
 | **Whole-board information** | Convolution only | **Global pooling** |
-| **Search depth** | Fixed | **Randomized** |
+| **Number of playouts** | Fixed | **Randomized for each move** |
 | **Training targets** | 2 | **Several auxiliary targets** |
-| **Inference efficiency** | One position at a time | **Batched inference** |
+| **Inference efficiency** | Batched inference | Batched inference |
 
 ### Where the efficiency gain comes from
 
 ```
-Efficiency gain ≈ 50x
+Speedups from the paper's ablation experiments (about 9.1x combined)
 
-├── Shared computation in the multi-head network  ~2x
-├── Faster learning from auxiliary targets        ~3x
-├── Playout cap randomization                     ~2x
-├── Better representation from global pooling     ~2x
-└── Other optimizations                           ~2x
+├── Auxiliary score and ownership targets        1.65x
+├── Global pooling                               1.60x
+├── Go-specific features and optimizations       1.55x
+├── Playout cap randomization                    1.37x
+├── Auxiliary policy targets                     1.30x
+└── Forced playouts and policy target pruning    1.25x
 ```
+
+The author believes 9.1 times understates the real effect. The rest of the gap with ELF OpenGo may come from infrastructure and implementation.
 
 ---
 
@@ -326,12 +333,13 @@ KataGo supports many sets of Go rules:
 ```json
 {
   "maxVisits": 100,      // Reduce the number of visits
-  "humanSLProfile": {    // Imitate human mistakes
-    "rank": "5d",        // Imitate 5-dan level
-    "noise": 0.1
+  "overrideSettings": {
+    "humanSLProfile": "rank_5d"  // Imitate how a human 5-dan plays
   }
 }
 ```
+
+`humanSLProfile` works only with a model trained on human games (loaded with `-human-model`).
 
 ### Analysis Engine
 

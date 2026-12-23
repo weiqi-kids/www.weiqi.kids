@@ -41,7 +41,7 @@ Learning Go terminology helps you understand game commentaries and communicate w
 | **Third line** | The third line (territory line) |
 | **Fourth line** | The fourth line (influence line) |
 
-:::note Proverb
+:::note[Proverb]
 "The first line leads to death, the second line brings loss" - The first and second lines are disadvantageous positions.
 :::
 
@@ -182,7 +182,7 @@ These terms are frequently encountered in advanced study:
 | **Territory** | Definite surrounded area |
 | **Framework (Moyo)** | Potential territory not yet complete |
 
-:::tip Learning Advice
+:::tip[Learning Advice]
 You don't need to memorize all terminology at once. We recommend first becoming familiar with basic terms in "Playing Terminology," then gradually learning others through actual games.
 :::
 

@@ -5,9 +5,8 @@ path: "/knowledge/ai-go/overview/"
 kind: "knowledge"
 order: 1
 datePublished: "2026-02-21"
-dateModified: "2026-06-21"
+dateModified: "2026-12-23"
 legacySource: "docs/tech/overview/index.md"
-sourceVerbatim: true
 hero: "ai-go-overview"
 heroAlt: "狐狸吉祥物捧著平板顯示棋盤與黑白勝率長條，狸貓吉祥物驚訝地指著畫面"
 heroCaption: "AI 在每一手後算出雙方勝率，用一條黑白長條顯示誰領先"
@@ -15,7 +14,7 @@ heroCaption: "AI 在每一手後算出雙方勝率，用一條黑白長條顯示
 
 在深入技術細節之前，先來看看現代圍棋 AI 能做到什麼。這些功能將幫助你理解為什麼圍棋 AI 如此重要，以及它在實際應用中的價值。
 
-<p class="key-answer" data-question="圍棋 AI 能做什麼？">現代圍棋 AI 可在每一步棋後即時計算雙方勝率、預測領先目數（含信賴區間）、估算棋盤各處的領地歸屬機率，並提供覆盤輔助，幫助棋友精確判斷形勢、找出失誤與更好的下法。</p>
+<p class="key-answer" data-question="圍棋 AI 能做什麼？">現代圍棋 AI 可在每一步棋後即時計算雙方勝率、預測領先目數、估算棋盤各處的領地歸屬機率，並提供覆盤輔助，幫助棋友精確判斷形勢、找出失誤與更好的下法。</p>
 
 ## 核心功能展示
 
@@ -38,7 +37,6 @@ AI 可以在每一步棋後即時計算雙方的勝率。
 
 ```
 預測結果：黑方領先 7.5 目
-信賴區間：5.5 - 9.5 目（95%）
 ```
 
 **技術原理**：KataGo 的多頭網路設計，同時輸出勝率與目數預測，提供更精確的形勢判斷。
@@ -133,6 +131,6 @@ AI 可以在每一步棋後即時計算雙方的勝率。
 
 ## 延伸閱讀
 
-- [發展時間軸](/knowledge/ai-go/overview/timeline/) — 從 2006 到 2025 的關鍵事件
+- [發展時間軸](/knowledge/ai-go/overview/timeline/) — 從 1968 到 2025 的關鍵事件
 - [生態全景圖](/knowledge/ai-go/overview/landscape/) — 各種 AI、工具、平台的比較
 - [一篇文章搞懂圍棋 AI](/knowledge/ai-go/how-it-works/) — 深入了解技術原理

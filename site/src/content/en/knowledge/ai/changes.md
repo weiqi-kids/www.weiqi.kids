@@ -68,7 +68,7 @@ While many concepts were overturned, some basic principles remain correct:
 - **Shape principles**: Bad shapes are still bad shapes
 - **Life and death**: This is objective, unchanged by AI
 
-:::note Important Distinction
+:::note[Important Distinction]
 What AI changed is mainly "value judgment" (what's better), not "rule-based knowledge" (what's correct).
 :::
 
@@ -131,7 +131,7 @@ The win rate AI shows (like Black 55%) represents:
 - Based on assumption both sides play optimally
 - For human players, it's just a reference
 
-:::caution Note
+:::caution[Note]
 Don't over-focus on small win rate changes. For amateur players, 1-2% win rate differences usually have no practical meaning.
 :::
 

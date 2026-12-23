@@ -13,9 +13,9 @@ const ALPHAGO_ZERO_DATA = [
   { hours: 6, elo: 2000 },
   { hours: 12, elo: 3000, label: '發現定式' },
   { hours: 24, elo: 4000 },
-  { hours: 36, elo: 4500, label: '超越 Fan Hui' },
+  { hours: 36, elo: 4500, label: '超越李世乭版 AlphaGo' },
   { hours: 48, elo: 5000 },
-  { hours: 60, elo: 5200, label: '超越 Lee Sedol' },
+  { hours: 60, elo: 5200 },
   { hours: 72, elo: 5400, label: '超越原版 AlphaGo' },
 ];
 

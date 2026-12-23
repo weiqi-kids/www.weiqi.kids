@@ -5,7 +5,7 @@ path: "/en/knowledge/ai-go/kata-go/hands-on/integration/"
 kind: "knowledge"
 order: 4
 datePublished: "2026-02-21"
-dateModified: "2026-06-21"
+dateModified: "2026-12-23"
 ---
 
 This page explains how to integrate KataGo into your own application.
@@ -35,16 +35,15 @@ import subprocess
 import json
 
 class KataGoEngine:
-    def __init__(self, katago_path, model_path, config_path=None):
-        cmd = [katago_path, "analysis", "-model", model_path]
-        if config_path:
-            cmd.extend(["-config", config_path])
+    def __init__(self, katago_path, model_path, config_path):
+        # KataGo will not start without a config file
+        cmd = [katago_path, "analysis", "-model", model_path, "-config", config_path]
 
         self.process = subprocess.Popen(
             cmd,
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,  # Not read, so discard it; a full buffer would block KataGo
             text=True,
             bufsize=1
         )
@@ -71,7 +70,8 @@ import json
 # Initialize the engine
 engine = KataGoEngine(
     katago_path="/usr/local/bin/katago",
-    model_path="./kata-b18c384.bin.gz"
+    model_path="./kata-b18c384.bin.gz",
+    config_path="./analysis_example.cfg"  # Included in the KataGo download
 )
 
 # Prepare the analysis request
@@ -87,7 +87,7 @@ query = {
     "komi": 7.5,
     "boardXSize": 19,
     "boardYSize": 19,
-    "analyzeTurns": [0, 1, 2, 3, 4],  # Analyze every move
+    "analyzeTurns": [4],  # Analyze the position after 4 moves; KataGo returns one more line for each extra number
     "maxVisits": 500
 }
 
@@ -110,7 +110,7 @@ for move_info in result['moveInfos'][:5]:
 engine.close()
 ```
 
-### Batch analysis of multiple games
+### Analyze every move in a game
 
 ```python
 def analyze_game(engine, moves, game_id="game"):
@@ -167,7 +167,7 @@ query = {
 result = engine.analyze(query)
 
 # ownership is an array of 361 elements
-# Values range from -1 (White's territory) to +1 (Black's territory)
+# With reportAnalysisWinratesAs = BLACK in the config file, -1 is White's territory and +1 is Black's territory
 ownership = result.get("ownership", [])
 
 # Convert to a 19x19 board
@@ -203,13 +203,11 @@ const { spawn } = require('child_process');
 const readline = require('readline');
 
 class KataGoEngine {
-    constructor(katagoPath, modelPath, configPath = null) {
-        const args = ['analysis', '-model', modelPath];
-        if (configPath) {
-            args.push('-config', configPath);
-        }
+    constructor(katagoPath, modelPath, configPath) {
+        // KataGo will not start without a config file
+        const args = ['analysis', '-model', modelPath, '-config', configPath];
 
-        this.process = spawn(katagoPath, args);
+        this.process = spawn(katagoPath, args, { stdio: ['pipe', 'pipe', 'ignore'] });
         this.pendingQueries = new Map();
 
         const rl = readline.createInterface({
@@ -254,7 +252,8 @@ const KataGoEngine = require('./katago-engine');
 async function main() {
     const engine = new KataGoEngine(
         '/usr/local/bin/katago',
-        './kata-b18c384.bin.gz'
+        './kata-b18c384.bin.gz',
+        './analysis_example.cfg'
     );
 
     // Wait for the engine to start
@@ -298,7 +297,8 @@ app.use(express.json());
 
 const engine = new KataGoEngine(
     '/usr/local/bin/katago',
-    './kata-b18c384.bin.gz'
+    './kata-b18c384.bin.gz',
+    './analysis_example.cfg'
 );
 
 let queryCounter = 0;
@@ -424,9 +424,10 @@ import subprocess
 import time
 
 class RobustKataGoEngine:
-    def __init__(self, katago_path, model_path, max_retries=3):
+    def __init__(self, katago_path, model_path, config_path, max_retries=3):
         self.katago_path = katago_path
         self.model_path = model_path
+        self.config_path = config_path
         self.max_retries = max_retries
         self.process = None
         self._start_engine()
@@ -436,10 +437,10 @@ class RobustKataGoEngine:
             self.process.terminate()
 
         self.process = subprocess.Popen(
-            [self.katago_path, "analysis", "-model", self.model_path],
+            [self.katago_path, "analysis", "-model", self.model_path, "-config", self.config_path],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,  # Not read, so discard it; a full buffer would block KataGo
             text=True,
             bufsize=1
         )
@@ -505,16 +506,22 @@ def batch_analyze(engine, queries):
 
 ### Adjusting settings
 
-```ini
-# High-throughput settings (good for batch analysis)
-numSearchThreads = 8
-nnMaxBatchSize = 32
-maxVisits = 500
+Put these in `analysis_example.cfg`, choosing one of the two sets below. Set `maxVisits` for each analysis in the request.
 
-# Low-latency settings (good for real-time responses)
-numSearchThreads = 4
+High throughput (analyzing many positions at once):
+
+```ini
+numAnalysisThreads = 8
+numSearchThreadsPerAnalysisThread = 4
+nnMaxBatchSize = 32
+```
+
+Low latency (responding to a single position in real time):
+
+```ini
+numAnalysisThreads = 1
+numSearchThreadsPerAnalysisThread = 8
 nnMaxBatchSize = 8
-maxVisits = 200
 ```
 
 ---

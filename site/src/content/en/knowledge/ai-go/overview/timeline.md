@@ -1,11 +1,11 @@
 ---
 title: "A Timeline of Go AI"
-description: "Key milestones in the development of Go AI from 2006 to 2025"
+description: "Key milestones in the development of Go AI from 1968 to 2025"
 path: "/en/knowledge/ai-go/overview/timeline/"
 kind: "knowledge"
 order: 2
 datePublished: "2026-02-21"
-dateModified: "2026-06-21"
+dateModified: "2026-12-23"
 ---
 
 Go was once seen as one of the hardest challenges in artificial intelligence because of its enormous search space (about 10^170 possible positions). This timeline follows Go AI from "impossible" to "beyond human".
@@ -16,13 +16,13 @@ Go was once seen as one of the hardest challenges in artificial intelligence bec
 
 ### 1968 - The first Go program
 
-Zobrist developed the first Go program, but its play was little better than random.
+Zobrist developed the first Go program, which could just about beat a beginner.
 
 ### 1970-2005 - The limits of traditional methods
 
 - Rule-based expert systems
 - Minimax + alpha-beta pruning
-- The strongest programs reached only amateur 1-dan level
+- The strongest programs were still at amateur kyu level, below 1-dan
 
 **Why is Go so hard?**
 
@@ -51,7 +51,7 @@ Rémi Coulom applied Monte Carlo methods to Go and developed Crazy Stone.
 
 ### 2008 - MoGo beats a professional for the first time
 
-MoGo defeated a 9-dan professional with a nine-stone handicap, proving the potential of MCTS.
+MoGo defeated 8-dan professional Kim MyungWan with a nine-stone handicap, proving the potential of MCTS.
 
 ### 2012 - Zen reaches amateur 6-dan
 
@@ -68,7 +68,7 @@ Google DeepMind's AlphaGo defeated European champion Fan Hui (2-dan professional
 **Core innovations**:
 - Policy Network: predicts the probability distribution of the next move
 - Value Network: evaluates the win rate in the current position
-- Combined with MCTS: neural networks replace random simulation
+- Combined with MCTS: neural networks guide the search and evaluate positions together with fast simulations
 
 **Related animations**:
 - 🎬 E1: Policy network ↔ Policy distribution
@@ -118,7 +118,7 @@ AlphaZero applied the same architecture to chess and shogi, and surpassed human 
 Belgian developer Gian-Carlo Pascutto started the Leela Zero project, trained in a distributed way by the community.
 
 **Why it matters**:
-- It proved that the AlphaZero method could be reproduced
+- It proved that the AlphaGo Zero method could be reproduced
 - Being open source, it made top-level Go AI available to everyone
 
 ### 2019 - KataGo is released
@@ -126,8 +126,8 @@ Belgian developer Gian-Carlo Pascutto started the Leela Zero project, trained in
 David Wu released KataGo, which reached greater strength with fewer resources.
 
 **Core breakthroughs**:
-- Training efficiency improved 50 times
-- 30 GPUs × 19 days = surpassed Leela Zero
+- About 50 times the training efficiency of ELF OpenGo
+- Fewer than 30 GPUs × 19 days = surpassed ELF OpenGo
 - Fully open source (MIT license)
 
 **Related animations**:
@@ -160,7 +160,7 @@ The KataGo Training project was launched, with volunteers around the world contr
 ## The evolution of the technology
 
 ```
-1968-2005     Traditional methods (rules, search) → Amateur 1-dan
+1968-2005     Traditional methods (rules, search) → Amateur kyu level
     │
     ↓
 2006-2015     MCTS (random simulation) → Amateur 6-dan
@@ -179,11 +179,11 @@ The KataGo Training project was launched, with volunteers around the world contr
 
 | System | Year | Training resources | Strength |
 |------|------|---------|------|
-| Traditional programs | 2005 | N/A | Amateur 1-dan |
+| Traditional programs | 2005 | N/A | Amateur kyu level |
 | Zen | 2012 | N/A | Amateur 6-dan |
-| AlphaGo (Lee) | 2016 | Thousands of TPUs | Surpassed the world champion |
-| AlphaGo Zero | 2017 | 4 TPUs × 3 days | Beat AlphaGo 100:0 |
-| KataGo | 2019 | 30 GPUs × 19 days | Surpassed Leela Zero |
+| AlphaGo (Lee) | 2016 | Several months of training (48 TPUs in match play) | Surpassed the world champion |
+| AlphaGo Zero | 2017 | 3 days of training (4 TPUs in match play) | Beat AlphaGo 100:0 |
+| KataGo | 2019 | Fewer than 30 GPUs × 19 days | Surpassed ELF OpenGo |
 | KataGo | 2024 | Distributed training | Still improving |
 
 ## Further reading

@@ -43,7 +43,7 @@ A single stone has different numbers of liberties in different positions:
 
 When stones of the same color are adjacent (connected horizontally or vertically), they become a single unit and share all their liberties.
 
-:::info Important Concept
+:::info[Important Concept]
 Connected stones share the same fate. If this group is captured, all connected stones are removed together.
 :::
 
@@ -76,7 +76,7 @@ A position is an illegal move if both conditions are met:
 1. Playing there would leave your own stones with no liberties
 2. AND you cannot capture any opponent stones
 
-:::tip Simple Rule
+:::tip[Simple Rule]
 If playing there would capture opponent stones, it's not an illegal move.
 :::
 
@@ -106,7 +106,7 @@ When both sides can alternately capture a single stone, and after capturing, the
 4. Player B recaptures the ko
 5. This continues until one side gives up
 
-:::note Why This Rule Exists
+:::note[Why This Rule Exists]
 Without the ko rule, both sides could infinitely capture back and forth, and the game would never end.
 :::
 
@@ -175,7 +175,7 @@ Because Black plays first and has an advantage, White receives compensation poin
 | Japanese Rules | 6.5 points |
 | Korean Rules | 6.5 points |
 
-:::tip Beginner's Advice
+:::tip[Beginner's Advice]
 When first learning, don't worry too much about scoring details. First understand the concepts of "liberties" and "eyes" - this is the most important foundation.
 :::
 

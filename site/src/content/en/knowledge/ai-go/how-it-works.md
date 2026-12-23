@@ -5,7 +5,7 @@ path: "/en/knowledge/ai-go/how-it-works/"
 kind: "knowledge"
 order: 1
 datePublished: "2026-02-21"
-dateModified: "2026-06-21"
+dateModified: "2026-12-23"
 ---
 
 After reading this article, you will be able to:
@@ -44,7 +44,7 @@ In chess, you can simply add up piece values (queen = 9, rook = 5...). In Go, yo
 - Territory has to be surrounded, and its borders are often unclear
 - Abstract ideas such as thickness and outside influence are hard to quantify
 
-This is why Go was called the "holy grail of AI". Before 2016, no one believed that AI could beat a human champion within 10 years.
+This is why Go was called the "holy grail of AI". Before 2016, it was generally thought that AI was at least 10 years away from beating a human professional.
 
 **Related animations**:
 - 🎬 A1: Grid state ↔ Discrete lattice — How the board is represented
@@ -98,7 +98,7 @@ The four steps of MCTS:
 
 ### The key insight
 
-**Replace the random simulations in MCTS with neural networks**.
+**Use neural networks to guide MCTS, so that evaluating a position no longer depends on random simulation alone**.
 
 AlphaGo trained two neural networks:
 
@@ -132,10 +132,10 @@ Input: the same board state
 Output: a single number representing the win rate in the current position
 
 ```
-Board state → CNN → Tanh → 0.72 (Black's win rate is 72%)
+Board state → CNN → Tanh → 0.72 (equivalent to an 86% win rate for Black)
 ```
 
-**Role**: It evaluates the position directly, with no need to simulate to the end of the game.
+**Role**: It evaluates the position directly. The original AlphaGo gave equal weight to this value and to the result of a fast simulation to the end of the game. Only AlphaGo Zero did away with simulation completely.
 
 ### Combining neural networks with MCTS
 
@@ -175,7 +175,7 @@ flowchart TB
 **Search steps**:
 1. Start at the root node and use PUCT to select a child node
 2. Move down the tree until you reach a leaf node
-3. Evaluate the leaf node with the Value Network
+3. Evaluate the leaf node with the Value Network (the original AlphaGo also ran a fast simulation)
 4. Pass the evaluation back up, updating the Q value of every node on the path
 5. Repeat thousands of times
 6. Choose the action with the most visits
@@ -189,7 +189,7 @@ flowchart TB
 **Goal**: Learn how human experts play
 
 ```
-Training data: 30 million human professional games
+Training data: about 30 million positions from 160,000 games by 6- to 9-dan players on KGS
 Input: board state
 Label: the human player's next move
 
@@ -277,10 +277,10 @@ In 2017, DeepMind released AlphaGo Zero and proved that **human game records are
 ### The remarkable training curve
 
 ```
-Day 0: Plays at random
-Day 1: Discovers the basics (capturing stones, making eyes)
-Day 2: Discovers joseki (corner sequences)
-Day 3: Surpasses all humans
+0 hours: Plays at random
+3 hours: Plays like a beginner, focused on capturing stones
+36 hours: Surpasses AlphaGo Lee, the version that beat Lee Sedol
+72 hours: Beats AlphaGo Lee 100 games to 0
 ```
 
 In 3 days, AlphaGo Zero "rediscovered" Go knowledge that humans had built up over thousands of years, and then went beyond it.
@@ -291,23 +291,22 @@ In 3 days, AlphaGo Zero "rediscovered" Go knowledge that humans had built up ove
 
 ### Why do we need KataGo?
 
-AlphaGo is closed source and needed thousands of TPUs to train. Ordinary developers cannot use it.
+AlphaGo is closed source, and its successor AlphaZero used thousands of TPUs for training. Ordinary developers cannot use them.
 
-KataGo is an open-source project released by **David Wu** in 2019. To reach the same strength, it needs only:
+KataGo is an open-source project released by **David Wu** in 2019. Measured against ELF OpenGo, Facebook's open-source replication of AlphaZero, KataGo surpassed it with only:
 
-| Resource | AlphaGo | KataGo |
+| Resource | ELF OpenGo | KataGo |
 |------|---------|--------|
-| Hardware | Thousands of TPUs | **30 GPUs** |
-| Time | Months | **19 days** |
-| Efficiency | Baseline | **50 times better** |
+| Hardware | 2000 GPUs | **Fewer than 30 GPUs** |
+| Time | About 2 weeks | **19 days** |
+| Efficiency | Baseline | **About 50 times better** |
 
 ### AlphaGo vs. KataGo
 
 | Item | AlphaGo | KataGo |
 |---------|---------|--------|
 | Neural network architecture | Separate networks | **Integrated multi-head network** |
-| Training resources | Thousands of TPUs | **30 GPUs** |
-| Efficiency | Baseline | **50 times better** |
+| Training resources | 50 GPUs (the version in the 2016 paper, trained in stages over about 4 weeks) | **Fewer than 30 GPUs, 19 days** |
 | Open source | Closed source | **Fully open source** |
 | Outputs | Policy + win rate | Policy + win rate + **score + territory** |
 
@@ -342,17 +341,17 @@ These auxiliary targets help the neural network understand positions more deeply
 
 #### 3. Playout cap randomization
 
-Traditional training: every game uses a fixed search depth
+Traditional training: every move uses a fixed number of playouts
 
-KataGo: **randomly varies the search depth of each game**
+KataGo: **randomly chooses the number of playouts for each move**
 
 ```
-- Sometimes 600 MCTS playouts (deep search)
-- Sometimes 100 MCTS playouts (fast search)
-- Sometimes 20 MCTS playouts (almost the neural network alone)
+- About 25% of moves use 600 MCTS playouts (full search, recorded as training data)
+- The rest use 100 MCTS playouts (fast search, not recorded)
+- After two days of training, these rise gradually to 1000 and 200
 ```
 
-**Benefit**: The neural network learns to perform well at any search depth, which improves generalization.
+**Benefit**: The same computing power completes more games, so Value has more results to learn from, while Policy still gets high-quality search results.
 
 #### 4. Global pooling
 

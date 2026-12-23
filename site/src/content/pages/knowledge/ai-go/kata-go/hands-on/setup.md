@@ -189,7 +189,7 @@ cmake --build . --config Release
 curl -L -o kata-b18c384.bin.gz \
   "https://media.katagotraining.org/uploaded/networks/models/kata1/kata1-b18c384nbt-s9996604416-d4316597426.bin.gz"
 
-# b40c256（較強）
+# b40c256（檔案較大）
 curl -L -o kata-b40c256.bin.gz \
   "https://media.katagotraining.org/uploaded/networks/models/kata1/kata1-b40c256-s11840935168-d2898845681.bin.gz"
 ```

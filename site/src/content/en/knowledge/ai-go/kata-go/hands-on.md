@@ -5,7 +5,7 @@ path: "/en/knowledge/ai-go/kata-go/hands-on/"
 kind: "knowledge"
 order: 1
 datePublished: "2026-02-21"
-dateModified: "2026-06-21"
+dateModified: "2026-12-23"
 ---
 
 This tutorial shows you how to install and run KataGo quickly. When you finish, you will be able to:
@@ -14,7 +14,9 @@ This tutorial shows you how to install and run KataGo quickly. When you finish, 
 - ✅ Analyze the win rate of every move in a game
 - ✅ Understand the basics of the GTP protocol
 
-<p class="key-answer" data-question="How do you get your first Go AI running in 30 minutes?">It takes four steps and about 30 minutes: install KataGo (on macOS, for example, with Homebrew), download a neural network model, create a config file, and start GTP mode. You can then play against the AI and analyze the win rate of every move.</p>
+<div class="key-answer" data-question="How do you get your first Go AI running in 30 minutes?">
+<p>It takes five steps and about 30 minutes: install KataGo (on macOS, for example, with Homebrew), download a neural network model, start GTP mode and play against the AI, analyze the win rate of every move, and finally check performance.</p>
+</div>
 
 ---
 
@@ -28,17 +30,17 @@ brew install katago
 
 # Check that the installation worked
 katago version
-# Output: 1.15.3 or later
+# Output: 1.19.0 or later
 ```
 
 ### Linux
 
 ```bash
 # Download the prebuilt version
-wget https://github.com/lightvector/KataGo/releases/download/v1.15.3/katago-v1.15.3-opencl-linux-x64.zip
+wget https://github.com/lightvector/KataGo/releases/download/v1.19.0/katago-v1.19.0-opencl-linux-x64.zip
 
 # Unzip
-unzip katago-v1.15.3-opencl-linux-x64.zip
+unzip katago-v1.19.0-opencl-linux-x64.zip
 
 # Make it executable
 chmod +x katago
@@ -50,7 +52,7 @@ chmod +x katago
 ### Windows
 
 1. Go to [KataGo Releases](https://github.com/lightvector/KataGo/releases)
-2. Download `katago-v1.15.3-opencl-windows-x64.zip`
+2. Download `katago-v1.19.0-opencl-windows-x64.zip`
 3. Unzip it to any folder
 4. Test it in Command Prompt: `katago.exe version`
 
@@ -73,9 +75,12 @@ Invoke-WebRequest -Uri "https://media.katagotraining.org/uploaded/networks/model
 
 | Model | File size | Strength | Speed |
 |------|---------|------|------|
-| b10c128 | ~20 MB | Medium | Fastest |
-| **b18c384** | ~140 MB | Strong | Fast |
-| b40c256 | ~250 MB | Very strong | Medium |
+| b10c128 | ~11 MB | Medium | Fastest |
+| **b18c384** | ~98 MB | Strong | Fast |
+| b40c256 | ~174 MB | Very strong | Medium |
+| b11c768 (Transformer) | ~262 MB | Strongest at present | Depends on your GPU |
+
+For the newest and strongest model, go to the [official KataGo networks page](https://katagotraining.org/networks/) and download the one marked Strongest. It needs KataGo v1.17 or later.
 
 ---
 
@@ -85,11 +90,17 @@ Invoke-WebRequest -Uri "https://media.katagotraining.org/uploaded/networks/model
 
 ```bash
 # macOS (Homebrew)
-katago gtp -model kata-b18c384.bin.gz
+katago gtp -model kata-b18c384.bin.gz \
+  -config "$(brew --prefix)/share/katago/configs/gtp_example.cfg"
 
-# Linux / Windows
-./katago gtp -model kata-b18c384.bin.gz
+# Linux
+./katago gtp -model kata-b18c384.bin.gz -config default_gtp.cfg
+
+# Windows
+katago.exe gtp -model kata-b18c384.bin.gz -config default_gtp.cfg
 ```
+
+`default_gtp.cfg`, and the `analysis_example.cfg` used later on, both come in the downloaded zip file. KataGo will not start if you do not specify a config file. If you installed with Homebrew, the config files are in `$(brew --prefix)/share/katago/configs/`; use the `gtp_example.cfg` there in place of `default_gtp.cfg`.
 
 ### Basic game commands
 
@@ -100,7 +111,7 @@ name
 = KataGo
 
 version
-= 1.15.3
+= 1.19.0
 
 boardsize 9
 =
@@ -163,10 +174,10 @@ play white D4
 play black Q4
 =
 
-kata-analyze black 500 100
+kata-analyze white 100
 ```
 
-How to read the output:
+`100` is the reporting interval in units of 1/100 second, so you get output once per second. To stop, enter any other command. How to read the output:
 
 ```
 info move D16 visits 234 winrate 0.5432 scoreMean 2.31 prior 0.1234 pv D16 R14 D10
@@ -187,7 +198,7 @@ info move R14 visits 156 winrate 0.5312 scoreMean 1.82 prior 0.0987 pv R14 D16 R
 The Analysis Engine uses JSON, which makes it better suited to use from code:
 
 ```bash
-katago analysis -model kata-b18c384.bin.gz
+katago analysis -model kata-b18c384.bin.gz -config analysis_example.cfg
 ```
 
 Input (one line of JSON):
@@ -209,7 +220,7 @@ Output (one line of JSON):
 Run the benchmark to see how your hardware performs:
 
 ```bash
-katago benchmark -model kata-b18c384.bin.gz -v 500
+katago benchmark -model kata-b18c384.bin.gz -config default_gtp.cfg -v 500
 ```
 
 Sample output:
@@ -236,12 +247,7 @@ Recommended numSearchThreads: 4
 
 ### GPU not found
 
-```bash
-# List available GPUs
-katago gpuinfo
-```
-
-If no GPU is listed, you may need to install an OpenCL driver.
+Run the benchmark in Step 5 and check whether the opening messages show the name of your graphics card (the OpenCL version prints `Found OpenCL Device`). If not, you may need to install a graphics card driver or an OpenCL driver.
 
 ### Wrong model path
 
@@ -249,7 +255,7 @@ Check that the path to the model file is correct:
 
 ```bash
 # Use an absolute path
-katago gtp -model /full/path/to/kata-b18c384.bin.gz
+katago gtp -model /full/path/to/kata-b18c384.bin.gz -config /full/path/to/default_gtp.cfg
 ```
 
 ### Out of memory
@@ -257,7 +263,7 @@ katago gtp -model /full/path/to/kata-b18c384.bin.gz
 Use a smaller model (b10c128) or adjust the settings:
 
 ```bash
-katago gtp -model model.bin.gz -override-config nnMaxBatchSize=8
+katago gtp -model model.bin.gz -config default_gtp.cfg -override-config nnMaxBatchSize=8
 ```
 
 ---

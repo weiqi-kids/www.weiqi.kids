@@ -5,10 +5,9 @@ path: "/knowledge/ai-go/alphago/distributed-systems/"
 kind: "knowledge"
 order: 20
 datePublished: "2024-01-15"
-dateModified: "2024-02-22"
+dateModified: "2026-12-23"
 keywords: ["分散式系統", "TPU", "並行計算", "MCTS", "虛擬損失", "深度學習", "硬體加速", "批次推理"]
 legacySource: "docs/alphago/19-distributed-systems.mdx"
-sourceVerbatim: true
 hero: "ag-distributed-systems"
 heroAlt: "狐狸吉祥物站在推車上為整面伺服器機櫃插入發光運算卡，指示燈連成光帶"
 heroCaption: "訓練與推理的運算量，由成排機器和專用加速卡一起分攤"
@@ -17,7 +16,7 @@ heroCaption: "訓練與推理的運算量，由成排機器和專用加速卡一
 import KeyTakeaway from '~/components/mdx/KeyTakeaway.astro';
 import FAQ from '~/components/mdx/FAQ.astro';
 
-AlphaGo 的成功不僅是演算法的勝利，也是工程的勝利。要在合理時間內訓練出超越人類的圍棋 AI，需要精心設計的分散式系統和專用硬體的支援。
+AlphaGo 的成功靠演算法，也靠工程。要在合理時間內訓練出超越人類的圍棋 AI，需要精心設計的分散式系統和專用硬體的支援。
 
 本文將深入解析 AlphaGo 背後的系統架構，包括訓練流程、推理架構、並行 MCTS，以及 TPU 的關鍵角色。
 
@@ -32,7 +31,7 @@ AlphaGo 的成功不僅是演算法的勝利，也是工程的勝利。要在合
 ```mermaid
 flowchart TB
     subgraph Stage1["階段 1：監督學習"]
-        Data1["人類棋譜<br/>(3000萬局)"] --> GPU1["GPU 集群<br/>(50 GPUs)"] --> Policy1["Policy Net<br/>(SL版)"]
+        Data1["人類棋譜<br/>(約 3000 萬個局面)"] --> GPU1["GPU 集群<br/>(50 GPUs)"] --> Policy1["Policy Net<br/>(SL版)"]
     end
 
     subgraph Stage2["階段 2：強化學習"]
@@ -202,7 +201,7 @@ flowchart TB
     end
 ```
 
-MXU 每個週期可以執行 16K 次乘加運算，這對於神經網路的矩陣乘法至關重要。
+MXU 每個週期可以執行 16K 次乘加運算，神經網路的矩陣乘法因此快很多。
 
 ### 為什麼 AlphaGo 需要 TPU？
 

@@ -1,13 +1,12 @@
 ---
 title: "KataGo 的關鍵創新"
-description: "KataGo 如何以 50 倍效率提升超越 AlphaGo"
+description: "KataGo 如何以約 50 倍的訓練效率超越 ELF OpenGo"
 path: "/knowledge/ai-go/how-it-works/katago-innovations/"
 kind: "knowledge"
 order: 3
 datePublished: "2026-02-21"
-dateModified: "2026-06-21"
+dateModified: "2026-12-23"
 legacySource: "docs/tech/how-it-works/katago-innovations.md"
-sourceVerbatim: true
 hero: "katago-innovations"
 heroAlt: "狐狸與狸貓吉祥物站在兩旁，畫面中列出「30 GPU × 19 天」、「效率 50 倍」、「Policy 下一步」、「Value 勝率」、「Score 目數」、「Ownership 領地」"
 heroCaption: "KataGo 以 30 GPU 19 天換得 50 倍效率"
@@ -15,7 +14,7 @@ heroCaption: "KataGo 以 30 GPU 19 天換得 50 倍效率"
 
 KataGo 是 David Wu 於 2019 年發表的開源圍棋 AI，以更少的資源達到更強的棋力。本文將深入解析其技術創新。
 
-<p class="key-answer" data-question="KataGo 相對 AlphaGo 有哪些創新？">KataGo 相對 AlphaGo 的關鍵創新在於完全開源（MIT 授權）、以約 30 GPU、19 天的高效訓練超越前作，並額外輸出目數、領地與多規則支援，使訓練效率與功能都大幅提升。</p>
+<p class="key-answer" data-question="KataGo 相對 AlphaGo 有哪些創新？">KataGo 相對 AlphaGo 的關鍵創新在於完全開源（MIT 授權）、以不到 30 GPU、19 天的高效訓練超越 ELF OpenGo，並額外輸出目數、領地與多規則支援，使訓練效率與功能都大幅提升。</p>
 
 ## 為什麼需要 KataGo？
 
@@ -24,7 +23,7 @@ KataGo 是 David Wu 於 2019 年發表的開源圍棋 AI，以更少的資源達
 | 問題 | 說明 |
 |------|------|
 | **閉源** | DeepMind 從未公開 AlphaGo 的程式碼 |
-| **資源需求** | 需要數千個 TPU 進行訓練 |
+| **資源需求** | 後續的 AlphaZero 動用 5000 個 TPU 進行訓練 |
 | **無法重現** | 普通開發者無法自行訓練 |
 | **功能有限** | 只輸出策略和勝率 |
 
@@ -33,7 +32,7 @@ KataGo 是 David Wu 於 2019 年發表的開源圍棋 AI，以更少的資源達
 | 特點 | 說明 |
 |------|------|
 | **完全開源** | MIT 授權，程式碼公開 |
-| **高效訓練** | 30 GPU × 19 天 = 超越 Leela Zero |
+| **高效訓練** | 不到 30 GPU × 19 天 = 超越 ELF OpenGo |
 | **功能豐富** | 勝率、目數、領地、多規則支援 |
 | **持續更新** | 社群分散式訓練持續改進 |
 
@@ -45,11 +44,12 @@ KataGo 是 David Wu 於 2019 年發表的開源圍棋 AI，以更少的資源達
 
 | 系統 | 訓練資源 | 達到棋力 |
 |------|---------|---------|
-| AlphaGo Zero | 4 TPU × 3 天 | 超越 AlphaGo |
-| Leela Zero | 社群分散式 × 1 年 | 接近 AlphaGo Zero |
-| KataGo | 30 GPU × 19 天 | 超越 Leela Zero |
+| AlphaGo Zero | 自我對弈訓練 3 天（對弈時用 4 TPU） | 超越 AlphaGo |
+| ELF OpenGo | 2000 GPU × 約 2 週 | 頂尖水準 |
+| Leela Zero | 社群分散式，歷時多年 | 後期版本超越 ELF OpenGo |
+| KataGo | 不到 30 GPU × 19 天 | 超越 ELF OpenGo |
 
-**效率提升**：約 **50 倍**（相對於 Leela Zero）
+**效率提升**：約 **50 倍**（相對於 ELF OpenGo）；與 Leela Zero 相比，論文估計約 10 倍
 
 ### 關鍵創新總覽
 
@@ -57,9 +57,9 @@ KataGo 是 David Wu 於 2019 年發表的開源圍棋 AI，以更少的資源達
 |------|------|
 | 整合式多頭網路 | 減少計算量，增加輸出資訊 |
 | 輔助訓練目標 | 加速學習，提升局面理解 |
-| Playout Cap 隨機化 | 提升泛化能力 |
+| Playout Cap 隨機化 | 同樣算力下完更多盤棋，改善 Value 訓練 |
 | 全局池化 | 更好的全局判斷 |
-| 動態批次推理 | 提升 GPU 利用率 |
+| 動態批次推理 | 提升 GPU 利用率（AlphaGo Zero 也採用批次推理） |
 
 ---
 
@@ -92,7 +92,7 @@ flowchart TB
     C --> S["Score Head"]
     C --> O["Ownership Head"]
     C --> X["其他輔助 Heads"]
-    P --> P1["361 機率"]
+    P --> P1["362 機率<br/>（361 點 + Pass）"]
     V --> V1["勝率<br/>(-1~+1)"]
     S --> S1["目數差<br/>(目)"]
     O --> O1["361 歸屬機率"]
@@ -160,31 +160,32 @@ loss = (
 ### 傳統方法的問題
 
 AlphaGo Zero 訓練時：
-- 每局都用 **固定次數** 的 MCTS 搜索（如 800 次）
-- 神經網路只學會「有 800 次搜索時的最佳下法」
-- 可能過度依賴搜索
+- 每手棋都用 **固定次數** 的 MCTS 搜索（1600 次）
+- 一整盤棋只產生一個勝負結果，Value 的訓練資料很少
+- 搜索次數少，能多下幾盤，對 Value 有利；Policy 卻需要較多次搜索才學得好
 
 ### KataGo 的解決方案
 
-**隨機改變每局的搜索次數**：
+**每手棋隨機決定搜索次數**，少數手數做完整搜索，其餘做快速搜索：
 
 ```python
 def get_playout_cap():
-    # 隨機選擇搜索深度
-    caps = [20, 50, 100, 200, 400, 600, 800, 1000]
-    weights = [0.05, 0.1, 0.15, 0.2, 0.2, 0.15, 0.1, 0.05]
-    return random.choices(caps, weights)[0]
+    # 每手棋呼叫一次；25% 做完整搜索，其餘做快速搜索
+    if random.random() < 0.25:
+        return 600  # 完整搜索，記錄為訓練資料
+    return 100      # 快速搜索，不記錄
 ```
+
+訓練兩天後，這兩個次數逐步提高到 1000 與 200。
 
 ### 效果
 
-| 搜索次數 | 學習效果 |
+| 搜索方式 | 作用 |
 |---------|---------|
-| 低（20-50） | 神經網路必須「靠自己」判斷 |
-| 中（100-400） | 平衡搜索與直覺 |
-| 高（600-1000） | 學習精確的戰術 |
+| 快速搜索（100-200） | 很快下完一盤，增加 Value 可學的勝負結果 |
+| 完整搜索（600-1000） | 提供高品質的 Policy 訓練目標 |
 
-**結果**：神經網路在各種搜索深度下都表現良好，泛化能力更強。
+**結果**：論文的消融實驗估計，這項技巧讓訓練加快約 1.37 倍。
 
 **動畫對應**：
 - 🎬 C2：大數法則 ↔ 收斂
@@ -247,6 +248,8 @@ class GlobalPoolingBlock(nn.Module):
 
 ## 創新 5：動態批次推理
 
+批次推理和虛擬損失在 AlphaGo Zero 就已使用，KataGo 沿用這套做法。
+
 ### MCTS 的瓶頸
 
 MCTS 的搜索過程：
@@ -293,21 +296,24 @@ class ParallelMCTS:
 |------|-------------|--------|
 | **網路架構** | 2 頭（Policy + Value） | **4+ 頭**（加 Score、Ownership） |
 | **全局資訊** | 純卷積 | **全局池化** |
-| **搜索深度** | 固定 | **隨機化** |
+| **搜索次數** | 固定 | **每手隨機化** |
 | **訓練目標** | 2 個 | **多個輔助目標** |
-| **推理效率** | 單一推理 | **批次推理** |
+| **推理效率** | 批次推理 | 批次推理 |
 
 ### 效率提升來源
 
 ```
-效率提升 ≈ 50x
+論文消融實驗的加速倍數（相乘約 9.1x）
 
-├── 多頭網路共享計算      ~2x
-├── 輔助目標加速學習      ~3x
-├── Playout Cap 隨機化    ~2x
-├── 全局池化更好的表示    ~2x
-└── 其他優化             ~2x
+├── 目數與領地輔助目標        1.65x
+├── 全局池化                  1.60x
+├── 圍棋專用特徵與優化        1.55x
+├── Playout Cap 隨機化        1.37x
+├── 輔助 Policy 目標          1.30x
+└── 強制探索與 Policy 剪枝    1.25x
 ```
+
+作者認為 9.1 倍低估了實際效果；與 ELF OpenGo 之間其餘的差距，可能來自基礎設施與實作方式。
 
 ---
 
@@ -331,12 +337,13 @@ KataGo 支援多種圍棋規則：
 ```json
 {
   "maxVisits": 100,      // 降低搜索次數
-  "humanSLProfile": {    // 模擬人類錯誤
-    "rank": "5d",        // 模擬五段水平
-    "noise": 0.1
+  "overrideSettings": {
+    "humanSLProfile": "rank_5d"  // 模擬人類五段的下法
   }
 }
 ```
+
+`humanSLProfile` 需要搭配人類棋譜模型（以 `-human-model` 載入）才有作用。
 
 ### Analysis Engine
 

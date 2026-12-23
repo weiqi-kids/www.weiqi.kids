@@ -5,10 +5,10 @@ path: "/en/knowledge/ai-go/overview/landscape/"
 kind: "knowledge"
 order: 3
 datePublished: "2026-02-21"
-dateModified: "2026-06-21"
+dateModified: "2026-12-23"
 ---
 
-Go AI is not a single program but a whole ecosystem. This article will help you understand the options and find the tools that suit you best.
+Go AI is a whole ecosystem of engines, GUI tools and platforms. This article will help you understand the options and find the tools that suit you best.
 
 <p class="key-answer" data-question="What tools make up the Go AI ecosystem?">The Go AI ecosystem includes open-source engines (KataGo, the strongest and most complete, as well as Leela Zero and ELF OpenGo) and commercial engines (such as Tencent's Fine Art, Japan's Zen, and Golaxy), together with GUI tools such as KaTrain and online learning platforms. For most users, KataGo with KaTrain is the first choice.</p>
 
@@ -19,9 +19,9 @@ Go AI is not a single program but a whole ecosystem. This article will help you 
 | AI | Developer | License | Features | Best for |
 |----|-------|------|------|---------|
 | **KataGo** | David Wu | MIT | Strongest, most complete, continuously updated | Everything |
-| **Leela Zero** | Gian-Carlo Pascutto | GPL | AlphaZero reproduction, stable | Learning, research |
+| **Leela Zero** | Gian-Carlo Pascutto | GPL | AlphaGo Zero reproduction, stable | Learning, research |
 | **ELF OpenGo** | Facebook | BSD | Developed by Meta, trainable | Research |
-| **SAI** | Fuego team | LGPL | Lightweight, geared toward teaching | Teaching |
+| **SAI** | Francesco Morandin, Gianluca Amato and others | GPL | Fork of Leela Zero, supports multiple komi values | Research |
 
 ### Commercial AI
 
@@ -74,9 +74,9 @@ AI engines usually offer only a command-line interface, so you need a GUI tool t
 |------|------|--------|---------|------|
 | **OGS** | Global | International | ✅ Built in | Free, open source, full-featured |
 | **Fox Weiqi** | China | Chinese-speaking | ✅ Yes | Many professional players, high level |
-| **Tygem** | China | Chinese-speaking | ✅ Yes | Long-established platform |
+| **Yicheng Weiqi** | China | Chinese-speaking | ✅ Yes | Long-established platform |
 | **KGS** | Global | International | ❌ No | Long-established, active community |
-| **Pandanet IGS** | Japan | International | ❌ No | Official platform of the Nihon Ki-in |
+| **Pandanet IGS** | Japan | International | ❌ No | Run by the company Pandanet |
 
 ### Analysis platforms
 
@@ -107,10 +107,10 @@ flowchart TB
         CPU["CPU (multi-core)"]
     end
 
-    KT -->|GTP protocol| KataGo
+    KT -->|JSON analysis engine| KataGo
     LZ -->|GTP protocol| KataGo
     SB -->|GTP protocol| KataGo
-    KataGo -->|CUDA / OpenCL / Eigen| GPU
+    KataGo -->|CUDA / OpenCL| GPU
     KataGo -->|Eigen| CPU
 ```
 
@@ -121,14 +121,14 @@ KataGo offers several models. Choose one based on your hardware and needs:
 | Model | File size | Strength | Speed | Suitable hardware |
 |------|---------|------|------|---------|
 | **b10c128** | ~20 MB | Medium | Fastest | Low-end hardware, quick tests |
-| **b18c384** | ~140 MB | Strong | Fast | Mid-range GPU |
-| **b40c256** | ~250 MB | Very strong | Medium | High-end GPU |
-| **b60c320** | ~500 MB | Strongest | Slow | Top-tier GPU |
+| **b18c384** | ~98 MB | Very strong | Medium | Mid-range GPU |
+| **b40c256** | ~174 MB | Strong | Medium | High-end GPU |
+| **b60c320** | ~404 MB | Very strong | Slow | Top-tier GPU |
 
 **Recommendations**:
 - **General use**: b18c384 (balanced)
 - **Quick analysis**: b10c128
-- **Highest quality**: b60c320
+- **Highest quality**: b28c512 or a newer series, which are stronger than b60c320; see the [official list](https://katagotraining.org/networks/) for the strongest model at present
 
 ## Related links
 

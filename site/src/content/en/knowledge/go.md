@@ -59,7 +59,7 @@ Understanding how artificial intelligence has changed Go:
 3. Use AI tools to analyze your games
 4. Study professional games to develop whole-board perspective
 
-:::tip Learning Advice
+:::tip[Learning Advice]
 Progress in Go takes time and patience. Rather than rushing to learn a lot of knowledge, it's better to build a solid foundation first. Playing one game a day and solving a few life and death problems consistently is more important than anything else.
 :::
 

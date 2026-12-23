@@ -77,7 +77,7 @@ if (d.kind === 'knowledge') {
 }
 ---
 <BaseLayout
-  title={d.title}
+  title={d.kind === 'partner' ? `${d.title}（合作夥伴）` : d.title}
   description={d.description}
   breadcrumbs={crumbs}
   schema={schema}

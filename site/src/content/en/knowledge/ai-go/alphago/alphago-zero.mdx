@@ -5,7 +5,7 @@ path: "/en/knowledge/ai-go/alphago/alphago-zero/"
 kind: "knowledge"
 order: 17
 datePublished: "2024-01-15"
-dateModified: "2024-02-22"
+dateModified: "2026-12-23"
 ---
 In October 2017, DeepMind announced a result that shocked the AI world: **AlphaGo Zero**, without using any human game records, starting from a completely random state, surpassed the original AlphaGo that defeated Lee Sedol in just three days, winning **100:0**.
 
@@ -19,7 +19,7 @@ This isn't just numerical progress. It represents a completely new paradigm: **A
 
 Original AlphaGo's training process had two phases:
 
-1. **Supervised Learning**: Train Policy Network with 30 million human games
+1. **Supervised Learning**: Train Policy Network with about 30 million positions from human games
 2. **Reinforcement Learning**: Further improve through self-play
 
 This approach has several fundamental problems:
@@ -50,7 +50,7 @@ AlphaGo Zero completely skips the supervised learning phase, starting directly f
 |---------|------------------|--------------|
 | Human knowledge ceiling | Limited by game quality | No such limitation |
 | Learning objective | Imitate humans | Maximize win rate |
-| Data requirement | 30 million games | 0 |
+| Data requirement | About 30 million positions (160,000 games) | 0 |
 | Generalizability | Go only | Can extend to other domains |
 
 This is a fundamental paradigm shift: from "learning human knowledge" to "discovering knowledge from first principles."
@@ -78,7 +78,7 @@ Not only winning, AlphaGo Zero achieved stronger play with fewer resources:
 | Metric | AlphaGo Lee | AlphaGo Zero |
 |--------|-------------|--------------|
 | Training time | Months | 40 days (3 days to surpass AlphaGo Lee) |
-| Training games | 30 million human games + self-play | 4.9 million self-play games |
+| Training games | 160,000 human games + self-play | 4.9 million self-play games |
 | TPUs (training) | 50+ | 4 |
 | TPUs (inference) | 48 | 4 |
 | Input features | 48 planes | 17 planes |

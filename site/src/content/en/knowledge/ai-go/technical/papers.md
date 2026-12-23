@@ -5,7 +5,7 @@ path: "/en/knowledge/ai-go/technical/papers/"
 kind: "knowledge"
 order: 11
 datePublished: "2026-02-22"
-dateModified: "2026-06-21"
+dateModified: "2026-12-23"
 ---
 This article summarizes the most important papers in Go AI development history, providing quick summaries and technical highlights.
 
@@ -110,7 +110,7 @@ flowchart TB
             SL1["Input: Board state (48 feature planes)"]
             SL2["Architecture: 13-layer CNN"]
             SL3["Output: 361 position probabilities"]
-            SL4["Training: 30 million human games"]
+            SL4["Training: about 30 million positions from human games"]
         end
 
         subgraph RL["Policy Network (RL)"]

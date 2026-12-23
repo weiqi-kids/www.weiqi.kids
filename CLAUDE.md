@@ -20,7 +20,7 @@
 
 台灣好棋寶寶協會官網（https://www.weiqi.kids/）。網站正在改版：
 
-- **新站**：`site/`，Astro 7，部署於 Cloudflare（帳戶 `weiqi.kids`）。三條服務線：協會、好棋寶寶棋聚、AI 共學營，另有公開知識。繁體中文為主，保留英文（ADR 0016）。
+- **新站**：`site/`，Astro 7，部署於 Cloudflare（帳戶 `weiqi.kids`）。主角是「這一手的道理」與擺棋直播（ADR 0017），另有協會、好棋寶寶棋聚、AI 共學營與公開知識。繁體中文為主，保留英文（ADR 0016）。
 - **舊站**：repo 根目錄的 Docusaurus（`docs/`、`i18n/`、`src/`、`static/`），正式網域切換前仍由 GitHub Pages 服務，作為回退。切換前可以更新內容；新站也需要的內容，記到 `revamp/STATUS.md` 的「舊站更新待同步」。
 
 改版的名詞與產品規則以 `CONTEXT.md` 為準，架構決策見 `docs/adr/`，規格入口是 `revamp/README.md`。分期見 ADR 0007。
@@ -30,14 +30,15 @@
 ```
 site/
 ├── src/
-│   ├── content/        # 內容集合：knowledge、association、gatherings、topics、members、partners
-│   ├── pages/          # 路由（/association、/gatherings、/camp、/knowledge…）
+│   ├── content/        # 內容集合：pages（中文）、en（英文，路徑與中文相同）、gatherings、news、teachers
+│   ├── pages/          # 路由（/moves、/live、/association、/gatherings、/camp、/knowledge、/en…）
 │   ├── components/     # Astro 元件；D3 圖表為 React island
 │   ├── layouts/
 │   └── styles/         # 只允許 variables.css、global.css
 ├── public/             # 靜態檔、_redirects（建置時產生）
 ├── scripts/            # 設計／內容守門、轉址產生器
-├── worker/             # Worker on-demand 路由（報名 API 等）
+├── migrations/         # D1 資料庫變更（部署前先套用到 staging）
+├── src/worker.ts       # Worker 入口：MCP、直播 WebSocket、排程
 └── wrangler.jsonc
 ```
 

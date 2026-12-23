@@ -1,16 +1,15 @@
 ---
 title: "發展時間軸"
-description: "圍棋 AI 從 2006 年到 2025 年的關鍵發展里程碑"
+description: "圍棋 AI 從 1968 年到 2025 年的關鍵發展里程碑"
 path: "/knowledge/ai-go/overview/timeline/"
 kind: "knowledge"
 order: 2
 datePublished: "2026-02-21"
-dateModified: "2026-06-21"
+dateModified: "2026-12-23"
 legacySource: "docs/tech/overview/timeline.md"
-sourceVerbatim: true
 hero: "ai-go-timeline"
 heroAlt: "狐狸與狸貓吉祥物站在兩旁，畫面中列出「1968 第一個圍棋程式」、「2006 Crazy Stone」、「2012 Zen 業餘六段」、「2016 AlphaGo 4:1 勝李世乭」、「2019 KataGo」"
-heroCaption: "圍棋 AI 從業餘初段到 2016 年超越人類"
+heroCaption: "圍棋 AI 從業餘級位到 2016 年超越人類"
 ---
 
 圍棋曾被視為人工智慧最困難的挑戰之一，因其巨大的搜索空間（約 10^170 種可能局面）。這個時間軸記錄了圍棋 AI 從「不可能」到「超越人類」的歷程。
@@ -21,13 +20,13 @@ heroCaption: "圍棋 AI 從業餘初段到 2016 年超越人類"
 
 ### 1968 - 第一個圍棋程式
 
-Zobrist 開發了第一個圍棋程式，但只能下出「亂下」的水平。
+Zobrist 開發了第一個圍棋程式，水準大約只能贏過初學者。
 
 ### 1970-2005 - 傳統方法的極限
 
 - 基於規則的專家系統
 - Minimax + Alpha-Beta 剪枝
-- 最強程式僅達業餘初段水平
+- 最強程式仍停留在業餘級位，未達初段
 
 **為什麼圍棋這麼難？**
 
@@ -56,7 +55,7 @@ Rémi Coulom 將蒙地卡羅方法應用於圍棋，開發了 Crazy Stone。
 
 ### 2008 - MoGo 首次擊敗職業棋手
 
-MoGo 在讓九子的情況下擊敗職業九段，證明 MCTS 的潛力。
+MoGo 在讓九子的情況下擊敗職業八段 Kim MyungWan，證明 MCTS 的潛力。
 
 ### 2012 - Zen 達到業餘六段
 
@@ -73,7 +72,7 @@ Google DeepMind 的 AlphaGo 以 5:0 擊敗歐洲冠軍樊麾（職業二段）�
 **核心創新**：
 - Policy Network：預測下一步的機率分布
 - Value Network：評估當前局面的勝率
-- 結合 MCTS：用神經網路取代隨機模擬
+- 結合 MCTS：用神經網路引導搜索，並與快速模擬一起評估局面
 
 **相關動畫概念**：
 - 🎬 E1：策略網路 ↔ 策略分布
@@ -123,7 +122,7 @@ AlphaZero 將同樣的架構應用於西洋棋和將棋，均達到超越人類�
 比利時開發者 Gian-Carlo Pascutto 發起 Leela Zero 專案，社群分散式訓練。
 
 **意義**：
-- 證明 AlphaZero 方法可被復現
+- 證明 AlphaGo Zero 方法可被復現
 - 開源讓所有人都能使用頂級圍棋 AI
 
 ### 2019 - KataGo 發表
@@ -131,8 +130,8 @@ AlphaZero 將同樣的架構應用於西洋棋和將棋，均達到超越人類�
 David Wu 發表 KataGo，以更少資源達到更強棋力。
 
 **核心突破**：
-- 訓練效率提升 50 倍
-- 30 GPU × 19 天 = 超越 Leela Zero
+- 訓練效率約為 ELF OpenGo 的 50 倍
+- 不到 30 GPU × 19 天 = 超越 ELF OpenGo
 - 完全開源（MIT 授權）
 
 **相關動畫概念**：
@@ -165,7 +164,7 @@ KataGo Training 專案啟動，全球志願者貢獻算力進行分散式訓練�
 ## 技術演進總覽
 
 ```
-1968-2005  傳統方法（規則、搜索）→ 業餘初段
+1968-2005  傳統方法（規則、搜索）→ 業餘級位
     │
     ↓
 2006-2015  MCTS（隨機模擬）→ 業餘六段
@@ -184,11 +183,11 @@ KataGo Training 專案啟動，全球志願者貢獻算力進行分散式訓練�
 
 | 系統 | 年份 | 訓練資源 | 棋力 |
 |------|------|---------|------|
-| 傳統程式 | 2005 | N/A | 業餘初段 |
+| 傳統程式 | 2005 | N/A | 業餘級位 |
 | Zen | 2012 | N/A | 業餘六段 |
-| AlphaGo (Lee) | 2016 | 數千 TPU | 超越世界冠軍 |
-| AlphaGo Zero | 2017 | 4 TPU × 3 天 | 100:0 擊敗 AlphaGo |
-| KataGo | 2019 | 30 GPU × 19 天 | 超越 Leela Zero |
+| AlphaGo (Lee) | 2016 | 訓練數月（對弈時用 48 TPU） | 超越世界冠軍 |
+| AlphaGo Zero | 2017 | 訓練 3 天（對弈時用 4 TPU） | 100:0 擊敗 AlphaGo |
+| KataGo | 2019 | 不到 30 GPU × 19 天 | 超越 ELF OpenGo |
 | KataGo | 2024 | 分散式訓練 | 持續進化中 |
 
 ## 延伸閱讀

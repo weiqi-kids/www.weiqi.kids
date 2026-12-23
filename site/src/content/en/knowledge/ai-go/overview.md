@@ -5,12 +5,12 @@ path: "/en/knowledge/ai-go/overview/"
 kind: "knowledge"
 order: 1
 datePublished: "2026-02-21"
-dateModified: "2026-06-21"
+dateModified: "2026-12-23"
 ---
 
 Before getting into the technical details, let's look at what modern Go AI can do. These features will help you see why Go AI matters and how it is useful in practice.
 
-<p class="key-answer" data-question="What can Go AI do?">After every move, modern Go AI can instantly calculate each side's win rate, predict the lead in points (with a confidence interval), and estimate the probability of who will own each part of the board. It also helps with game review, so players can judge positions precisely, find their mistakes and discover better moves.</p>
+<p class="key-answer" data-question="What can Go AI do?">After every move, modern Go AI can instantly calculate each side's win rate, predict the lead in points, and estimate the probability of who will own each part of the board. It also helps with game review, so players can judge positions precisely, find their mistakes and discover better moves.</p>
 
 ## Core features
 
@@ -33,7 +33,6 @@ AI can tell you not only who is winning, but by how many points.
 
 ```
 Prediction: Black leads by 7.5 points
-Confidence interval: 5.5 - 9.5 points (95%)
 ```
 
 **How it works**: KataGo's multi-head network outputs the win rate and the score at the same time, which gives a more precise judgment of the position.
@@ -128,6 +127,6 @@ Want to try Go AI for yourself? These platforms are free to use:
 
 ## Further reading
 
-- [Timeline](/en/knowledge/ai-go/overview/timeline/) — Key events from 2006 to 2025
+- [Timeline](/en/knowledge/ai-go/overview/timeline/) — Key events from 1968 to 2025
 - [Ecosystem map](/en/knowledge/ai-go/overview/landscape/) — A comparison of AI engines, tools and platforms
 - [Go AI explained in one article](/en/knowledge/ai-go/how-it-works/) — A closer look at how the technology works

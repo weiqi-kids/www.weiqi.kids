@@ -41,7 +41,7 @@ This is the most basic and important etiquette in Go. Even if you realize you ma
 - Take responsibility for your decisions
 - Respect your opponent's time
 
-:::caution Note
+:::caution[Note]
 "Once your hand leaves the stone, it's final" - The moment your finger leaves the stone, that move is complete.
 :::
 
@@ -82,7 +82,7 @@ This is the most basic and important etiquette in Go. Even if you realize you ma
 - Don't gloat when ahead
 - Don't get emotional over a single move
 
-:::tip Mindset Advice
+:::tip[Mindset Advice]
 "Neither arrogant in victory nor dejected in defeat" - This is the most important life attitude that Go teaches us.
 :::
 
@@ -154,7 +154,7 @@ With the popularity of online Go, there are etiquette standards for online play 
 - **Insulting**: Using chat to insult opponents
 - **Cheating**: Using AI software to play for you
 
-:::warning About Cheating
+:::warning[About Cheating]
 Using AI to play is a very serious violation. It not only deceives your opponent but also yourself. The joy of Go lies in the process of thinking for yourself; cheating abandons this joy.
 :::
 

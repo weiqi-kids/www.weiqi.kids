@@ -1,14 +1,13 @@
 ---
 title: "監督學習階段"
-description: "AlphaGo 如何從 3000 萬局人類棋譜中學習，達到 57% 的預測準確率"
+description: "AlphaGo 如何從 3000 萬個人類對局的局面中學習，達到 57% 的預測準確率"
 path: "/knowledge/ai-go/alphago/supervised-learning/"
 kind: "knowledge"
 order: 12
 datePublished: "2024-01-15"
-dateModified: "2024-02-22"
+dateModified: "2026-12-23"
 keywords: ["監督學習", "AlphaGo", "KGS", "交叉熵", "人類棋譜", "深度學習", "圍棋AI", "SGF"]
 legacySource: "docs/alphago/11-supervised-learning.mdx"
-sourceVerbatim: true
 hero: "ag-supervised-learning"
 heroAlt: "左側一疊棋譜標著 3000 萬局，右側棋盤上一個點打勾、一個點打叉，看板寫 57%"
 heroCaption: "看 3000 萬個人類局面學習，猜中下一手的比率是 57%"
@@ -81,7 +80,7 @@ AlphaGo 的訓練資料主要來自 **KGS Go Server**（也稱為 Kiseido Go Ser
 3. **有棋力標籤**：每位用戶有等級分
 4. **多樣性**：不同風格的棋手
 
-### 3000 萬局面
+### 3000 萬個局面
 
 從 KGS 的棋譜中，DeepMind 提取了約 **3000 萬個局面**：
 
@@ -653,7 +652,7 @@ def evaluate_policy(model, test_dataloader):
 
 <KeyTakeaway>
 本文重點：
-- 監督學習從 KGS 約 3000 萬局面中學習，達到 57% 預測準確率，超越之前最好方法 13 個百分點
+- 監督學習從 KGS 約 3000 萬個局面中學習，達到 57% 預測準確率，超越之前最好方法 13 個百分點
 - 使用交叉熵損失函數和 8 重對稱性資料增強，有效提升訓練效果
 - 監督學習為強化學習奠定基礎，但有天花板限制，無法超越訓練資料的水平
 </KeyTakeaway>

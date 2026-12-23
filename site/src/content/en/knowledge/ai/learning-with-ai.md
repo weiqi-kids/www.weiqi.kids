@@ -138,7 +138,7 @@ If you have these situations, you may be over-dependent on AI:
 
 ### Healthy Usage Methods
 
-:::tip Recommended Usage Principles
+:::tip[Recommended Usage Principles]
 
 1. **Think first, then check answers**: Use AI to verify your thinking, not replace thinking
 2. **Don't analyze every game**: Selectively analyze meaningful games
@@ -206,7 +206,7 @@ AI is a powerful learning tool, but how you use it determines the results:
 
 Remember: **AI is your teacher, not your brain.** Learning independent thinking is real improvement.
 
-:::info Final Suggestion
+:::info[Final Suggestion]
 The joy of Go lies in thinking for yourself and growing. AI can accelerate your improvement but cannot replace your playing experience. Enjoy the process, keep improving - this is the most precious gift Go gives us.
 :::
 

@@ -159,7 +159,7 @@ katago analysis -model kata-b18c384.bin.gz -config analysis_example.cfg
 
 ### 請求格式
 
-每個請求是一行 JSON：
+每個請求是一行 JSON（本頁範例為了好讀分成多行，送出時要放在同一行）：
 
 ```json
 {
@@ -178,10 +178,10 @@ katago analysis -model kata-b18c384.bin.gz -config analysis_example.cfg
 | 欄位 | 必須 | 說明 |
 |------|------|------|
 | `id` | 是 | 查詢識別碼 |
-| `moves` | 否 | 棋步序列 |
+| `moves` | 是 | 棋步序列 |
 | `initialStones` | 否 | 初始棋子 |
 | `rules` | 是 | 規則名稱 |
-| `komi` | 是 | 貼目 |
+| `komi` | 否（建議填） | 貼目 |
 | `boardXSize` | 是 | 棋盤寬度 |
 | `boardYSize` | 是 | 棋盤高度 |
 | `analyzeTurns` | 否 | 要分析的手數 |
@@ -252,21 +252,13 @@ katago analysis -model kata-b18c384.bin.gz -config analysis_example.cfg
 }
 ```
 
-`ownership` 陣列：每個值在 -1（白方）到 +1（黑方）之間。
+`ownership` 陣列：每個值在 -1 到 +1 之間。設定檔 `reportAnalysisWinratesAs = BLACK` 時，-1 是白方領地、+1 是黑方領地。
 
 #### 取得 Policy 分佈
 
 ```json
 {
   "includePolicy": true
-}
-```
-
-#### 限制回報數量
-
-```json
-{
-  "maxMoves": 5
 }
 ```
 

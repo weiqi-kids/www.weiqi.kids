@@ -5,9 +5,8 @@ path: "/knowledge/ai-go/technical/papers/"
 kind: "knowledge"
 order: 11
 datePublished: "2026-02-22"
-dateModified: "2026-06-21"
+dateModified: "2026-12-23"
 legacySource: "docs/tech/deep-dive/papers.md"
-sourceVerbatim: true
 hero: "tech-papers"
 heroAlt: "狐狸與狸貓吉祥物站在兩旁，畫面中列出「2006 MCTS」、「2016 AlphaGo」、「2017 AlphaGo Zero」、「2017 AlphaZero」、「2019 KataGo」"
 heroCaption: "從 2006 MCTS 到 2019 KataGo 的里程碑論文"
@@ -116,7 +115,7 @@ flowchart TB
             SL1[輸入：棋盤狀態 48 個特徵平面]
             SL2[架構：13 層 CNN]
             SL3[輸出：361 個位置的機率]
-            SL4[訓練：3000 萬人類棋譜]
+            SL4[訓練：約 3000 萬個人類對局局面]
         end
 
         subgraph RL[Policy Network RL]

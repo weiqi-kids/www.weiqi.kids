@@ -9,7 +9,7 @@ import rehypeKatex from 'rehype-katex';
 import remarkCallouts from './src/lib/remark-callouts.mjs';
 import rehypeTableWhitespace from './src/lib/rehype-table-whitespace.mjs';
 
-const PRIVATE = /\/(account|auth|admin)\/|\/forum\/|\/enroll\/|\/materials\/|\/want\//;
+const PRIVATE = /\/live\/new\/|\/(oauth|account|auth|admin)\/|\/forum\/|\/enroll\/|\/materials\/|\/want\//;
 
 export default defineConfig({
   site: 'https://www.weiqi.kids',

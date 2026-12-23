@@ -58,7 +58,7 @@ Before starting to play, establish the right concepts:
 
 ## Learning Suggestions
 
-:::tip For Beginners
+:::tip[For Beginners]
 Don't rush to win games. When first learning Go, the most important things are:
 
 1. **Truly understand the rules** - Especially the concepts of "liberties" and "eyes"

@@ -5,12 +5,14 @@ path: "/en/knowledge/ai-go/kata-go/hands-on/basic-usage/"
 kind: "knowledge"
 order: 3
 datePublished: "2026-02-21"
-dateModified: "2026-06-21"
+dateModified: "2026-12-23"
 ---
 
 KataGo has two modes of operation: GTP mode (good for playing games) and the Analysis Engine (good for integrating with other programs).
 
-<p class="key-answer" data-question="What are KataGo's two modes of operation, and what is each one good for?">KataGo has two modes of operation. GTP mode uses the standard Go Text Protocol and suits games against a person and connections to Go software. The Analysis Engine takes input and gives output as JSON and suits batch analysis and integration with other programs.</p>
+<div class="key-answer" data-question="What are KataGo's two modes of operation, and what is each one good for?">
+<p>KataGo has two modes of operation. GTP mode uses the standard Go Text Protocol and suits games against a person and connections to Go software. The Analysis Engine takes input and gives output as JSON and suits batch analysis and integration with other programs.</p>
+</div>
 
 ---
 
@@ -45,7 +47,7 @@ name
 = KataGo
 
 version
-= 1.15.3
+= 1.19.0
 
 list_commands
 = name
@@ -96,13 +98,14 @@ showboard
 Analyzes the current position in real time:
 
 ```
-kata-analyze black 1000 100
+kata-analyze black 100
 ```
 
 Parameters:
 - Color (black/white)
-- Number of search visits
-- Reporting interval (in 1/100 second)
+- Reporting interval (in 1/100 second; `100` means once per second)
+
+The search keeps running until you enter the next command.
 
 Output:
 
@@ -146,12 +149,12 @@ The Analysis Engine communicates in JSON, which makes it better suited to use fr
 ### Starting it
 
 ```bash
-katago analysis -model kata-b18c384.bin.gz -config my_config.cfg
+katago analysis -model kata-b18c384.bin.gz -config analysis_example.cfg
 ```
 
 ### Request format
 
-Each request is one line of JSON:
+Each request is one line of JSON (the examples on this page are split over several lines for readability; put everything on one line when you send it):
 
 ```json
 {
@@ -170,10 +173,10 @@ Each request is one line of JSON:
 | Field | Required | Description |
 |------|------|------|
 | `id` | Yes | Query identifier |
-| `moves` | No | Sequence of moves |
+| `moves` | Yes | Sequence of moves |
 | `initialStones` | No | Initial stones |
 | `rules` | Yes | Name of the ruleset |
-| `komi` | Yes | Komi |
+| `komi` | No (recommended) | Komi |
 | `boardXSize` | Yes | Board width |
 | `boardYSize` | Yes | Board height |
 | `analyzeTurns` | No | Turn numbers to analyze |
@@ -244,21 +247,13 @@ Each request is one line of JSON:
 }
 ```
 
-The `ownership` array: each value is between -1 (White) and +1 (Black).
+The `ownership` array: each value is between -1 and +1. When the config file has `reportAnalysisWinratesAs = BLACK`, -1 is White's territory and +1 is Black's territory.
 
 #### Getting the policy distribution
 
 ```json
 {
   "includePolicy": true
-}
-```
-
-#### Limiting the number of moves reported
-
-```json
-{
-  "maxMoves": 5
 }
 ```
 
@@ -320,7 +315,7 @@ for i in range(len(moves)):
 ### Real-time analysis
 
 ```
-kata-analyze black 1000 50
+kata-analyze black 50
 ```
 
 Outputs analysis results every 0.5 seconds.

@@ -10,7 +10,7 @@ legacySource: "docs/tech/hands-on/index.md"
 sourceVerbatim: true
 hero: "katago-hands-on"
 heroAlt: "狐狸與狸貓吉祥物站在兩旁，畫面中列出「move D16」、「visits 234」、「winrate 0.5432」、「30 分鐘」"
-heroCaption: "四步驟約 30 分鐘跑起 KataGo 看勝率"
+heroCaption: "五步驟約 30 分鐘跑起 KataGo 看勝率"
 ---
 
 這份教學將帶你快速安裝並運行 KataGo。完成後你將能夠：
@@ -20,7 +20,7 @@ heroCaption: "四步驟約 30 分鐘跑起 KataGo 看勝率"
 - ✅ 理解基本的 GTP 協議
 
 <div class="key-answer" data-question="如何在 30 分鐘內跑起第一個圍棋 AI？">
-<p>只要四個步驟即可在約 30 分鐘內完成：安裝 KataGo（如 macOS 用 Homebrew）、下載神經網路模型、建立設定檔，最後啟動 GTP 模式即可與 AI 對弈並分析每步棋的勝率。</p>
+<p>只要五個步驟即可在約 30 分鐘內完成：安裝 KataGo（如 macOS 用 Homebrew）、下載神經網路模型、啟動 GTP 模式與 AI 對弈、分析每步棋的勝率，最後驗證效能。</p>
 </div>
 
 ---
