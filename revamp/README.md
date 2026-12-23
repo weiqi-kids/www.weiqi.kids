@@ -2,6 +2,8 @@
 
 本目錄保存網站改版的研究、決策與規格。執行程式或內容轉移前，先依下列順序閱讀；同一階段若有舊版與日期版文件，以「有效文件」欄為準。
 
+**目前方向（2026-12-23）：** 網站主角是「這一手的道理」（[ADR 0017](../docs/adr/0017-board-first-site.md)）。與它衝突的舊規格以 ADR 0017 為準。進度看 [`STATUS.md`](STATUS.md)，設計標準看 [`docs/agents/design.md`](../docs/agents/design.md)，網站與內容的分工看 [`website.md`](../docs/agents/website.md)、[`content.md`](../docs/agents/content.md)。
+
 ## 文件來源與有效版本
 
 | 層級 | 目的 | 有效文件 |
