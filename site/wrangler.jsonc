@@ -21,6 +21,9 @@
   "triggers": { "crons": ["0 * * * *"] },
   // 好棋寶寶 MCP 的 OAuth（ADR 0015）
   "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "f3def0d372114da183d5f25e6cb6d4e5" }],
+  // 故事搜尋（ADR 0017）：用 bge-m3 把關鍵字與故事轉成向量；每個 IP 每分鐘限 20 次。
+  "ai": { "binding": "AI", "remote": true },
+  "ratelimits": [{ "name": "SEARCH_LIMIT", "namespace_id": "1701", "simple": { "limit": 20, "period": 60 } }],
   "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "weiqi-kids-staging-uploads" }],
   "d1_databases": [
     // 共學營重建（ADR 0014）後的資料庫。

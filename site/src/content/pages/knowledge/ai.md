@@ -1,5 +1,6 @@
 ---
 title: "AI 時代與跨產業應用"
+description: "AlphaGo 之後，AI 如何改變業餘棋友下棋與學棋的方式？本區介紹 AI 帶來的棋風變化、用 AI 複盤的方法，以及機會與挑戰。"
 path: "/knowledge/ai/"
 kind: "knowledge"
 order: 4

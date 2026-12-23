@@ -1,5 +1,6 @@
 ---
 title: "亞何"
+description: "亞何是網站開發公司，曾為好棋寶寶協會提供網站改版規劃、技術架構諮詢與使用者體驗建議。"
 path: "/association/partners/ya-he/"
 kind: "partner"
 order: 5

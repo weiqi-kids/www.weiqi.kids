@@ -1,5 +1,6 @@
 ---
 title: "蔡博仁"
+description: "蔡博仁是台灣好棋寶寶協會的會員，詳細介紹資料補充中。"
 path: "/association/members/bo-jen-tsai/"
 kind: "member"
 order: 8

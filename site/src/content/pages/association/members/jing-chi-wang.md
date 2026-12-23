@@ -1,5 +1,6 @@
 ---
 title: "王瀞祺"
+description: "王瀞祺是台灣好棋寶寶協會的會員，詳細介紹資料補充中。"
 path: "/association/members/jing-chi-wang/"
 kind: "member"
 order: 6

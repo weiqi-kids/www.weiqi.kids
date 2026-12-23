@@ -1,5 +1,6 @@
 ---
 title: "謝依純"
+description: "謝依純是台灣好棋寶寶協會的會員，從事配音工作。"
 path: "/association/members/yi-chun-hsieh/"
 kind: "member"
 order: 34

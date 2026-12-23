@@ -1,5 +1,6 @@
 ---
 title: "邱尚偉"
+description: "邱尚偉是藍海策略營銷管理顧問公司企劃部經理，有 9 年活動企劃經驗，也是火舞街頭藝人，在好棋寶寶協會負責活動執行與場控。"
 path: "/association/members/wei-chiu/"
 kind: "member"
 order: 24

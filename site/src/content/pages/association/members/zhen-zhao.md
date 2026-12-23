@@ -1,5 +1,6 @@
 ---
 title: "趙珍"
+description: "趙珍是深圳五味中醫館中醫科主治醫師，畢業於遼寧中醫藥大學，師從門延松，也是台灣好棋寶寶協會的會員。本頁介紹專業領域、學歷與經歷。"
 path: "/association/members/zhen-zhao/"
 kind: "member"
 order: 32

@@ -1,5 +1,6 @@
 ---
 title: "夏大峯"
+description: "夏大峯是 LINE@ 開發工程師，為好棋寶寶協會的 LINE 官方帳號開發每日闖關任務、任務列表與訊息推播等功能。"
 path: "/association/partners/da-feng/"
 kind: "partner"
 order: 3

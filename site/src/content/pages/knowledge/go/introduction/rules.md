@@ -1,5 +1,6 @@
 ---
 title: "圍棋規則"
+description: "圍棋規則入門：黑先白後，棋子下在交叉點，圍地較多者獲勝。逐步說明氣、提子、叫吃、禁著點、劫、眼與活棋，以及終局如何計算勝負。"
 path: "/knowledge/go/introduction/rules/"
 kind: "knowledge"
 order: 1

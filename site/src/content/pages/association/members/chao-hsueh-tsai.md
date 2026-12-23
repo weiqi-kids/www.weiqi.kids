@@ -1,5 +1,6 @@
 ---
 title: "蔡昭雪"
+description: "蔡昭雪是台灣好棋寶寶協會的會員，詳細介紹資料補充中。"
 path: "/association/members/chao-hsueh-tsai/"
 kind: "member"
 order: 14

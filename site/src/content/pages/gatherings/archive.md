@@ -1,5 +1,6 @@
 ---
 title: "歷史棋聚"
+description: "好棋寶寶協會辦過與協辦過的圍棋活動紀錄：2024 年親子圍棋嘉年華、113 年臺北市體育總會全國圍棋公開賽，附現場照片與年度行事曆。"
 path: "/gatherings/archive/"
 kind: "gathering"
 order: 2

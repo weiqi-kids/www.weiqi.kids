@@ -1,5 +1,6 @@
 ---
 title: "古代圍棋"
+description: "古代圍棋的起源與發展：堯造圍棋的傳說、《左傳》與《論語》的早期記載、戰國棋手弈秋，以及漢魏六朝時期的圍棋與棋盤演變。"
 path: "/knowledge/go/history/ancient/"
 kind: "knowledge"
 order: 1

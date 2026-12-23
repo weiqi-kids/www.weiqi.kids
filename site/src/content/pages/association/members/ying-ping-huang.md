@@ -1,5 +1,6 @@
 ---
 title: "黃英屏"
+description: "黃英屏是台灣好棋寶寶協會的會員，詳細介紹資料補充中。"
 path: "/association/members/ying-ping-huang/"
 kind: "member"
 order: 26

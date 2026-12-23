@@ -1,5 +1,6 @@
 ---
 title: "入門篇"
+description: "圍棋新手入門的學習順序：先學氣、提子、劫、眼與勝負判定等規則，再學基本術語、對弈禮儀和開局概念，每個主題都有單篇說明。"
 path: "/knowledge/go/introduction/"
 kind: "knowledge"
 order: 1

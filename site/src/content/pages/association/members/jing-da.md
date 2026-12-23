@@ -1,5 +1,6 @@
 ---
 title: "敬達"
+description: "敬達是台灣好棋寶寶協會的會員，從事 WordPress 開發。"
 path: "/association/members/jing-da/"
 kind: "member"
 order: 36

@@ -1,5 +1,6 @@
 ---
 title: "KataGo 時代"
+description: "AlphaGo 退役後，開源圍棋 AI 如何接棒：Leela Zero、ELF OpenGo，以及 2019 年 David Wu 發布的 KataGo，和它們對定式與圍棋教學的影響。"
 path: "/knowledge/ai-go/history/katago-era/"
 kind: "knowledge"
 order: 2

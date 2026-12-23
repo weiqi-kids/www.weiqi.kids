@@ -1,5 +1,6 @@
 ---
 title: "近現代圍棋"
+description: "近現代圍棋史：1612 年起的日本四大棋家與御城棋、道策與秀策、吳清源的新布局與十番棋，以及戰後日本、韓國與中國的競爭。"
 path: "/knowledge/go/history/japan-china-korea/"
 kind: "knowledge"
 order: 2

@@ -1,5 +1,6 @@
 ---
 title: "圍棋 AI 演進整理"
+description: "從人類數千年的圍棋史，到 2016 年 AlphaGo 以 4:1 擊敗李世乭之後的 AI 時代，整理圍棋下法與學習方式的改變，並分人類與 AI 兩條線閱讀。"
 path: "/knowledge/ai-go/evolution/"
 kind: "knowledge"
 order: 3

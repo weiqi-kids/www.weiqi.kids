@@ -1,5 +1,6 @@
 ---
 title: "毛子"
+description: "毛子是台灣好棋寶寶協會的會員，從事插畫創作。"
 path: "/association/members/mao-zi/"
 kind: "member"
 order: 37

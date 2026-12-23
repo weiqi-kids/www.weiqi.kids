@@ -1,5 +1,6 @@
 ---
 title: "毛子"
+description: "插畫家毛子為好棋寶寶協會創作圍棋主題桌布，把黑白棋子畫成漂浮在宇宙中的星球，有手機與桌機版本。"
 path: "/association/partners/mao-zi/"
 kind: "partner"
 order: 2

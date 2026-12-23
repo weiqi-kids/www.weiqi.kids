@@ -1,5 +1,6 @@
 ---
 title: "AI 帶來的變化"
+description: "AI 改變了哪些圍棋常識？說明開局點三三為何變得常見、外勢與實地的價值如何重新評估、哪些原則仍然成立，以及業餘棋友怎麼適應。"
 path: "/knowledge/ai/changes/"
 kind: "knowledge"
 order: 1

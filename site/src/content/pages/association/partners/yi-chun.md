@@ -1,5 +1,6 @@
 ---
 title: "謝依純"
+description: "配音員謝依純為好棋寶寶協會的宣傳影片與活動介紹配音，作品涵蓋廣告、企業宣傳與戲劇配音。"
 path: "/association/partners/yi-chun/"
 kind: "partner"
 order: 6

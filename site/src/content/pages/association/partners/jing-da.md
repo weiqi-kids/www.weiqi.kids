@@ -1,5 +1,6 @@
 ---
 title: "敬達"
+description: "敬達是 WordPress 開發者，曾為好棋寶寶協會建置官方網站，內容包含對弈據點地圖、來點覆盤、城市對抗賽與推廣影片。"
 path: "/association/partners/jing-da/"
 kind: "partner"
 order: 4

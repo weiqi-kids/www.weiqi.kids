@@ -1,5 +1,6 @@
 ---
 title: "吳荻"
+description: "插畫家吳荻為好棋寶寶協會設計吉祥物：狐狸朵拉、狸貓岈荹，以及龍年與虎年的特別角色。"
 path: "/association/partners/wu-di/"
 kind: "partner"
 order: 1

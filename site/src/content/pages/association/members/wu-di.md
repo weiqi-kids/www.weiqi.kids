@@ -1,5 +1,6 @@
 ---
 title: "吳荻"
+description: "吳荻是台灣好棋寶寶協會的會員，從事插畫創作。"
 path: "/association/members/wu-di/"
 kind: "member"
 order: 35

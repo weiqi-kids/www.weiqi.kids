@@ -20,8 +20,8 @@
 
 台灣好棋寶寶協會官網（https://www.weiqi.kids/）。網站正在改版：
 
-- **新站**：`site/`，Astro 7，部署於 Cloudflare（帳戶 `weiqi.kids`）。三條服務線：協會、好棋寶寶棋聚、AI 共學營，另有公開知識。只做繁體中文。
-- **舊站**：repo 根目錄的 Docusaurus（`docs/`、`i18n/`、`src/`、`static/`），正式網域切換前仍由 GitHub Pages 服務，作為回退。舊站只做緊急修正，不再新增內容。
+- **新站**：`site/`，Astro 7，部署於 Cloudflare（帳戶 `weiqi.kids`）。三條服務線：協會、好棋寶寶棋聚、AI 共學營，另有公開知識。繁體中文為主，保留英文（ADR 0016）。
+- **舊站**：repo 根目錄的 Docusaurus（`docs/`、`i18n/`、`src/`、`static/`），正式網域切換前仍由 GitHub Pages 服務，作為回退。切換前可以更新內容；新站也需要的內容，記到 `revamp/STATUS.md` 的「舊站更新待同步」。
 
 改版的名詞與產品規則以 `CONTEXT.md` 為準，架構決策見 `docs/adr/`，規格入口是 `revamp/README.md`。分期見 ADR 0007。
 
@@ -50,7 +50,7 @@ pnpm dev                      # 開發伺服器
 pnpm build                    # 守門檢查 + 產生轉址 + 建置
 pnpm run deploy               # 部署到 Cloudflare（staging）
 
-# 舊站（僅緊急修正）
+# 舊站（切換前仍是正式站）
 pnpm start                    # 根目錄
 GIT_USER=weiqi-kids USE_SSH=true pnpm run deploy
 ```

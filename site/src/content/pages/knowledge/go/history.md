@@ -1,5 +1,6 @@
 ---
 title: "人類圍棋發展史"
+description: "圍棋從古代中國起源，傳入朝鮮半島與日本，經歷江戶棋院、吳清源新布局，到戰後日韓中輪流領先的發展脈絡，一直談到 2015 年 AI 時代之前。"
 path: "/knowledge/go/history/"
 kind: "knowledge"
 order: 1

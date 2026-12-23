@@ -1,5 +1,6 @@
 ---
 title: "城市網路對抗賽"
+description: "好棋寶寶協會舉辦的線上圍棋團體賽。2024 春季賽有 10 個城市組隊，每隊 6 人，在弈客圍棋平台對弈；本頁整理參賽城市、賽制與比賽實況。"
 path: "/association/activities/city-league/"
 kind: "association"
 order: 5

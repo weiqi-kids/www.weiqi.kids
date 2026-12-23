@@ -9,6 +9,8 @@ declare namespace App {
 declare namespace Cloudflare {
   interface Env {
     DB: D1Database;
+    AI: Ai;
+    SEARCH_LIMIT?: RateLimit;
     UPLOADS?: R2Bucket;
     TURNSTILE_SECRET_KEY?: string;
     IP_HASH_SALT?: string;

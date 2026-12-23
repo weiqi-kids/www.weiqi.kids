@@ -1,5 +1,6 @@
 ---
 title: "用 AI 學棋"
+description: "用 KataGo 搭配 Lizzie 或 Sabaki 分析棋譜的方法：先自己複盤，再對照 AI 的勝率與建議手，並說明何時適合使用 AI、如何避免過度依賴。"
 path: "/knowledge/ai/learning-with-ai/"
 kind: "knowledge"
 order: 2

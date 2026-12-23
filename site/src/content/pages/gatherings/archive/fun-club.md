@@ -1,5 +1,6 @@
 ---
 title: "好棋同樂會"
+description: "好棋同樂會是協會過去每月在台中舉辦的圍棋交流聚會，內容有主題講座、友誼對局與新手教學。本頁整理歷屆講座主題與講者。"
 path: "/gatherings/archive/fun-club/"
 kind: "gathering"
 order: 8

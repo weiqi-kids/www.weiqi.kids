@@ -1,5 +1,6 @@
 ---
 title: "開局概念"
+description: "圍棋開局怎麼下？從「金角銀邊草肚皮」說明為何先佔角、再守邊，並介紹星位與小目等常見位置，以及佔大場、建立根據地的觀念。"
 path: "/knowledge/go/introduction/first-10-moves/"
 kind: "knowledge"
 order: 4

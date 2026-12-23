@@ -1,5 +1,6 @@
 ---
 title: "AI 圍棋發展史"
+description: "圍棋為什麼長期難倒電腦？從搜索空間與局面評估的難處，談到 2015 年起的 AlphaGo 時代，以及 2019 年起的 KataGo 開源時代。"
 path: "/knowledge/ai-go/history/"
 kind: "knowledge"
 order: 2

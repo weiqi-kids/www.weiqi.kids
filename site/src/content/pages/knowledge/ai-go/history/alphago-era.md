@@ -1,5 +1,6 @@
 ---
 title: "AlphaGo 時代"
+description: "AlphaGo 從 2015 年擊敗樊麾、2016 年 4:1 勝李世乭，到 2017 年戰勝柯潔的經過，包含第 37 手與李世乭第 78 手的背景與影響。"
 path: "/knowledge/ai-go/history/alphago-era/"
 kind: "knowledge"
 order: 1

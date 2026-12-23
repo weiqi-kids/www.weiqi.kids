@@ -1,5 +1,6 @@
 ---
 title: "對弈禮儀"
+description: "圍棋對局的基本禮儀：開局問候、猜先決定黑白、落子無悔、輕拿輕放、安靜專注，以及終局時如何確認勝負。"
 path: "/knowledge/go/introduction/etiquette/"
 kind: "knowledge"
 order: 3

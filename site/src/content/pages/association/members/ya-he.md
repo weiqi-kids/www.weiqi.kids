@@ -1,5 +1,6 @@
 ---
 title: "亞何"
+description: "亞何是台灣好棋寶寶協會的會員，從事網站開發。"
 path: "/association/members/ya-he/"
 kind: "member"
 order: 33

@@ -1,5 +1,6 @@
 ---
 title: "圍棋術語"
+description: "常用圍棋術語整理：天元、星位、小目、三三等棋盤位置，角、邊、中腹與一至四線，以及攻擊、棋子移動和接觸戰的用語。"
 path: "/knowledge/go/introduction/terminology/"
 kind: "knowledge"
 order: 2
