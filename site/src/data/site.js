@@ -24,6 +24,9 @@ export const association = {
   corporateDate: '2024-02-29',
   registrationNo: '台內團字第 1130005685 號',
   courtCaseNo: '臺灣臺中地方法院 113 年度法登社字第 14 號',
+  // 舊站 docs/about/official.md（2026-12-02 上線）
+  taxId: '80036928',
+  courtRegisterNo: '登記號數第 3782 號',
   address: '臺中市西區臺灣大道二段 239 號 13 樓',
   purpose: '成為圍棋文化前進的推手',
   missions: [

@@ -18,7 +18,9 @@ import PageHead from '../../components/PageHead.astro';
       <dt>團體名稱</dt><dd>{site.legalName}</dd>
       <dt>成立日期</dt><dd>2024 年 1 月 5 日（民國 113 年 1 月 5 日）</dd>
       <dt>立案</dt><dd>內政部 2024 年 2 月 20 日核准，{association.registrationNo}</dd>
-      <dt>法人登記</dt><dd>2024 年 2 月 29 日，{association.courtCaseNo}</dd>
+      <dt>法人登記</dt><dd>2024 年 2 月 29 日，{association.courtCaseNo}，{association.courtRegisterNo}</dd>
+      <dt>統一編號</dt><dd>{association.taxId}</dd>
+      <dt>官方網域</dt><dd>weiqi.kids，協會的網站與電子信箱都用這個網域</dd>
       <dt>會址</dt><dd>{association.address}</dd>
       <dt>理事長</dt><dd><a href={`/association/members/${association.chairman.slug}/`}>{association.chairman.name}</a>（第 1 屆，任期 {association.chairman.term}）</dd>
       <dt>組織</dt><dd>理事 {association.board.directors} 人、監事 {association.board.supervisors} 人，任期 {association.board.term} 年</dd>

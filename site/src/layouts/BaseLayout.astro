@@ -33,6 +33,7 @@ const org = {
   '@type': 'Organization',
   '@id': `${site.url}/#organization`,
   name: site.legalName,
+  taxID: association.taxId,
   alternateName: [site.name, site.alternateName],
   url: `${site.url}/`,
   logo: { '@type': 'ImageObject', url: site.logo.url, width: site.logo.width, height: site.logo.height },
