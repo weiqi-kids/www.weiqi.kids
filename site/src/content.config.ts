@@ -85,4 +85,13 @@ const teachers = defineCollection({
   }),
 });
 
-export const collections = { pages, gatherings, news, teachers };
+// 英文文章（ADR 0016），欄位與中文相同，網址以 /en/ 開頭。
+const en = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/en' }),
+  schema: z.object({
+    title: z.string(), description: z.string(), path: z.string().regex(/^\/en\/.*\/$/), kind: z.literal('knowledge'), order: z.number().optional(),
+    keywords: z.array(z.string()).optional(), datePublished: z.coerce.date().optional(), dateModified: z.coerce.date().optional(),
+  }),
+});
+
+export const collections = { en, pages, gatherings, news, teachers };

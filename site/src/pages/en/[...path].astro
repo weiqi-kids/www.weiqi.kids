@@ -1,0 +1,40 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { allPages } from '../../lib/pages';
+import { site } from '../../data/site.js';
+export async function getStaticPaths() {
+  return (await getCollection('en')).map((page) => ({ params: { path: page.data.path.replace(/^\/en\/|\/$/g, '') }, props: { page } }));
+}
+const { page } = Astro.props as { page: CollectionEntry<'en'> };
+const d = page.data, all = await getCollection('en'), byPath = new Map(all.map((p) => [p.data.path, p]));
+const { Content } = await render(page);
+const parent = (path: string) => { let p = path; while ((p = p.replace(/[^/]+\/$/, '')).length > '/en/knowledge/'.length) if (byPath.has(p)) return p; return '/en/knowledge/'; };
+const children = all.filter((p) => p !== page && parent(p.data.path) === d.path).sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999));
+const crumbs = [{ name: d.title, href: d.path }];
+for (let p = parent(d.path); ; p = parent(p)) {
+  crumbs.unshift({ name: byPath.get(p)?.data.title ?? 'Go and AI', href: p });
+  if (p === '/en/knowledge/') break;
+}
+const zh = d.path.replace('/en', ''), hasZh = (await allPages()).some((p) => p.data.path === zh);
+const updated = (d.dateModified ?? d.datePublished)?.toISOString();
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description, inLanguage: 'en',
+  datePublished: d.datePublished?.toISOString(), dateModified: updated, keywords: d.keywords?.join(', '),
+  author: { '@id': `${site.url}/#organization` }, publisher: { '@id': `${site.url}/#organization` }, isAccessibleForFree: true, mainEntityOfPage: `${site.url}${d.path}`,
+}];
+---
+<BaseLayout lang="en" title={d.title} description={d.description} breadcrumbs={crumbs} schema={schema} ogType="article" published={d.datePublished} modified={d.dateModified} alternate={hasZh ? zh : undefined}>
+  <article class="prose">
+    <h1>{d.title}</h1>
+    {updated && <p class="muted meta">Last updated <time datetime={updated.slice(0, 10)}>{updated.slice(0, 10)}</time></p>}
+    <Content />
+  </article>
+  {children.length > 0 && (
+    <section class="children">
+      <h2>In this section</h2>
+      <ul class="card-grid">{children.map((c) => <li><a class="card" href={c.data.path}><h3>{c.data.title}</h3><p class="muted">{c.data.description}</p></a></li>)}</ul>
+    </section>
+  )}
+</BaseLayout>
+<style>.meta { font-size: var(--text-xs); } .children { margin-top: var(--space-12); }</style>

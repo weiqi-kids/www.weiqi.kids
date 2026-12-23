@@ -5,7 +5,7 @@ path: "/knowledge/ai-go/kata-go/hands-on/basic-usage/"
 kind: "knowledge"
 order: 3
 datePublished: "2026-02-21"
-dateModified: "2026-06-21"
+dateModified: "2026-12-23"
 legacySource: "docs/tech/hands-on/basic-usage.md"
 sourceVerbatim: true
 hero: "katago-basic-usage"
@@ -15,7 +15,9 @@ heroCaption: "GTP 模式對弈，Analysis Engine 供程式整合"
 
 KataGo 提供兩種操作模式：GTP 模式（適合對弈）和 Analysis Engine（適合程式整合）。
 
-<p class="key-answer" data-question="KataGo 有哪兩種操作模式，分別適合什麼用途？">KataGo 提供兩種操作模式：GTP 模式採用標準的 Go Text Protocol，適合人機對弈與棋類軟體串接；Analysis Engine 採用 JSON 格式輸入輸出，適合批次分析與程式整合。</p>
+<div class="key-answer" data-question="KataGo 有哪兩種操作模式，分別適合什麼用途？">
+<p>KataGo 提供兩種操作模式：GTP 模式採用標準的 Go Text Protocol，適合人機對弈與棋類軟體串接；Analysis Engine 採用 JSON 格式輸入輸出，適合批次分析與程式整合。</p>
+</div>
 
 ---
 
@@ -50,7 +52,7 @@ name
 = KataGo
 
 version
-= 1.15.3
+= 1.19.0
 
 list_commands
 = name
@@ -101,13 +103,14 @@ showboard
 即時分析當前局面：
 
 ```
-kata-analyze black 1000 100
+kata-analyze black 100
 ```
 
 參數：
 - 顏色（black/white）
-- 搜索次數
-- 報告間隔（1/100 秒）
+- 報告間隔（1/100 秒，`100` 就是每秒一次）
+
+搜索會一直跑到你輸入下一個指令為止。
 
 輸出：
 
@@ -151,7 +154,7 @@ Analysis Engine 使用 JSON 格式通訊，更適合程式化使用。
 ### 啟動
 
 ```bash
-katago analysis -model kata-b18c384.bin.gz -config my_config.cfg
+katago analysis -model kata-b18c384.bin.gz -config analysis_example.cfg
 ```
 
 ### 請求格式
@@ -325,7 +328,7 @@ for i in range(len(moves)):
 ### 即時分析模式
 
 ```
-kata-analyze black 1000 50
+kata-analyze black 50
 ```
 
 每 0.5 秒輸出一次分析結果。

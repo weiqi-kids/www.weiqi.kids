@@ -5,9 +5,8 @@ path: "/knowledge/ai-go/kata-go/hands-on/integration/"
 kind: "knowledge"
 order: 4
 datePublished: "2026-02-21"
-dateModified: "2026-06-21"
+dateModified: "2026-12-23"
 legacySource: "docs/tech/hands-on/integration.md"
-sourceVerbatim: true
 hero: "katago-integration"
 heroAlt: "狐狸與狸貓吉祥物站在兩旁，畫面中列出「moves: B Q16」、「KataGo Analysis Engine」、「勝率」、「領先目數」"
 heroCaption: "用子程序啟動 KataGo，以 JSON 傳棋局分析"
@@ -40,16 +39,15 @@ import subprocess
 import json
 
 class KataGoEngine:
-    def __init__(self, katago_path, model_path, config_path=None):
-        cmd = [katago_path, "analysis", "-model", model_path]
-        if config_path:
-            cmd.extend(["-config", config_path])
+    def __init__(self, katago_path, model_path, config_path):
+        # 沒有指定設定檔，KataGo 會啟動失敗
+        cmd = [katago_path, "analysis", "-model", model_path, "-config", config_path]
 
         self.process = subprocess.Popen(
             cmd,
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,  # 不讀就別接，免得緩衝區滿了卡住
             text=True,
             bufsize=1
         )
@@ -76,7 +74,8 @@ import json
 # 初始化引擎
 engine = KataGoEngine(
     katago_path="/usr/local/bin/katago",
-    model_path="./kata-b18c384.bin.gz"
+    model_path="./kata-b18c384.bin.gz",
+    config_path="./analysis_example.cfg"  # 附在 KataGo 的下載檔裡
 )
 
 # 準備分析請求
@@ -92,7 +91,7 @@ query = {
     "komi": 7.5,
     "boardXSize": 19,
     "boardYSize": 19,
-    "analyzeTurns": [0, 1, 2, 3, 4],  # 分析每一手
+    "analyzeTurns": [4],  # 分析下完 4 手的局面；每多寫一個數字，KataGo 就多回一行
     "maxVisits": 500
 }
 
@@ -115,7 +114,7 @@ for move_info in result['moveInfos'][:5]:
 engine.close()
 ```
 
-### 批次分析多盤棋
+### 分析一盤棋的每一手
 
 ```python
 def analyze_game(engine, moves, game_id="game"):
@@ -172,7 +171,7 @@ query = {
 result = engine.analyze(query)
 
 # ownership 是一個 361 元素的陣列
-# 值在 -1（白方領地）到 +1（黑方領地）之間
+# 設定檔 reportAnalysisWinratesAs = BLACK 時，-1 是白方領地、+1 是黑方領地
 ownership = result.get("ownership", [])
 
 # 轉換為 19x19 棋盤
@@ -208,13 +207,11 @@ const { spawn } = require('child_process');
 const readline = require('readline');
 
 class KataGoEngine {
-    constructor(katagoPath, modelPath, configPath = null) {
-        const args = ['analysis', '-model', modelPath];
-        if (configPath) {
-            args.push('-config', configPath);
-        }
+    constructor(katagoPath, modelPath, configPath) {
+        // 沒有指定設定檔，KataGo 會啟動失敗
+        const args = ['analysis', '-model', modelPath, '-config', configPath];
 
-        this.process = spawn(katagoPath, args);
+        this.process = spawn(katagoPath, args, { stdio: ['pipe', 'pipe', 'ignore'] });
         this.pendingQueries = new Map();
 
         const rl = readline.createInterface({
@@ -259,7 +256,8 @@ const KataGoEngine = require('./katago-engine');
 async function main() {
     const engine = new KataGoEngine(
         '/usr/local/bin/katago',
-        './kata-b18c384.bin.gz'
+        './kata-b18c384.bin.gz',
+        './analysis_example.cfg'
     );
 
     // 等待引擎啟動
@@ -303,7 +301,8 @@ app.use(express.json());
 
 const engine = new KataGoEngine(
     '/usr/local/bin/katago',
-    './kata-b18c384.bin.gz'
+    './kata-b18c384.bin.gz',
+    './analysis_example.cfg'
 );
 
 let queryCounter = 0;
@@ -429,9 +428,10 @@ import subprocess
 import time
 
 class RobustKataGoEngine:
-    def __init__(self, katago_path, model_path, max_retries=3):
+    def __init__(self, katago_path, model_path, config_path, max_retries=3):
         self.katago_path = katago_path
         self.model_path = model_path
+        self.config_path = config_path
         self.max_retries = max_retries
         self.process = None
         self._start_engine()
@@ -441,10 +441,10 @@ class RobustKataGoEngine:
             self.process.terminate()
 
         self.process = subprocess.Popen(
-            [self.katago_path, "analysis", "-model", self.model_path],
+            [self.katago_path, "analysis", "-model", self.model_path, "-config", self.config_path],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,  # 不讀就別接，免得緩衝區滿了卡住
             text=True,
             bufsize=1
         )
@@ -510,16 +510,22 @@ def batch_analyze(engine, queries):
 
 ### 設定調整
 
-```ini
-# 高效能設定（適合批次分析）
-numSearchThreads = 8
-nnMaxBatchSize = 32
-maxVisits = 500
+寫在 `analysis_example.cfg` 裡，下面兩組選一組。每次分析的 `maxVisits` 在請求裡指定。
 
-# 低延遲設定（適合即時回應）
-numSearchThreads = 4
+高效能（一次分析很多局面）：
+
+```ini
+numAnalysisThreads = 8
+numSearchThreadsPerAnalysisThread = 4
+nnMaxBatchSize = 32
+```
+
+低延遲（即時回應單一局面）：
+
+```ini
+numAnalysisThreads = 1
+numSearchThreadsPerAnalysisThread = 8
 nnMaxBatchSize = 8
-maxVisits = 200
 ```
 
 ---

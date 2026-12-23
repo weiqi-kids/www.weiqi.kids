@@ -1,7 +1,7 @@
 ---
 import '../styles/variables.css';
 import '../styles/global.css';
-import { site, nav, ga4Id, association } from '../data/site.js';
+import { site, nav, navEn, ga4Id, association } from '../data/site.js';
 
 export interface Crumb { name: string; href: string }
 interface Props {
@@ -14,10 +14,15 @@ interface Props {
   published?: Date;
   modified?: Date;
   image?: string;
+  lang?: 'zh' | 'en';
+  alternate?: string; // 另一個語言的對應頁
 }
-const { title, description, breadcrumbs = [], schema = [], noindex = false, ogType = 'website', published, modified, image } = Astro.props;
+const { title, description, breadcrumbs = [], schema = [], noindex = false, ogType = 'website', published, modified, image, lang = 'zh', alternate } = Astro.props;
+const en = lang === 'en';
+const menu = en ? navEn : nav;
+const other = alternate && new URL(alternate, Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const fullTitle = title === site.name ? title : `${title}｜${site.name}`;
+const fullTitle = title === site.name ? title : en ? (title.length > 34 ? title : `${title} | ${site.alternateName}`) : `${title}｜${site.name}`;
 const ogImage = new URL(image || '/img/social-card.png', Astro.site).href;
 const current = Astro.url.pathname;
 // staging 與預覽網域一律 noindex，只有正式網域才允許索引
@@ -42,7 +47,7 @@ const crumbSchema = breadcrumbs.length
   ? {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
-      itemListElement: [{ name: '首頁', href: '/' }, ...breadcrumbs].map((c, i) => ({
+      itemListElement: [{ name: en ? 'Home' : '首頁', href: en ? '/en/' : '/' }, ...breadcrumbs].map((c, i) => ({
         '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, Astro.site).href,
       })),
     }
@@ -50,13 +55,20 @@ const crumbSchema = breadcrumbs.length
 const allSchema = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
 ---
 <!doctype html>
-<html lang="zh-Hant-TW">
+<html lang={en ? 'en' : 'zh-Hant-TW'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
+    {other && (
+      <>
+        <link rel="alternate" hreflang="zh-Hant" href={en ? other : canonical} />
+        <link rel="alternate" hreflang="en" href={en ? canonical : other} />
+        <link rel="alternate" hreflang="x-default" href={en ? other : canonical} />
+      </>
+    )}
     {(noindex || !isProduction) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.ico" />
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -64,7 +76,7 @@ const allSchema = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
     <meta name="apple-mobile-web-app-title" content="好棋寶寶" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:locale" content={en ? 'en_US' : 'zh_TW'} />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     {description && <meta property="og:description" content={description} />}
@@ -91,23 +103,25 @@ const allSchema = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
     )}
   </head>
   <body>
-    <a class="visually-hidden skip" href="#main">跳到主要內容</a>
+    <a class="visually-hidden skip" href="#main">{en ? 'Skip to content' : '跳到主要內容'}</a>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="/"><img src="/media/brand/logo-horizontal.webp" alt={site.name} width="687" height="139" /></a>
-        <nav aria-label="主要導覽">
+        <a class="brand" href={en ? '/en/' : '/'}><img src="/media/brand/logo-horizontal.webp" alt={site.name} width="687" height="139" /></a>
+        <nav aria-label={en ? 'Main' : '主要導覽'}>
           <ul>
-            {nav.map((n) => (
+            {menu.map((n) => (
               <li><a href={n.href} aria-current={current.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>
             ))}
+            {!en && <li><a href="/account/">帳號</a></li>}
+            <li><a href={alternate ?? (en ? '/' : '/en/')} hreflang={en ? 'zh-Hant' : 'en'} lang={en ? 'zh-Hant' : 'en'}>{en ? '中文' : 'English'}</a></li>
           </ul>
         </nav>
       </div>
     </header>
     {breadcrumbs.length > 0 && (
-      <nav class="container breadcrumbs" aria-label="麵包屑">
+      <nav class="container breadcrumbs" aria-label={en ? 'Breadcrumb' : '麵包屑'}>
         <ol>
-          <li><a href="/">首頁</a></li>
+          <li><a href={en ? '/en/' : '/'}>{en ? 'Home' : '首頁'}</a></li>
           {breadcrumbs.map((c, i) => (
             <li>{i === breadcrumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.href}>{c.name}</a>}</li>
           ))}
@@ -118,6 +132,23 @@ const allSchema = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
       <slot />
     </main>
     <footer class="site-footer">
+      {en ? (
+        <div class="container footer-inner">
+          <div class="footer-brand">
+            <img src="/media/brand/logo-stacked.webp" alt="Good Move Association logo" width="704" height="590" loading="lazy" />
+            <p class="footer-name">{site.alternateName}</p>
+            <p>Contact: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+          </div>
+          <nav aria-label="Footer">
+            <p class="footer-head">Read</p>
+            <ul>{navEn.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+          </nav>
+          <div>
+            <p class="footer-head">Follow</p>
+            <ul><li><a href={site.youtube} rel="noopener">YouTube</a></li><li><a href="/" hreflang="zh-Hant">Full site in Chinese</a></li></ul>
+          </div>
+        </div>
+      ) : (
       <div class="container footer-inner">
         <div class="footer-brand">
           <img src="/media/brand/logo-stacked.webp" alt="台灣好棋寶寶協會 Good Move Association 標誌" width="704" height="590" loading="lazy" />
@@ -156,6 +187,7 @@ const allSchema = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
           <p><a href="/privacy/">隱私權政策</a></p>
         </div>
       </div>
+      )}
     </footer>
     <script>
         const blocks = document.querySelectorAll('pre > code.language-mermaid');

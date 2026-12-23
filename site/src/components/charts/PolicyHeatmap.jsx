@@ -1,3 +1,4 @@
+import { chartText } from './text.js';
 /**
  * PolicyHeatmap - Policy Network 輸出視覺化
  * 在棋盤上以熱力圖方式顯示每個位置的落子機率
@@ -91,7 +92,9 @@ function PolicyHeatmapInner({
   size = 450,
   showTopN = 5,
   interactive = true,
+  lang = 'zh',
 }) {
+  const t = chartText(lang);
   const svgRef = useRef(null);
   const tooltipRef = useRef(null);
   const [policy, setPolicy] = useState(EXAMPLE_POLICIES[initialPosition] || EXAMPLE_POLICIES.corner);
@@ -149,7 +152,7 @@ function PolicyHeatmapInner({
           .style('display', 'block')
           .style('left', `${event.pageX + 10}px`)
           .style('top', `${event.pageY - 10}px`)
-          .html(`位置: ${String.fromCharCode(65 + d.x)}${19 - d.y}<br>機率: ${(d.prob * 100).toFixed(2)}%`);
+          .html(`${t('位置')}: ${String.fromCharCode(65 + d.x)}${19 - d.y}<br>${t('機率')}: ${(d.prob * 100).toFixed(2)}%`);
       })
       .on('mouseout', function() {
         d3.select(this).style('stroke', 'none');
@@ -263,19 +266,19 @@ function PolicyHeatmapInner({
             className={initialPosition === 'empty' ? 'active' : ''}
             onClick={() => handleScenarioChange('empty')}
           >
-            均勻分布
+            {t('均勻分布')}
           </button>
           <button
             className={initialPosition === 'corner' ? 'active' : ''}
             onClick={() => handleScenarioChange('corner')}
           >
-            開局星位
+            {t('開局星位')}
           </button>
           <button
             className={initialPosition === 'move37' ? 'active' : ''}
             onClick={() => handleScenarioChange('move37')}
           >
-            第 37 手
+            {t('第 37 手')}
           </button>
         </div>
       )}
@@ -298,8 +301,8 @@ function PolicyHeatmapInner({
       {selectedCell && (
         <div className="d3-legend">
           <div className="d3-legend-item">
-            已選擇: {String.fromCharCode(65 + selectedCell.x)}{19 - selectedCell.y}
-            — 機率: {(selectedCell.prob * 100).toFixed(2)}%
+            {t('已選擇')}: {String.fromCharCode(65 + selectedCell.x)}{19 - selectedCell.y}
+            — {t('機率')}: {(selectedCell.prob * 100).toFixed(2)}%
           </div>
         </div>
       )}
@@ -307,15 +310,15 @@ function PolicyHeatmapInner({
       <div className="d3-legend">
         <div className="d3-legend-item">
           <div className="d3-legend-color" style={{ background: 'var(--chart-heat-1)' }} />
-          低機率
+          {t('低機率')}
         </div>
         <div className="d3-legend-item">
           <div className="d3-legend-color" style={{ background: 'var(--chart-heat-2)' }} />
-          中機率
+          {t('中機率')}
         </div>
         <div className="d3-legend-item">
           <div className="d3-legend-color" style={{ background: 'var(--chart-heat-3)' }} />
-          高機率
+          {t('高機率')}
         </div>
       </div>
     </div>

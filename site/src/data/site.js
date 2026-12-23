@@ -48,6 +48,12 @@ export const campRules = {
   defaultVoteDays: 3,
 };
 
+export const navEn = [
+  { label: 'Ten situations', href: '/en/#situations' },
+  { label: 'Go and AI', href: '/en/knowledge/' },
+  { label: 'About us', href: '/en/about/' },
+];
+
 export const nav = [
   { label: '這一手的道理', href: '/moves/' },
   { label: '擺棋直播', href: '/live/' },

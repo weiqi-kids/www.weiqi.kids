@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import principles from '../../data/principles.json';
+import english from '../../data/principles-en.json';
+const items = english.map((e) => ({ ...e, image: principles.find((p) => p.id === e.id)!.image, rule: principles.find((p) => p.id === e.id)!.rule }));
+---
+<BaseLayout lang="en" title="Good Move Association: what Go says about life" description="Ten situations everyone meets in life, and what the ten golden rules of Go say about each. Plus free English articles on Go, AlphaGo and KataGo." image="/media/moves/holding.webp" alternate="/">
+  <section class="spread">
+    <img src="/media/moves/holding.webp" alt="A raccoon dog on a bridge hugs a tall, wobbling stack of old clay jars and will not let go, while a fox watches with concern" width="1600" height="900" fetchpriority="high" />
+    <div>
+      <h1>What a move on the board says about life</h1>
+      <p>For centuries Go players have passed down ten short rules for playing well. Each one fits a situation you may be in right now.</p>
+    </div>
+  </section>
+  <section id="situations">
+    <h2>Which one sounds like you?</h2>
+    <ul class="grid">
+      {items.map((p) => (
+        <li><img src={`/media/moves/${p.image}.webp`} alt="" width="1600" height="900" loading="lazy" /><h3>{p.situation}</h3><p class="name">{p.name} <span lang="zh-Hant">（{p.rule}）</span></p><p>{p.line}</p></li>
+      ))}
+    </ul>
+    <p>The stories and board positions for each situation are <a href="/moves/" hreflang="zh-Hant">in Chinese</a>.</p>
+  </section>
+  <section>
+    <h2>Read more in English</h2>
+    <ul>
+      <li><a href="/en/knowledge/go/introduction/rules/">The rules of Go</a></li>
+      <li><a href="/en/knowledge/ai-go/alphago/">How AlphaGo works, in 20 articles</a></li>
+      <li><a href="/en/knowledge/ai-go/alphago/puct-formula/">The PUCT formula explained</a></li>
+      <li><a href="/en/knowledge/ai-go/kata-go/hands-on/setup/">Install KataGo</a></li>
+    </ul>
+    <p><a class="btn" href="/en/knowledge/">All articles</a></p>
+  </section>
+</BaseLayout>
+<style>
+  section { margin-bottom: var(--space-16); }
+  h1, h2, h3 { margin-top: 0; text-wrap: balance; }
+  .grid { display: grid; gap: var(--space-8) var(--space-6); list-style: none; margin: 0 0 var(--space-6); padding: 0; }
+  @media (min-width: 700px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .grid img { display: block; width: 100%; height: auto; border-radius: var(--radius); margin-bottom: var(--space-3); }
+  .grid h3 { font-size: var(--text-lg); margin-bottom: var(--space-1); }
+  .name { color: var(--color-primary); font-weight: 700; margin-bottom: var(--space-1); }
+</style>

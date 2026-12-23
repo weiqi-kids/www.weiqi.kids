@@ -1,3 +1,4 @@
+import { chartText } from './text.js';
 /**
  * MCTSTree - MCTS 搜索樹視覺化
  * 展示蒙地卡羅樹搜索的節點結構與選擇過程
@@ -56,7 +57,9 @@ function MCTSTreeInner({
   showPUCT = true,
   cPuct = 1.5,
   interactive = true,
+  lang = 'zh',
 }) {
+  const t = chartText(lang);
   const svgRef = useRef(null);
   const tooltipRef = useRef(null);
   const [selectedNode, setSelectedNode] = useState(null);
@@ -136,10 +139,10 @@ function MCTSTreeInner({
           .style('top', `${event.pageY - 10}px`)
           .html(`
             <strong>${d.data.name}</strong><br>
-            訪問次數 (N): ${d.data.visits}<br>
-            平均價值 (Q): ${d.data.value.toFixed(3)}<br>
-            先驗機率 (P): ${(d.data.prior * 100).toFixed(1)}%<br>
-            ${showPUCT ? `PUCT 分數: ${puct.toFixed(3)}` : ''}
+            ${t('訪問次數 (N)')}: ${d.data.visits}<br>
+            ${t('平均價值 (Q)')}: ${d.data.value.toFixed(3)}<br>
+            ${t('先驗機率 (P)')}: ${(d.data.prior * 100).toFixed(1)}%<br>
+            ${showPUCT ? `${t('PUCT 分數')}: ${puct.toFixed(3)}` : ''}
           `);
       })
       .on('mouseout', function() {
@@ -191,7 +194,7 @@ function MCTSTreeInner({
       .attr('font-size', 14)
       .attr('font-weight', 'bold')
       .style('fill', 'var(--chart-ink)')
-      .text('MCTS 搜索樹');
+      .text(t('MCTS 搜索樹'));
 
     // 繪製選中路徑說明
     if (showPUCT) {
@@ -201,7 +204,7 @@ function MCTSTreeInner({
         .attr('text-anchor', 'middle')
         .attr('font-size', 11)
         .style('fill', 'var(--chart-ink-soft)')
-        .text('藍色路徑：PUCT 選擇的最佳路徑');
+        .text(t('藍色路徑：PUCT 選擇的最佳路徑'));
     }
 
   }, [data, width, height, showPUCT, currentCPuct, interactive, innerWidth, innerHeight]);
@@ -241,9 +244,9 @@ function MCTSTreeInner({
 
       {selectedNode && (
         <div className="d3-legend" style={{ background: 'var(--chart-stone-white)', padding: '1rem', borderRadius: '4px' }}>
-          <strong>已選擇節點: {selectedNode.name}</strong>
-          <div>訪問次數: {selectedNode.visits}</div>
-          <div>平均價值: {selectedNode.value.toFixed(3)}</div>
+          <strong>{t('已選擇節點')}: {selectedNode.name}</strong>
+          <div>{t('訪問次數')}: {selectedNode.visits}</div>
+          <div>{t('平均價值')}: {selectedNode.value.toFixed(3)}</div>
           <div>先驗機率: {(selectedNode.prior * 100).toFixed(1)}%</div>
         </div>
       )}
@@ -251,14 +254,14 @@ function MCTSTreeInner({
       <div className="d3-legend">
         <div className="d3-legend-item">
           <div className="d3-legend-color" style={{ background: 'var(--chart-blue)' }} />
-          選中路徑
+          {t('選中路徑')}
         </div>
         <div className="d3-legend-item">
           <div className="d3-legend-color" style={{ background: 'var(--chart-white)', border: '2px solid var(--chart-ink-muted)' }} />
-          其他節點
+          {t('其他節點')}
         </div>
         <div className="d3-legend-item">
-          <span style={{ fontSize: '12px' }}>節點大小 ∝ 訪問次數</span>
+          <span style={{ fontSize: '12px' }}>{t('節點大小 ∝ 訪問次數')}</span>
         </div>
       </div>
     </div>

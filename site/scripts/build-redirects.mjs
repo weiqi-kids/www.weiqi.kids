@@ -1,9 +1,10 @@
 // 從 data/legacy-map.json 產生 public/_redirects（ADR 0009）。
 // - 舊中文網址：兩種寫法（有／無結尾斜線）都 301 到新網址。
-// - 舊翻譯語系網址 /{locale}/…：先 301 回中文路徑，再由上面的規則轉到新網址。
-import { readFileSync, writeFileSync } from 'node:fs';
+// - 舊英文網址 /en/docs/…：有英文版就轉到英文新網址，沒有才轉到中文（ADR 0016）。
+// - 其他舊翻譯語系網址 /{locale}/…：先 301 回中文路徑，再由上面的規則轉到新網址。
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
-const LOCALES = ['zh-cn', 'zh-hk', 'en', 'ja', 'ko', 'es', 'pt', 'hi', 'id', 'ar'];
+const LOCALES = ['zh-cn', 'zh-hk', 'ja', 'ko', 'es', 'pt', 'hi', 'id', 'ar'];
 const map = JSON.parse(readFileSync('data/legacy-map.json', 'utf8'));
 
 const lines = ['# 由 scripts/build-redirects.mjs 產生，勿手動修改'];
@@ -18,6 +19,15 @@ for (const e of map) {
   add(e.old, e.redirect);
   add(e.old.replace(/\/$/, ''), e.redirect);
 }
+const english = new Set(readdirSync('src/content/en', { recursive: true }).filter((f) => /\.mdx?$/.test(f)).map((f) => `/en/${f.replace(/\.mdx?$/, '')}/`));
+for (const e of map) {
+  if (e.old === '/') continue;
+  const to = english.has(`/en${e.redirect}`) || e.redirect === '/knowledge/' ? `/en${e.redirect}` : e.redirect === '/association/about/' ? '/en/about/' : e.redirect;
+  add(`/en${e.old}`, to);
+  add(`/en${e.old.replace(/\/$/, '')}`, to);
+}
+add('/en', '/en/');
+lines.push('/en/docs/* /docs/:splat 301');
 for (const l of LOCALES) {
   add(`/${l}`, '/');
   add(`/${l}/`, '/');

@@ -1,3 +1,4 @@
+import { chartText } from './text.js';
 /**
  * EloChart - ELO 評分成長曲線
  * 展示訓練過程中棋力的變化
@@ -52,7 +53,9 @@ function EloChartInner({
   height = 400,
   animated = true,
   showMilestones = true,
+  lang = 'zh',
 }) {
+  const t = chartText(lang);
   const svgRef = useRef(null);
   const [currentMode, setCurrentMode] = useState(mode);
 
@@ -70,15 +73,15 @@ function EloChartInner({
     let data, xLabel, xDomain;
     if (currentMode === 'zero') {
       data = ALPHAGO_ZERO_DATA;
-      xLabel = '訓練時間（小時）';
+      xLabel = t('訓練時間（小時）');
       xDomain = [0, 80];
     } else if (currentMode === 'sl') {
       data = SL_DATA;
-      xLabel = '訓練輪數（Epochs）';
+      xLabel = t('訓練輪數（Epochs）');
       xDomain = [0, 60];
     } else {
       data = SELF_PLAY_DATA;
-      xLabel = '自我對弈局數';
+      xLabel = t('自我對弈局數');
       xDomain = [0, 120000];
     }
 
@@ -130,7 +133,7 @@ function EloChartInner({
           .attr('dy', '0.35em')
           .style('fill', 'var(--chart-red)')
           .attr('font-size', 10)
-          .text(level.label);
+          .text(t(level.label));
       });
     }
 
@@ -208,7 +211,7 @@ function EloChartInner({
         .attr('text-anchor', 'middle')
         .style('fill', 'var(--chart-ink)')
         .attr('font-size', 10)
-        .text(d => d.label);
+        .text(d => t(d.label));
     }
 
     // X 軸
@@ -241,7 +244,7 @@ function EloChartInner({
       .attr('y', -50)
       .attr('text-anchor', 'middle')
       .style('fill', 'var(--chart-ink-soft)')
-      .text('ELO 評分');
+      .text(t('ELO 評分'));
 
     // 標題
     svg.append('text')
@@ -251,9 +254,9 @@ function EloChartInner({
       .attr('font-size', 14)
       .attr('font-weight', 'bold')
       .style('fill', 'var(--chart-ink)')
-      .text(currentMode === 'zero' ? 'AlphaGo Zero 訓練曲線'
-           : currentMode === 'sl' ? '監督學習棋力成長'
-           : '自我對弈棋力成長');
+      .text(currentMode === 'zero' ? t('AlphaGo Zero 訓練曲線')
+           : currentMode === 'sl' ? t('監督學習棋力成長')
+           : t('自我對弈棋力成長'));
 
   }, [currentMode, width, height, animated, showMilestones, innerWidth, innerHeight]);
 
@@ -270,13 +273,13 @@ function EloChartInner({
           className={currentMode === 'sl' ? 'active' : ''}
           onClick={() => setCurrentMode('sl')}
         >
-          監督學習
+          {t('監督學習')}
         </button>
         <button
           className={currentMode === 'selfplay' ? 'active' : ''}
           onClick={() => setCurrentMode('selfplay')}
         >
-          自我對弈
+          {t('自我對弈')}
         </button>
       </div>
 
@@ -292,17 +295,17 @@ function EloChartInner({
       <div className="d3-legend">
         <div className="d3-legend-item">
           <div className="d3-legend-color" style={{ background: 'var(--chart-blue)' }} />
-          ELO 評分
+          {t('ELO 評分')}
         </div>
         {showMilestones && currentMode === 'zero' && (
           <>
             <div className="d3-legend-item">
               <div className="d3-legend-color" style={{ background: 'var(--chart-red)' }} />
-              里程碑
+              {t('里程碑')}
             </div>
             <div className="d3-legend-item">
               <div className="d3-legend-color" style={{ background: 'var(--chart-red)', opacity: 0.3 }} />
-              人類水平參考線
+              {t('人類水平參考線')}
             </div>
           </>
         )}

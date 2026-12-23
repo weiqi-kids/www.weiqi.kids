@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const all = await getCollection('en');
+const groups = [
+  ['Learn Go', '/en/knowledge/go/'], ['AlphaGo explained', '/en/knowledge/ai-go/alphago/'], ['KataGo and building a Go AI', '/en/knowledge/ai-go/'], ['Playing Go in the AI era', '/en/knowledge/ai/'],
+].map(([name, prefix]) => ({ name, items: all.filter((p) => p.data.path.startsWith(prefix) && (prefix !== '/en/knowledge/ai-go/' || !p.data.path.startsWith('/en/knowledge/ai-go/alphago/'))).sort((a, b) => a.data.path.split('/').length - b.data.path.split('/').length || (a.data.order ?? 999) - (b.data.order ?? 999)) }));
+---
+<BaseLayout lang="en" title="Go and AI: articles in English" description="Free articles on how to play Go, how AlphaGo works, and how to install and use KataGo, from the Good Move Association in Taiwan." breadcrumbs={[{ name: 'Go and AI', href: '/en/knowledge/' }]} alternate="/knowledge/">
+  <div class="prose">
+    <h1>Go and AI</h1>
+    <p>Articles on how to play Go, how AlphaGo works, and how to install and use KataGo.</p>
+    {groups.map((g) => <section><h2>{g.name}</h2><ul>{g.items.map((p) => <li><a href={p.data.path}>{p.data.title}</a></li>)}</ul></section>)}
+  </div>
+</BaseLayout>

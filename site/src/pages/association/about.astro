@@ -6,7 +6,7 @@ import YouTube from '../../components/YouTube.astro';
 import { videos, channelUrl } from '../../data/media.js';
 import PageHead from '../../components/PageHead.astro';
 ---
-<BaseLayout title="協會介紹" description="台灣好棋寶寶協會的會員組成、主辦的好棋寶寶棋聚與 AI 共學營、會員制度與聯絡方式。" breadcrumbs={[{ name: '協會', href: '/association/' }, { name: '協會介紹', href: '/association/about/' }]}>
+<BaseLayout title="協會介紹" description="台灣好棋寶寶協會的會員組成、主辦的好棋寶寶棋聚與 AI 共學營、會員制度與聯絡方式。" breadcrumbs={[{ name: '協會', href: '/association/' }, { name: '協會介紹', href: '/association/about/' }]} alternate="/en/about/">
   <article class="prose">
     <PageHead title="協會介紹" hero="association-about" alt="狐狸與狸貓吉祥物站在兩旁，畫面中列出「理事長」、「理事 9 人」、「監事 3 人」、「2024 年 1 月 5 日成立」、「37 位成員」" caption="2024 年成立，現有 37 位成員的社團法人" />
     <div class="key-answer" data-question="台灣好棋寶寶協會在做什麼？">
