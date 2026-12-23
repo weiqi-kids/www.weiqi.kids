@@ -399,3 +399,14 @@ a.card:hover { box-shadow: var(--shadow-card-hover); color: inherit; }
 .story-hits p { margin-bottom: var(--space-2); }
 .story-hits .where { color: var(--color-primary); font-weight: 700; }
 .story-hits .note { font-size: var(--text-xs); }
+.move-play { display: grid; gap: var(--space-8) var(--space-12); align-items: center; scroll-margin-top: var(--space-4); }
+.spread { display: grid; gap: var(--space-6) var(--space-12); align-items: center; }
+.spread img { width: 100%; border-radius: var(--radius); display: block; }
+.spread .where { color: var(--color-primary); font-weight: 700; margin-bottom: var(--space-1); }
+.spread .note { font-size: var(--text-xs); }
+@media (min-width: 900px) {
+  .move-play { grid-template-columns: minmax(0, 1fr) minmax(0, 34rem); }
+  .spread { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+  .spread.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+  .flip img { order: 2; }
+}

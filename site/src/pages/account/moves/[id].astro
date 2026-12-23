@@ -1,8 +1,9 @@
 ---
 import AppLayout from '../../../layouts/AppLayout.astro';
-import { readableNote, saveNote } from '../../../server/move-notes';
+import { readableNote, reviewNote, saveNote } from '../../../server/move-notes';
 import { parseMoves } from '../../../lib/go';
 import { str } from '../../../server/http';
+import principles from '../../../data/principles.json';
 export const prerender = false;
 const me = Astro.locals.account;
 if (!me) return Astro.redirect(`/auth/login/?next=${encodeURIComponent(Astro.url.pathname)}`);
@@ -17,8 +18,14 @@ let v = {
   explanation: saved?.explanation ?? '', keywords: saved?.keywords ?? '', status: saved?.status ?? ('draft' as const),
 };
 if (Astro.request.method === 'POST') {
-  if (!mine) return new Response('Forbidden', { status: 403 });
   const f = await Astro.request.formData();
+  const review = str(f, 'review', 10);
+  if (review && saved) {
+    if (me.is_admin !== 1) return new Response('Forbidden', { status: 403 });
+    const ok = await reviewNote(me, saved.id, review === 'approve', str(f, 'updated_at', 40));
+    return Astro.redirect(`/account/moves/${saved.id}/?saved=${ok ? review : 'stale'}`, 303);
+  }
+  if (!mine) return new Response('Forbidden', { status: 403 });
   const moves = parseMoves(str(f, 'moves', 10000));
   const status = str(f, 'action', 10) === 'submit' ? 'submitted' as const : 'draft' as const;
   v = {
@@ -34,12 +41,28 @@ if (Astro.request.method === 'POST') {
     return Astro.redirect(`/account/moves/${id}/?saved=${status}`, 303);
   }
 }
-const done = Astro.url.searchParams.get('saved');
+const DONE: Record<string, string> = {
+  submitted: '已送出，等協會管理員核可後公開。', draft: '草稿已存好，只有你看得到。',
+  approve: '已核可，現在公開了。', unapprove: '已取消公開。', stale: '作者剛改過這一手，請重新看過再核可。',
+};
+const done = DONE[Astro.url.searchParams.get('saved') ?? ''];
+const known = principles.find((p) => p.rule === v.principle);
 ---
 <AppLayout title={mine ? '寫一手棋' : '看一手棋'}>
   <h1>{mine ? '寫一手棋' : '看一手棋'}</h1>
   {error && <p class="notice notice-error" role="alert">{error}</p>}
-  {!error && done && <p class="notice" role="status">{done === 'submitted' ? '已送出，協會管理員看得到了。' : '草稿已存好，只有你看得到。'}</p>}
+  {!error && done && <p class="notice" role="status">{done}</p>}
+  {saved?.status === 'submitted' && (
+    <div class="notice review">
+      <p>{saved.approved_at ? <>已公開{known && <>：<a href={`/moves/${known.id}/`}>看公開頁</a></>}</> : '等待核可'}{mine && saved.approved_at && '。你再修改並存檔，就會先下架，等重新核可。'}</p>
+      {me.is_admin === 1 && (known ? (
+        <form method="post">
+          <input type="hidden" name="updated_at" value={saved.updated_at} />
+          {saved.approved_at ? <button class="btn btn-ghost" name="review" value="unapprove" type="submit">取消公開</button> : <button class="btn" name="review" value="approve" type="submit">核可並公開</button>}
+        </form>
+      ) : <p>道理的名字不在圍棋十訣裡，目前沒有對應的公開頁。</p>)}
+    </div>
+  )}
   <form method="post" class="writer" id="writer" data-editable={mine ? '1' : undefined}>
     <div class="table">
       <svg id="goban" class="goban" viewBox="0 0 760 760" role="application" tabindex="0" aria-label="圍棋棋盤。方向鍵移動，Enter 落子。"></svg>
@@ -63,7 +86,7 @@ const done = Astro.url.searchParams.get('saved');
       <input type="hidden" name="moves" id="moves" value={v.moves} />
       <input type="hidden" name="key_index" id="key_index" value={v.key_index} />
       <div class="form-field"><label for="situation">這一手像人生的什麼處境？</label><input id="situation" name="situation" maxlength="60" required readonly={!mine} value={v.situation} placeholder="例如：付出這麼多了，現在放手好可惜" /></div>
-      <div class="form-field"><label for="principle">道理叫什麼？</label><input id="principle" name="principle" maxlength="30" required readonly={!mine} value={v.principle} placeholder="例如：逢危須棄" /></div>
+      <div class="form-field"><label for="principle">道理叫什麼？</label><input id="principle" name="principle" maxlength="30" required readonly={!mine} value={v.principle} list="rules" placeholder="例如：逢危須棄" /><datalist id="rules">{principles.map((p) => <option value={p.rule} />)}</datalist></div>
       <div class="form-field"><label for="explanation">用自己的話說明（可以先空著）</label><textarea id="explanation" name="explanation" rows="4" maxlength="1000" readonly={!mine}>{v.explanation}</textarea></div>
       <div class="form-field"><label for="keywords">關鍵字，用頓號隔開</label><input id="keywords" name="keywords" maxlength="100" required readonly={!mine} value={v.keywords} placeholder="例如：捨不得放手、沉沒成本、停損" /></div>
       <p><button class="btn btn-ghost" type="button" id="try">看會配到哪些故事</button></p>
@@ -138,4 +161,6 @@ const done = Astro.url.searchParams.get('saved');
   .warn { min-height: 1.8em; color: var(--color-danger-line); font-weight: 700; }
   .save { display: flex; flex-wrap: wrap; gap: var(--space-3); }
   .status { font-weight: 700; }
+  .review { margin-bottom: var(--space-6); }
+  .review p:last-child, .review form { margin: 0; }
 </style>

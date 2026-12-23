@@ -1,0 +1,83 @@
+---
+// 一個處境一頁：處境 → 棋盤 → 道理 → 曾在哪裡發生 → 你也遇過嗎（ADR 0017）。
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LadderBoard from '../../components/moves/LadderBoard.astro';
+import NoteBoard from '../../components/moves/NoteBoard.astro';
+import SituationGrid from '../../components/moves/SituationGrid.astro';
+import principles from '../../data/principles.json';
+import stories from '../../data/move-stories.json';
+import { approvedNote } from '../../server/move-notes';
+export const prerender = false;
+const at = principles.findIndex((x) => x.id === Astro.params.id);
+if (at < 0) return new Response('Not found', { status: 404 });
+const p = principles[at];
+const note = await approvedNote(p.rule);
+const ladder = p.id === 'letting-go' && !note;
+const told = stories.filter((s) => s.rule === p.rule || (p.id === 'letting-go' && s.id === 'lee'));
+// 有專屬插畫的故事放大，其他只放文字。
+const pictures: Record<string, [string, string]> = {
+  intel: ['new-door', '狸貓和狐狸走出舊工坊，回頭看著門，準備重新走進去'],
+  lee: ['on-purpose', '月光下狸貓沿著鋸齒小路奔跑，身後留下一長串黑色石頭，狡黠地笑'],
+};
+const next = [1, 2, 3].map((n) => principles[(at + n) % principles.length]);
+---
+<BaseLayout title={`${p.rule}：${p.situation.replace(/[「」。]/g, '')}`} description={`${p.situation}${p.line}圍棋十訣叫它「${p.rule}」。看看同樣的道理在哪些地方發生過。`} image={`/media/moves/${p.image}.webp`} breadcrumbs={[{ name: '這一手的道理', href: '/moves/' }, { name: p.rule, href: `/moves/${p.id}/` }]} noindex>
+  <section class="spread">
+    <img src={`/media/moves/${p.image}.webp`} alt={p.alt} width="1600" height="900" fetchpriority="high" />
+    <div>
+      <h1>{p.situation}</h1>
+      {(ladder || note) && <p><a class="btn" href="#board">看看棋盤怎麼回答</a></p>}
+    </div>
+  </section>
+
+  {ladder && <LadderBoard />}
+  {note && <NoteBoard moves={note.moves} keyIndex={note.key_index} explanation={note.explanation} author={note.author} />}
+
+  <section class:list={{ 'spread flip': p.id === 'letting-go' }}>
+    {p.id === 'letting-go' && <img src="/media/moves/letting-go.webp" alt="狸貓鬆手讓破陶罐落進河裡，橋的另一端是開滿花的草地" width="1600" height="900" loading="lazy" />}
+    <div>
+      <p class="where">圍棋十訣說，這叫</p>
+      <h2 class="principle">{p.rule}</h2>
+      <p class="line">{p.line}</p>
+      {!ladder && !note && <p class="muted">這個道理在棋盤上的樣子，等懂棋的人來擺。<a href="/account/moves/new/">我來擺一手</a></p>}
+    </div>
+  </section>
+
+  <h2 class="chapter">同樣的道理，也在這些地方發生過</h2>
+  {told.filter((s) => pictures[s.id]).map((s, i) => (
+    <article class:list={['spread', { flip: i % 2 }]}>
+      <img src={`/media/moves/${pictures[s.id][0]}.webp`} alt={pictures[s.id][1]} width="1600" height="900" loading="lazy" />
+      <div>
+        <p class="where">{s.kind}</p>
+        <h3>{s.title}</h3>
+        <p>{s.text}</p>
+        <p class="muted note">來源：<a href={s.source.url} rel="noopener">{s.source.name}</a></p>
+      </div>
+    </article>
+  ))}
+  <ul class="story-hits">
+    {told.filter((s) => !pictures[s.id]).map((s) => (
+      <li><p class="where">{s.kind}</p><h3>{s.title}</h3><p>{s.text}</p><p class="muted note">來源：<a href={s.source.url} rel="noopener">{s.source.name}</a></p></li>
+    ))}
+  </ul>
+
+  <section class="yours">
+    <h2>你也遇過嗎？</h2>
+    <p>投稿功能開放後，你的故事也會被卡在同一個地方的人讀到。</p>
+  </section>
+
+  <section>
+    <h2>看看別的處境</h2>
+    <SituationGrid items={next} />
+    <p class="all"><a href="/moves/">看全部十個處境</a></p>
+  </section>
+</BaseLayout>
+<style>
+  section, article, .story-hits { margin-bottom: var(--space-16); }
+  h1, h2, h3 { margin-top: 0; text-wrap: balance; }
+  .where { color: var(--color-primary); font-weight: 700; margin-bottom: var(--space-1); }
+  .principle { font-size: var(--text-3xl); margin-bottom: var(--space-4); }
+  .line { font-size: var(--text-lg); max-width: var(--measure); }
+  .chapter { font-size: var(--text-2xl); margin-bottom: var(--space-8); }
+  .all { margin-top: var(--space-6); }
+</style>

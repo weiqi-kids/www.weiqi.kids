@@ -1,0 +1,68 @@
+---
+// 征子範例：救一顆子賠 26 顆，或放手只失去 1 顆。
+---
+  <section id="board" class="move-play">
+    <div>
+      <h2>有一顆黑子，快被吃掉了</h2>
+      <p>標著紅點的那顆，只剩最後一口氣。你是黑棋，會怎麼做？不會下棋也沒關係，照直覺選。</p>
+      <div class="choices">
+        <button type="button" data-choice="0" aria-pressed="false">救它，不能白白犧牲</button>
+        <button type="button" data-choice="1" aria-pressed="false">放掉它，去下別的地方</button>
+      </div>
+      <p id="result" class="result" aria-live="polite"></p>
+    </div>
+    <div class="board-box">
+      <svg id="goban" class="goban" viewBox="0 0 760 760" role="img" aria-label="圍棋棋盤：左上方一顆黑子被三面圍住，只剩一口氣"></svg>
+      <div class="steps">
+        <button type="button" id="again" disabled>重來</button>
+        <button type="button" id="prev" disabled>上一手</button>
+        <button type="button" id="next" disabled>下一手</button>
+        <strong id="count"></strong>
+      </div>
+    </div>
+  </section>
+
+<script>
+  import ladder from '../../data/ladder.json';
+  import { boardSvg, group, key, replay, type Board, type Move } from '../../lib/go';
+  const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
+  const start: Board = new Map([...ladder.B.map((p) => [key(p), 1] as const), ...ladder.W.map((p) => [key(p), 2] as const)]);
+  const turns = (points: number[][]) => points.map(([x, y], i) => [x, y, i % 2 ? 2 : 1] as Move);
+  const plans = [turns(ladder.L), turns([[15, 15], [6, 5], [15, 9]])];
+  const boards = plans.map((m) => replay(m, start)!);
+  const results = [`每逃一步，都覺得再撐一下就好。最後從 1 顆，賠成 ${ladder.lost} 顆。`, '只失去 1 顆，換到自己先在別處連下兩手。'];
+  const target = [5, 5];
+  let pick = -1, at = 0, timer = 0;
+  function draw() {
+    const b = pick < 0 ? start : boards[pick][at], done = pick >= 0 && at >= plans[pick].length;
+    $('goban').innerHTML = boardSvg(b, { mark: target, last: at ? plans[pick][at - 1] : undefined });
+    $('count').textContent = pick < 0 ? '' : pick ? (at > 1 ? '失去 1 顆' : '') : b.has(key(target)) ? `押上 ${group(b, target).seen.size} 顆` : `賠掉 ${ladder.lost} 顆`;
+    $('result').textContent = done ? results[pick] : '';
+    $<HTMLButtonElement>('again').disabled = pick < 0;
+    $<HTMLButtonElement>('prev').disabled = !at;
+    $<HTMLButtonElement>('next').disabled = pick < 0 || done;
+    document.querySelectorAll<HTMLElement>('[data-choice]').forEach((x) => x.setAttribute('aria-pressed', String(Number(x.dataset.choice) === pick)));
+  }
+  function step(to: number) { clearInterval(timer); at = to; draw(); }
+  function run() {
+    const length = plans[pick].length;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return step(length);
+    step(0);
+    timer = window.setInterval(() => { at++; draw(); if (at >= length) clearInterval(timer); }, length > 9 ? 160 : 750);
+  }
+  document.querySelectorAll<HTMLElement>('[data-choice]').forEach((x) => x.addEventListener('click', () => {
+    pick = Number(x.dataset.choice);
+    run();
+    $('goban').scrollIntoView({ block: innerWidth < 900 ? 'start' : 'nearest' });
+  }));
+  $('again').addEventListener('click', run);
+  $('prev').addEventListener('click', () => step(at - 1));
+  $('next').addEventListener('click', () => step(at + 1));
+  draw();
+</script>
+<style>
+  .choices { display: grid; gap: var(--space-3); }
+  .choices button { font: inherit; cursor: pointer; min-height: 3.5rem; padding: var(--space-3) var(--space-6); text-align: left; border: 2px solid var(--color-accent); border-radius: var(--radius); background: var(--color-surface); color: var(--color-text); font-weight: 700; }
+  .choices button[aria-pressed='true'] { background: var(--color-accent); color: var(--color-white); }
+  .result { min-height: 3.6em; margin-top: var(--space-4); font-weight: 700; color: var(--color-primary); }
+</style>

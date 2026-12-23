@@ -12,7 +12,7 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "force-trailing-slash",
-    "run_worker_first": ["/api/*", "/auth/*", "/account/*", "/admin/*", "/camp/", "/camp/r/*", "/camp/g/*", "/sitemap-camp.xml", "/mcp", "/mcp/*", "/oauth/*", "/.well-known/*"]
+    "run_worker_first": ["/api/*", "/auth/*", "/account/*", "/admin/*", "/moves/*", "/camp/", "/camp/r/*", "/camp/g/*", "/sitemap-camp.xml", "/mcp", "/mcp/*", "/oauth/*", "/.well-known/*"]
   },
   "observability": { "enabled": true },
   "workers_dev": true,

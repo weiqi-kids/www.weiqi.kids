@@ -1,16 +1,17 @@
 ---
-// 新首頁試作（ADR 0017）：處境 → 棋盤上的抉擇 → 道理 → 曾在哪裡發生 → 你也遇過嗎。
+// 新首頁試作（ADR 0017）：每次進站亂數顯示一個處境，其他九個列在下面。
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SituationGrid from '../../components/moves/SituationGrid.astro';
 import { site } from '../../data/site.js';
+import principles from '../../data/principles.json';
 import stories from '../../data/move-stories.json';
-const told = [
-  { img: 'new-door', alt: '狸貓和狐狸走出舊工坊，回頭看著門，準備重新走進去', where: '在商場上', title: '走出這扇門，再走進來一次',
-    text: ['1985 年，Intel 的記憶體生意低迷了一年。葛洛夫問執行長摩爾：如果我們被換掉，新來的人會怎麼做？', '摩爾說，他會退出記憶體。葛洛夫說，那為什麼不由我們自己來做？'],
-    source: ['Farnam Street', 'https://fs.blog/andy-grove-value-facing-reality/'] },
-  { img: 'on-purpose', alt: '月光下狸貓沿著鋸齒小路奔跑，身後留下一長串黑色石頭，狡黠地笑', where: '在另一盤棋裡', title: '可是有一次，李世乭故意不放手',
-    text: ['2003 年，李世乭也遇到逃不掉的棋。他偏偏一路逃下去，把這串棋變成攻擊的武器，最後對手認輸。', '同一個形，道理可以相反。這一次是算好了才逃。'],
-    source: ['維基百科', 'https://en.wikipedia.org/wiki/List_of_Go_games'] },
-];
+export const prerender = false;
+const mixed = [...principles];
+for (let i = mixed.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [mixed[i], mixed[j]] = [mixed[j], mixed[i]];
+}
+const [first, ...others] = mixed;
 const presets = ['捨不得放手、沉沒成本、停損', '先吃虧、讓利、換取先機', '對手比我強、先求生存', '貪心、什麼都想要'];
 const lines = [
   ['/gatherings/', '好棋寶寶棋聚', '實體聚會、主題講座、友誼對局與新手交流。'],
@@ -19,79 +20,32 @@ const lines = [
   ['/association/', '協會', '認識協會、成員、合作夥伴與過去辦過的活動。'],
 ];
 ---
-<BaseLayout title="這一手的道理" description="人生卡住的時候，棋盤上也有人卡在同一個地方。選一手棋，看結果，再讀同樣的道理在生活、商場和別的棋局裡怎麼發生。" image="/media/moves/holding.webp" noindex>
+<BaseLayout title="這一手的道理" description="人生卡住的時候，棋盤上也有人卡在同一個地方。從十個處境挑一個，看棋盤怎麼回答，再讀同樣的道理在商場、歷史和別的棋局裡怎麼發生。" image="/media/moves/holding.webp" noindex>
   <section class="spread hero">
-    <img src="/media/moves/holding.webp" alt="狸貓抱著一大疊快倒的舊陶罐站在橋上不肯放手，狐狸在一旁擔心地看著" width="1600" height="900" fetchpriority="high" />
+    <a href={`/moves/${first.id}/`} tabindex="-1"><img src={`/media/moves/${first.image}.webp`} alt={first.alt} width="1600" height="900" fetchpriority="high" /></a>
     <div>
-      <h1><span>「付出這麼多了，</span><span>現在放手好可惜。」</span></h1>
-      <p>你也說過這句話嗎？棋盤上，也有人正卡在這裡。</p>
-      <p><a class="btn" href="#board">看看棋盤怎麼回答</a></p>
+      <h1>{first.situation}</h1>
+      <p>你也遇過嗎？棋盤上，也有人卡在這裡。</p>
+      <p><a class="btn" href={`/moves/${first.id}/`}>看看怎麼回答</a></p>
     </div>
   </section>
 
-  <section id="board" class="play">
-    <div>
-      <h2>有一顆黑子，快被吃掉了</h2>
-      <p>標著紅點的那顆，只剩最後一口氣。你是黑棋，會怎麼做？不會下棋也沒關係，照直覺選。</p>
-      <div class="choices">
-        <button type="button" data-choice="0" aria-pressed="false">救它，不能白白犧牲</button>
-        <button type="button" data-choice="1" aria-pressed="false">放掉它，去下別的地方</button>
-      </div>
-      <p id="result" class="result" aria-live="polite"></p>
-    </div>
-    <div class="board-box">
-      <svg id="goban" class="goban" viewBox="0 0 760 760" role="img" aria-label="圍棋棋盤：左上方一顆黑子被三面圍住，只剩一口氣"></svg>
-      <div class="steps">
-        <button type="button" id="again" disabled>重來</button>
-        <button type="button" id="prev" disabled>上一手</button>
-        <button type="button" id="next" disabled>下一手</button>
-        <strong id="count"></strong>
-      </div>
-    </div>
+  <section>
+    <h2>還是，你比較像這樣？</h2>
+    <SituationGrid items={others} />
   </section>
-
-  <section class="spread flip">
-    <img src="/media/moves/letting-go.webp" alt="狸貓鬆手讓破陶罐落進河裡，橋的另一端是開滿花的草地" width="1600" height="900" loading="lazy" />
-    <div>
-      <p class="where">懂棋的人說，這叫</p>
-      <h2 class="principle">逢危須棄</h2>
-      <p>救不回來的，要捨得放。一路逃下去，會從 1 顆賠成 26 顆；當下放手，只失去 1 顆，還能先去別處下兩手。</p>
-      <p>難的是承認它救不回來，因為已經付出的，會讓人想再多付一點。</p>
-    </div>
-  </section>
-
-  <h2 class="chapter">同樣的道理，也在這些地方發生過</h2>
-  {told.map((s, i) => (
-    <article class:list={['spread', { flip: i % 2 }]}>
-      <img src={`/media/moves/${s.img}.webp`} alt={s.alt} width="1600" height="900" loading="lazy" />
-      <div>
-        <p class="where">{s.where}</p>
-        <h3>{s.title}</h3>
-        {s.text.map((t) => <p>{t}</p>)}
-        <p class="muted note">來源：<a href={s.source[1]} rel="noopener">{s.source[0]}</a></p>
-      </div>
-    </article>
-  ))}
 
   <section class="finder">
-    <h2>這一手，還讓你想到什麼？</h2>
-    <p>用幾個詞寫下這一手的道理，從故事庫裡找出意思相近的故事。字不必一樣。</p>
+    <h2>都不像？用自己的話找</h2>
+    <p>寫下幾個詞，從故事庫裡找出意思相近的故事。字不必一樣。</p>
     <form id="find" role="search">
-      <label for="q">這一手的關鍵字</label>
+      <label for="q">你現在的處境</label>
       <div class="ask"><input id="q" name="q" maxlength="100" required autocomplete="off" /><button class="btn" type="submit">找故事</button></div>
     </form>
     <ul class="presets">{presets.map((p) => <li><button type="button" data-q={p}>{p}</button></li>)}</ul>
     <p id="status" role="status"></p>
     <ol id="hits" class="story-hits"></ol>
-    <p class="muted note">故事庫目前有 {stories.length} 則，每則都附來源。</p>
-  </section>
-
-  <section class="spread">
-    <img src="/media/moves/piano.webp" alt="狐狸坐在闔上琴蓋的鋼琴前沉思，窗外狸貓開心地踢球" width="1600" height="900" loading="lazy" />
-    <div>
-    <h2>你也遇過嗎？</h2>
-    <p>有沒有一件事，你早就知道救不回來，卻還是多撐了很久？投稿功能開放後，你的故事也會被下到這一手的人讀到。</p>
-    </div>
+    <p class="muted">故事庫目前有 {stories.length} 則，每則都附來源。</p>
   </section>
 
   <section>
@@ -99,83 +53,22 @@ const lines = [
     <ul class="lines">{lines.map(([href, name, text]) => <li><a href={href}>{name}</a><span>{text}</span></li>)}</ul>
   </section>
 </BaseLayout>
-
 <script>
-  import ladder from '../../data/ladder.json';
-  import { boardSvg, group, key, replay, type Board, type Move } from '../../lib/go';
   import { storyFinder } from '../../lib/story-finder';
-  const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
-  const start: Board = new Map([...ladder.B.map((p) => [key(p), 1] as const), ...ladder.W.map((p) => [key(p), 2] as const)]);
-  const turns = (points: number[][]) => points.map(([x, y], i) => [x, y, i % 2 ? 2 : 1] as Move);
-  const plans = [turns(ladder.L), turns([[15, 15], [6, 5], [15, 9]])];
-  const boards = plans.map((m) => replay(m, start)!);
-  const results = [`每逃一步，都覺得再撐一下就好。最後從 1 顆，賠成 ${ladder.lost} 顆。`, '只失去 1 顆，換到自己先在別處連下兩手。'];
-  const target = [5, 5];
-  let pick = -1, at = 0, timer = 0;
-  function draw() {
-    const b = pick < 0 ? start : boards[pick][at], done = pick >= 0 && at >= plans[pick].length;
-    $('goban').innerHTML = boardSvg(b, { mark: target, last: at ? plans[pick][at - 1] : undefined });
-    $('count').textContent = pick < 0 ? '' : pick ? (at > 1 ? '失去 1 顆' : '') : b.has(key(target)) ? `押上 ${group(b, target).seen.size} 顆` : `賠掉 ${ladder.lost} 顆`;
-    $('result').textContent = done ? results[pick] : '';
-    $<HTMLButtonElement>('again').disabled = pick < 0;
-    $<HTMLButtonElement>('prev').disabled = !at;
-    $<HTMLButtonElement>('next').disabled = pick < 0 || done;
-    document.querySelectorAll<HTMLElement>('[data-choice]').forEach((x) => x.setAttribute('aria-pressed', String(Number(x.dataset.choice) === pick)));
-  }
-  function step(to: number) { clearInterval(timer); at = to; draw(); }
-  function run() {
-    const length = plans[pick].length;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return step(length);
-    step(0);
-    timer = window.setInterval(() => { at++; draw(); if (at >= length) clearInterval(timer); }, length > 9 ? 160 : 750);
-  }
-  document.querySelectorAll<HTMLElement>('[data-choice]').forEach((x) => x.addEventListener('click', () => {
-    pick = Number(x.dataset.choice);
-    run();
-    $('goban').scrollIntoView({ block: innerWidth < 900 ? 'start' : 'nearest' });
-  }));
-  $('again').addEventListener('click', run);
-  $('prev').addEventListener('click', () => step(at - 1));
-  $('next').addEventListener('click', () => step(at + 1));
-  draw();
-
-  const find = storyFinder($('status'), $('hits'));
-  $('find').addEventListener('submit', (e) => { e.preventDefault(); const q = $<HTMLInputElement>('q').value.trim(); if (q) find(q); });
-  document.querySelectorAll<HTMLElement>('[data-q]').forEach((x) => x.addEventListener('click', () => { $<HTMLInputElement>('q').value = x.dataset.q!; find(x.dataset.q!); }));
+  const q = document.getElementById('q') as HTMLInputElement;
+  const find = storyFinder(document.getElementById('status')!, document.getElementById('hits')!);
+  document.getElementById('find')!.addEventListener('submit', (e) => { e.preventDefault(); if (q.value.trim()) find(q.value.trim()); });
+  document.querySelectorAll<HTMLElement>('[data-q]').forEach((x) => x.addEventListener('click', () => { q.value = x.dataset.q!; find(q.value); }));
 </script>
-
 <style>
-  section, article { margin-bottom: var(--space-16); }
-  h1, h2, h3 { margin-top: 0; text-wrap: balance; }
-  .spread { display: grid; gap: var(--space-6) var(--space-12); align-items: center; }
-  .spread img { width: 100%; border-radius: var(--radius); display: block; }
-  @media (min-width: 900px) {
-    .spread { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
-    .hero { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
-    .spread.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
-    .flip img { order: 2; }
-  }
-  .hero h1 span { display: inline-block; }
-  .where { color: var(--color-primary); font-weight: 700; margin-bottom: var(--space-1); }
-  .note { font-size: var(--text-xs); }
-  .principle { font-size: var(--text-3xl); }
-  .chapter { font-size: var(--text-2xl); margin-bottom: var(--space-8); }
-
-  .play { display: grid; gap: var(--space-8) var(--space-12); align-items: center; scroll-margin-top: var(--space-4); }
-  @media (min-width: 900px) { .play { grid-template-columns: minmax(0, 1fr) minmax(0, 34rem); } }
-  .choices { display: grid; gap: var(--space-3); }
-  button { font: inherit; cursor: pointer; }
-  .choices button { min-height: 3.5rem; padding: var(--space-3) var(--space-6); text-align: left; border: 2px solid var(--color-accent); border-radius: var(--radius); background: var(--color-surface); color: var(--color-text); font-weight: 700; }
-  .choices button[aria-pressed='true'] { background: var(--color-accent); color: var(--color-white); }
-  .result { min-height: 3.6em; margin-top: var(--space-4); font-weight: 700; color: var(--color-primary); }
-  .presets button { min-height: 2.75rem; padding: var(--space-1) var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-text); font-size: var(--text-xs); }
-
+  section { margin-bottom: var(--space-16); }
+  h1, h2 { margin-top: 0; text-wrap: balance; }
   .finder { background: var(--color-bg-soft); border-radius: var(--radius); padding: clamp(1.25rem, 4vw, 3rem); }
   .finder label { font-weight: 700; }
   .ask { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block: var(--space-2) var(--space-4); }
   .ask input { flex: 1 1 16rem; min-width: 0; font: inherit; padding: var(--space-2) var(--space-4); border: 2px solid var(--color-accent); border-radius: var(--radius-sm); background: var(--color-surface); color: inherit; }
   .presets { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin: 0 0 var(--space-4); }
-  .presets button { text-align: left; }
+  .presets button { font: inherit; font-size: var(--text-xs); cursor: pointer; text-align: left; min-height: 2.75rem; padding: var(--space-1) var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-text); }
   #status { font-weight: 700; min-height: 1.8em; }
   .lines { list-style: none; margin: 0; padding: 0; }
   .lines li { display: grid; gap: var(--space-1) var(--space-6); padding-block: var(--space-4); border-top: 1px solid var(--color-line); }
