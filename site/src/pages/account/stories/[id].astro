@@ -1,0 +1,43 @@
+---
+import AppLayout from '../../../layouts/AppLayout.astro';
+import { saveStory, storyById, storyError, withdrawStory } from '../../../server/member-stories';
+import principles from '../../../data/principles.json';
+import { STORY_STATUS } from '../../../lib/labels';
+import { str } from '../../../server/http';
+export const prerender = false;
+const me = Astro.locals.account;
+if (!me) return Astro.redirect(`/auth/login/?next=${encodeURIComponent(Astro.url.pathname + Astro.url.search)}`);
+const isNew = Astro.params.id === 'new';
+const saved = isNew ? null : await storyById(Astro.params.id!);
+if (!isNew && saved?.author_id !== me.id) return new Response('Not found', { status: 404 });
+let error: string | null = null;
+let v = { rule: saved?.rule ?? principles.find((p) => p.id === Astro.url.searchParams.get('about'))?.rule ?? '', title: saved?.title ?? '', body: saved?.body ?? '', source_name: saved?.source_name ?? '', source_url: saved?.source_url ?? '' };
+if (Astro.request.method === 'POST') {
+  const f = await Astro.request.formData();
+  if (saved && str(f, 'action', 10) === 'withdraw') { await withdrawStory(me, saved.id); return Astro.redirect('/account/stories/', 303); }
+  v = { rule: str(f, 'rule', 10), title: str(f, 'title', 40), body: str(f, 'body', 1000), source_name: str(f, 'source_name', 60), source_url: str(f, 'source_url', 300) };
+  error = storyError(v);
+  if (!error) { const id = await saveStory(me, saved?.id ?? null, v); return id ? Astro.redirect(`/account/stories/${id}/?saved=1`, 303) : new Response('Forbidden', { status: 403 }); }
+}
+---
+<AppLayout title={isNew ? '寫一則故事' : '修改故事'}>
+  <div class="prose">
+    <h1>{isNew ? '寫一則故事' : '修改故事'}</h1>
+    {error && <p class="notice notice-error" role="alert">{error}</p>}
+    {!error && Astro.url.searchParams.has('saved') && <p class="notice" role="status">已送出，協會核可後公開，結果會通知你。</p>}
+    {saved && <p>目前狀態：{STORY_STATUS[saved.status]}{saved.review_note && `。協會的說明：${saved.review_note}`}</p>}
+    <form method="post">
+      <div class="form-field"><label for="rule">哪一個處境？</label><select id="rule" name="rule" required><option value="">請選擇</option>{principles.map((p) => <option value={p.rule} selected={v.rule === p.rule}>{p.situation}（{p.rule}）</option>)}</select></div>
+      <div class="form-field"><label for="title">標題</label><input id="title" name="title" maxlength="40" required value={v.title} /></div>
+      <div class="form-field"><label for="body">發生了什麼事？後來怎麼了？（30 到 1000 字）</label><textarea id="body" name="body" rows="8" minlength="30" maxlength="1000" required>{v.body}</textarea></div>
+      <p>自己的經歷，下面兩格空著。書或新聞上的故事，請用自己的話寫，並附上來源。</p>
+      <div class="form-field"><label for="source_name">來源名稱</label><input id="source_name" name="source_name" maxlength="60" value={v.source_name} /></div>
+      <div class="form-field"><label for="source_url">來源網址</label><input id="source_url" name="source_url" type="url" maxlength="300" value={v.source_url} /></div>
+      <p>公開時會顯示你的名稱「{me.display_name}」。請不要寫出別人的全名或私事。</p>
+      <p><button class="btn" type="submit">送出</button></p>
+      {saved?.status === 'approved' && <p>修改後會先下架，等協會重新核可。</p>}
+    </form>
+    {saved && saved.status !== 'withdrawn' && <form method="post"><button class="link-button" name="action" value="withdraw" type="submit">撤回這則故事</button></form>}
+    <p><a href="/account/stories/">回到寫過的故事</a></p>
+  </div>
+</AppLayout>

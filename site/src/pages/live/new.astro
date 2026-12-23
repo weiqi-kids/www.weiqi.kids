@@ -1,0 +1,47 @@
+---
+import AppLayout from '../../layouts/AppLayout.astro';
+import { openRoom, speaker, youtubeId } from '../../server/live';
+import { GAMES, isGame } from '../../lib/board-games';
+import { str } from '../../server/http';
+export const prerender = false;
+const me = Astro.locals.account;
+if (!me) return Astro.redirect('/auth/login/?next=/live/new/');
+let error: string | null = null;
+let v = { title: '', game: 'go', video: '', voice: false };
+if (Astro.request.method === 'POST') {
+  const f = await Astro.request.formData();
+  v = { title: str(f, 'title', 60), game: str(f, 'game', 10), video: str(f, 'video', 200), voice: f.get('voice') === 'yes' };
+  const video = v.video ? youtubeId(v.video) : '';
+  if ((await speaker(me.id))?.muted_at) error = '你的帳號目前被禁言，不能開直播。有疑問請聯絡協會。';
+  else if (!v.title) error = '請寫直播的名稱。';
+  else if (!isGame(v.game)) error = '請選棋種。';
+  else if (video === null) error = '影片網址讀不出來，請貼 YouTube 的影片或直播網址。';
+  else {
+    const r = await openRoom(me, { title: v.title, game: v.game, video_id: video, voice: v.voice });
+    return Astro.redirect(`/live/${r.id}/${r.existed ? '?existed=1' : ''}`, 303);
+  }
+}
+---
+<AppLayout title="開一場直播" breadcrumbs={[{ name: '擺棋直播', href: '/live/' }, { name: '開一場直播', href: '/live/new/' }]}>
+  <div class="prose">
+    <h1>開一場直播</h1>
+    {error && <p class="notice notice-error" role="alert">{error}</p>}
+    <form method="post">
+      <div class="form-field"><label for="title">直播名稱</label><input id="title" name="title" maxlength="60" required value={v.title} placeholder="例如：為什麼這顆子要放手" /></div>
+      <fieldset>
+        <legend>棋種</legend>
+        {Object.entries(GAMES).map(([id, name]) => <label><input type="radio" name="game" value={id} checked={v.game === id} />{name}</label>)}
+      </fieldset>
+      <div class="form-field"><label for="video">YouTube 影片或直播網址（沒有就空著）</label><input id="video" name="video" type="url" maxlength="200" value={v.video} /></div>
+      <label class="check"><input type="checkbox" name="voice" value="yes" checked={v.voice} />開放站內語音。說話的人要登入並聲明已滿 18 歲。</label>
+      <p>棋盤、留言一定會有。要不要讓大家一起擺棋，進去後隨時可以開關。結束後，棋譜和留言會留在網站上供人回看。</p>
+      <p><button class="btn" type="submit">開始直播</button></p>
+    </form>
+  </div>
+</AppLayout>
+<style>
+  fieldset { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); border: 0; padding: 0; margin: 0 0 var(--space-4); }
+  legend { font-weight: 700; padding: 0; }
+  fieldset label, .check { display: flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; }
+  input[type='radio'], input[type='checkbox'] { width: 1.25rem; height: 1.25rem; flex: none; }
+</style>

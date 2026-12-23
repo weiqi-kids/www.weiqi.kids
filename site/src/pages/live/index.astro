@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { liveRooms } from '../../server/live';
+import { GAMES } from '../../lib/board-games';
+import { fmtDateTime } from '../../lib/time';
+export const prerender = false;
+const [now, past] = await Promise.all([liveRooms('live'), liveRooms('ended', 20)]);
+---
+<BaseLayout title="擺棋直播" description="看懂棋的人邊擺棋邊講這一手的道理，也可以一起擺、留言和用語音討論。圍棋與西洋棋都可以，觀看不用登入。" breadcrumbs={[{ name: '擺棋直播', href: '/live/' }]}>
+  <h1>擺棋直播</h1>
+  <p class="lead">一起看一盤棋，聊聊這一手的道理。觀看不用登入，登入就能開自己的直播。</p>
+  <p><a class="btn" href="/live/new/">開一場直播</a></p>
+  <section>
+    <h2>正在直播</h2>
+    {now.length === 0 ? <p>現在沒有人在直播。</p> : <ul class="rooms">{now.map((r) => <li><a href={`/live/${r.id}/`}>{r.title}</a><span>{GAMES[r.game]}．主持人 {r.host}．{fmtDateTime(r.created_at)} 開始</span></li>)}</ul>}
+  </section>
+  {past.length > 0 && (
+    <section>
+      <h2>回看</h2>
+      <ul class="rooms">{past.map((r) => <li><a href={`/live/${r.id}/`}>{r.title}</a><span>{GAMES[r.game]}．主持人 {r.host}．{fmtDateTime(r.created_at)}</span></li>)}</ul>
+    </section>
+  )}
+</BaseLayout>
+<style>
+  .lead { font-size: var(--text-lg); }
+  section { margin-top: var(--space-12); }
+  .rooms { list-style: none; margin: 0; padding: 0; }
+  .rooms li { padding-block: var(--space-4); border-top: 1px solid var(--color-line); }
+  .rooms a { display: block; font-weight: 700; font-size: var(--text-lg); }
+</style>

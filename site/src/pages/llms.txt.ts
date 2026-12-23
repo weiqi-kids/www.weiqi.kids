@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import principles from '../data/principles.json';
 import { site, association, campRules } from '../data/site.js';
 
 export const prerender = true;
@@ -25,6 +26,12 @@ export const GET: APIRoute = async () => {
 - 理事長：${association.chairman.name}
 - 會址：${association.address}
 - 聯絡信箱：${site.email}
+
+## 這一手的道理
+
+${link('十個人生處境', '/moves/', '圍棋十訣對應的十個處境')}
+${principles.map((p) => link(`${p.rule}：${p.situation}`, `/moves/${p.id}/`, p.line)).join('\n')}
+${link('擺棋直播', '/live/', '圍棋與西洋棋的棋盤直播，觀看不用登入')}
 
 ## 協會
 

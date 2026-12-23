@@ -1,0 +1,70 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { env } from 'cloudflare:workers';
+import { requireAdmin } from '../../server/guard';
+import { db, audit } from '../../server/db';
+import { nowIso } from '../../server/crypto';
+import { liveRooms } from '../../server/live';
+import { str } from '../../server/http';
+import { fmtDateTime } from '../../lib/time';
+export const prerender = false;
+const stop = requireAdmin(Astro); if (stop) return stop;
+const me = Astro.locals.account!;
+interface Report { id: string; room_id: string; message_id: string | null; reason: string; created_at: string; title: string; host_id: string; host: string; reporter: string; body: string | null; writer_id: string | null; writer: string | null }
+const QUERY = `SELECT r.id, r.room_id, r.message_id, r.reason, r.created_at, l.title, l.host_id, h.display_name AS host, p.display_name AS reporter, m.body, m.account_id AS writer_id, w.display_name AS writer
+  FROM live_reports r JOIN live_rooms l ON l.id = r.room_id JOIN accounts h ON h.id = l.host_id JOIN accounts p ON p.id = r.reporter_id
+  LEFT JOIN live_messages m ON m.id = r.message_id LEFT JOIN accounts w ON w.id = m.account_id WHERE r.resolved_at IS NULL`;
+const remove = (room: string) => env.LIVE.get(env.LIVE.idFromName(room)).finish('removed', me.id, room);
+const mute = async (id: string, on: boolean) => {
+  await db().prepare('UPDATE accounts SET muted_at = ? WHERE id = ? AND is_admin = 0').bind(on ? nowIso() : null, id).run();
+  await audit(me.id, on ? 'account.mute' : 'account.unmute', id);
+};
+let message = '';
+if (Astro.request.method === 'POST') {
+  const f = await Astro.request.formData(), act = str(f, 'act', 10), id = str(f, 'id', 40);
+  if (act === 'takedown') { await remove(id); message = '已下架這場直播。'; }
+  else if (act === 'unmute') { await mute(id, false); message = '已解除禁言。'; }
+  else {
+    const r = await db().prepare(`${QUERY} AND r.id = ?`).bind(id).first<Report>();
+    if (!r) message = '這件檢舉已處理過。';
+    else {
+      if (f.get('hide') === 'yes') {
+        if (r.message_id) {
+          await db().prepare('UPDATE live_messages SET hidden_by = ? WHERE id = ?').bind(me.id, r.message_id).run();
+          await env.LIVE.get(env.LIVE.idFromName(r.room_id)).hideMessage(r.message_id);
+        } else await remove(r.room_id);
+      }
+      if (f.get('mute') === 'yes') await mute(r.writer_id ?? r.host_id, true);
+      await db().prepare('UPDATE live_reports SET resolved_by = ?, resolved_at = ?, resolution = ? WHERE id = ?').bind(me.id, nowIso(), str(f, 'note', 300), r.id).run();
+      await audit(me.id, 'live.resolve', r.id);
+      message = '已處理。';
+    }
+  }
+}
+const { results: reports } = await db().prepare(`${QUERY} ORDER BY r.created_at`).all<Report>();
+const { results: muted } = await db().prepare('SELECT id, display_name, muted_at FROM accounts WHERE muted_at IS NOT NULL').all<{ id: string; display_name: string; muted_at: string }>();
+const rooms = await liveRooms('live', 100);
+---
+<AdminLayout title="直播與檢舉">
+  {message && <p class="notice" role="status">{message}</p>}
+  <h2>待處理的檢舉</h2>
+  {reports.length === 0 ? <p>目前沒有。</p> : reports.map((r) => (
+    <article class="card">
+      <p><a href={`/live/${r.room_id}/`}>{r.title}</a>．主持人 {r.host}．{fmtDateTime(r.created_at)}</p>
+      {r.body && <p>{r.writer} 的留言：{r.body}</p>}
+      <p>{r.reporter} 說：{r.reason}</p>
+      <form method="post">
+        <input type="hidden" name="act" value="resolve" /><input type="hidden" name="id" value={r.id} />
+        <p><label><input type="checkbox" name="hide" value="yes" /> {r.message_id ? '刪除這則留言' : '下架整場直播'}</label></p>
+        <p><label><input type="checkbox" name="mute" value="yes" /> 全站禁言 {r.writer ?? r.host}</label></p>
+        <div class="form-field"><label for={`n-${r.id}`}>處理紀錄</label><input id={`n-${r.id}`} name="note" maxlength="300" /></div>
+        <button class="btn" type="submit">完成處理</button>
+      </form>
+    </article>
+  ))}
+  <h2>正在直播</h2>
+  {rooms.length === 0 ? <p>目前沒有。</p> : <ul>{rooms.map((r) => <li><a href={`/live/${r.id}/`}>{r.title}</a>．{r.host} <form class="inline" method="post"><input type="hidden" name="id" value={r.id} /><button class="link-button" name="act" value="takedown" type="submit">下架</button></form></li>)}</ul>}
+  <h2>被禁言的帳號</h2>
+  {muted.length === 0 ? <p>目前沒有。</p> : <ul>{muted.map((a) => <li>{a.display_name}．{fmtDateTime(a.muted_at)} <form class="inline" method="post"><input type="hidden" name="id" value={a.id} /><button class="link-button" name="act" value="unmute" type="submit">解除禁言</button></form></li>)}</ul>}
+</AdminLayout>
+<style>.inline { display: inline; } .card { margin-bottom: var(--space-4); }</style>

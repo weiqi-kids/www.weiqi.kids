@@ -1,6 +1,8 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
 import stories from '../../../data/move-stories.json';
+import { embed } from '../../../server/embed';
+import { searchableStories } from '../../../server/member-stories';
 import { MIN_SCORE, searchStories } from '../../../server/story-search';
 export const prerender = false;
 
@@ -15,12 +17,13 @@ export const GET: APIRoute = async ({ url, request }) => {
     return Response.json({ error: '搜尋太頻繁，請一分鐘後再試。' }, { status: 429 });
   }
   try {
-    const ranked = await searchStories(q, async (text) => {
-      const res = (await env.AI.run('@cf/baai/bge-m3', { text })) as { data: number[][] };
-      return res.data;
+    const members = await searchableStories();
+    const ranked = await searchStories(q, embed, members.map((m) => ({ id: m.id, vectors: JSON.parse(m.vectors!) as number[][] })));
+    const hits = ranked.filter((h) => h.score >= MIN_SCORE).map((h) => {
+      const m = members.find((x) => x.id === h.id);
+      const story = m ? { id: m.id, title: m.title, kind: `${m.author}說的故事`, text: m.body, source: m.source_url ? { name: m.source_name, url: m.source_url } : null } : stories.find((s) => s.id === h.id);
+      return { ...story, score: Number(h.score.toFixed(2)) };
     });
-    const hits = ranked.filter((h) => h.score >= MIN_SCORE)
-      .map((h) => ({ ...stories.find((s) => s.id === h.id), score: Number(h.score.toFixed(2)) }));
     return Response.json({ hits, best: Number(ranked[0].score.toFixed(2)) });
   } catch (e) {
     console.error('story search failed', e);

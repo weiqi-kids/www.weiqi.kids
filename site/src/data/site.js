@@ -49,6 +49,8 @@ export const campRules = {
 };
 
 export const nav = [
+  { label: '這一手的道理', href: '/moves/' },
+  { label: '擺棋直播', href: '/live/' },
   { label: '協會', href: '/association/' },
   { label: '好棋寶寶棋聚', href: '/gatherings/' },
   { label: 'AI 共學營', href: '/camp/' },

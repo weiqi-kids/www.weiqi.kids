@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site, association } from '../data/site.js';
 
-const updated = '2026-09-28';
+const updated = '2026-12-23';
 ---
 <BaseLayout
   title="隱私權政策"
@@ -40,9 +40,18 @@ const updated = '2026-09-28';
       <dt>上傳檔案</dt><dd>你上傳的圖片存放於 Cloudflare R2。網址無法猜測，每次下載都會檢查權限，只有同一門課的成員與協會管理員看得到</dd>
     </dl>
 
+    <h3>寫一手棋、投稿故事與參加直播時</h3>
+    <dl class="facts">
+      <dt>一手棋與故事</dt><dd>你寫的內容與顯示名稱。協會核可後才公開，你可以隨時修改或撤回故事</dd>
+      <dt>直播</dt><dd>直播名稱、棋譜、留言與顯示名稱，結束後留在網站上供人回看。檢舉內容只有協會管理員看得到</dd>
+      <dt>成年聲明</dt><dd>留言或說話前要聲明已滿 18 歲，只記錄聲明的時間，不收集生日或證件</dd>
+      <dt>站內語音</dt><dd>聲音由參加者的裝置彼此直接傳送，協會不錄音也不保存。直接連線時，其他參加者的裝置可能看得到你的 IP 位址；不加入語音就不會</dd>
+      <dt>找故事</dt><dd>你輸入的處境會送到 Cloudflare Workers AI 比對故事，協會不保存</dd>
+    </dl>
+
     <h3>瀏覽網站時</h3>
     <p>網站使用 Google Analytics 4 統計流量，並已開啟 IP 位址匿名化（<code>anonymize_ip</code>）。協會用它了解哪些頁面被閱讀，不會用來辨識個別訪客。</p>
-    <p>圍棋教學影片頁面會顯示 YouTube 的影片縮圖，縮圖由 Google 的伺服器（<code>i.ytimg.com</code>）直接送到你的瀏覽器，Google 因此會看到這次請求。協會沒有在這些頁面嵌入 YouTube 播放器，點擊影片才會離開本站前往 YouTube。</p>
+    <p>圍棋教學影片頁面會顯示 YouTube 的影片縮圖，縮圖由 Google 的伺服器（<code>i.ytimg.com</code>）直接送到你的瀏覽器，Google 因此會看到這次請求。網站上的影片與直播影片，要你按下播放才會載入 YouTube 播放器。</p>
 
     <h2>資料用在哪裡</h2>
     <ul>

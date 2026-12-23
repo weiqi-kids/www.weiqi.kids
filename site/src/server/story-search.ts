@@ -21,10 +21,14 @@ function storyVectors(embed: Embed) {
   return cached;
 }
 
-export async function searchStories(q: string, embed: Embed): Promise<Hit[]> {
+// extra：會員投稿，向量在核可時就算好了。
+export async function searchStories(q: string, embed: Embed, extra: { id: string; vectors: number[][] }[] = []): Promise<Hit[]> {
   const [vectors, [raw]] = await Promise.all([storyVectors(embed), embed([q])]);
   const u = unit(raw);
-  return stories
-    .map((s, i) => ({ id: s.id, score: (dot(vectors[i * 2], u) + dot(vectors[i * 2 + 1], u)) / 2 }))
+  const score = (a: number[], b: number[]) => (dot(a, u) + dot(b, u)) / 2;
+  return [
+    ...stories.map((s, i) => ({ id: s.id, score: score(vectors[i * 2], vectors[i * 2 + 1]) })),
+    ...extra.map((s) => ({ id: s.id, score: score(unit(s.vectors[0]), unit(s.vectors[1])) })),
+  ]
     .sort((a, b) => b.score - a.score);
 }

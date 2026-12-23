@@ -5,7 +5,7 @@ import { join } from 'node:path';
 const ROOT = 'dist/client';
 const redirects = new Set(readFileSync(join(ROOT, '_redirects'), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).map((l) => l.split(' ')[0]));
 // 共學營首頁、成果頁與團頁由 Worker 即時產生（資料在 D1）。
-const dynamic = [/^\/api\//, /^\/auth\//, /^\/account\//, /^\/admin\//, /^\/camp\/$/, /^\/camp\/r\//, /^\/camp\/g\//, /^\/sitemap-camp\.xml$/];
+const dynamic = [/^\/$/, /^\/moves\//, /^\/live\//, /^\/sitemap-moves\.xml$/, /^\/api\//, /^\/auth\//, /^\/account\//, /^\/admin\//, /^\/camp\/$/, /^\/camp\/r\//, /^\/camp\/g\//, /^\/sitemap-camp\.xml$/];
 const broken = [];
 function walk(dir) {
   for (const n of readdirSync(dir)) {

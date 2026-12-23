@@ -6,6 +6,8 @@ import NoteBoard from '../../components/moves/NoteBoard.astro';
 import SituationGrid from '../../components/moves/SituationGrid.astro';
 import principles from '../../data/principles.json';
 import stories from '../../data/move-stories.json';
+import { site } from '../../data/site.js';
+import { approvedStories } from '../../server/member-stories';
 import { approvedNotes } from '../../server/move-notes';
 export const prerender = false;
 const at = principles.findIndex((x) => x.id === Astro.params.id);
@@ -20,9 +22,15 @@ const pictures: Record<string, [string, string]> = {
   intel: ['new-door', '狸貓和狐狸走出舊工坊，回頭看著門，準備重新走進去'],
   lee: ['on-purpose', '月光下狸貓沿著鋸齒小路奔跑，身後留下一長串黑色石頭，狡黠地笑'],
 };
+const theirs = await approvedStories(p.rule);
+const article = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: `${p.rule}：${p.situation}`, description: p.line, inLanguage: 'zh-Hant-TW',
+  image: `${site.url}/media/moves/${p.image}.webp`, mainEntityOfPage: `${site.url}/moves/${p.id}/`,
+  author: { '@id': `${site.url}/#organization` }, publisher: { '@id': `${site.url}/#organization` }, isAccessibleForFree: true,
+};
 const next = [1, 2, 3].map((n) => principles[(at + n) % principles.length]);
 ---
-<BaseLayout title={`${p.rule}：${p.situation.replace(/[「」。]/g, '')}`} description={`${p.situation}${p.line}圍棋十訣叫它「${p.rule}」。看看同樣的道理在哪些地方發生過。`} image={`/media/moves/${p.image}.webp`} breadcrumbs={[{ name: '這一手的道理', href: '/moves/' }, { name: p.rule, href: `/moves/${p.id}/` }]} noindex>
+<BaseLayout title={`${p.rule}：${p.situation.replace(/[「」。]/g, '')}`} description={`${p.situation}${p.line}圍棋十訣叫它「${p.rule}」。看看同樣的道理在哪些地方發生過。`} image={`/media/moves/${p.image}.webp`} breadcrumbs={[{ name: '這一手的道理', href: '/moves/' }, { name: p.rule, href: `/moves/${p.id}/` }]} schema={[article]} ogType="article">
   <section class="spread">
     <img src={`/media/moves/${p.image}.webp`} alt={p.alt} width="1600" height="900" fetchpriority="high" />
     <div>
@@ -64,7 +72,13 @@ const next = [1, 2, 3].map((n) => principles[(at + n) % principles.length]);
 
   <section class="yours">
     <h2>你也遇過嗎？</h2>
-    <p>投稿功能開放後，你的故事也會被卡在同一個地方的人讀到。</p>
+    {theirs.length > 0 && (
+      <ul class="story-hits">
+        {theirs.map((s) => <li><h3>{s.title}</h3><p class="told">{s.body}</p><p class="muted note">{s.author}說的故事{s.source_url && <>．來源：<a href={s.source_url} rel="noopener nofollow">{s.source_name}</a></>}</p></li>)}
+      </ul>
+    )}
+    <p>把你的故事寫下來，卡在同一個地方的人會讀到。</p>
+    <p><a class="btn" href={`/account/stories/new/?about=${p.id}`}>寫我的故事</a></p>
   </section>
 
   <section>
@@ -80,5 +94,6 @@ const next = [1, 2, 3].map((n) => principles[(at + n) % principles.length]);
   .principle { font-size: var(--text-3xl); margin-bottom: var(--space-4); }
   .line { font-size: var(--text-lg); max-width: var(--measure); }
   .chapter { font-size: var(--text-2xl); margin-bottom: var(--space-8); }
+  .told { white-space: pre-line; }
   .all { margin-top: var(--space-6); }
 </style>

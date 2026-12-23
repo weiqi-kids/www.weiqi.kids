@@ -1,0 +1,38 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { requireAdmin } from '../../server/guard';
+import { reviewStory, storiesByStatus } from '../../server/member-stories';
+import { str } from '../../server/http';
+import { fmtDateTime } from '../../lib/time';
+export const prerender = false;
+const stop = requireAdmin(Astro); if (stop) return stop;
+let message = '';
+if (Astro.request.method === 'POST') {
+  const f = await Astro.request.formData(), approve = str(f, 'decision', 10) === 'approve';
+  message = (await reviewStory(Astro.locals.account!, str(f, 'id', 40), approve, str(f, 'updated_at', 40), str(f, 'note', 300))) ?? (approve ? '已核可並公開。' : '已退回，並通知作者。');
+}
+const [waiting, shown] = await Promise.all([storiesByStatus('pending'), storiesByStatus('approved')]);
+---
+<AdminLayout title="故事投稿">
+  {message && <p class="notice" role="status">{message}</p>}
+  {[['等待核可', waiting], ['已公開', shown]].map(([name, list]) => (
+    <section>
+      <h2>{name as string}</h2>
+      {(list as typeof waiting).length === 0 ? <p>目前沒有。</p> : (list as typeof waiting).map((s) => (
+        <article class="card">
+          <h3>{s.title}</h3>
+          <p>{s.rule}．{s.author}．{fmtDateTime(s.updated_at)}</p>
+          <p class="body">{s.body}</p>
+          <p>{s.source_url ? <>來源：<a href={s.source_url} rel="noopener nofollow" target="_blank">{s.source_name}</a></> : '作者說是親身經歷'}</p>
+          <form method="post">
+            <input type="hidden" name="id" value={s.id} /><input type="hidden" name="updated_at" value={s.updated_at} />
+            <div class="form-field"><label for={`n-${s.id}`}>退回或下架的原因（會通知作者）</label><input id={`n-${s.id}`} name="note" maxlength="300" /></div>
+            {s.status === 'pending' && <button class="btn" name="decision" value="approve" type="submit">核可並公開</button>}
+            <button class="btn btn-ghost" name="decision" value="reject" type="submit">{s.status === 'pending' ? '退回修改' : '下架'}</button>
+          </form>
+        </article>
+      ))}
+    </section>
+  ))}
+</AdminLayout>
+<style>.body { white-space: pre-line; } .card { margin-bottom: var(--space-4); }</style>

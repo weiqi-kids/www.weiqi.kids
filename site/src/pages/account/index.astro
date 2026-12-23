@@ -115,6 +115,11 @@ const DRAFT_KIND: Record<string, string> = { question: '提問', practice: '實�
     </section>
 
     <section>
+      <h2>故事與直播</h2>
+      <p><a href="/account/stories/">寫過的故事</a>．<a href="/live/new/">開一場直播</a></p>
+    </section>
+
+    <section>
       <h2>會員與講師</h2>
       {membership && isMembershipActive(membership)
         ? <p>協會會員，有效到 {d(membership.expires_at)}。<a href="/account/teach/">講師後台</a>（{teaching} 項成果）．<a href="/account/membership/">續會</a></p>

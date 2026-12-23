@@ -7,6 +7,7 @@ export const ENROLLMENT_STATUS: Record<string, string> = {
   awaiting_payment: '待匯款', submitted: '已匯款，等管理員核對', confirmed: '已核款', refund_pending: '待退款', refunded: '已退款', cancelled: '已取消',
 };
 export const DUES_STATUS: Record<string, string> = { submitted: '等管理員核對', confirmed: '已核款', rejected: '核對不符' };
+export const STORY_STATUS: Record<string, string> = { pending: '等待核可', approved: '已公開', rejected: '需要修改', withdrawn: '已撤回' };
 export const POST_STATUS: Record<string, string> = { published: '已發布', withdrawn: '已撤回', hidden: '已隱藏' };
 export const FORMAT_LABEL: Record<string, string> = { online: '線上直播', onsite: '實體上課' };
 export const SCHEDULE_LABEL: Record<string, string> = { slots: '講師先填每週時段，學員登記時選', vote: '滿人數後講師提出候選日期，登記的人投票參考', fixed: '講師預先訂好日期' };
@@ -17,6 +18,9 @@ export const label = (map: Record<string, string>, code: string | null | undefin
 
 export const AUDIT_ACTION: Record<string, string> = {
   'move.save': '存一手棋草稿', 'move.submit': '送出一手棋', 'move.approve': '核可一手棋', 'move.unapprove': '取消公開一手棋',
+  'story.submit': '投稿故事', 'story.approved': '核可故事', 'story.rejected': '退回故事', 'story.withdraw': '撤回故事',
+  'live.open': '開直播', 'live.ended': '結束直播', 'live.removed': '下架直播', 'live.report': '檢舉直播', 'live.resolve': '處理檢舉',
+  'account.adult': '聲明成年', 'account.mute': '全站禁言', 'account.unmute': '解除禁言',
   'account.create': '建立帳號', 'account.rename': '改顯示名稱', 'identity.link': '綁定登入方式', 'identity.unlink': '解除登入方式',
   'login.email': 'Email 登入', 'login.line': 'LINE 登入', 'magic.sent': '寄出登入信', 'magic.send_failed': '登入信寄送失敗', 'push.subscribe': '開啟推播',
   'dues.submit': '填會費匯款', 'dues.confirm': '會費核款', 'dues.reject': '會費核對不符',

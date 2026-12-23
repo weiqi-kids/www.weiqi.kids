@@ -9,8 +9,7 @@ import rehypeKatex from 'rehype-katex';
 import remarkCallouts from './src/lib/remark-callouts.mjs';
 import rehypeTableWhitespace from './src/lib/rehype-table-whitespace.mjs';
 
-// /moves/ 是新首頁的試作，含範例故事，定案前不進 sitemap。
-const PRIVATE = /\/moves\/|\/(account|auth|admin)\/|\/forum\/|\/enroll\/|\/materials\/|\/want\//;
+const PRIVATE = /\/(account|auth|admin)\/|\/forum\/|\/enroll\/|\/materials\/|\/want\//;
 
 export default defineConfig({
   site: 'https://www.weiqi.kids',

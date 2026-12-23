@@ -1,0 +1,250 @@
+---
+import AppLayout from '../../layouts/AppLayout.astro';
+import YouTube from '../../components/YouTube.astro';
+import principles from '../../data/principles.json';
+import { db, audit } from '../../server/db';
+import { newId } from '../../server/crypto';
+import { notifyAdmins } from '../../server/notify';
+import { declareAdult, liveRoom, speaker } from '../../server/live';
+import { GAMES } from '../../lib/board-games';
+import { str } from '../../server/http';
+export const prerender = false;
+const room = await liveRoom(Astro.params.id!);
+if (!room) return new Response('Not found', { status: 404 });
+const me = Astro.locals.account, here = `/live/${room.id}/`;
+if (Astro.request.method === 'POST') {
+  if (!me) return Astro.redirect(`/auth/login/?next=${here}`);
+  const f = await Astro.request.formData(), action = str(f, 'action', 10);
+  if (action === 'adult' && f.get('confirm') === 'yes') { await declareAdult(me); return Astro.redirect(`${here}?done=adult`, 303); }
+  if (action === 'report') {
+    const reason = str(f, 'reason', 500), message = str(f, 'message', 40);
+    const open = await db().prepare('SELECT COUNT(*) AS n FROM live_reports WHERE reporter_id = ? AND resolved_at IS NULL').bind(me.id).first<{ n: number }>();
+    if (!reason || (open?.n ?? 0) >= 20) return Astro.redirect(`${here}?done=noreport`, 303);
+    const real = message && (await db().prepare('SELECT 1 FROM live_messages WHERE id = ? AND room_id = ?').bind(message, room.id).first());
+    await db().prepare('INSERT INTO live_reports (id, room_id, message_id, reporter_id, reason) VALUES (?, ?, ?, ?, ?)').bind(newId(), room.id, real ? message : null, me.id, reason).run();
+    await audit(me.id, 'live.report', room.id);
+    await notifyAdmins('live.report', `有人檢舉直播「${room.title}」`, '/admin/live/');
+    return Astro.redirect(`${here}?done=report`, 303);
+  }
+  return Astro.redirect(here, 303);
+}
+const status = me ? await speaker(me.id) : null;
+const adult = Boolean(status?.adult_declared_at), live = room.status === 'live';
+const isHost = me?.id === room.host_id, boss = isHost || me?.is_admin === 1;
+const old = live ? [] : (await db().prepare('SELECT m.id, m.body, a.display_name AS name FROM live_messages m JOIN accounts a ON a.id = m.account_id WHERE m.room_id = ? AND m.hidden_by IS NULL ORDER BY m.created_at LIMIT 500').bind(room.id).all<{ id: string; body: string; name: string }>()).results;
+const DONE: Record<string, string> = { adult: '已記下你的聲明，可以留言了。', report: '檢舉已送出，協會會處理。', noreport: '檢舉沒有送出：原因要寫，而且一次最多 20 件待處理。' };
+const done = Astro.url.searchParams.has('existed') ? '你已經有一場正在進行的直播，先結束它才能開新的。' : DONE[Astro.url.searchParams.get('done') ?? ''];
+const login = `/auth/login/?next=${here}`;
+---
+<AppLayout title={room.title} breadcrumbs={[{ name: '擺棋直播', href: '/live/' }, { name: room.title, href: here }]}>
+  <h1>{room.title}</h1>
+  <p>{live ? <strong class="on">直播中</strong> : <strong>回看</strong>}．{GAMES[room.game]}．主持人 {room.host}{live && <>．<span id="count">連線中</span></>}</p>
+  {done && <p class="notice" role="status">{done}</p>}
+  <div class="live" id="live" data-id={room.id} data-game={room.game} data-live={live ? '1' : undefined} data-host={isHost ? '1' : undefined} data-boss={boss ? '1' : undefined} data-me={me?.id} data-moves={room.moves} data-start={room.start}>
+    <div>
+      <svg id="goban" class="goban" viewBox="0 0 760 760" role="application" tabindex="0" aria-label={`${GAMES[room.game]}棋盤`}></svg>
+      <div class="steps">
+        <button type="button" id="prev" disabled>上一手</button><button type="button" id="next" disabled>下一手</button>
+        <button type="button" id="cut" hidden>刪掉這手之後</button>
+        <strong id="where" aria-live="polite"></strong>
+      </div>
+      <p id="warn" class="warn" role="alert"></p>
+      {live && <p id="turn"></p>}
+      {live && isHost && (
+        <div class="host">
+          <label class="check"><input type="checkbox" id="open" />讓登入的人一起擺棋</label>
+          <div class="form-field"><label for="rule">這一手的道理（觀眾會看到對應的處境和故事）</label>
+            <select id="rule"><option value="">先不標</option>{principles.map((p) => <option value={p.id}>{p.rule}</option>)}</select></div>
+          <details><summary>匯入棋譜</summary>
+            <div class="form-field"><label for="record">貼上{room.game === 'go' ? ' SGF' : ' PGN'} 內容</label><textarea id="record" rows="4"></textarea></div>
+            <button class="btn btn-ghost" type="button" id="import">讀進棋盤</button>
+          </details>
+        </div>
+      )}
+      <div id="principle" class="principle" hidden><p><strong data-rule></strong></p><p data-line></p><p><a data-link target="_blank">看這個道理的故事</a></p></div>
+    </div>
+    <div>
+      {room.video_id && <YouTube id={room.video_id} title={room.title} />}
+      {live && room.voice === 1 && (
+        <section>
+          <h2>語音</h2>
+          <p id="voices">還沒有人說話</p>
+          <p class="row"><button class="btn btn-ghost" type="button" id="listen">開始聽</button>{adult && <button class="btn btn-ghost" type="button" id="speak">開麥克風說話</button>}</p>
+          <p class="fine">語音是參加者彼此直接連線，其他參加者的電腦可能看得到你的 IP 位址。語音不會錄下來。</p>
+        </section>
+      )}
+      <section>
+        <h2>留言</h2>
+        <ol id="messages" class="messages" tabindex="0" aria-label="留言">{old.map((m) => <li><strong>{m.name}</strong><span>{m.body}</span></li>)}</ol>
+        {live && (!me ? <p><a href={login}>登入</a>後可以留言。</p> : status?.muted_at ? <p>你的帳號目前被禁言。</p> : adult ? (
+          <form id="say" class="say"><label class="visually-hidden" for="text">留言</label><input id="text" maxlength="200" autocomplete="off" required placeholder="寫下你的想法" /><button class="btn" type="submit">送出</button></form>
+        ) : (
+          <form method="post"><input type="hidden" name="action" value="adult" />
+            <label class="check"><input type="checkbox" name="confirm" value="yes" required />我已滿 18 歲。留言和語音只開放給成年人。</label>
+            <button class="btn btn-ghost" type="submit">確認後開始留言</button></form>
+        ))}
+      </section>
+      <p class="row">
+        {me ? <button class="link-button" type="button" id="report">檢舉這場直播</button> : <a href={login}>登入後可以檢舉</a>}
+        {live && boss && <button class="btn btn-ghost" type="button" id="end">結束直播</button>}
+      </p>
+    </div>
+  </div>
+  <dialog id="report-box" aria-labelledby="report-title">
+    <form method="post">
+      <h2 id="report-title">檢舉</h2>
+      <input type="hidden" name="action" value="report" /><input type="hidden" name="message" id="report-message" />
+      <p id="report-what"></p>
+      <div class="form-field"><label for="reason">哪裡有問題？</label><textarea id="reason" name="reason" rows="3" maxlength="500" required></textarea></div>
+      <p class="row"><button class="btn" type="submit">送出檢舉</button><button class="btn btn-ghost" type="button" id="report-close">取消</button></p>
+    </form>
+  </dialog>
+</AppLayout>
+<script>
+  import principles from '../../data/principles.json';
+  import { loadGame, type GameId } from '../../lib/board-games';
+  import { voiceMesh, type Peer } from '../../lib/live-voice';
+  const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
+  const box = $('live'), d = box.dataset, goban = $<SVGSVGElement>('goban');
+  const live = d.live === '1', isHost = d.host === '1', boss = d.boss === '1';
+  const game = await loadGame(d.game as GameId);
+  let moves = game.parse(d.moves!, d.start!) ?? [], start = d.start!, at = moves.length, rev = 0, open = false, connected = false;
+  let from: number[] | undefined, cursor: number[] | undefined, socket: WebSocket | null = null;
+  const warn = (text = '') => { $('warn').textContent = text; };
+  const canPlay = () => live && connected && (isHost || (open && Boolean(d.me)));
+  const send = (m: unknown) => { if (socket?.readyState === 1) socket.send(JSON.stringify(m)); };
+  goban.setAttribute('viewBox', game.view);
+
+  function draw() {
+    const now = moves.slice(0, at), free = !live || canPlay();
+    goban.innerHTML = game.draw(now, start, { from, cursor });
+    $('where').textContent = at ? `${game.label(now, start)}（${at}／${moves.length}）` : '開始的局面';
+    $<HTMLButtonElement>('prev').disabled = !free || !at;
+    $<HTMLButtonElement>('next').disabled = !free || at >= moves.length;
+    $('cut').hidden = !canPlay() || at >= moves.length;
+    if (live) $('turn').textContent = canPlay() ? '點棋盤就能擺棋。' : open ? '主持人開放大家擺棋，登入就能一起擺。' : '主持人正在擺棋，棋盤會自動更新。';
+  }
+  const share = (m: unknown[], n: number, s = start) => send({ t: 'board', moves: m, at: n, start: s, rev });
+  const step = (n: number) => { from = undefined; warn(); if (live) share(moves, n); else { at = n; draw(); } };
+  $('prev').addEventListener('click', () => step(at - 1));
+  $('next').addEventListener('click', () => step(at + 1));
+  $('cut').addEventListener('click', () => share(moves.slice(0, at), at));
+  function tap(p: number[]) {
+    if (!canPlay()) return;
+    if (at < moves.length) return warn('後面還有棋。要從這裡改，請先按「刪掉這手之後」。');
+    if (moves.length >= game.max) return warn(`最多 ${game.max} 手。`);
+    const r = game.tap(moves, start, p, d.game === 'chess' ? 'q' : '0', from);
+    from = r.from; warn(r.error); draw();
+    if (r.moves) share(r.moves, r.moves.length);
+  }
+  goban.addEventListener('click', (e) => {
+    const r = goban.getBoundingClientRect(), p = game.cell((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+    if (p.every((v) => v >= 0 && v < game.size)) { cursor = undefined; tap(p); }
+  });
+  goban.addEventListener('keydown', (e) => {
+    const move = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] } as Record<string, number[]>)[e.key];
+    if (!canPlay()) return;
+    if (move) { cursor = cursor ? cursor.map((v, i) => Math.min(game.size - 1, Math.max(0, v + move[i]))) : game.middle; draw(); }
+    else if ((e.key === 'Enter' || e.key === ' ') && cursor) tap(cursor);
+    else return;
+    e.preventDefault();
+  });
+
+  const reportBox = $<HTMLDialogElement>('report-box');
+  const report = (id = '', text = '') => { $<HTMLInputElement>('report-message').value = id; $('report-what').textContent = text ? `留言：${text}` : '檢舉整場直播。'; reportBox.showModal(); };
+  document.getElementById('report')?.addEventListener('click', () => report());
+  $('report-close').addEventListener('click', () => reportBox.close());
+
+  if (live) {
+    const list = $('messages');
+    const tool = (label: string, run: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'link-button'; b.textContent = label; b.addEventListener('click', run); return b; };
+    function say(m: { id: string; body: string; account: string; name: string }) {
+      const li = document.createElement('li'), name = document.createElement('strong'), text = document.createElement('span'), tools = document.createElement('span');
+      li.dataset.message = m.id; name.textContent = m.name; text.textContent = m.body; tools.className = 'tools';
+      if (boss || m.account === d.me) tools.appendChild(tool('刪除', () => send({ t: 'hide', id: m.id })));
+      if (boss && m.account !== d.me) tools.appendChild(tool('禁言', () => { if (confirm(`要在這場直播禁言「${m.name}」嗎？`)) send({ t: 'mute', account: m.account }); }));
+      if (d.me && m.account !== d.me) tools.appendChild(tool('檢舉', () => report(m.id, m.body)));
+      for (const n of [name, text, tools]) li.appendChild(n);
+      const bottom = list.scrollHeight - list.scrollTop - list.clientHeight < 60;
+      list.appendChild(li);
+      while (list.children.length > 200) list.firstElementChild!.remove();
+      if (bottom) list.scrollTop = list.scrollHeight;
+    }
+    const voice = voiceMesh(send, `/api/live/${d.id}/ice/`, warn);
+    const listen = document.getElementById('listen'), speak = document.getElementById('speak');
+    const showVoice = () => { if (listen) listen.textContent = voice.mode ? '離開語音' : '開始聽'; if (speak) speak.textContent = voice.mode === 'speak' ? '關麥克風' : '開麥克風說話'; };
+    const ask = (mode: '' | 'listen' | 'speak') => voice.ask(mode).catch(() => warn(mode === 'speak' ? '沒有拿到麥克風的使用權限。' : '語音連不上，請稍後再試。'));
+    listen?.addEventListener('click', () => ask(voice.mode ? '' : 'listen'));
+    speak?.addEventListener('click', () => ask(voice.mode === 'speak' ? 'listen' : 'speak'));
+
+    let wait = 1000, over = false;
+    function connect() {
+      socket = new WebSocket(`${location.origin.replace(/^http/, 'ws')}/api/live/${d.id}/ws`);
+      socket.addEventListener('message', (e) => {
+        const m = JSON.parse(e.data);
+        if (m.t === 'hello') { connected = true; wait = 1000; voice.self = m.peer; voice.set(''); showVoice(); list.textContent = ''; m.messages.forEach(say); }
+        else if (m.t === 'board') {
+          ({ moves, at, start, rev, open } = m); from = undefined;
+          const p = principles.find((x) => x.id === m.rule), card = $('principle');
+          card.hidden = !p;
+          if (p) { card.querySelector('[data-rule]')!.textContent = `${p.rule}：${p.situation}`; card.querySelector('[data-line]')!.textContent = p.line; card.querySelector('a')!.href = `/moves/${p.id}/`; }
+          if (isHost) { $<HTMLInputElement>('open').checked = open; (document.getElementById('rule') as unknown as { value: string }).value = m.rule; }
+          draw();
+        } else if (m.t === 'people') {
+          $('count').textContent = `${m.count} 人在線上`;
+          const names = (m.voice as Peer[]).filter((p) => p.speak).map((p) => p.name), voices = document.getElementById('voices');
+          if (voices) voices.textContent = `${names.length ? `正在說話：${names.join('、')}` : '還沒有人說話'}．${m.voice.length} 人在語音裡`;
+          voice.sync(m.voice);
+        } else if (m.t === 'say') say(m);
+        else if (m.t === 'hidden') list.querySelector(`[data-message="${CSS.escape(m.id)}"]`)?.remove();
+        else if (m.t === 'voice') { voice.set(m.mode); showVoice(); }
+        else if (m.t === 'signal') voice.signal(m.from, m.data);
+        else if (m.t === 'muted') { voice.set(''); showVoice(); document.getElementById('say')?.remove(); warn('你在這場直播被禁言了，還是可以繼續看。'); }
+        else if (m.t === 'error' || m.t === 'note') warn(m.text);
+        else if (m.t === 'ended') { over = true; location.replace(`/live/${d.id}/`); }
+      });
+      socket.addEventListener('close', () => {
+        connected = false; voice.set(''); showVoice(); draw();
+        if (over) return;
+        $('count').textContent = '斷線了，正在重新連線';
+        setTimeout(connect, wait); wait = Math.min(wait * 2, 30_000);
+      });
+    }
+    connect();
+    document.getElementById('say')?.addEventListener('submit', (e) => { e.preventDefault(); const t = $<HTMLInputElement>('text'); if (!connected) return warn('還沒連上線，請稍等。'); send({ t: 'say', text: t.value }); t.value = ''; });
+    document.getElementById('end')?.addEventListener('click', () => { if (confirm('要結束這場直播嗎？結束後不能再開啟。')) send({ t: 'end' }); });
+    if (isHost) {
+      $('open').addEventListener('change', (e) => send({ t: 'open', on: (e.target as HTMLInputElement).checked }));
+      $('rule').addEventListener('change', (e) => send({ t: 'rule', id: (e.target as unknown as { value: string }).value }));
+      $('import').addEventListener('click', async () => {
+        const { readPgn, readSgf } = await import('../../lib/records');
+        const text = $<HTMLTextAreaElement>('record').value, r = d.game === 'go' ? readSgf(text) : readPgn(text);
+        if (r) { warn(); share(r.moves, 0, r.start); } else warn('這份棋譜讀不出來。');
+      });
+    }
+  }
+  draw();
+</script>
+<style>
+  .live { display: grid; gap: var(--space-8) var(--space-12); align-items: start; }
+  .live > div { min-width: 0; }
+  @media (min-width: 900px) { .live { grid-template-columns: minmax(0, 34rem) minmax(0, 1fr); } }
+  .goban { touch-action: manipulation; }
+  .on { color: var(--color-primary); }
+  .warn { min-height: 1.8em; margin-block: var(--space-2); color: var(--color-danger-line); font-weight: 700; }
+  .check { display: flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; }
+  .check input { width: 1.25rem; height: 1.25rem; flex: none; }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+  .fine { font-size: var(--text-xs); }
+  .principle { background: var(--color-bg-soft); border-radius: var(--radius); padding: var(--space-4) var(--space-6); margin-top: var(--space-6); }
+  .principle p:last-child { margin: 0; }
+  [hidden] { display: none; }
+  .messages { list-style: none; margin: 0 0 var(--space-4); padding: 0; max-height: 24rem; overflow-y: auto; }
+  .messages :global(li) { padding-block: var(--space-2); border-bottom: 1px solid var(--color-line); overflow-wrap: anywhere; }
+  .messages :global(strong) { margin-right: var(--space-2); }
+  .messages :global(.tools) { display: inline-flex; gap: var(--space-3); margin-left: var(--space-3); font-size: var(--text-xs); }
+  .say { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .say input { flex: 1 1 12rem; min-width: 0; font: inherit; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-sm); }
+  dialog { border: 0; border-radius: var(--radius); padding: var(--space-6); width: min(32rem, 92vw); }
+  dialog h2 { margin-top: 0; }
+</style>

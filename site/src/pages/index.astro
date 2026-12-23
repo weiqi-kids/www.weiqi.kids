@@ -1,74 +1,85 @@
 ---
+// 首頁（ADR 0017）：每次進站亂數顯示一個處境，其他九個列在下面。
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site, campRules } from '../data/site.js';
-import YouTube from '../components/YouTube.astro';
-import { videos } from '../data/media.js';
+import SituationGrid from '../components/moves/SituationGrid.astro';
+import { site } from '../data/site.js';
+import principles from '../data/principles.json';
+import stories from '../data/move-stories.json';
+export const prerender = false;
+const mixed = [...principles];
+for (let i = mixed.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [mixed[i], mixed[j]] = [mixed[j], mixed[i]];
+}
+const [first, ...others] = mixed;
+const presets = ['捨不得放手、沉沒成本、停損', '先吃虧、讓利、換取先機', '對手比我強、先求生存', '貪心、什麼都想要'];
 const website = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: site.name,
-  url: `${site.url}/`,
-  inLanguage: 'zh-Hant-TW',
+  '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: `${site.url}/`, inLanguage: 'zh-Hant-TW',
   publisher: { '@id': `${site.url}/#organization` },
 };
+const lines = [
+  ['/live/', '擺棋直播', '看人邊擺棋邊講道理，也可以一起擺、留言、用語音討論。'],
+  ['/gatherings/', '好棋寶寶棋聚', '實體聚會、主題講座、友誼對局與新手交流。'],
+  ['/camp/', 'AI 共學營', '看會員講師用 AI 做出來的成果，照著做，或登記想學。'],
+  ['/knowledge/', '公開知識', '圍棋入門、圍棋歷史、AlphaGo 與 KataGo 的原理和操作。'],
+  ['/association/', '協會', '認識協會、成員、合作夥伴與過去辦過的活動。'],
+];
 ---
-<BaseLayout title={site.name} description="台灣好棋寶寶協會是因圍棋結緣的跨產業會員團體，主辦好棋寶寶棋聚與 AI 共學營，並整理圍棋與 AI 的公開知識。" schema={[website]}>
-  <section class="hero">
+<BaseLayout title={site.name} description="台灣好棋寶寶協會用棋盤說人生的道理：從十個處境挑一個，看棋盤怎麼回答。協會也辦好棋寶寶棋聚、AI 共學營與擺棋直播，並整理圍棋與 AI 的公開知識。" image="/media/moves/holding.webp" schema={[website]}>
+  <section class="spread hero">
+    <a href={`/moves/${first.id}/`} tabindex="-1"><img src={`/media/moves/${first.image}.webp`} alt={first.alt} width="1600" height="900" fetchpriority="high" /></a>
     <div>
-      <h1>因圍棋結緣，一起學會用 AI 做事</h1>
-      <p class="lead">台灣好棋寶寶協會的會員來自各行各業。協會辦兩種活動：以圍棋交流為主的「好棋寶寶棋聚」，以及會員一起實作 AI 應用的「AI 共學營」。</p>
+      <h1>台灣好棋寶寶協會：這一手的道理</h1>
+      <p class="situation">{first.situation}</p>
+      <p>你也遇過嗎？棋盤上，也有人卡在這裡。</p>
+      <p><a class="btn" href={`/moves/${first.id}/`}>看看怎麼回答</a></p>
     </div>
-    <img class="hero-art" src="/media/brand/banner.webp" alt="好棋寶寶吉祥物狸貓與狐狸" width="2000" height="1125" />
-  </section>
-
-  <ul class="card-grid cols-3 services">
-    <li>
-      <a class="card" href="/association/">
-        <h2>協會</h2>
-        <p>認識協會、成員、合作夥伴與過去辦過的活動。</p>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="/gatherings/">
-        <h2>好棋寶寶棋聚</h2>
-        <p>實體聚會、主題講座、友誼對局與新手交流。</p>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="/camp/">
-        <h2>AI 共學營</h2>
-        <p>會員講師用 AI 做出來的成果；做不來就登記想學，滿人數開團。</p>
-      </a>
-    </li>
-  </ul>
-
-  <section>
-    <h2>AI 共學營怎麼進行</h2>
-    <div class="key-answer" data-question="AI 共學營怎麼參加？">
-      <p>會員講師先用 AI 做出成果，你照著做法說明自己試；做不來就登記想學，登記滿講師訂的人數自動開團。每團 1 堂主題教學加 3 週實作，為期 {campRules.duration}，團費由講師訂，最低 {campRules.minFee.toLocaleString('zh-TW')} 元，不必入會；結營後課程論壇保留，可以繼續交流。</p>
-    </div>
-    <p><a class="btn" href="/camp/how-it-works/">看完整流程</a> <a class="btn btn-ghost" href="/camp/">看講師成果</a></p>
-  </section>
-
-  <section class="promo">
-    <h2>好棋寶寶的圍棋活動</h2>
-    <p>協會辦過親子圍棋嘉年華、全國圍棋公開賽、城市網路對抗賽與每月的好棋同樂會。<a href="/gatherings/archive/">看歷史棋聚的照片與影片</a></p>
-    <YouTube {...videos.promo} />
   </section>
 
   <section>
-    <h2>公開知識</h2>
-    <p>圍棋入門、圍棋歷史、AlphaGo 與 KataGo 的原理和操作，全部公開閱讀。</p>
-    <p><a href="/knowledge/">進入公開知識</a></p>
+    <h2>還是，你比較像這樣？</h2>
+    <SituationGrid items={others} />
+  </section>
+
+  <section class="finder">
+    <h2>都不像？用自己的話找</h2>
+    <p>寫下幾個詞，從故事庫裡找出意思相近的故事。字不必一樣。</p>
+    <form id="find" role="search">
+      <label for="q">你現在的處境</label>
+      <div class="ask"><input id="q" name="q" maxlength="100" required autocomplete="off" /><button class="btn" type="submit">找故事</button></div>
+    </form>
+    <ul class="presets">{presets.map((p) => <li><button type="button" data-q={p}>{p}</button></li>)}</ul>
+    <p id="status" role="status"></p>
+    <ol id="hits" class="story-hits"></ol>
+    <p class="muted">故事庫目前有 {stories.length} 則，每則都附來源。</p>
+  </section>
+
+  <section>
+    <h2>{site.name}在做的事</h2>
+    <ul class="lines">{lines.map(([href, name, text]) => <li><a href={href}>{name}</a><span>{text}</span></li>)}</ul>
   </section>
 </BaseLayout>
+<script>
+  import { storyFinder } from '../lib/story-finder';
+  const q = document.getElementById('q') as HTMLInputElement;
+  const find = storyFinder(document.getElementById('status')!, document.getElementById('hits')!);
+  document.getElementById('find')!.addEventListener('submit', (e) => { e.preventDefault(); if (q.value.trim()) find(q.value.trim()); });
+  document.querySelectorAll<HTMLElement>('[data-q]').forEach((x) => x.addEventListener('click', () => { q.value = x.dataset.q!; find(q.value); }));
+</script>
 <style>
-  .hero { padding-block: var(--space-8) var(--space-6); display: grid; gap: var(--space-8); align-items: center; }
-  @media (min-width: 1024px) { .hero { grid-template-columns: 1fr 1fr; } }
-  .hero-art { width: 100%; height: auto; border-radius: var(--radius); }
-  .promo { max-width: var(--measure); }
-  .hero h1 { font-size: var(--text-3xl); }
-  .lead { font-size: var(--text-lg); color: var(--color-ink-soft); }
-  .services { margin-bottom: var(--space-12); }
-  section { margin-bottom: var(--space-12); }
+  section { margin-bottom: var(--space-16); }
+  h1, h2 { margin-top: 0; text-wrap: balance; }
+  .hero h1 { font-size: var(--text-lg); color: var(--color-primary); margin-bottom: var(--space-3); }
+  .situation { font-size: var(--text-3xl); font-weight: 700; line-height: 1.35; text-wrap: balance; }
+  .finder { background: var(--color-bg-soft); border-radius: var(--radius); padding: clamp(1.25rem, 4vw, 3rem); }
+  .finder label { font-weight: 700; }
+  .ask { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block: var(--space-2) var(--space-4); }
+  .ask input { flex: 1 1 16rem; min-width: 0; font: inherit; padding: var(--space-2) var(--space-4); border: 2px solid var(--color-accent); border-radius: var(--radius-sm); background: var(--color-surface); color: inherit; }
+  .presets { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin: 0 0 var(--space-4); }
+  .presets button { font: inherit; font-size: var(--text-xs); cursor: pointer; text-align: left; min-height: 2.75rem; padding: var(--space-1) var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-text); }
+  #status { font-weight: 700; min-height: 1.8em; }
+  .lines { list-style: none; margin: 0; padding: 0; }
+  .lines li { display: grid; gap: var(--space-1) var(--space-6); padding-block: var(--space-4); border-top: 1px solid var(--color-line); }
+  @media (min-width: 768px) { .lines li { grid-template-columns: 14rem 1fr; } }
+  .lines a { font-weight: 700; font-size: var(--text-lg); }
 </style>
