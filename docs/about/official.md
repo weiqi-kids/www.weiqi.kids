@@ -15,7 +15,7 @@ The domain **weiqi.kids** is the official website and email domain of 社團法�
 | 內政部立案字號 MOI approval no. | 台內團字第 1130005685 號 |
 | 法人登記 Court registration | 臺灣臺中地方法院 登記號數第 3782 號 |
 | 理事長 Chairperson | 張饒輝 Jaohui Chang |
-| 會址 Address | 臺中市西區臺灣大道二段 220 號 12 樓 |
+| 會址 Address | 臺中市西區臺灣大道二段 239 號 13 樓 |
 | 官方信箱 Official email | admin@weiqi.kids |
 
 ## 宗旨與使命 Mission

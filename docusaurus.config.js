@@ -303,7 +303,7 @@ const config = {
             ],
           },
         ],
-        copyright: 'Copyright © 2026 社團法人台灣好棋寶寶協會｜臺中市西區臺灣大道二段 220 號 12 樓｜admin@weiqi.kids',
+        copyright: 'Copyright © 2026 社團法人台灣好棋寶寶協會｜臺中市西區臺灣大道二段 239 號 13 樓｜admin@weiqi.kids',
       },
       prism: {
         theme: prismThemes.github,
