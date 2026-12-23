@@ -1,7 +1,7 @@
 ---
 import AppLayout from '../../../layouts/AppLayout.astro';
 import { readableNote, reviewNote, saveNote } from '../../../server/move-notes';
-import { parseMoves } from '../../../lib/go';
+import { GAMES, isGame, loadGame, type GameId } from '../../../lib/board-games';
 import { str } from '../../../server/http';
 import principles from '../../../data/principles.json';
 export const prerender = false;
@@ -14,7 +14,7 @@ const mine = !saved || saved.author_id === me.id;
 
 let error: string | null = null;
 let v = {
-  situation: saved?.situation ?? '', moves: saved?.moves ?? '[]', key_index: saved?.key_index ?? 0, principle: saved?.principle ?? '',
+  game: saved?.game ?? ('go' as GameId), start: saved?.start ?? '', situation: saved?.situation ?? '', moves: saved?.moves ?? '[]', key_index: saved?.key_index ?? 0, principle: saved?.principle ?? '',
   explanation: saved?.explanation ?? '', keywords: saved?.keywords ?? '', status: saved?.status ?? ('draft' as const),
 };
 if (Astro.request.method === 'POST') {
@@ -26,10 +26,12 @@ if (Astro.request.method === 'POST') {
     return Astro.redirect(`/account/moves/${saved.id}/?saved=${ok ? review : 'stale'}`, 303);
   }
   if (!mine) return new Response('Forbidden', { status: 403 });
-  const moves = parseMoves(str(f, 'moves', 10000));
+  const picked = str(f, 'game', 10), game: GameId = isGame(picked) ? picked : 'go';
+  const start = game === 'chess' ? str(f, 'start', 100) : '';
+  const moves = (await loadGame(game)).parse(str(f, 'moves', 10000), start);
   const status = str(f, 'action', 10) === 'submit' ? 'submitted' as const : 'draft' as const;
   v = {
-    situation: str(f, 'situation', 60), moves: JSON.stringify(moves ?? []), key_index: Number(str(f, 'key_index', 5)), principle: str(f, 'principle', 30),
+    game, start: moves ? start : '', situation: str(f, 'situation', 60), moves: JSON.stringify(moves ?? []), key_index: Number(str(f, 'key_index', 5)), principle: str(f, 'principle', 30),
     explanation: str(f, 'explanation', 1000), keywords: str(f, 'keywords', 100), status,
   };
   if (!moves) error = '棋盤上的手順有問題，請重新擺一次。';
@@ -63,26 +65,54 @@ const known = principles.find((p) => p.rule === v.principle);
       ) : <p>道理的名字不在圍棋十訣裡，目前沒有對應的公開頁。</p>)}
     </div>
   )}
+  {!mine && <p>{GAMES[v.game]}</p>}
   <form method="post" class="writer" id="writer" data-editable={mine ? '1' : undefined}>
     <div class="table">
-      <svg id="goban" class="goban" viewBox="0 0 760 760" role="application" tabindex="0" aria-label="圍棋棋盤。方向鍵移動，Enter 落子。"></svg>
+      {mine && (
+        <fieldset class="pick">
+          <legend>下哪一種棋？（擺了棋就不能換）</legend>
+          {Object.entries(GAMES).map(([id, name]) => <label><input type="radio" name="pick" value={id} checked={v.game === id} />{name}</label>)}
+        </fieldset>
+      )}
+      <svg id="goban" class="goban" viewBox="0 0 760 760" role="application" tabindex="0" aria-label="棋盤。方向鍵移動，Enter 落子或選棋子。"></svg>
       <div class="steps">
         <button type="button" id="prev">上一手</button><button type="button" id="next">下一手</button>
         {mine && <button type="button" id="cut">刪掉這手之後</button>}
         <strong id="where" aria-live="polite"></strong>
       </div>
       {mine && (
-        <fieldset>
-          <legend>點棋盤時放</legend>
-          <label><input type="radio" name="pen" value="0" checked />黑白輪流</label>
-          <label><input type="radio" name="pen" value="1" />只放黑子</label>
-          <label><input type="radio" name="pen" value="2" />只放白子</label>
-        </fieldset>
+        <>
+          <fieldset data-for="go" hidden={v.game !== 'go'}>
+            <legend>點棋盤時放</legend>
+            {[['0', '黑白輪流'], ['1', '只放黑子'], ['2', '只放白子']].map(([id, name]) => <label><input type="radio" name="pen-go" data-pen value={id} checked={id === '0'} />{name}</label>)}
+          </fieldset>
+          <div data-for="chess" hidden={v.game !== 'chess'}>
+            <fieldset>
+              <legend>兵走到底時，升變成</legend>
+              {[['q', '后'], ['r', '城堡'], ['b', '主教'], ['n', '騎士']].map(([id, name]) => <label><input type="radio" name="pen-chess" data-pen value={id} checked={id === 'q'} />{name}</label>)}
+            </fieldset>
+            <details>
+              <summary>從殘局或中盤開始</summary>
+              <div class="form-field"><label for="fen">貼上局面（FEN），空白就是開局</label><input id="fen" value={v.start} maxlength="100" autocomplete="off" /></div>
+              <button class="btn btn-ghost" type="button" id="setup">擺成這個局面</button>
+            </details>
+          </div>
+        </>
+      )}
+      {mine && (
+        <details>
+          <summary>匯入棋譜</summary>
+          <div class="form-field"><label for="record">貼上棋譜內容（圍棋用 SGF，西洋棋用 PGN）</label><textarea id="record" rows="4"></textarea></div>
+          <button class="btn btn-ghost" type="button" id="import">讀進棋盤</button>
+          <p>會取代棋盤上現在的棋。讀進來後，用上一手、下一手找到關鍵的那一手。</p>
+        </details>
       )}
       <p id="warn" class="warn" role="alert"></p>
     </div>
     <div>
       <p>畫面停在第幾手，那一手就是關鍵的一手。</p>
+      <input type="hidden" name="game" id="game" value={v.game} />
+      <input type="hidden" name="start" id="start" value={v.start} />
       <input type="hidden" name="moves" id="moves" value={v.moves} />
       <input type="hidden" name="key_index" id="key_index" value={v.key_index} />
       <div class="form-field"><label for="situation">這一手像人生的什麼處境？</label><input id="situation" name="situation" maxlength="60" required readonly={!mine} value={v.situation} placeholder="例如：付出這麼多了，現在放手好可惜" /></div>
@@ -99,49 +129,73 @@ const known = principles.find((p) => p.rule === v.principle);
 </AppLayout>
 
 <script>
-  import { boardSvg, parseMoves, replay, SIZE, UNIT, type Move } from '../../../lib/go';
+  import { loadGame, type GameId } from '../../../lib/board-games';
   import { storyFinder } from '../../../lib/story-finder';
   const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
   const movesField = $<HTMLInputElement>('moves'), keyField = $<HTMLInputElement>('key_index'), goban = $<SVGSVGElement>('goban');
+  const gameField = $<HTMLInputElement>('game'), startField = $<HTMLInputElement>('start');
   const editable = $('writer').dataset.editable === '1';
-  let moves: Move[] = parseMoves(movesField.value) ?? [];
+  const warn = (text = '') => { $('warn').textContent = text; };
+  let game = await loadGame(gameField.value as GameId);
+  let moves = game.parse(movesField.value, startField.value) ?? [];
   let at = Math.min(Number(keyField.value) || 0, moves.length);
-  let cursor: number[] | undefined;
+  let cursor: number[] | undefined, from: number[] | undefined;
   function draw() {
-    goban.innerHTML = boardSvg(replay(moves.slice(0, at))!.at(-1)!, { last: at ? moves[at - 1] : undefined, cursor });
+    goban.setAttribute('viewBox', game.view);
+    goban.innerHTML = game.draw(moves.slice(0, at), startField.value, { from, cursor });
     movesField.value = JSON.stringify(moves);
     keyField.value = String(at);
-    $('where').textContent = at ? `第 ${at} 手，共 ${moves.length} 手` : '還沒有落子';
+    $('where').textContent = at ? `${game.label(moves.slice(0, at), startField.value)}（${at}／${moves.length}）` : '還沒有落子';
     $<HTMLButtonElement>('prev').disabled = !at;
     $<HTMLButtonElement>('next').disabled = at >= moves.length;
-    if (editable) $<HTMLButtonElement>('cut').disabled = at >= moves.length;
-  }
-  function put(x: number, y: number) {
     if (!editable) return;
-    if (at < moves.length) { $('warn').textContent = '後面還有棋。要從這裡改，請先按「刪掉這手之後」。'; return; }
-    const pen = Number(document.querySelector<HTMLInputElement>('[name=pen]:checked')!.value);
-    const color = (pen || (at ? 3 - moves[at - 1][2] : 1)) as 1 | 2;
-    const next: Move[] = [...moves, [x, y, color]];
-    if (next.length > 500 || !replay(next)) { $('warn').textContent = '這裡不能下。'; return; }
-    $('warn').textContent = '';
-    moves = next; at = moves.length; draw();
+    $<HTMLButtonElement>('cut').disabled = at >= moves.length;
+    document.querySelectorAll<HTMLElement>('[data-for]').forEach((x) => { x.hidden = x.dataset.for !== gameField.value; });
+    document.querySelectorAll<HTMLInputElement>('[name=pick]').forEach((x) => { x.disabled = moves.length > 0; });
+    $<HTMLButtonElement>('setup').disabled = moves.length > 0;
+  }
+  function tap(p: number[]) {
+    if (!editable) return;
+    if (at < moves.length) { warn('後面還有棋。要從這裡改，請先按「刪掉這手之後」。'); return; }
+    if (moves.length >= game.max) { warn(`最多 ${game.max} 手。`); return; }
+    const pen = document.querySelector<HTMLInputElement>(`[data-for="${gameField.value}"] [data-pen]:checked`)!.value;
+    const r = game.tap(moves, startField.value, p, pen, from);
+    warn(r.error); from = r.from;
+    if (r.moves) { moves = r.moves; at = moves.length; }
+    draw();
   }
   goban.addEventListener('click', (e) => {
-    const r = goban.getBoundingClientRect(), p = (v: number) => Math.round((v / r.width) * 760 / UNIT) - 1;
-    const x = p(e.clientX - r.left), y = p(e.clientY - r.top);
-    if (x >= 0 && y >= 0 && x < SIZE && y < SIZE) { cursor = undefined; put(x, y); }
+    const r = goban.getBoundingClientRect(), p = game.cell((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+    if (p.every((v) => v >= 0 && v < game.size)) { cursor = undefined; tap(p); }
   });
   goban.addEventListener('keydown', (e) => {
     const step = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] } as Record<string, number[]>)[e.key];
-    if (step) { const c = cursor ?? [9, 9]; cursor = cursor ? c.map((v, i) => Math.min(SIZE - 1, Math.max(0, v + step[i]))) : c; }
-    else if ((e.key === 'Enter' || e.key === ' ') && cursor) put(cursor[0], cursor[1]);
+    if (step) { cursor = cursor ? cursor.map((v, i) => Math.min(game.size - 1, Math.max(0, v + step[i]))) : game.middle; draw(); }
+    else if ((e.key === 'Enter' || e.key === ' ') && cursor) tap(cursor);
     else return;
-    e.preventDefault(); draw();
+    e.preventDefault();
   });
-  const go = (n: number) => { at = n; $('warn').textContent = ''; draw(); };
+  const go = (n: number) => { at = n; from = undefined; warn(); draw(); };
   $('prev').addEventListener('click', () => go(at - 1));
   $('next').addEventListener('click', () => go(at + 1));
-  if (editable) $('cut').addEventListener('click', () => { moves = moves.slice(0, at); go(at); });
+  if (editable) {
+    $('cut').addEventListener('click', () => { moves = moves.slice(0, at); go(at); });
+    document.querySelectorAll<HTMLInputElement>('[name=pick]').forEach((x) => x.addEventListener('change', async () => {
+      const next = await loadGame(x.value as GameId);
+      game = next; gameField.value = x.value; startField.value = ''; cursor = undefined; go(0);
+    }));
+    $('import').addEventListener('click', async () => {
+      const { readPgn, readSgf } = await import('../../../lib/records');
+      const text = $<HTMLTextAreaElement>('record').value, r = gameField.value === 'go' ? readSgf(text) : readPgn(text);
+      if (!r) { warn(gameField.value === 'go' ? '這份棋譜讀不出來。請確認是 19 路的 SGF。' : '這份棋譜讀不出來。請確認是 PGN，而且不超過 300 手。'); return; }
+      moves = r.moves; startField.value = r.start; go(moves.length);
+    });
+    $('setup').addEventListener('click', () => {
+      const fen = $<HTMLInputElement>('fen').value.trim();
+      if (!game.parse('[]', fen)) { warn('這個局面讀不出來，請檢查 FEN。'); return; }
+      startField.value = fen; go(0);
+    });
+  }
   const find = storyFinder($('status'), $('hits'));
   $('try').addEventListener('click', () => {
     const q = $<HTMLInputElement>('keywords').value.trim();
@@ -158,6 +212,8 @@ const known = principles.find((p) => p.rule === v.principle);
   legend { font-weight: 700; padding: 0; }
   fieldset label { display: flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; }
   fieldset input { width: 1.25rem; height: 1.25rem; }
+  fieldset.pick { margin: 0 0 var(--space-4); }
+  [hidden] { display: none; }
   .warn { min-height: 1.8em; color: var(--color-danger-line); font-weight: 700; }
   .save { display: flex; flex-wrap: wrap; gap: var(--space-3); }
   .status { font-weight: 700; }

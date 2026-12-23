@@ -1,36 +1,42 @@
 ---
-// 核可過的一手棋：停在關鍵那一手，可以前後翻看。
-interface Props { moves: string; keyIndex: number; explanation: string; author: string }
-const { moves, keyIndex, explanation, author } = Astro.props;
+// 核可過的一手棋：停在關鍵那一手，可以前後翻看。一頁可以放好幾個。
+import { GAMES, loadGame, type GameId } from '../../lib/board-games';
+interface Props { id: string; game: GameId; start: string; moves: string; keyIndex: number; explanation: string; author: string }
+const { id, game, start, moves, keyIndex, explanation, author } = Astro.props;
+const rules = await loadGame(game);
+const first = (rules.parse(moves, start) ?? []).slice(0, keyIndex);
 ---
-<section id="board" class="move-play">
+<section id={id} class="move-play" data-board data-game={game} data-start={start} data-moves={moves} data-key={keyIndex}>
   <div>
-    <h2>棋盤上，也有人卡在這裡</h2>
+    <h2>{GAMES[game]}的棋盤上，也有人卡在這裡</h2>
     {explanation && <p class="said">{explanation}</p>}
     <p class="muted">講這一手的人：{author}</p>
   </div>
   <div>
-    <svg id="goban" class="goban" viewBox="0 0 760 760" role="img" aria-label={`圍棋棋盤，停在關鍵的第 ${keyIndex} 手`} data-moves={moves} data-key={keyIndex}></svg>
+    <svg class="goban" viewBox={rules.view} role="img" aria-label={`${GAMES[game]}棋盤，停在關鍵的${rules.label(first, start)}`} set:html={rules.draw(first, start)} />
     <div class="steps">
-      <button type="button" id="prev">上一手</button>
-      <button type="button" id="next">下一手</button>
-      <strong id="count" aria-live="polite"></strong>
+      <button type="button" data-prev>上一手</button>
+      <button type="button" data-next>下一手</button>
+      <strong data-count aria-live="polite">關鍵的這一手</strong>
     </div>
   </div>
 </section>
 <script>
-  import { boardSvg, parseMoves, replay } from '../../lib/go';
-  const goban = document.getElementById('goban')!, count = document.getElementById('count')!;
-  const prev = document.getElementById('prev') as HTMLButtonElement, next = document.getElementById('next') as HTMLButtonElement;
-  const moves = parseMoves(goban.dataset.moves!) ?? [], boards = replay(moves)!, turn = Number(goban.dataset.key);
-  let at = Math.min(turn, moves.length);
-  function draw() {
-    goban.innerHTML = boardSvg(boards[at], { last: at ? moves[at - 1] : undefined });
-    count.textContent = at === turn ? '關鍵的這一手' : `第 ${at} 手`;
-    prev.disabled = !at; next.disabled = at >= moves.length;
-  }
-  prev.addEventListener('click', () => { at--; draw(); });
-  next.addEventListener('click', () => { at++; draw(); });
-  draw();
+  import { loadGame, type GameId } from '../../lib/board-games';
+  document.querySelectorAll<HTMLElement>('[data-board]').forEach(async (box) => {
+    const { start = '', key } = box.dataset, turn = Number(key);
+    const game = await loadGame(box.dataset.game as GameId), moves = game.parse(box.dataset.moves!, start) ?? [];
+    const prev = box.querySelector<HTMLButtonElement>('[data-prev]')!, next = box.querySelector<HTMLButtonElement>('[data-next]')!;
+    let at = Math.min(turn, moves.length);
+    function draw() {
+      const now = moves.slice(0, at);
+      box.querySelector('.goban')!.innerHTML = game.draw(now, start);
+      box.querySelector('[data-count]')!.textContent = at === turn ? '關鍵的這一手' : at ? game.label(now, start) : '開始的局面';
+      prev.disabled = !at; next.disabled = at >= moves.length;
+    }
+    prev.addEventListener('click', () => { at--; draw(); });
+    next.addEventListener('click', () => { at++; draw(); });
+    draw();
+  });
 </script>
 <style>.said { white-space: pre-line; }</style>

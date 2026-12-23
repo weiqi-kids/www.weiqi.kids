@@ -6,13 +6,14 @@ import NoteBoard from '../../components/moves/NoteBoard.astro';
 import SituationGrid from '../../components/moves/SituationGrid.astro';
 import principles from '../../data/principles.json';
 import stories from '../../data/move-stories.json';
-import { approvedNote } from '../../server/move-notes';
+import { approvedNotes } from '../../server/move-notes';
 export const prerender = false;
 const at = principles.findIndex((x) => x.id === Astro.params.id);
 if (at < 0) return new Response('Not found', { status: 404 });
 const p = principles[at];
-const note = await approvedNote(p.rule);
-const ladder = p.id === 'letting-go' && !note;
+const notes = await approvedNotes(p.rule);
+// 征子是示範，有核可的圍棋就換掉。
+const ladder = p.id === 'letting-go' && !notes.some((n) => n.game === 'go');
 const told = stories.filter((s) => s.rule === p.rule || (p.id === 'letting-go' && s.id === 'lee'));
 // 有專屬插畫的故事放大，其他只放文字。
 const pictures: Record<string, [string, string]> = {
@@ -26,12 +27,12 @@ const next = [1, 2, 3].map((n) => principles[(at + n) % principles.length]);
     <img src={`/media/moves/${p.image}.webp`} alt={p.alt} width="1600" height="900" fetchpriority="high" />
     <div>
       <h1>{p.situation}</h1>
-      {(ladder || note) && <p><a class="btn" href="#board">看看棋盤怎麼回答</a></p>}
+      {(ladder || notes.length > 0) && <p><a class="btn" href="#board">看看棋盤怎麼回答</a></p>}
     </div>
   </section>
 
   {ladder && <LadderBoard />}
-  {note && <NoteBoard moves={note.moves} keyIndex={note.key_index} explanation={note.explanation} author={note.author} />}
+  {notes.map((n, i) => <NoteBoard id={i || ladder ? `board-${n.game}` : 'board'} game={n.game} start={n.start} moves={n.moves} keyIndex={n.key_index} explanation={n.explanation} author={n.author} />)}
 
   <section class:list={{ 'spread flip': p.id === 'letting-go' }}>
     {p.id === 'letting-go' && <img src="/media/moves/letting-go.webp" alt="狸貓鬆手讓破陶罐落進河裡，橋的另一端是開滿花的草地" width="1600" height="900" loading="lazy" />}
@@ -39,7 +40,7 @@ const next = [1, 2, 3].map((n) => principles[(at + n) % principles.length]);
       <p class="where">圍棋十訣說，這叫</p>
       <h2 class="principle">{p.rule}</h2>
       <p class="line">{p.line}</p>
-      {!ladder && !note && <p class="muted">這個道理在棋盤上的樣子，等懂棋的人來擺。<a href="/account/moves/new/">我來擺一手</a></p>}
+      {!ladder && notes.length === 0 && <p class="muted">這個道理在棋盤上的樣子，等懂棋的人來擺。<a href="/account/moves/new/">我來擺一手</a></p>}
     </div>
   </section>
 

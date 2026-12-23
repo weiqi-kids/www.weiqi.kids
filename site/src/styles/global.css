@@ -389,6 +389,17 @@ a.card:hover { box-shadow: var(--shadow-card-hover); color: inherit; }
 .goban .mark { fill: var(--chart-red); }
 .goban .last { fill: none; stroke: var(--chart-red); stroke-width: 4; }
 .goban .cursor { fill: none; stroke: var(--color-focus); stroke-width: 4; }
+.goban .light { fill: var(--chess-light); }
+.goban .dark { fill: var(--chess-dark); }
+.goban .moved { fill: var(--chess-moved); }
+.goban .from { fill: none; stroke: var(--color-focus); stroke-width: 8; }
+.goban .target { fill: var(--color-focus); opacity: 0.7; }
+.goban .piece { stroke-width: 3; stroke-linejoin: round; }
+.goban .side-white { fill: var(--chart-white); stroke: var(--chart-stone-black); }
+.goban .side-black { fill: var(--chart-stone-black); stroke: var(--chart-white); }
+.goban .side-white .eye { fill: var(--chart-stone-black); }
+.goban .side-black .eye { fill: var(--chart-white); }
+.goban .piece .line { fill: none; }
 .steps { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-top: var(--space-3); }
 .steps button { font: inherit; font-size: var(--text-xs); min-height: 2.75rem; padding: var(--space-1) var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-text); cursor: pointer; }
 .steps button:disabled { opacity: 0.45; cursor: default; }
