@@ -38,7 +38,7 @@ const login = `/auth/login/?next=${here}`;
 ---
 <AppLayout title={room.title} breadcrumbs={[{ name: '擺棋直播', href: '/live/' }, { name: room.title, href: here }]}>
   <h1>{room.title}</h1>
-  <p>{live ? <strong class="on">直播中</strong> : <strong>回看</strong>}．{GAMES[room.game]}．主持人 {room.host}{live && <>．<span id="count">連線中</span></>}</p>
+  <p class="status">{live ? <strong class="on">直播中</strong> : <strong>回看</strong>}．{GAMES[room.game]}．主持人 {room.host}{live && <>．<span id="count">連線中</span></>}</p>
   {done && <p class="notice" role="status">{done}</p>}
   <div class="live" id="live" data-id={room.id} data-game={room.game} data-live={live ? '1' : undefined} data-host={isHost ? '1' : undefined} data-boss={boss ? '1' : undefined} data-me={me?.id} data-moves={room.moves} data-start={room.start}>
     <div>
@@ -226,25 +226,61 @@ const login = `/auth/login/?next=${here}`;
   draw();
 </script>
 <style>
-  .live { display: grid; gap: var(--space-8) var(--space-12); align-items: start; }
+  h1 { margin-bottom: var(--space-2); overflow-wrap: anywhere; }
+  .status { margin-bottom: var(--space-6); }
+  .live { display: grid; gap: var(--space-12) clamp(2rem, 5vw, 5rem); align-items: start; }
   .live > div { min-width: 0; }
-  @media (min-width: 900px) { .live { grid-template-columns: minmax(0, 34rem) minmax(0, 1fr); } }
   .goban { touch-action: manipulation; }
+  /* 手機底部有固定選單，跳到任何控制項都留出它的高度 */
+  .live :is(a, button, input, select, textarea, summary, svg) { scroll-margin-block: var(--space-4) calc(var(--tabbar) + var(--space-6)); }
   .on { color: var(--color-primary); }
-  .warn { min-height: 1.8em; margin-block: var(--space-2); color: var(--color-danger-line); font-weight: 700; }
-  .check { display: flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; }
-  .check input { width: 1.25rem; height: 1.25rem; flex: none; }
-  .row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
-  .fine { font-size: var(--text-xs); }
-  .principle { background: var(--color-bg-soft); border-radius: var(--radius); padding: var(--space-4) var(--space-6); margin-top: var(--space-6); }
-  .principle p:last-child { margin: 0; }
-  [hidden] { display: none; }
-  .messages { list-style: none; margin: 0 0 var(--space-4); padding: 0; max-height: 24rem; overflow-y: auto; }
-  .messages :global(li) { padding-block: var(--space-2); border-bottom: 1px solid var(--color-line); overflow-wrap: anywhere; }
-  .messages :global(strong) { margin-right: var(--space-2); }
-  .messages :global(.tools) { display: inline-flex; gap: var(--space-3); margin-left: var(--space-3); font-size: var(--text-xs); }
-  .say { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .say input { flex: 1 1 12rem; min-width: 0; font: inherit; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-sm); }
-  dialog { border: 0; border-radius: var(--radius); padding: var(--space-6); width: min(32rem, 92vw); }
+  .on::before { content: ''; display: inline-block; width: 0.75em; height: 0.75em; margin-right: var(--space-2); border-radius: 50%; background: currentColor; }
+  /* 上一手、下一手是最常按的，在手機各佔一半寬 */
+  .board-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  .board-steps button { min-height: 3.25rem; border: 2px solid var(--color-text); background: transparent; font-weight: 700; }
+  .board-steps button:hover:not(:disabled) { background: var(--color-earth); }
+  .board-steps #cut { grid-column: 1 / -1; }
+  .board-steps strong { grid-column: 1 / -1; margin: 0; }
+  .warn { margin-block: var(--space-2); color: var(--color-danger-line); font-weight: 700; }
+  .warn:empty { margin: 0; }
+  #turn { margin-block: var(--space-2) 0; }
+  .host { margin-top: var(--space-6); padding: var(--space-4) var(--space-4) var(--space-6); background: var(--color-earth); }
+  .host .form-field { margin-block: var(--space-3); }
+  .host select, .host textarea { width: 100%; min-width: 0; min-height: 3rem; border: 2px solid var(--color-text); }
+  summary { cursor: pointer; font-weight: 700; padding-block: var(--space-2); }
+  .check { display: flex; align-items: flex-start; gap: var(--space-3); min-height: 2.75rem; padding-block: var(--space-1); cursor: pointer; }
+  .check input { width: 1.5rem; height: 1.5rem; margin: 0.35rem 0 0; flex: none; accent-color: var(--chart-stone-black); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); align-items: center; }
+  .fine { font-size: var(--text-xs); color: var(--color-ink-soft); }
+  .principle { border-top: 2px solid var(--color-text); padding-top: var(--space-4); margin-top: var(--space-6); }
+  .principle p { margin-bottom: var(--space-2); }
+  .principle [data-rule] { font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.5; }
+  .live section { margin-bottom: var(--space-8); }
+  .live h2 { margin: 0 0 var(--space-3); }
+  .messages { list-style: none; margin: 0 0 var(--space-4); padding: 0; max-height: 26rem; overflow-y: auto; overscroll-behavior: contain; border-block: 2px solid var(--color-text); }
+  .messages:empty { border-bottom: 0; }
+  .messages :global(li) { padding-block: var(--space-3); overflow-wrap: anywhere; }
+  .messages :global(li + li) { border-top: 1px solid var(--color-line); }
+  .messages :global(strong) { margin-right: var(--space-3); color: var(--color-primary); }
+  .messages :global(.tools) { display: flex; gap: var(--space-6); font-size: var(--text-xs); }
+  .messages :global(.tools:empty) { display: none; }
+  .messages :global(.tools button) { min-height: 2.75rem; }
+  .say { display: flex; gap: var(--space-3); align-items: stretch; }
+  .say input { flex: 1 1 auto; min-width: 0; font: inherit; padding: var(--space-2) 0; border: 0; border-bottom: 3px solid var(--color-text); background: transparent; }
+  .say .btn { flex: none; padding-inline: var(--space-4); }
+  dialog { border: 3px solid var(--color-text); background: var(--color-paper); color: var(--color-text); padding: var(--space-6); width: min(32rem, 92vw); }
   dialog h2 { margin-top: 0; }
+  dialog textarea { width: 100%; border: 2px solid var(--color-text); }
+  dialog .row { margin-bottom: 0; }
+  @media (min-width: 640px) {
+    .board-steps { display: flex; }
+    .board-steps button { padding-inline: var(--space-6); }
+    .board-steps strong { margin-left: auto; }
+  }
+  @media (min-width: 900px) {
+    /* 棋盤不超過視窗高度，連同按鈕一眼看得到 */
+    .live { grid-template-columns: minmax(0, min(38rem, 100vh - 9rem)) minmax(0, 1fr); }
+    .messages { max-height: max(20rem, 100vh - 26rem); }
+  }
+  [hidden], .board-steps [hidden] { display: none; }
 </style>

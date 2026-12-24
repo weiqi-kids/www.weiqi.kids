@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Article from '../components/mdx/Article.astro';
 import { site, association } from '../data/site.js';
 
 const updated = '2026-12-23';
@@ -8,11 +9,9 @@ const updated = '2026-12-23';
   title="隱私權政策"
   description="台灣好棋寶寶協會網站收集哪些個人資料、用在什麼地方、保存多久，以及當事人可以行使哪些權利。"
   breadcrumbs={[{ name: '隱私權政策', href: '/privacy/' }]}
+  wide
 >
-  <article class="prose">
-    <h1>隱私權政策</h1>
-    <p class="meta muted">最後更新：<time datetime={updated}>{updated}</time></p>
-
+  <Article title="隱私權政策" updated={updated} byline={false} art={{ src: '/media/scroll/write.webp', width: 900, height: 715 }} alt="狐狸拿著毛筆，在矮桌的長紙卷上寫字">
     <div class="key-answer" data-question="這個網站會收集我的哪些個人資料？">
       <p>只有在你主動報名課程、建立帳號或在課程論壇發言時，{site.legalName}才會收集你的個人資料。單純瀏覽網站不需要提供任何資料。所有資料只用於處理報名、維持帳號與課程運作，不會販售或提供給協會與下列受託廠商以外的第三方。</p>
     </div>
@@ -90,8 +89,5 @@ const updated = '2026-12-23';
       <dt>會址</dt><dd>{association.address}</dd>
       <dt>聯絡信箱</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
     </dl>
-  </article>
+  </Article>
 </BaseLayout>
-<style>
-  .meta { font-size: var(--text-xs); }
-</style>

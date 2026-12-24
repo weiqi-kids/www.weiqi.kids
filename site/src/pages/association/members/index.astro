@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Land from '../../../components/Land.astro';
+import Art from '../../../components/Art.astro';
 import { founders } from '../../../data/legacy/members.js';
+import { association } from '../../../data/site.js';
 import { allPages } from '../../../lib/pages';
 const pages = await allPages();
 const hasPage = new Set(pages.filter((p) => p.data.kind === 'member').map((p) => p.data.path));
@@ -10,41 +13,94 @@ const list = {
   name: '台灣好棋寶寶協會成員',
   itemListElement: founders.map((m: any, i: number) => ({ '@type': 'ListItem', position: i + 1, name: m.name, url: new URL(`/association/members/${m.slug}/`, Astro.site).href })),
 };
+const people = founders.map((m: any) => {
+  const href = `/association/members/${m.slug}/`;
+  return { ...m, href: hasPage.has(href) ? href : undefined, org: m.org === '資料補充中' ? '' : m.org };
+});
+const chair = people.find((m: any) => m.slug === association.chairman.slug);
+const rest = people.filter((m: any) => m !== chair);
+const known = rest.filter((m: any) => m.title);
+// 有五字介紹的排前面，沒有的接在後面
+const roster = [...known.filter((m: any) => m.key5), ...known.filter((m: any) => !m.key5)];
+const makers = rest.filter((m: any) => !m.title && m.org);
+const pending = rest.filter((m: any) => !m.title && !m.org);
 ---
-<BaseLayout title="協會成員" description={`台灣好棋寶寶協會 ${founders.length} 位成員，來自醫療、法律、保險、設計、行銷、教育與圍棋等領域。`} breadcrumbs={[{ name: '協會', href: '/association/' }, { name: '成員', href: '/association/members/' }]} schema={[list]}>
-  <div class="prose">
-    <div class="page-head">
+<BaseLayout title="協會成員" description={`台灣好棋寶寶協會 ${founders.length} 位成員，來自醫療、法律、保險、設計、行銷、教育與圍棋等領域。`} breadcrumbs={[{ name: '協會', href: '/association/' }, { name: '成員', href: '/association/members/' }]} schema={[list]} wide>
+  <Land first>
+    <div class="head">
       <h1>協會成員</h1>
-      <figure>
-        <img class="page-hero" src="/media/illustrations/association-members.webp" alt="聽診器、算盤、畫板、麥克風等各行各業的道具環繞著狐狸與狸貓吉祥物" width="1600" height="900" loading="eager" fetchpriority="high" />
-        <figcaption>協會成員來自醫療、設計、行銷、教育等不同領域（示意）</figcaption>
-      </figure>
+      <div class="answer" data-question="台灣好棋寶寶協會有哪些成員？">
+        <p>協會目前有 {founders.length} 位成員，來自醫療、法律、保險、設計、行銷、教育與圍棋等領域。以下資料經成員授權公開。</p>
+      </div>
+      <a class="chair" href={chair.href}>
+        <span class="muted">理事長</span>
+        <strong class="display">{chair.name}</strong> <span>{chair.enName}</span>
+        <b class="display">{chair.key5}</b>
+        <span class="work">{chair.title}<br />{chair.org}</span>
+      </a>
+      <Art class="hello" src="/media/scroll/wave.webp" width={875} height={1408} alt="狸貓抱著棋罐，舉手打招呼" sizes="(min-width: 900px) 20rem, 32vw" eager />
     </div>
-    <div class="key-answer" data-question="台灣好棋寶寶協會有哪些成員？">
-      <p>協會目前有 {founders.length} 位成員，來自醫療、法律、保險、設計、行銷、教育與圍棋等領域。以下資料經成員授權公開。</p>
+  </Land>
+
+  <Land tone="earth" shape={2}>
+    <ul class="roster">
+      {roster.map((m: any) => {
+        const Tag = m.href ? 'a' : 'div';
+        return (
+          <li>
+            <Tag href={m.href} class:list={['slip', { bare: !m.key5 }]}>
+              {m.key5 && <b class="display">{m.key5}</b>}
+              <span class="who"><strong class="display">{m.name}</strong>{m.enName && <span class="en">{m.enName}</span>}<span class="work">{m.title}<br />{m.org}</span></span>
+            </Tag>
+          </li>
+        );
+      })}
+    </ul>
+  </Land>
+
+  <Land shape={3}>
+    <div class="quiet">
+      <section>
+        <h2>網站、插畫與配音</h2>
+        <ul>{makers.map((m: any) => <li>{m.href ? <a href={m.href}>{m.name}</a> : m.name}<span class="muted">{m.org}</span></li>)}</ul>
+      </section>
+      <section>
+        <h2>資料整理中</h2>
+        <ul class="names">{pending.map((m: any) => <li>{m.href ? <a href={m.href}>{m.name}</a> : m.name}</li>)}</ul>
+      </section>
     </div>
-  </div>
-  <ul class="card-grid cols-3">
-    {founders.map((m: any) => {
-      const href = `/association/members/${m.slug}/`;
-      const body = (
-        <>
-          <h2>{m.name}{m.enName && <span class="muted"> {m.enName}</span>}</h2>
-          {m.key5 && <p class="slogan">{m.key5}</p>}
-          <p class="muted">{[m.title, m.org !== '資料補充中' ? m.org : null].filter(Boolean).join('．') || '資料整理中'}</p>
-        </>
-      );
-      return <li>{hasPage.has(href) ? <a class="card" href={href}>{body}</a> : <div class="card">{body}</div>}</li>;
-    })}
-  </ul>
+  </Land>
 </BaseLayout>
 <style>
-  .page-head { display: grid; gap: var(--space-4) var(--space-6); align-items: center; margin-bottom: var(--space-6); }
-  @media (min-width: 640px) { .page-head { grid-template-columns: minmax(0, 1fr) 20rem; } }
-  .page-head h1 { margin: 0; }
-  .page-head figure { margin: 0; }
-  .page-head figcaption { margin-top: var(--space-2); font-size: var(--text-xs); line-height: 1.6; color: var(--color-ink-muted); }
-  .page-hero { width: 100%; max-width: 20rem; height: auto; border-radius: var(--radius); }
-  .slogan { color: var(--color-primary); font-weight: 700; margin-bottom: var(--space-1); }
-  h2 { font-size: var(--text-lg); }
+  .head { display: grid; grid-template-columns: minmax(0, 1fr) clamp(6.5rem, 30vw, 18rem); gap: var(--space-4) clamp(1rem, 6vw, 6rem); align-items: end; }
+  h1 { font-size: var(--text-3xl); line-height: 1.3; margin: 0; align-self: center; }
+  .answer, .chair { grid-column: 1 / -1; }
+  .head :global(.hello) { grid-column: 2; grid-row: 1; width: 100%; }
+  .chair { display: block; color: inherit; text-decoration: none; padding-top: var(--space-4); border-top: 2px solid var(--color-text); }
+  .chair > .muted { display: block; }
+  .chair strong { font-size: var(--text-2xl); margin-right: var(--space-2); text-decoration: underline; text-decoration-color: var(--color-wood); text-underline-offset: 0.25em; }
+  .chair b { display: block; color: var(--color-primary); font-size: var(--text-lg); margin-block: var(--space-2); }
+  .work { display: block; line-height: 1.55; }
+  @media (min-width: 768px) {
+    .head { align-items: start; grid-template-rows: auto auto 1fr; }
+    .answer, .chair { grid-column: 1; }
+    .answer { font-size: var(--text-lg); }
+    .head :global(.hello) { grid-row: 1 / 4; align-self: end; }
+  }
+  .roster { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-3); }
+  @media (min-width: 700px) { .roster { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-12) var(--space-6); } }
+  @media (min-width: 1100px) { .roster { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .slip { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); color: inherit; text-decoration: none; }
+  .slip.bare { grid-template-columns: minmax(0, 1fr); }
+  .slip b { writing-mode: vertical-rl; white-space: nowrap; font-size: var(--text-xl); line-height: 1.2; letter-spacing: 0.06em; color: var(--color-primary); }
+  .who strong { display: block; font-size: var(--text-lg); line-height: 1.4; text-decoration: underline; text-decoration-color: var(--color-wood-line); text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+  .en { display: block; font-size: var(--text-xs); line-height: 1.5; }
+  .slip .work { font-size: var(--text-xs); line-height: 1.5; margin-top: var(--space-2); color: var(--color-ink-soft); }
+  .slip:hover strong, .chair:hover strong { color: var(--color-primary); }
+  .quiet { display: grid; gap: var(--space-8) var(--space-16); }
+  .quiet h2 { font-size: var(--text-lg); margin-bottom: var(--space-3); }
+  .quiet ul { list-style: none; margin: 0; padding: 0; }
+  .quiet li a { display: inline-block; min-width: 5rem; margin-right: var(--space-3); padding-block: var(--space-1); }
+  .names { display: flex; flex-wrap: wrap; }
+  @media (min-width: 768px) { .quiet { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>

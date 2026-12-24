@@ -1,43 +1,108 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Land from '../../components/Land.astro';
+import Trail from '../../components/Trail.astro';
+import Art from '../../components/Art.astro';
+import RuleStones from '../../components/moves/RuleStones.astro';
 import principles from '../../data/principles.json';
 import english from '../../data/principles-en.json';
 const items = english.map((e) => ({ ...e, image: principles.find((p) => p.id === e.id)!.image, rule: principles.find((p) => p.id === e.id)!.rule }));
+// 開頭的大圖就是第一個處境，其他九個排在下面。
+const [first, ...others] = items;
 ---
-<BaseLayout lang="en" title="Good Move Association: what Go says about life" description="Ten situations everyone meets in life, and what the ten golden rules of Go say about each. Plus free English articles on Go, AlphaGo and KataGo." image="/media/moves/holding.webp" alternate="/">
-  <section class="spread">
-    <img src="/media/moves/holding.webp" alt="A raccoon dog on a bridge hugs a tall, wobbling stack of old clay jars and will not let go, while a fox watches with concern" width="1600" height="900" fetchpriority="high" />
-    <div>
+<BaseLayout lang="en" title="Good Move Association: what Go says about life" description="Ten situations everyone meets in life, and what the ten golden rules of Go say about each. Plus free English articles on Go, AlphaGo and KataGo." image="/media/moves/holding.webp" alternate="/" wide>
+  <section class="hero">
+    <div class="scene"><Art src={`/media/moves/${first.image}.webp`} alt="A raccoon dog on a bridge hugs a tall, wobbling stack of old clay jars and will not let go, while a fox watches with concern" sizes="(min-width: 900px) 72vw, 100vw" eager /></div>
+    <div class="words">
       <h1>What a move on the board says about life</h1>
       <p>For centuries Go players have passed down ten short rules for playing well. Each one fits a situation you may be in right now.</p>
+      <p class="act"><a class="btn" href="#situations">See the ten situations</a></p>
     </div>
   </section>
-  <section id="situations">
-    <h2>Which one sounds like you?</h2>
-    <ul class="grid">
-      {items.map((p) => (
-        <li><img src={`/media/moves/${p.image}.webp`} alt="" width="1600" height="900" loading="lazy" /><h3>{p.situation}</h3><p class="name">{p.name} <span lang="zh-Hant">（{p.rule}）</span></p><p>{p.line}</p></li>
+
+  <Land tone="earth" shape={1} id="situations" bleed>
+    <div class="container ask-line"><h2>Which one sounds like you?</h2><p class="said display">{first.situation}</p></div>
+    <div lang="zh-Hant"><RuleStones rule={first.rule} /></div>
+    <div class="container reply">
+      <div><p class="name">{first.name}</p><p class="line">{first.line}</p></div>
+      <Art class="figure" src="/media/scroll/play.webp" width={900} height={492} alt="The fox is about to place a black stone while the raccoon dog watches, chin in hand" sizes="(min-width: 900px) 30rem, 80vw" />
+    </div>
+  </Land>
+
+  <Land tone="meadow" shape={3} bleed>
+    <div class="container"><h2 class="nine">Nine more situations</h2></div>
+    <ul class="strip" id="shelf" tabindex="0" aria-label="Nine more situations">
+      {others.map((p) => (
+        <li><Art src={`/media/moves/${p.image}.webp`} alt="" sizes="(min-width: 640px) 24rem, 78vw" /><h3 class="display">{p.situation}</h3><p class="name">{p.name} <span lang="zh-Hant">（{p.rule}）</span></p><p>{p.line}</p></li>
       ))}
     </ul>
-    <p>The stories and board positions for each situation are <a href="/moves/" hreflang="zh-Hant">in Chinese</a>.</p>
-  </section>
-  <section>
-    <h2>Read more in English</h2>
-    <ul>
-      <li><a href="/en/knowledge/go/introduction/rules/">The rules of Go</a></li>
-      <li><a href="/en/knowledge/ai-go/alphago/">How AlphaGo works, in 20 articles</a></li>
-      <li><a href="/en/knowledge/ai-go/alphago/puct-formula/">The PUCT formula explained</a></li>
-      <li><a href="/en/knowledge/ai-go/kata-go/hands-on/setup/">Install KataGo</a></li>
-    </ul>
-    <p><a class="btn" href="/en/knowledge/">All articles</a></p>
-  </section>
+    <p class="container nav"><button type="button" data-dir="-1" aria-label="Back">←</button><button type="button" data-dir="1" aria-label="Forward">→</button></p>
+    <p class="container">The stories and board positions for each situation are <a href="/moves/" hreflang="zh-Hant">in Chinese</a>.</p>
+  </Land>
+
+  <Land tone="paper" shape={1}>
+    <div class="pair read">
+      <Art src="/media/scroll/library.webp" width={1400} height={953} alt="Bookshelves fill the hollow trunk of an old tree. The raccoon dog reads on a ladder and the fox reads among the roots" sizes="(min-width: 900px) 40rem, 100vw" />
+      <div>
+        <h2>Read more in English</h2>
+        <ul>
+          <li><a href="/en/knowledge/go/introduction/rules/">The rules of Go</a></li>
+          <li><a href="/en/knowledge/ai-go/alphago/">How AlphaGo works, in 20 articles</a></li>
+          <li><a href="/en/knowledge/ai-go/alphago/puct-formula/">The PUCT formula explained</a></li>
+          <li><a href="/en/knowledge/ai-go/kata-go/hands-on/setup/">Install KataGo</a></li>
+        </ul>
+        <p><a class="btn" href="/en/knowledge/">All articles</a></p>
+      </div>
+    </div>
+    <Trail to="left" class="road" />
+    <div class="pair flip">
+      <Art src="/media/scroll/house.webp" width={1400} height={936} alt="Small animals carrying a stethoscope, a camera and paintbrushes climb the stone steps to a meeting house" sizes="(min-width: 900px) 40rem, 100vw" />
+      <div><h2>About us</h2><p>A registered non-profit in Taichung, Taiwan. Members from many professions, brought together by Go, run Go meetups and AI workshops.</p><p><a class="go" href="/en/about/">About the association</a></p></div>
+    </div>
+  </Land>
 </BaseLayout>
+<script>
+  const shelf = document.getElementById('shelf');
+  document.querySelectorAll<HTMLButtonElement>('.nav [data-dir]').forEach((b) => b.addEventListener('click', () => {
+    const w = shelf?.querySelector('li')?.getBoundingClientRect().width ?? 300;
+    shelf?.scrollBy({ left: Number(b.dataset.dir) * (w + 24), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }));
+</script>
 <style>
-  section { margin-bottom: var(--space-16); }
-  h1, h2, h3 { margin-top: 0; text-wrap: balance; }
-  .grid { display: grid; gap: var(--space-8) var(--space-6); list-style: none; margin: 0 0 var(--space-6); padding: 0; }
-  @media (min-width: 700px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .grid img { display: block; width: 100%; height: auto; border-radius: var(--radius); margin-bottom: var(--space-3); }
-  .grid h3 { font-size: var(--text-lg); margin-bottom: var(--space-1); }
+  @media (max-width: 899px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+  .hero { position: relative; display: grid; background: var(--color-paper); padding-bottom: clamp(4rem, 9vw, 7rem); }
+  .scene { line-height: 0; }
+  .scene :global(img) { width: 100%; height: clamp(16rem, 62vw, 30rem); object-fit: cover; mask: url('/media/shapes/hill.svg') center bottom / 100% 100% no-repeat; }
+  .words { padding: var(--space-4) clamp(1rem, 4vw, 2rem) 0; }
+  h1 { margin: 0 0 var(--space-4); font-size: var(--text-3xl); line-height: 1.2; }
+  .act { margin: var(--space-6) 0 0; }
+  @media (min-width: 900px) {
+    .hero { min-height: max(40rem, 34vw + 5rem); }
+    .scene { position: absolute; top: 0; left: calc(50% - 9.5rem); right: 0; }
+    .scene :global(img) { height: auto; aspect-ratio: 3 / 2; mask-image: url('/media/shapes/shore.svg'); }
+    .words { position: relative; width: 100%; max-width: 72rem; margin-inline: auto; padding: clamp(2rem, 5vw, 4.5rem) 2rem 0; pointer-events: none; }
+    .words > * { pointer-events: auto; max-width: 23rem; }
+  }
+  .ask-line { margin-bottom: var(--space-8); }
+  .said { font-size: var(--text-xl); line-height: 1.5; margin: var(--space-3) 0 0; }
+  .reply { display: grid; gap: var(--space-6); justify-items: center; padding-top: var(--space-8); }
+  .line { font-size: var(--text-lg); line-height: 1.7; margin: 0; }
+  .reply :global(.figure) { position: relative; width: min(62%, 30rem); }
+  @media (min-width: 900px) { .reply { grid-template-columns: minmax(0, 1fr) 30rem; align-items: end; gap: var(--space-16); } .reply :global(.figure) { width: 100%; margin-top: -5rem; } }
   .name { color: var(--color-primary); font-weight: 700; margin-bottom: var(--space-1); }
+  .name span { white-space: nowrap; }
+  .nine { margin-bottom: var(--space-6); }
+  .strip { scrollbar-width: none; }
+  .strip li:nth-child(even) { margin-top: var(--space-8); }
+  .strip :global(img) { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: var(--space-3); clip-path: polygon(0 3%, 34% 0, 70% 3%, 100% 1%, 98% 48%, 100% 97%, 62% 100%, 28% 97%, 1% 100%, 2% 50%); }
+  .strip h3 { margin: 0 0 var(--space-2); font-size: var(--text-lg); line-height: 1.45; }
+  .nav { display: flex; gap: var(--space-3); margin-block: var(--space-2) var(--space-6); }
+  .nav button { width: 3.25rem; height: 3.25rem; border: 0; border-radius: 50%; font: inherit; font-weight: 700; cursor: pointer; background: var(--chart-stone-black); color: var(--color-white); }
+  .nav button + button { background: var(--color-white); color: var(--chart-stone-black); box-shadow: 0 0 0 2px var(--chart-stone-black); }
+  .read ul { list-style: none; margin: var(--space-4) 0 var(--space-6); padding: 0; border-top: 2px solid var(--color-text); }
+  .read li { border-bottom: 1px solid var(--color-wood-line); }
+  .read li a { display: flex; align-items: center; min-height: 3.25rem; font-weight: 700; text-decoration: none; }
+  :global(.trail.road) { display: none; margin-block: var(--space-6); }
+  @media (min-width: 900px) { :global(.trail.road) { display: block; } }
+  @media (max-width: 899px) { .read { margin-bottom: var(--space-16); } }
 </style>

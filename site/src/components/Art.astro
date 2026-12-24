@@ -3,5 +3,6 @@
 interface Props { src: string; alt: string; width?: number; height?: number; eager?: boolean; sizes?: string; class?: string }
 const { src, alt, width = 1600, height = 900, eager = false, sizes = '(min-width: 900px) 60vw, 100vw', class: extra } = Astro.props;
 const small = src.replace(/\.webp$/, '-s.webp');
+// 手機一律用小圖：高解析度螢幕（3 倍）照實際寬度會抓到原尺寸，260px × 3 剛好落在 800w。
 ---
-<img class={extra} src={src} srcset={`${small} 800w, ${src} ${width}w`} sizes={sizes} alt={alt} width={width} height={height} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
+<img class={extra} src={src} srcset={`${small} 800w, ${src} ${width}w`} sizes={`(max-width: 640px) 260px, ${sizes}`} alt={alt} width={width} height={height} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />

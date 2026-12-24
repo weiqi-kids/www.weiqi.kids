@@ -1,22 +1,56 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Land from '../../components/Land.astro';
+import PageHead from '../../components/PageHead.astro';
+import Art from '../../components/Art.astro';
 import { getCollection } from 'astro:content';
 import { fmtLongDate as fmtDate } from '../../lib/time';
 import { site } from '../../data/site.js';
 const now = new Date();
 const upcoming = (await getCollection('gatherings')).filter((g) => g.data.startDate >= now).sort((a, b) => a.data.startDate.getTime() - b.data.startDate.getTime());
+const none = upcoming.length === 0;
 ---
-<BaseLayout title="即將舉辦的棋聚" description="好棋寶寶棋聚近期場次的日期、地點、形式與報名方式。" breadcrumbs={[{ name: '好棋寶寶棋聚', href: '/gatherings/' }, { name: '即將舉辦', href: '/gatherings/upcoming/' }]}>
-  <div class="prose">
-    <h1>即將舉辦的棋聚</h1>
-    {upcoming.length === 0 ? (
-      <p>目前沒有排定的棋聚場次，協會現階段的聚會以 <a href="/camp/">AI 共學營</a>為主。恢復舉辦時會公布在這裡；想收到通知，可以加入<a href={site.lineCommunityUrl} rel="noopener" data-track="line_community_click" data-track-label="即將舉辦">好棋寶寶 LINE 社群</a>，或來信 <a href={`mailto:${site.email}?subject=${encodeURIComponent('【棋聚通知】')}`}>{site.email}</a>。</p>
-    ) : (
-      <ul class="card-grid">
+<BaseLayout title="即將舉辦的棋聚" description="好棋寶寶棋聚近期場次的日期、地點、形式與報名方式。" image="/media/scroll/gather.webp" breadcrumbs={[{ name: '好棋寶寶棋聚', href: '/gatherings/' }, { name: '即將舉辦', href: '/gatherings/upcoming/' }]} wide>
+  <Land first>
+    <PageHead title="即將舉辦的棋聚" lead={none ? '目前沒有排定的場次。恢復舉辦時，日期、地點、形式與報名方式會公布在這裡。' : undefined} art={{ src: '/media/scroll/gather.webp', width: 1400, height: 886 }} alt="春天的庭園裡，小動物們在樹下的矮桌兩兩對弈">
+      {none && <p class="act"><a class="btn" href={site.lineCommunityUrl} rel="noopener" data-track="line_community_click" data-track-label="即將舉辦">加入 LINE 社群收通知</a></p>}
+      {none && <p class="mail">也可以來信 <a href={`mailto:${site.email}?subject=${encodeURIComponent('【棋聚通知】')}`}>{site.email}</a></p>}
+    </PageHead>
+    {!none && (
+      <ul class="index">
         {upcoming.map((g) => (
-          <li><a class="card" href={`/gatherings/${g.data.slug}/`}><h2>{g.data.title}</h2><p>{fmtDate(g.data.startDate)}．{g.data.location}．{g.data.format}</p><p class="muted">{g.data.summary}</p></a></li>
+          <li><a href={`/gatherings/${g.data.slug}/`}>{g.data.title}</a><div><p>{fmtDate(g.data.startDate)}．{g.data.location}．{g.data.format}</p><p class="muted">{g.data.summary}</p></div></li>
         ))}
       </ul>
     )}
-  </div>
+  </Land>
+  <Land tone="meadow" shape={2}>
+    <div class="pair flip">
+      <Art class="photo" src="/media/carnival/20.webp" width={1600} height={1067} alt="親子圍棋嘉年華，手指輕放黑子的低角度特寫" sizes="(min-width: 900px) 40rem, 100vw" />
+      <div>
+        <h2>棋聚的內容與紀錄</h2>
+        <p>講座、對局、新手教學各是什麼樣子，過去辦過哪些活動。</p>
+        <p class="links"><a class="go" href="/gatherings/about/">棋聚介紹</a><a class="go" href="/gatherings/archive/">歷史棋聚</a></p>
+      </div>
+    </div>
+  </Land>
+  <Land tone="paper" shape={3}>
+    <div class="camp">
+      <Art src="/media/scroll/laptop.webp" width={900} height={578} alt="狸貓坐在木箱前打筆電，狐狸在旁邊指著螢幕" sizes="(min-width: 900px) 24rem, 70vw" />
+      <div>
+      <h2>現階段的聚會</h2>
+      <p>協會現階段的聚會以 AI 共學營為主：會員講師公開自己用 AI 做出來的成果，登記想學滿人數就開團。</p>
+      <p><a class="go" href="/camp/">AI 共學營</a></p>
+      </div>
+    </div>
+  </Land>
 </BaseLayout>
+<style>
+  .act { margin: var(--space-6) 0 var(--space-3); }
+  .mail { margin: 0; overflow-wrap: anywhere; }
+  .links { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-8); }
+  .camp { display: grid; gap: var(--space-6) clamp(2rem, 5vw, 5rem); align-items: end; }
+  .camp :global(img) { width: min(70%, 24rem); justify-self: center; }
+  @media (min-width: 900px) { .camp { grid-template-columns: 24rem minmax(0, 1fr); } .camp :global(img) { width: 100%; } .camp p { max-width: 30em; } }
+  .photo { width: 100%; }
+</style>

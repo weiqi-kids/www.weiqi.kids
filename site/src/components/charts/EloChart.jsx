@@ -49,8 +49,8 @@ const SELF_PLAY_DATA = [
 
 function EloChartInner({
   mode = 'zero',  // 'zero', 'sl', 'selfplay'
-  width = 600,
-  height = 400,
+  width = 704,
+  height = 460,
   animated = true,
   showMilestones = true,
   lang = 'zh',
@@ -59,7 +59,7 @@ function EloChartInner({
   const svgRef = useRef(null);
   const [currentMode, setCurrentMode] = useState(mode);
 
-  const margin = { top: 40, right: 100, bottom: 60, left: 70 };
+  const margin = { top: 56, right: lang === 'en' ? 272 : 210, bottom: 72, left: 84 };
   const innerWidth = width - margin.left - margin.right;
   const innerHeight = height - margin.top - margin.bottom;
 
@@ -132,7 +132,7 @@ function EloChartInner({
           .attr('y', yScale(level.elo))
           .attr('dy', '0.35em')
           .style('fill', 'var(--chart-red)')
-          .attr('font-size', 10)
+          .attr('font-size', 18)
           .text(t(level.label));
       });
     }
@@ -206,11 +206,12 @@ function EloChartInner({
         .data(milestones)
         .enter()
         .append('text')
-        .attr('x', d => xScale(d.hours))
-        .attr('y', d => yScale(d.elo) - 15)
-        .attr('text-anchor', 'middle')
+        .attr('x', d => xScale(d.hours) + (d.hours < 20 ? 14 : 0))
+        .attr('y', d => yScale(d.elo) + (d.hours < 20 ? 6 : -15))
+        .attr('text-anchor', d => (d.hours < 20 ? 'start' : 'middle'))
+        .style('paint-order', 'stroke').style('stroke', 'var(--color-paper)').style('stroke-width', 5)
         .style('fill', 'var(--chart-ink)')
-        .attr('font-size', 10)
+        .attr('font-size', 18)
         .text(d => t(d.label));
     }
 
@@ -227,7 +228,7 @@ function EloChartInner({
     g.append('text')
       .attr('class', 'axis-label')
       .attr('x', innerWidth / 2)
-      .attr('y', innerHeight + 45)
+      .attr('y', innerHeight + 54)
       .attr('text-anchor', 'middle')
       .style('fill', 'var(--chart-ink-soft)')
       .text(xLabel);
@@ -241,7 +242,7 @@ function EloChartInner({
       .attr('class', 'axis-label')
       .attr('transform', 'rotate(-90)')
       .attr('x', -innerHeight / 2)
-      .attr('y', -50)
+      .attr('y', -62)
       .attr('text-anchor', 'middle')
       .style('fill', 'var(--chart-ink-soft)')
       .text(t('ELO 評分'));
@@ -251,7 +252,7 @@ function EloChartInner({
       .attr('x', width / 2)
       .attr('y', 20)
       .attr('text-anchor', 'middle')
-      .attr('font-size', 14)
+      .attr('font-size', 20)
       .attr('font-weight', 'bold')
       .style('fill', 'var(--chart-ink)')
       .text(currentMode === 'zero' ? t('AlphaGo Zero 訓練曲線')
@@ -286,6 +287,7 @@ function EloChartInner({
       <div className="elo-chart-container">
         <svg
           ref={svgRef}
+          viewBox={`0 0 ${width} ${height}`}
           width={width}
           height={height}
           className="elo-chart"

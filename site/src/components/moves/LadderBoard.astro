@@ -1,15 +1,11 @@
 ---
 // 征子範例：救一顆子賠 26 顆，或放手只失去 1 顆。
+// 手機的順序是題目、棋盤、選項、結果：按下選項後，棋盤和結果會在同一個畫面裡。
 ---
-  <section id="board" class="move-play">
-    <div>
-      <h2>有一顆黑子，快被吃掉了</h2>
+  <section id="board" class="ladder">
+    <div class="ask">
+      <h2>有一顆黑子，<wbr />快被吃掉了</h2>
       <p>標著紅點的那顆，只剩最後一口氣。你是黑棋，會怎麼做？不會下棋也沒關係，照直覺選。</p>
-      <div class="choices">
-        <button type="button" data-choice="0" aria-pressed="false">救它，不能白白犧牲</button>
-        <button type="button" data-choice="1" aria-pressed="false">放掉它，去下別的地方</button>
-      </div>
-      <p id="result" class="result" aria-live="polite"></p>
     </div>
     <div class="board-box">
       <svg id="goban" class="goban" viewBox="0 0 760 760" role="img" aria-label="圍棋棋盤：左上方一顆黑子被三面圍住，只剩一口氣"></svg>
@@ -19,6 +15,13 @@
         <button type="button" id="next" disabled>下一手</button>
         <strong id="count"></strong>
       </div>
+    </div>
+    <div class="answer">
+      <div class="choices">
+        <button type="button" data-choice="0" aria-pressed="false">救它，不能白白犧牲</button>
+        <button type="button" data-choice="1" aria-pressed="false">放掉它，去下別的地方</button>
+      </div>
+      <p id="result" class="result" aria-live="polite"></p>
     </div>
   </section>
 
@@ -61,8 +64,24 @@
   draw();
 </script>
 <style>
+  .ladder { display: grid; gap: var(--space-4) clamp(2rem, 5vw, 5rem); scroll-margin-top: var(--space-6); }
+  h2 { margin: 0 0 var(--space-4); word-break: keep-all; }
+  .ask p { margin: 0; }
+  .goban { scroll-margin-block: var(--space-2) calc(var(--tabbar) + var(--space-2)); }
+  .board-steps { min-height: 2.75rem; }
+  .board-steps button { background: transparent; border: 0; border-bottom: 2px solid currentColor; font-weight: 700; padding-inline: var(--space-1); margin-right: var(--space-3); }
   .choices { display: grid; gap: var(--space-3); }
-  .choices button { font: inherit; cursor: pointer; min-height: 3.5rem; padding: var(--space-3) var(--space-6); text-align: left; border: 2px solid var(--color-accent); border-radius: var(--radius); background: var(--color-surface); color: var(--color-text); font-weight: 700; }
-  .choices button[aria-pressed='true'] { background: var(--color-accent); color: var(--color-white); }
-  .result { min-height: 3.6em; margin-top: var(--space-4); font-weight: 700; color: var(--color-primary); }
+  /* 選項前面是一顆白子，選了就變黑子 */
+  .choices button { display: flex; align-items: center; gap: var(--space-3); font: inherit; font-weight: 700; text-align: left; cursor: pointer; min-height: 3.5rem; padding: var(--space-2) var(--space-4); border: 2px solid var(--color-text); background: var(--color-paper); color: var(--color-text); }
+  .choices button::before { content: ''; flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--color-white); box-shadow: inset 0 0 0 2px var(--color-text); }
+  .choices button:hover { border-color: var(--color-primary); }
+  .choices button[aria-pressed='true'] { background: var(--color-wood); }
+  .choices button[aria-pressed='true']::before { background: var(--chart-stone-black); }
+  .result { min-height: 3.6em; margin: var(--space-4) 0 0; font-weight: 700; color: var(--color-primary); }
+  @media (min-width: 900px) {
+    .ladder { grid-template: 'ask board' auto 'answer board' 1fr / minmax(0, 1fr) minmax(0, 34rem); row-gap: var(--space-8); }
+    .ask { grid-area: ask; padding-top: var(--space-12); }
+    .board-box { grid-area: board; }
+    .answer { grid-area: answer; }
+  }
 </style>

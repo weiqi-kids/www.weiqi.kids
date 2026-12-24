@@ -40,7 +40,7 @@ if (Astro.request.method === 'POST') {
 const topics = (await listTopics(space)).filter((t) => t.status === 'published' || role.moderate || t.author_id === me.id);
 ---
 <AppLayout title={`課程論壇：${s.title}`} breadcrumbs={[{ name: 'AI 共學營', href: '/camp/' }, { name: `${s.title}．第 ${c.seq} 團`, href: `/camp/g/${c.id}/` }, { name: '課程論壇', href: base }]}>
-  <div class="prose">
+  <div class="prose thread">
     <p><a href={`/camp/g/${c.id}/room/`}>← 回上課區</a></p>
     <h1>課程論壇</h1>
     <p>3 週實作在這裡交：每週發一篇，選它是第幾週的繳交。同學之間也可以互相回覆。</p>
@@ -58,3 +58,6 @@ const topics = (await listTopics(space)).filter((t) => t.status === 'published' 
     </TopicList>
   </div>
 </AppLayout>
+<style>
+  .thread :global(.form-field input), .thread :global(.form-field select), .thread :global(.form-field textarea) { min-width: 0; width: 100%; }
+</style>

@@ -6,10 +6,15 @@ const { groups } = Astro.props;
 {groups.map((g) => (
   <section class="profile-works">
     <h3>{g.title}</h3>
-    <ul class="card-grid">
+    <ul class="index">
       {g.items.map((i) => (
-        <li><a class="card" href={i.href} rel={i.external ? 'noopener' : undefined}><strong>{i.title}</strong>{i.desc && <p class="muted">{i.desc}</p>}</a></li>
+        <li><a href={i.href} rel={i.external ? 'noopener' : undefined}>{i.title}</a>{i.desc && <p>{i.desc}</p>}</li>
       ))}
     </ul>
   </section>
 ))}
+<style>
+  .profile-works + .profile-works { margin-top: var(--space-8); }
+  .index > li > a { font-size: var(--text-base); font-family: inherit; }
+  .index p { font-size: var(--text-sm); }
+</style>

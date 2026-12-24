@@ -8,8 +8,8 @@ const schema = {
   mainEntity: items.map((i) => ({ '@type': 'Question', name: i.question, acceptedAnswer: { '@type': 'Answer', text: i.answer } })),
 };
 ---
-<section class="faq">
-  <h2>{title}</h2>
+<section class="faq" id="faq">
+  <h2 id="faq-title">{title}</h2>
   {items.map((i) => (
     <details>
       <summary>{i.question}</summary>

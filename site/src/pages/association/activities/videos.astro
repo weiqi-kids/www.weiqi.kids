@@ -1,58 +1,88 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import YouTube from '../../../components/YouTube.astro';
-import VideoGrid from '../../../components/VideoGrid.astro';
+import Land from '../../../components/Land.astro';
+import Phrases from '../../../components/Phrases.astro';
 import { videos, channelUrl, playlists } from '../../../data/media.js';
+import Shot from '../_Shot.astro';
 ---
-<BaseLayout title="圍棋推廣影片" description="台灣好棋寶寶協會的影片：台灣美學圍棋藝術推廣影片（7 種語言）、來點覆盤、職業棋士覆盤與純棋分享、圍棋教學與好棋同樂會活動紀錄。" breadcrumbs={[{ name: '協會', href: '/association/' }, { name: '協會活動', href: '/association/activities/' }, { name: '圍棋推廣影片', href: '/association/activities/videos/' }]}>
-  <div class="prose">
-    <h1>圍棋推廣影片</h1>
-    <div class="key-answer" data-question="好棋寶寶協會有哪些影片？">
-      <p>協會的影片都放在 YouTube 頻道 <a href={channelUrl} rel="noopener">@GoodMoveAssociation</a>，包含推廣影片、來點覆盤節目、職業棋士覆盤、圍棋教學與活動紀錄。</p>
+<BaseLayout title="圍棋推廣影片" description="台灣好棋寶寶協會的影片：台灣美學圍棋藝術推廣影片（7 種語言）、來點覆盤、職業棋士覆盤與純棋分享、圍棋教學與好棋同樂會活動紀錄。" breadcrumbs={[{ name: '協會', href: '/association/' }, { name: '協會活動', href: '/association/activities/' }, { name: '圍棋推廣影片', href: '/association/activities/videos/' }]} wide>
+  <Land first>
+    <div class="head">
+      <h1>圍棋推廣影片</h1>
+      <div data-question="好棋寶寶協會有哪些影片？">
+        <p>協會的影片都放在 YouTube 頻道 <a href={channelUrl} rel="noopener">@GoodMoveAssociation</a>，包含推廣影片、來點覆盤節目、職業棋士覆盤、圍棋教學與活動紀錄。</p>
+      </div>
     </div>
-    <h2>台灣美學．圍棋藝術</h2>
-    <YouTube {...videos.promo} />
-    <p>其他語言版本：{videos.promoLang.map((v, i) => <>{i > 0 && '、'}<a href={`https://www.youtube.com/watch?v=${v.id}`} rel="noopener">{v.label}</a></>)}</p>
-  </div>
+  </Land>
 
-  <section>
-    <h2>來點覆盤</h2>
-    <p class="prose">圍棋老師與不同領域的專家對談，從一盤棋聊到壓力、久坐與時間管理。</p>
-    <VideoGrid items={videos.reviews} />
-  </section>
+  <Land tone="night" shape={1}>
+    <div class="pair">
+      <YouTube {...videos.promo} />
+      <div>
+        <h2>台灣美學．圍棋藝術</h2>
+        <p>其他語言版本：{videos.promoLang.map((v, i) => <>{i > 0 && '、'}<a href={`https://www.youtube.com/watch?v=${v.id}`} rel="noopener">{v.label}</a></>)}</p>
+      </div>
+    </div>
+  </Land>
 
-  <section>
-    <h2>職業棋士覆盤與純棋分享</h2>
-    <VideoGrid items={videos.proReviews} />
-  </section>
+  <Land shape={2} bleed>
+    <div class="container intro"><h2>來點覆盤</h2><p>圍棋老師與不同領域的專家對談，從一盤棋聊到壓力、久坐與時間管理。</p></div>
+    <ul class="strip three" tabindex="0" aria-label="來點覆盤">{videos.reviews.map((v) => <li><YouTube {...v} /></li>)}</ul>
+  </Land>
 
-  <section>
+  <Land tone="earth" shape={3} bleed>
+    <div class="container"><h2><Phrases text="職業棋士覆盤與純棋分享" /></h2></div>
+    <ul class="strip" tabindex="0" aria-label="職業棋士覆盤與純棋分享">{videos.proReviews.map((v) => <li><YouTube {...v} /></li>)}</ul>
+  </Land>
+
+  <Land shape={1}>
     <h2>圍棋教學</h2>
-    <VideoGrid items={videos.teaching} />
-  </section>
+    <div class="lesson">{videos.teaching.map((v) => <YouTube {...v} />)}</div>
+  </Land>
 
-  <section>
-    <h2>好棋同樂會活動紀錄</h2>
-    <VideoGrid items={videos.funClub} />
-  </section>
+  <Land tone="earth" shape={2} bleed>
+    <div class="container album">
+      <Shot from="funclub1217" n={3} caption="好棋同樂會的友誼對局，2023 年 12 月 17 日" sizes="(min-width: 900px) 34rem, 100vw" />
+      <h2><Phrases text="好棋同樂會活動紀錄" /></h2>
+    </div>
+    <ul class="strip" tabindex="0" aria-label="好棋同樂會活動紀錄">{videos.funClub.map((v) => <li><YouTube {...v} /></li>)}</ul>
+  </Land>
 
-  <section>
-    <h2>圍棋教育短影音</h2>
-    <p class="prose">12 部短影音，用輕鬆的方式分享圍棋觀念（<a href={playlists.shorts} rel="noopener">播放清單</a>）。</p>
-    <VideoGrid items={videos.shorts} />
-  </section>
+  <Land shape={3} bleed>
+    <div class="container intro"><h2>圍棋教育短影音</h2><p>12 部短影音，用輕鬆的方式分享圍棋觀念（<a href={playlists.shorts} rel="noopener">播放清單</a>）。</p></div>
+    <ul class="strip tall" tabindex="0" aria-label="圍棋教育短影音">{videos.shorts.map((v) => <li><YouTube {...v} /></li>)}</ul>
+  </Land>
 
-  <section>
-    <h2>圍棋比賽活動紀錄</h2>
-    <p class="prose">協會主辦與協辦的比賽紀錄（<a href={playlists.events} rel="noopener">播放清單</a>）。</p>
-    <VideoGrid items={videos.events} />
-  </section>
+  <Land tone="earth" shape={1} bleed>
+    <div class="container intro"><h2><Phrases text="圍棋比賽活動紀錄" /></h2><p>協會主辦與協辦的比賽紀錄（<a href={playlists.events} rel="noopener">播放清單</a>）。</p></div>
+    <ul class="strip three" tabindex="0" aria-label="圍棋比賽活動紀錄">{videos.events.map((v) => <li><YouTube {...v} /></li>)}</ul>
+  </Land>
 
-  <section class="prose">
-    <h2>短片系列</h2>
-    <p>頻道上還有 9×9 小棋盤對局、三十六計與圍棋，以及狐狸與狸貓對弈等短片系列，請到 <a href={`${channelUrl}/shorts`} rel="noopener">YouTube Shorts</a> 觀看。</p>
-  </section>
+  <Land shape={2}>
+    <div class="intro"><h2>短片系列</h2><p>頻道上還有 9×9 小棋盤對局、三十六計與圍棋，以及狐狸與狸貓對弈等短片系列，請到 <a href={`${channelUrl}/shorts`} rel="noopener">YouTube Shorts</a> 觀看。</p></div>
+  </Land>
 </BaseLayout>
 <style>
-  section { margin-top: var(--space-12); }
+  h1 { font-size: var(--text-3xl); line-height: 1.3; margin: 0; }
+  .head { display: grid; gap: var(--space-4) var(--space-16); }
+  .head p { margin: 0; }
+  .strip { scrollbar-width: none; margin-top: var(--space-6); padding-bottom: 0; }
+  @media (min-width: 900px) and (hover: hover) { .strip { scrollbar-width: thin; scrollbar-color: var(--color-wood-line) transparent; } }
+  .strip :global(.yt), .lesson :global(.yt) { margin: 0; }
+  .strip :global(figcaption), .lesson :global(figcaption) { line-height: 1.6; }
+  .tall li { flex-basis: min(46vw, 15rem); }
+  .tall :global(.yt-play), .tall :global(iframe) { aspect-ratio: 9 / 16; }
+  .lesson { display: grid; gap: var(--space-6) var(--space-8); }
+  .album { display: grid; gap: var(--space-4) var(--space-12); }
+  .album h2 { margin: 0; }
+  @media (min-width: 900px) {
+    .head { grid-template-columns: auto minmax(0, 1fr); align-items: end; }
+    .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--space-12); align-items: end; }
+    .intro h2 { margin: 0; }
+    .three li { flex: 1 1 0; min-width: 0; }
+    .lesson { grid-template-columns: 2fr 1fr; }
+    .lesson > :global(:first-child) { grid-row: 1 / 3; }
+    .album { grid-template-columns: 34rem 1fr; align-items: end; }
+  }
 </style>

@@ -144,7 +144,7 @@ const clauses = first.situation.replace(/[「」。]/g, '').split('，');
   .act { grid-area: act; align-self: end; margin: 0; }
   @media (min-width: 900px) {
     .hero { min-height: max(40rem, 34vw + 5rem); }
-    .scene { position: absolute; top: 0; left: calc(50% - 9.5rem); right: 0; }
+    .scene { position: absolute; top: 0; left: calc(50% - 6rem); right: 0; }
     .scene :global(img) { height: auto; aspect-ratio: 3 / 2; mask-image: url('/media/shapes/shore.svg'); }
     .words { position: relative; width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 2rem; grid-template-columns: 13rem auto; justify-content: start; padding-top: clamp(2rem, 5vw, 4.5rem); gap: var(--space-8) clamp(1.5rem, 3vw, 3rem); pointer-events: none; }
     .words > * { pointer-events: auto; }
@@ -176,13 +176,13 @@ const clauses = first.situation.replace(/[「」。]/g, '').split('，');
   /* 手機：四個地方排成一條左右滑的路；桌機：沿著棋子小路往下走 */
   .road { display: flex; gap: var(--space-6); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * clamp(1rem, 4vw, 2rem)); padding-inline: clamp(1rem, 4vw, 2rem); scroll-padding-inline: clamp(1rem, 4vw, 2rem); }
   .road > :global(.trail) { display: none; }
-  .stop { flex: 0 0 min(80vw, 26rem); scroll-snap-align: start; display: grid; gap: var(--space-4) clamp(1.5rem, 4vw, 4rem); align-content: start; }
+  .stop { content-visibility: auto; contain-intrinsic-size: auto 20rem auto 26rem; flex: 0 0 min(80vw, 26rem); scroll-snap-align: start; display: grid; gap: var(--space-4) clamp(1.5rem, 4vw, 4rem); align-content: start; }
   .stop :global(img) { width: 100%; }
   .stop > div > :last-child { margin-bottom: 0; }
   @media (min-width: 900px) {
     .road { display: grid; gap: var(--space-4); overflow: visible; margin: 0; padding: 0; }
     .road > :global(.trail) { display: block; }
-    .stop { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; }
+    .stop { content-visibility: visible; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; }
     .stop > :global(*) { grid-row: 1; }
     .a :global(img) { grid-column: 1 / 8; } .a div { grid-column: 8 / 13; }
     .b :global(img) { grid-column: 6 / 13; } .b div { grid-column: 1 / 6; }

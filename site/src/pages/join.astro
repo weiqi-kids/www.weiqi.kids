@@ -1,53 +1,110 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { campRules } from '../data/site.js';
+import PageHead from '../components/PageHead.astro';
+import Land from '../components/Land.astro';
+import Art from '../components/Art.astro';
+import Phrases from '../components/Phrases.astro';
 
 const fee = campRules.membershipFee.toLocaleString('zh-TW');
+const types = [
+  { id: 'personal', name: '個人會員', fee: `${fee} 元`, join: '0 元', who: '贊同本會宗旨、對圍棋具有熱忱者', can: '把自己的 AI 成果放上共學營當講師', vote: '有', how: '登入網站後繳常年會費' },
+  { id: 'corporate', name: '企業會員', fee: '60,000 元', join: '0 元', who: '贊同本會宗旨之機構或團體', can: '圍棋推廣活動的曝光與交流機會', vote: '有，由推派的 1 位代表行使', how: '來信洽談，經理事會審查' },
+  { id: 'sponsor', name: '贊助會員', fee: '章程未定額', join: '章程未定額', who: '贊同本會宗旨且贊助本會經費、資源之個人或團體', can: '無', vote: '無', how: '來信洽談，經理事會審查' },
+];
+const rows = [['入會費', 'join'], ['誰可以加入', 'who'], ['會員可以', 'can'], ['表決與選舉權', 'vote'], ['怎麼加入', 'how']] as const;
 ---
 <BaseLayout
   title="加入協會"
   description="個人會員入會費 0 元、常年會費 6,000 元，會員可以把自己的 AI 成果放上共學營當講師；企業會員常年會費 60,000 元。上 AI 共學營不必入會。"
   breadcrumbs={[{ name: '加入協會', href: '/join/' }]}
+  wide
 >
-  <article class="prose">
-    <h1>加入協會</h1>
+  <Land first>
+    <PageHead title="加入協會" art={{ src: '/media/scroll/gate.webp', width: 1400, height: 915 }} alt="狸貓推開花園的木門，狐狸站在門邊伸手歡迎">
+      <div class="answer" data-question="怎麼成為台灣好棋寶寶協會的會員？">
+        <p>依<a href="/association/charter/">章程</a>第七條，會員分三類。個人會員入會費 0 元、常年會費 {fee} 元，一年一繳；會員可以把自己用 AI 做出來的成果放上 AI 共學營當講師。上 AI 共學營不必入會。企業會員入會費 0 元、常年會費 60,000 元。贊助會員是贊助協會經費或資源的個人與團體。</p>
+      </div>
+      <p><a class="btn" href="#apply">個人會員怎麼加入</a></p>
+    </PageHead>
+  </Land>
 
-    <div class="key-answer" data-question="怎麼成為台灣好棋寶寶協會的會員？">
-      <p>依<a href="/association/charter/">章程</a>第七條，會員分三類。個人會員入會費 0 元、常年會費 {fee} 元，一年一繳；會員可以把自己用 AI 做出來的成果放上 AI 共學營當講師。上 AI 共學營不必入會。企業會員入會費 0 元、常年會費 60,000 元。贊助會員是贊助協會經費或資源的個人與團體。</p>
+  <Land tone="earth" shape={1} bleed>
+    <div class="container"><h2 id="types">三種會員</h2>
+      <p class="pick">{types.map((t) => <a href={`#${t.id}`}>{t.name}</a>)}</p>
     </div>
+    <div class="types" tabindex="0" role="group" aria-labelledby="types">
+      {types.map((t) => (
+        <article id={t.id}>
+          <h3 class="display">{t.name}</h3>
+          <dl>
+            <div class="fee"><dt>常年會費</dt><dd class="display">{t.fee}</dd></div>
+            {rows.map(([label, key]) => <div><dt>{label}</dt><dd>{t[key]}</dd></div>)}
+          </dl>
+        </article>
+      ))}
+    </div>
+    <p class="container muted law">會費金額依章程第七條；會員權利依第八條，贊助會員無表決權、選舉權、被選舉權與罷免權。</p>
+  </Land>
 
-    <h2>三種會員</h2>
-    <table>
-      <thead><tr><th></th><th>個人會員</th><th>企業會員</th><th>贊助會員</th></tr></thead>
-      <tbody>
-        <tr><td>誰可以加入</td><td>贊同本會宗旨、對圍棋具有熱忱者</td><td>贊同本會宗旨之機構或團體</td><td>贊同本會宗旨且贊助本會經費、資源之個人或團體</td></tr>
-        <tr><td>入會費</td><td>0 元</td><td>0 元</td><td>章程未定額</td></tr>
-        <tr><td>常年會費</td><td>{fee} 元</td><td>60,000 元</td><td>章程未定額</td></tr>
-        <tr><td>會員可以</td><td>把自己的 AI 成果放上共學營當講師</td><td>圍棋推廣活動的曝光與交流機會</td><td>無</td></tr>
-        <tr><td>表決與選舉權</td><td>有</td><td>有，由推派的 1 位代表行使</td><td>無</td></tr>
-        <tr><td>怎麼加入</td><td>登入網站後繳常年會費</td><td>來信洽談，經理事會審查</td><td>來信洽談，經理事會審查</td></tr>
-      </tbody>
-    </table>
-    <p class="muted">會費金額依章程第七條；會員權利依第八條，贊助會員無表決權、選舉權、被選舉權與罷免權。</p>
+  <Land shape={2} id="apply">
+    <div class="pair">
+      <Art src="/media/scroll/laptop.webp" width={900} height={578} alt="狸貓坐在木箱前用筆電，狐狸站在旁邊指著螢幕" sizes="(min-width: 900px) 38rem, 100vw" />
+      <div>
+        <h2><Phrases text="個人會員：登入後，繳常年會費" /></h2>
+        <ol class="steps">
+          <li><a href="/auth/login/?next=/account/membership/">登入網站</a>（Email 或 LINE）。</li>
+          <li>匯款常年會費 {fee} 元到協會帳戶，在<a href="/account/membership/">會員頁</a>填匯款日期和帳號末五碼。</li>
+          <li>協會管理員核對後，會員資格生效一年。</li>
+        </ol>
+        <p>只想上 AI 共學營不必入會：看<a href="/camp/">講師成果</a>，做不來就登記想學，開團後報名。流程見<a href="/camp/how-it-works/">參加流程</a>。</p>
+      </div>
+    </div>
+  </Land>
 
-    <h2>個人會員：登入後繳常年會費</h2>
-    <ol>
-      <li><a href="/auth/login/?next=/account/membership/">登入網站</a>（Email 或 LINE）。</li>
-      <li>匯款常年會費 {fee} 元到協會帳戶，在<a href="/account/membership/">會員頁</a>填匯款日期和帳號末五碼。</li>
-      <li>協會管理員核對後，會員資格生效一年。</li>
-    </ol>
-    <p>只想上 AI 共學營不必入會：看<a href="/camp/">講師成果</a>，做不來就登記想學，開團後報名。流程見<a href="/camp/how-it-works/">參加流程</a>。</p>
+  <Land tone="meadow" shape={3}>
+    <div class="after">
+      <section>
+        <h2>成為會員之後</h2>
+        <p>把自己用 AI 做出來的成果放上共學營，學員登記滿人數就自動開團，團費由協會與你各分一半。見<a href="/camp/teach/">成為講師</a>。</p>
+        <p>會員來自醫療、法律、設計、行銷、圍棋等不同領域，見<a href="/association/members/">協會成員</a>。</p>
+      </section>
+      <section>
+        <h2>企業會員</h2>
+        <p>常年會費 60,000 元，由企業推派 1 人為代表行使會員權利，會費用於協會的圍棋推廣活動，企業在這些活動中獲得曝光與交流機會。詳細說明與加入方式見<a href="/association/corporate-membership/">企業會員</a>。</p>
+      </section>
+    </div>
+  </Land>
 
-    <h2>企業會員</h2>
-    <p>常年會費 60,000 元，由企業推派 1 人為代表行使會員權利，會費用於協會的圍棋推廣活動，企業在這些活動中獲得曝光與交流機會。詳細說明與加入方式見<a href="/association/corporate-membership/">企業會員</a>。</p>
-
-    <h2>成為會員之後</h2>
-    <ul>
-      <li>把自己用 AI 做出來的成果放上共學營，學員登記滿人數就自動開團，團費由協會與你各分一半。見<a href="/camp/teach/">成為講師</a>。</li>
-      <li>會員來自醫療、法律、設計、行銷、圍棋等不同領域，見<a href="/association/members/">協會成員</a>。</li>
-    </ul>
-
-    <h2>還在考慮</h2>
-    <p>協會把圍棋入門、圍棋歷史、AlphaGo 與 KataGo 的原理整理成<a href="/knowledge/">公開知識</a>，不必入會就能閱讀。想先了解協會在做什麼，見<a href="/association/about/">協會介紹</a>；有問題可以<a href="/contact/">直接聯絡協會</a>。</p>
-  </article>
+  <Land shape={1}>
+    <div class="pair flip">
+      <Art src="/media/scroll/think.webp" width={887} height={1421} alt="狐狸拿著一顆黑子，托著臉想事情" sizes="(min-width: 900px) 18rem, 40vw" class="thinker" />
+      <div>
+        <h2>還在考慮</h2>
+        <p>協會把圍棋入門、圍棋歷史、AlphaGo 與 KataGo 的原理整理成<a href="/knowledge/">公開知識</a>，不必入會就能閱讀。想先了解協會在做什麼，見<a href="/association/about/">協會介紹</a>；有問題可以<a href="/contact/">直接聯絡協會</a>。</p>
+      </div>
+    </div>
+  </Land>
 </BaseLayout>
+<style>
+  .answer { margin-block: var(--space-4) var(--space-6); }
+  /* 手機一次看一種，左右滑時同一列的項目停在同樣高度；桌機三種並排 */
+  .types { --edge: max(clamp(1rem, 4vw, 2rem), (100vw - 72rem) / 2 + 2rem); display: grid; grid-auto-flow: column; grid-auto-columns: min(80vw, 24rem); grid-template-rows: repeat(7, auto); column-gap: var(--space-8); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: var(--edge); scroll-padding-inline: var(--edge); }
+  .types article { display: grid; grid-row: span 7; grid-template-rows: subgrid; scroll-snap-align: start; scroll-margin-top: 9rem; }
+  .types dl { display: grid; grid-row: span 6; grid-template-rows: subgrid; margin: 0; }
+  .types h3 { margin: 0; font-size: var(--text-xl); padding-bottom: var(--space-2); }
+  .types dl > div { padding-block: var(--space-3); border-top: 1px solid var(--color-wood-line); }
+  .types dl > .fee { border-top: 3px solid var(--color-text); }
+  dt { font-size: var(--text-xs); color: var(--color-ink-soft); line-height: 1.6; }
+  dd { margin: 0; line-height: 1.6; }
+  .fee dd { font-size: var(--text-2xl); line-height: 1.4; color: var(--color-primary); }
+  .pick { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); padding-bottom: var(--space-6); }
+  .pick a { padding-block: var(--space-2); font-weight: 700; }
+  .law { margin-top: var(--space-6); }
+  @media (min-width: 900px) { .types { grid-auto-columns: minmax(0, 1fr); column-gap: var(--space-12); } .pick { display: none; } }
+  .steps { list-style: none; margin: 0 0 var(--space-6); padding: 0; border-top: 2px solid var(--color-text); }
+  .steps li { padding-block: var(--space-3); border-bottom: 1px solid var(--color-wood-line); }
+  .after { display: grid; gap: var(--space-12) clamp(2rem, 8vw, 8rem); }
+  @media (min-width: 900px) { .after { grid-template-columns: 1.2fr 1fr; } .after section + section { margin-top: var(--space-16); } }
+  .pair :global(.thinker) { width: min(38%, 16rem); justify-self: center; }
+</style>

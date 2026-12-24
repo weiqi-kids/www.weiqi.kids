@@ -1,6 +1,9 @@
 ---
 // 把好棋寶寶裝進你的 AI（ADR 0015）。網址依目前網域顯示。
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Land from '../../components/Land.astro';
+import Art from '../../components/Art.astro';
+import PageHead from '../../components/PageHead.astro';
 import CopyLine from '../../components/camp/CopyLine.astro';
 const mcp = 'https://weiqi-kids-staging.weiqi-kids-site.workers.dev/mcp';
 const steps = [
@@ -20,37 +23,90 @@ const steps = [
   ] },
 ];
 ---
-<BaseLayout title="把好棋寶寶裝進你的 AI" description="在 Claude、Claude Code 或 ChatGPT 裝好好棋寶寶 MCP 與 skill，就能照講師的做法做一份自己的版本，卡住時發問、做出來時分享。講師也用同一套上架成果。" breadcrumbs={[{ name: 'AI 共學營', href: '/camp/' }, { name: '把好棋寶寶裝進你的 AI', href: '/camp/ai/' }]}>
-  <article class="prose">
-    <h1>把好棋寶寶裝進你的 AI</h1>
-    <div class="key-answer" data-question="好棋寶寶怎麼裝進 AI？">
-      <p>裝一次就好：好棋寶寶 MCP 讓你的 AI 讀得到講師的成果和做法，skill 告訴 AI 怎麼一步一步陪你做。學員裝好棋寶寶學員 skill，講師裝好棋寶寶講師 skill。AI 幫你寫的提問、進度和分享都只是草稿，要你在網站上按確定才會送出。</p>
+<BaseLayout title="把好棋寶寶裝進你的 AI" description="在 Claude、Claude Code 或 ChatGPT 裝好好棋寶寶 MCP 與 skill，就能照講師的做法做一份自己的版本，卡住時發問、做出來時分享。講師也用同一套上架成果。" breadcrumbs={[{ name: 'AI 共學營', href: '/camp/' }, { name: '把好棋寶寶裝進你的 AI', href: '/camp/ai/' }]} image="/media/scroll/laptop.webp" wide>
+  <Land first>
+    <PageHead title="把好棋寶寶裝進你的 AI" art={{ src: '/media/scroll/laptop.webp', width: 900, height: 578 }} alt="狸貓坐在木箱前打筆電，狐狸在旁邊指著螢幕">
+      <div class="key-answer" data-question="好棋寶寶怎麼裝進 AI？">
+        <p>裝一次就好：好棋寶寶 MCP 讓你的 AI 讀得到講師的成果和做法，skill 告訴 AI 怎麼一步一步陪你做。學員裝好棋寶寶學員 skill，講師裝好棋寶寶講師 skill。</p>
+        <p>AI 幫你寫的提問、進度和分享都只是草稿，要你在網站上按確定才會送出。</p>
+      </div>
+    </PageHead>
+  </Land>
+
+  <Land tone="earth" shape={1}>
+    <div class="need">
+      <div>
+        <h2>好棋寶寶 MCP 網址</h2>
+        <CopyLine text={mcp} />
+      </div>
+      <div>
+        <h2>下載 skill</h2>
+        <p class="get"><a class="btn" href="/skills/haoqi-learner.zip">好棋寶寶學員 skill</a><a class="btn btn-ghost" href="/skills/haoqi-teacher.zip">好棋寶寶講師 skill</a></p>
+      </div>
     </div>
-    <h2>好棋寶寶 MCP 網址</h2>
-    <CopyLine text={mcp} />
-    <h2>下載 skill</h2>
-    <p><a class="btn" href="/skills/haoqi-learner.zip">好棋寶寶學員 skill</a> <a class="btn btn-ghost" href="/skills/haoqi-teacher.zip">好棋寶寶講師 skill</a></p>
+  </Land>
+
+  <Land tone="paper" shape={2}>
     {steps.map((s) => (
-      <section>
-        <h2>{s.name}</h2>
-        <ol>{s.items.map((i) => <li>{i}</li>)}</ol>
-        {s.name === 'Claude Code' && (
-          <>
-            <CopyLine text="/plugin marketplace add weiqi-kids/www.weiqi.kids" />
-            <CopyLine text="/plugin install haoqi-learner@haoqi" />
-          </>
-        )}
+      <section class="tool">
+        <h2>{s.name.split(/(?=（)/).map((x) => <span>{x}</span>)}</h2>
+        <div>
+          <ol>{s.items.map((i) => <li>{i}</li>)}</ol>
+          {s.name === 'Claude Code' && (
+            <div class="cmd">
+              <CopyLine text="/plugin marketplace add weiqi-kids/www.weiqi.kids" />
+              <CopyLine text="/plugin install haoqi-learner@haoqi" />
+            </div>
+          )}
+        </div>
       </section>
     ))}
-    <h2>裝好以後</h2>
-    <ul>
-      <li>學員：到想學的成果頁，複製那一句話貼進 AI，就開始照講師的做法做。也可以直接跟 AI 說你工作上想解決的問題。</li>
-      <li>講師：在你的專案裡對 AI 說「把這個放上好棋寶寶」。</li>
-      <li>費用：照著做時要用你自己的 GitHub 和 AI API 金鑰，費用自付；每項成果頁都寫了大概要準備什麼。</li>
-    </ul>
-  </article>
+  </Land>
+
+  <Land tone="earth" shape={3}>
+    <div class="pair flip">
+      <Art src="/media/scroll/walk.webp" width={900} height={590} alt="狐狸提著燈籠、狸貓背著包袱，一起往前走" sizes="(min-width: 900px) 40rem, 100vw" />
+      <div>
+        <h2>裝好以後</h2>
+        <dl class="then">
+          <dt>學員</dt><dd>到想學的成果頁，複製那一句話貼進 AI，就開始照講師的做法做。也可以直接跟 AI 說你工作上想解決的問題。</dd>
+          <dt>講師</dt><dd>在你的專案裡對 AI 說「把這個放上好棋寶寶」。</dd>
+        </dl>
+      </div>
+    </div>
+  </Land>
+
+  <Land tone="paper" shape={1}>
+    <div class="cost">
+      <h2>費用</h2>
+      <div>
+      <p>照著做時要用你自己的 GitHub 和 AI API 金鑰，費用自付；每項成果頁都寫了大概要準備什麼。</p>
+      <p><a class="go" href="/camp/#results">看講師成果</a></p>
+      </div>
+    </div>
+  </Land>
 </BaseLayout>
 <style>
-  section { margin-bottom: var(--space-6); }
-  section :global(.copy-line) { margin-bottom: var(--space-2); }
+  .key-answer { font-size: var(--text-base); margin: var(--space-4) 0 0; }
+  .need { display: grid; gap: var(--space-12) clamp(2rem, 6vw, 6rem); }
+  .need h2 { font-size: var(--text-xl); }
+  .get { display: flex; flex-direction: column; align-items: start; gap: var(--space-4); }
+  @media (min-width: 900px) { .need { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
+  .tool { display: grid; gap: var(--space-4) clamp(2rem, 6vw, 6rem); }
+  .tool + .tool { margin-top: clamp(3rem, 7vw, 5.5rem); }
+  .tool h2 { margin: 0; font-size: var(--text-xl); }
+  .tool h2 span { display: inline-block; }
+  .tool ol { margin: 0; padding-left: 1.5em; }
+  .tool li + li { margin-top: var(--space-3); }
+  .tool li::marker { font-weight: 700; color: var(--color-primary); }
+  .cmd { display: grid; gap: var(--space-6); margin-top: var(--space-6); }
+  .cmd :global(.copy-line code), .need :global(.copy-line code) { font-family: var(--font-mono); }
+  @media (min-width: 900px) { .tool { grid-template-columns: 17rem minmax(0, 1fr); } }
+  .pair > :global(img) { width: 100%; max-width: 38rem; justify-self: center; }
+  .then { margin: 0; }
+  .then dt { font-weight: 700; color: var(--color-primary); }
+  .then dd { margin: 0; }
+  .then dd + dt { margin-top: var(--space-4); }
+  .cost { display: grid; gap: var(--space-4) clamp(2rem, 6vw, 6rem); }
+  @media (min-width: 900px) { .cost { grid-template-columns: 17rem minmax(0, 1fr); } }
 </style>

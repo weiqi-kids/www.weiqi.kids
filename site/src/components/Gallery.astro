@@ -1,4 +1,5 @@
 ---
+// 活動照片：一排可以左右滑的照片，高度固定、寬度照原比例，點開看原圖。
 import { galleries } from '../data/media.js';
 interface Props { name: keyof typeof galleries; heading?: boolean }
 const { name, heading = true } = Astro.props;
@@ -6,18 +7,23 @@ const g = galleries[name];
 ---
 <section class="gallery">
   {heading && <h2>{g.title}</h2>}
-  <ul>
+  <ul tabindex="0" aria-label={`${g.title}，${g.photos.length} 張照片`}>
     {g.photos.map((alt, i) => {
-      const src = `/media/${name}/${String(i + 1).padStart(2, '0')}.webp`;
-      return <li><a href={src}><img src={src} alt={alt} loading="lazy" /></a></li>;
+      const src = `/media/${name}/${String(i + 1).padStart(2, '0')}`;
+      return <li><a href={`${src}.webp`}><img src={`${src}-s.webp`} alt={alt} loading="lazy" decoding="async" /></a></li>;
     })}
   </ul>
+  <p>共 {g.photos.length} 張。左右滑動瀏覽，點照片看大圖。</p>
 </section>
 <style>
-  .gallery { margin-block: var(--space-8); }
-  .gallery h2 { font-size: var(--text-lg); }
-  .gallery ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); grid-template-columns: repeat(2, 1fr); }
-  @media (min-width: 768px) { .gallery ul { grid-template-columns: repeat(3, 1fr); } }
-  @media (min-width: 1024px) { .gallery ul { grid-template-columns: repeat(4, 1fr); } }
-  .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-sm); display: block; }
+  .gallery { margin-block: var(--space-12); }
+  .gallery h2 { font-size: var(--text-xl); margin-bottom: var(--space-4); }
+  ul { list-style: none; padding: 0; margin: 0; display: flex; gap: var(--space-3); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  @media (min-width: 900px) and (hover: hover) { ul { scrollbar-width: thin; scrollbar-color: var(--color-wood-line) transparent; } }
+  li { flex: none; scroll-snap-align: start; }
+  li:nth-child(3n + 1) img { clip-path: polygon(0 2%, 34% 0, 70% 2%, 100% 1%, 99% 48%, 100% 98%, 62% 100%, 28% 98%, 1% 100%, 1% 50%); }
+  li:nth-child(3n + 2) img { clip-path: polygon(1% 0, 45% 2%, 100% 0, 99% 36%, 100% 99%, 72% 98%, 36% 100%, 0 98%, 1% 60%); }
+  li:nth-child(3n) img { clip-path: polygon(0 1%, 28% 2%, 66% 0, 99% 2%, 100% 62%, 99% 100%, 52% 98%, 0 100%, 1% 40%); }
+  img { display: block; height: clamp(13rem, 54vw, 20rem); width: auto; max-width: none; min-width: 9rem; object-fit: cover; }
+  p { margin: var(--space-2) 0 0; font-size: var(--text-xs); color: var(--color-ink-muted); }
 </style>

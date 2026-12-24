@@ -3,7 +3,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LadderBoard from '../../components/moves/LadderBoard.astro';
 import NoteBoard from '../../components/moves/NoteBoard.astro';
-import SituationGrid from '../../components/moves/SituationGrid.astro';
+import SituationStrip from '../../components/moves/SituationStrip.astro';
+import RuleStones from '../../components/moves/RuleStones.astro';
+import Land from '../../components/Land.astro';
+import Phrases from '../../components/Phrases.astro';
+import Trail from '../../components/Trail.astro';
+import Art from '../../components/Art.astro';
 import principles from '../../data/principles.json';
 import stories from '../../data/move-stories.json';
 import { site } from '../../data/site.js';
@@ -28,72 +33,176 @@ const article = {
   image: `${site.url}/media/moves/${p.image}.webp`, mainEntityOfPage: `${site.url}/moves/${p.id}/`,
   author: { '@id': `${site.url}/#organization` }, publisher: { '@id': `${site.url}/#organization` }, isAccessibleForFree: true,
 };
-const next = [1, 2, 3].map((n) => principles[(at + n) % principles.length]);
+const others = [...principles.slice(at + 1), ...principles.slice(0, at)];
+const clauses = p.situation.replace(/[「」。]/g, '').split(/，/);
+const board = ladder || notes.length > 0;
+// 沒有專屬插畫的故事，前兩則配說故事與讀書的圖。
+const drawn = told.filter((s) => pictures[s.id]);
+const plain = told.filter((s) => !pictures[s.id]);
+const scenes = [
+  { src: '/media/scroll/tell.webp', width: 900, height: 525, alt: '狐狸在營火旁說故事，狸貓抱著膝蓋聽' },
+  { src: '/media/scroll/read.webp', width: 900, height: 659, alt: '狐狸和狸貓一起看一本攤開的書' },
+];
+const pages = [
+  ...drawn.map((s) => ({ ...s, cut: true, art: { src: `/media/moves/${pictures[s.id][0]}.webp`, width: 1600, height: 900, alt: pictures[s.id][1] } })),
+  ...plain.slice(0, 2).map((s, i) => ({ ...s, cut: false, art: scenes[i] })),
+];
+const rest = plain.slice(2);
 ---
-<BaseLayout title={`${p.rule}：${p.situation.replace(/[「」。]/g, '')}`} description={`${p.situation}${p.line}圍棋十訣叫它「${p.rule}」。看看同樣的道理在哪些地方發生過。`} image={`/media/moves/${p.image}.webp`} breadcrumbs={[{ name: '這一手的道理', href: '/moves/' }, { name: p.rule, href: `/moves/${p.id}/` }]} schema={[article]} ogType="article">
-  <section class="spread">
-    <img src={`/media/moves/${p.image}.webp`} alt={p.alt} width="1600" height="900" fetchpriority="high" />
-    <div>
-      <h1>{p.situation}</h1>
-      {(ladder || notes.length > 0) && <p><a class="btn" href="#board">看看棋盤怎麼回答</a></p>}
+<BaseLayout title={`${p.rule}：${p.situation.replace(/[「」。]/g, '')}`} description={`${p.situation}${p.line}圍棋十訣叫它「${p.rule}」。看看同樣的道理在哪些地方發生過。`} image={`/media/moves/${p.image}.webp`} breadcrumbs={[{ name: '這一手的道理', href: '/moves/' }, { name: p.rule, href: `/moves/${p.id}/` }]} schema={[article]} ogType="article" wide>
+  <section class="hero">
+    <div class="scene"><Art src={`/media/moves/${p.image}.webp`} alt={p.alt} sizes="(min-width: 900px) 72vw, 100vw" eager /></div>
+    <div class="words">
+      <h1 style={`--longest: ${Math.max(...clauses.map((c) => c.length))}`}>{clauses.map((c, i) => <span>{c}{i < clauses.length - 1 && <i class="visually-hidden">，</i>}</span>)}</h1>
+      <p class="act">{board ? <a class="btn" href="#board">看看棋盤怎麼回答</a> : <a class="btn" href="#principle">看看棋訣怎麼說</a>}</p>
     </div>
   </section>
 
-  {ladder && <LadderBoard />}
-  {notes.map((n, i) => <NoteBoard id={i || ladder ? `board-${n.game}` : 'board'} game={n.game} start={n.start} moves={n.moves} keyIndex={n.key_index} explanation={n.explanation} author={n.author} />)}
-
-  <section class:list={{ 'spread flip': p.id === 'letting-go' }}>
-    {p.id === 'letting-go' && <img src="/media/moves/letting-go.webp" alt="狸貓鬆手讓破陶罐落進河裡，橋的另一端是開滿花的草地" width="1600" height="900" loading="lazy" />}
-    <div>
-      <p class="where">圍棋十訣說，這叫</p>
-      <h2 class="principle">{p.rule}</h2>
-      <p class="line">{p.line}</p>
-      {!ladder && notes.length === 0 && <p class="muted">這個道理在棋盤上的樣子，等懂棋的人來擺。<a href="/account/moves/new/">我來擺一手</a></p>}
-    </div>
-  </section>
-
-  <h2 class="chapter">同樣的道理，也在這些地方發生過</h2>
-  {told.filter((s) => pictures[s.id]).map((s, i) => (
-    <article class:list={['spread', { flip: i % 2 }]}>
-      <img src={`/media/moves/${pictures[s.id][0]}.webp`} alt={pictures[s.id][1]} width="1600" height="900" loading="lazy" />
-      <div>
-        <p class="where">{s.kind}</p>
-        <h3>{s.title}</h3>
-        <p>{s.text}</p>
-        <p class="muted note">來源：<a href={s.source.url} rel="noopener">{s.source.name}</a></p>
+  {board && (
+    <Land tone="meadow" shape={3}>
+      <div class="boards">
+        {ladder && <LadderBoard />}
+        {notes.map((n, i) => <NoteBoard id={i || ladder ? `board-${n.game}` : 'board'} game={n.game} start={n.start} moves={n.moves} keyIndex={n.key_index} explanation={n.explanation} author={n.author} />)}
       </div>
-    </article>
-  ))}
-  <ul class="story-hits">
-    {told.filter((s) => !pictures[s.id]).map((s) => (
-      <li><p class="where">{s.kind}</p><h3>{s.title}</h3><p>{s.text}</p><p class="muted note">來源：<a href={s.source.url} rel="noopener">{s.source.name}</a></p></li>
-    ))}
-  </ul>
+    </Land>
+  )}
 
-  <section class="yours">
-    <h2>你也遇過嗎？</h2>
+  <Land tone="earth" shape={1} bleed id="principle">
+    <h2 class="container named">圍棋十訣說，這叫<span class="visually-hidden">「{p.rule}」</span></h2>
+    <RuleStones rule={p.rule} />
+    <div class:list={['container', 'reply', { let: p.id === 'letting-go' }]}>
+      <div>
+        <p class="line display">{p.line}</p>
+        {!board && <p class="invite">這個道理在棋盤上的樣子，等懂棋的人來擺。<br /><a class="go" href="/account/moves/new/">我來擺一手</a></p>}
+      </div>
+      {p.id === 'letting-go'
+        ? <Art class="figure" src="/media/moves/letting-go.webp" alt="狸貓鬆手讓破陶罐落進河裡，橋的另一端是開滿花的草地" sizes="(min-width: 900px) 36rem, 100vw" />
+        : <Art class="figure" src="/media/scroll/play.webp" width={900} height={492} alt="狐狸拿著黑子準備放下，狸貓托著腮看" sizes="(min-width: 900px) 30rem, 80vw" />}
+    </div>
+  </Land>
+
+  <Land tone="paper" shape={2} id="stories">
+    <h2 class="chapter"><Phrases text="同樣的道理，也在這些地方發生過" /></h2>
+    <div class="tales">
+      {pages.map((s, i) => (
+        <>
+          {i > 0 && <Trail to={i % 2 ? 'right' : 'left'} class="step" />}
+          <article class:list={['tale', { flip: i % 2, cut: s.cut }]}>
+            <Art src={s.art.src} width={s.art.width} height={s.art.height} alt={s.art.alt} sizes="(min-width: 900px) 42rem, 100vw" />
+            <div>
+              <p class="where">{s.kind}</p>
+              <h3 class="display"><Phrases text={s.title} /></h3>
+              <p>{s.text}</p>
+              <p class="muted note">來源：<a href={s.source.url} rel="noopener">{s.source.name}</a></p>
+            </div>
+          </article>
+        </>
+      ))}
+    </div>
+    {rest.length > 0 && (
+      <div class="rest">
+        {rest.map((s) => (
+          <article>
+            <p class="where">{s.kind}</p>
+            <h3 class="display"><Phrases text={s.title} /></h3>
+            <p>{s.text}</p>
+            <p class="muted note">來源：<a href={s.source.url} rel="noopener">{s.source.name}</a></p>
+          </article>
+        ))}
+      </div>
+    )}
+  </Land>
+
+  <Land tone="meadow" shape={3}>
+    <div class="yours">
+      <div>
+        <h2>你也遇過嗎？</h2>
+        <p>把你的故事寫下來，卡在同一個地方的人會讀到。</p>
+        <p><a class="btn" href={`/account/stories/new/?about=${p.id}`}>寫我的故事</a></p>
+      </div>
+      <Art src="/media/scroll/write.webp" width={900} height={715} alt="狐狸跪坐在矮桌前，拿毛筆在卷軸上寫字" sizes="(min-width: 900px) 30rem, 70vw" />
+    </div>
     {theirs.length > 0 && (
-      <ul class="story-hits">
-        {theirs.map((s) => <li><h3>{s.title}</h3><p class="told">{s.body}</p><p class="muted note">{s.author}說的故事{s.source_url && <>．來源：<a href={s.source_url} rel="noopener nofollow">{s.source_name}</a></>}</p></li>)}
+      <ul class="rest members">
+        {theirs.map((s) => <li><h3 class="display">{s.title}</h3><p class="told">{s.body}</p><p class="muted note">{s.author}說的故事{s.source_url && <>．來源：<a href={s.source_url} rel="noopener nofollow">{s.source_name}</a></>}</p></li>)}
       </ul>
     )}
-    <p>把你的故事寫下來，卡在同一個地方的人會讀到。</p>
-    <p><a class="btn" href={`/account/stories/new/?about=${p.id}`}>寫我的故事</a></p>
-  </section>
+  </Land>
 
-  <section>
-    <h2>看看別的處境</h2>
-    <SituationGrid items={next} />
-    <p class="all"><a href="/moves/">看全部十個處境</a></p>
-  </section>
+  <Land tone="paper" shape={1} bleed>
+    <div class="container more"><h2>看看別的處境</h2><p><a class="go" href="/moves/">看全部十個處境</a></p></div>
+    <SituationStrip items={others} />
+  </Land>
 </BaseLayout>
 <style>
-  section, article, .story-hits { margin-bottom: var(--space-16); }
-  h1, h2, h3 { margin-top: 0; text-wrap: balance; }
+  /* 開頭：手機圖上字下橫排；桌機圖靠左出血，處境直排在右邊 */
+  .hero { position: relative; margin-top: var(--space-4); padding-bottom: clamp(3.5rem, 9vw, 7rem); }
+  .scene { line-height: 0; }
+  .scene :global(img) { width: 100%; height: clamp(15rem, 60vw, 30rem); object-fit: cover; mask: url('/media/shapes/hill.svg') center bottom / 100% 100% no-repeat; }
+  .words { padding: var(--space-4) clamp(1rem, 4vw, 2rem) 0; }
+  h1 { margin: 0; font-size: min(9.8vw, (100vw - 2.25rem) / var(--longest), 3.6rem); line-height: 1.4; }
+  h1 span { display: block; white-space: nowrap; }
+  h1 i { font-style: normal; }
+  .act { margin: var(--space-6) 0 0; }
+  @media (min-width: 900px) {
+    .hero { min-height: calc(37vw + 5rem); margin-top: var(--space-6); }
+    .scene { position: absolute; top: 0; left: 0; width: 66vw; transform: scaleX(-1); mask: url('/media/shapes/shore.svg') center / 100% 100% no-repeat; }
+    .scene :global(img) { height: auto; aspect-ratio: 16 / 9; mask: none; transform: scaleX(-1); display: block; }
+    .words { display: grid; justify-items: start; align-content: start; gap: var(--space-8); padding: var(--space-4) 0 0 calc(66vw + 2.5vw); }
+    h1 { writing-mode: vertical-rl; font-size: clamp(2.2rem, 4.1vw, 4.4rem); line-height: 1.5; letter-spacing: 0.04em; }
+    h1 span + span { padding-top: 1.4em; }
+    .act { margin: 0; }
+  }
+  .boards { display: grid; gap: var(--space-16); }
+  .named { font-size: var(--text-xl); margin-bottom: var(--space-6); }
+  :global(.land) .named { font-size: var(--text-xl); }
+  .reply { display: grid; gap: var(--space-6); justify-items: center; padding-top: var(--space-8); }
+  .line { font-size: var(--text-xl); line-height: 1.7; margin: 0; max-width: 22em; }
+  .invite { margin: var(--space-6) 0 0; }
+  .reply :global(.figure) { position: relative; width: min(66%, 30rem); }
+  .let :global(.figure), .cut :global(img) { clip-path: polygon(0 3%, 34% 0, 70% 3%, 100% 1%, 98.5% 48%, 100% 97%, 62% 100%, 28% 97%, 1% 100%, 1.5% 50%); }
+  .let :global(.figure) { width: 100%; }
+  .let > div { justify-self: start; }
+  @media (min-width: 900px) {
+    .reply { grid-template-columns: minmax(0, 1fr) 30rem; align-items: end; gap: var(--space-16); justify-items: start; }
+    .reply :global(.figure) { width: 100%; margin-top: -5rem; }
+    .reply.let { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; padding-top: var(--space-12); }
+    .let :global(.figure) { margin: 0; }
+  }
+  @media (min-width: 640px) and (max-width: 899px) {
+    .reply:not(.let) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
+    .reply:not(.let) :global(.figure) { width: 100%; }
+  }
+  .chapter { margin-bottom: var(--space-8); }
   .where { color: var(--color-primary); font-weight: 700; margin-bottom: var(--space-1); }
-  .principle { font-size: var(--text-3xl); margin-bottom: var(--space-4); }
-  .line { font-size: var(--text-lg); max-width: var(--measure); }
-  .chapter { font-size: var(--text-2xl); margin-bottom: var(--space-8); }
+  h3 { margin: 0 0 var(--space-3); font-size: var(--text-xl); }
+  .note { font-size: var(--text-xs); }
   .told { white-space: pre-line; }
-  .all { margin-top: var(--space-6); }
+  .tales { display: grid; gap: var(--space-12); }
+  .tales > :global(.step) { display: none; }
+  .tale { display: grid; gap: var(--space-4) clamp(2rem, 5vw, 5rem); align-items: center; }
+  .tale > :global(img) { display: block; width: 100%; }
+  .tale:not(.cut) > :global(img) { width: 68%; }
+  .tale.flip:not(.cut) > :global(img) { justify-self: end; }
+  .rest { display: grid; gap: var(--space-8) clamp(2rem, 6vw, 6rem); list-style: none; margin: var(--space-12) 0 0; padding: 0; }
+  .rest > * { border-top: 2px solid var(--color-text); padding-top: var(--space-4); }
+  .tale p:last-child, .rest p:last-child { margin-bottom: 0; }
+  @media (min-width: 640px) {
+    .tale, .tale.flip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tale.flip > :global(img) { order: 2; }
+    .tale:not(.cut) > :global(img) { width: 100%; }
+  }
+  @media (min-width: 900px) {
+    .tales { gap: var(--space-4); }
+    .tales > :global(.step) { display: block; }
+    .tale { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+    .tale.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+    .rest { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--space-16); }
+    .rest > :nth-child(even) { margin-top: var(--space-16); }
+  }
+  .yours { display: grid; gap: var(--space-6) var(--space-16); align-items: center; }
+  .yours :global(img) { width: 46%; justify-self: end; margin-top: -5.5rem; }
+  @media (min-width: 640px) { .yours { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } .yours :global(img) { width: 100%; margin: 0; } }
+  .more { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2) var(--space-6); padding-bottom: var(--space-6); }
+  .more h2, .more p { margin: 0; }
 </style>

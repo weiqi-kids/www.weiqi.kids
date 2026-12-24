@@ -1,41 +1,64 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { allPages } from '../../lib/pages';
+import Land from '../../components/Land.astro';
+import PageHead from '../../components/PageHead.astro';
+import Art from '../../components/Art.astro';
+import { allPages, childrenOf } from '../../lib/pages';
 const pages = await allPages();
 const count = pages.filter((p) => p.data.kind === 'knowledge').length;
-const sections = [
-  { href: '/knowledge/go/', title: '學圍棋', desc: '規則、術語、禮儀、開局前 10 手，以及圍棋的歷史。' },
-  { href: '/knowledge/go/reviews/', title: '來點覆盤', desc: '跨界對談覆盤節目，以及職業棋士的覆盤與純棋分享影片。' },
-  { href: '/knowledge/ai-go/alphago/', title: 'AlphaGo', desc: '20 篇從歷史、第 37 手到策略網路、價值網路與 AlphaGo Zero 的完整解析。' },
+const alphago = childrenOf('/knowledge/ai-go/alphago/', pages);
+const basics = [...childrenOf('/knowledge/go/introduction/', pages), ...pages.filter((p) => p.data.path === '/knowledge/go/history/')];
+const more = [
   { href: '/knowledge/ai-go/', title: '圍棋 AI 技術', desc: 'KataGo 的原理、安裝操作、訓練與部署，以及圍棋 AI 的發展史。' },
   { href: '/knowledge/ai/', title: 'AI 時代與跨產業應用', desc: 'AI 怎麼改變圍棋學習，以及圍棋 AI 對產業的啟示。' },
   { href: '/knowledge/interactive/animations/', title: '動畫教室', desc: '圍棋 AI 概念的視覺化速查表。' },
+  { href: '/knowledge/go/reviews/', title: '來點覆盤', desc: '跨界對談覆盤節目，以及職業棋士的覆盤與純棋分享影片。' },
   { href: '/videos/', title: '圍棋教學影片', desc: '依難度、主題與地區收錄各地老師的教學影片，連到他們的頻道。' },
 ];
 ---
-<BaseLayout title="公開知識" description={`台灣好棋寶寶協會整理的 ${count} 篇圍棋與 AI 公開文章：圍棋入門、圍棋歷史、AlphaGo 完整解析、KataGo 技術與 AI 產業應用。`} breadcrumbs={[{ name: '公開知識', href: '/knowledge/' }]}>
-  <div class="prose">
-    <div class="page-head">
-      <h1>公開知識</h1>
-      <figure>
-        <img class="page-hero" src="/media/illustrations/knowledge-index.webp" alt="狐狸與狸貓吉祥物在書架前一起翻閱一本大書，架上有書本、圍棋盤、筆記型電腦與神經網路示意圖" width="1600" height="900" loading="eager" fetchpriority="high" />
-        <figcaption>這裡的文章從圍棋入門一路延伸到神經網路與 AI 應用</figcaption>
-      </figure>
-    </div>
-    <div class="key-answer" data-question="公開知識有哪些內容？">
-      <p>這裡有 {count} 篇圍棋與 AI 的文章，任何人都可以閱讀。AI 共學營的講師可以引用這些文章，但它們不是課程教材；完整的技能單張只提供給該課參與者。</p>
-    </div>
-  </div>
-  <search class="prose site-search">
-    <label for="q">搜尋這 {count} 篇文章</label>
-    <input id="q" type="search" autocomplete="off" placeholder="例如：提子、星位、蒙地卡羅、勝率" />
-    <p id="q-status" class="muted" role="status" aria-live="polite"></p>
-    <ol id="q-results" hidden></ol>
-  </search>
+<BaseLayout title="公開知識" description={`台灣好棋寶寶協會整理的 ${count} 篇圍棋與 AI 公開文章：圍棋入門、圍棋歷史、AlphaGo 完整解析、KataGo 技術與 AI 產業應用。`} breadcrumbs={[{ name: '公開知識', href: '/knowledge/' }]} wide>
+  <Land tone="paper" first class="open">
+    <PageHead title="公開知識" art={{ src: '/media/scroll/library.webp', width: 1400, height: 953 }} alt="老樹的樹幹裡是一層層書架，狸貓站在梯子上看書，狐狸坐在樹根旁讀書">
+      <search class="site-search">
+        <label for="q">搜尋這 {count} 篇文章</label>
+        <input id="q" type="search" autocomplete="off" placeholder="例如：提子、勝率" />
+        <p id="q-status" class="muted" role="status" aria-live="polite"></p>
+      </search>
+    </PageHead>
+    <ol id="q-results" class="index" hidden></ol>
+  </Land>
 
-  <ul class="card-grid" id="sections">
-    {sections.map((s) => <li><a class="card" href={s.href}><h2>{s.title}</h2><p>{s.desc}</p></a></li>)}
-  </ul>
+  <div id="sections">
+    <Land tone="earth" shape={2}>
+      <div class="pair flip">
+        <Art src="/media/scroll/play.webp" width={900} height={492} alt="狐狸拿著黑子準備放下，狸貓托著腮看" sizes="(min-width: 900px) 40rem, 100vw" />
+        <div>
+          <h2><a href="/knowledge/go/">學圍棋</a></h2>
+          <p>規則、術語、禮儀、開局前 10 手，以及圍棋的歷史。</p>
+          <ul class="stones">{basics.map((p) => <li><a href={p.data.path}>{p.data.title}</a></li>)}</ul>
+        </div>
+      </div>
+    </Land>
+
+    <Land tone="meadow" shape={3} bleed>
+      <div class="container row-head">
+        <h2><a href="/knowledge/ai-go/alphago/">AlphaGo</a></h2>
+        <p>20 篇從歷史、第 37 手到策略網路、價值網路與 AlphaGo Zero 的完整解析。</p>
+      </div>
+      <ul class="strip" id="shelf" tabindex="0" aria-label="AlphaGo 文章">
+        {alphago.map((p) => <li><a href={p.data.path}>{p.data.hero && <img src={`/media/illustrations/${p.data.hero}.webp`} alt="" width="1600" height="900" loading="lazy" decoding="async" />}<span class="display">{p.data.title}</span></a></li>)}
+      </ul>
+      <p class="container nav"><button type="button" data-dir="-1" aria-label="往前看">←</button><button type="button" data-dir="1" aria-label="往後看">→</button></p>
+    </Land>
+
+    <Land tone="paper" shape={1}>
+      <h2>其他單元</h2>
+      <ul class="index">{more.map((s) => <li><a href={s.href}>{s.title}</a><p>{s.desc}</p></li>)}</ul>
+      <div class="key-answer use" data-question="公開知識有哪些內容？">
+        <p>這裡有 {count} 篇圍棋與 AI 的文章，任何人都可以閱讀。AI 共學營的講師可以引用這些文章，但它們不是課程教材；完整的技能單張只提供給該課參與者。</p>
+      </div>
+    </Land>
+  </div>
 </BaseLayout>
 <script>
   const input = document.getElementById('q') as HTMLInputElement | null;
@@ -98,23 +121,40 @@ const sections = [
     input.addEventListener('input', () => { void load().then(render); });
   }
 </script>
+<script>
+  const shelf = document.getElementById('shelf');
+  document.querySelectorAll<HTMLButtonElement>('.nav [data-dir]').forEach((b) => b.addEventListener('click', () => {
+    const w = shelf?.querySelector('li')?.getBoundingClientRect().width ?? 300;
+    shelf?.scrollBy({ left: Number(b.dataset.dir) * (w + 24), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }));
+</script>
 <style>
-  .page-head { display: grid; gap: var(--space-4) var(--space-6); align-items: center; margin-bottom: var(--space-6); }
-  @media (min-width: 640px) { .page-head { grid-template-columns: minmax(0, 1fr) 20rem; } }
-  .page-head h1 { margin: 0; }
-  .site-search { margin-bottom: var(--space-8); }
-  .site-search label { display: block; font-weight: 700; margin-bottom: var(--space-2); }
-  .site-search input {
-    font: inherit; font-size: var(--text-base); width: 100%; padding: var(--space-3) var(--space-4);
-    border: 1px solid var(--color-line); border-radius: var(--radius); background: var(--color-surface); color: var(--color-text);
-  }
-  .site-search p { font-size: var(--text-xs); margin: var(--space-2) 0 0; }
-  .site-search ol { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-4); }
-  .site-search li { border-left: 3px solid var(--color-brand); padding-left: var(--space-4); }
-  .site-search li a { font-weight: 700; }
-  .site-search li p { font-size: var(--text-sm); color: var(--color-ink-soft); margin-top: var(--space-1); }
-  .site-search mark { background: var(--color-bg-soft); color: inherit; font-weight: 700; }
-  .page-head figure { margin: 0; }
-  .page-head figcaption { margin-top: var(--space-2); font-size: var(--text-xs); line-height: 1.6; color: var(--color-ink-muted); }
-  .page-hero { width: 100%; max-width: 20rem; height: auto; border-radius: var(--radius); }
+  @media (max-width: 899px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+  :global(.land.open) { padding-top: var(--space-6); }
+  /* 手機搜尋時收起插畫，結果直接接在輸入框下面 */
+  @media (max-width: 899px) { :global(.open:has(#q-results:not([hidden])) .page-head > img) { display: none; } }
+  .site-search { display: block; margin-top: var(--space-6); }
+  .site-search label { display: block; font-weight: 700; }
+  .site-search input { font: inherit; font-size: var(--text-lg); width: 100%; padding: var(--space-3) 0; border: 0; border-bottom: 3px solid var(--color-text); border-radius: 0; background: transparent; color: inherit; }
+  .site-search p { font-size: var(--text-sm); margin: var(--space-2) 0 0; min-height: 1.8em; }
+  #q-results :global(mark) { background: var(--color-wood); color: inherit; }
+  #q-results :global(li) { border-bottom: 1px solid var(--color-wood-line); }
+  h2 a { color: inherit; text-decoration-thickness: 2px; text-decoration-color: var(--color-wood); }
+  h2 a:hover { color: var(--color-primary); }
+  .stones { list-style: none; margin: 0; padding: 0; }
+  .stones li { border-top: 1px solid var(--color-wood-line); }
+  .stones a { display: flex; align-items: center; gap: var(--space-3); min-height: 3.25rem; font-weight: 700; text-decoration: none; }
+  .stones a::before { content: ''; flex: none; width: 1em; height: 1em; border-radius: 50%; background: var(--chart-stone-black); }
+  .stones li:nth-child(even) a::before { background: var(--color-white); box-shadow: inset 0 0 0 2px var(--color-ink-muted); }
+  .row-head { margin-bottom: var(--space-6); }
+  .strip { scrollbar-width: none; }
+  .strip a { display: block; color: inherit; text-decoration: none; }
+  .strip img { display: block; width: 100%; margin-bottom: var(--space-3); clip-path: polygon(0 3%, 34% 0, 70% 3%, 100% 1%, 98% 48%, 100% 97%, 62% 100%, 28% 97%, 1% 100%, 2% 50%); }
+  .strip li:nth-child(even) { margin-top: var(--space-8); }
+  .strip .display { font-size: var(--text-lg); line-height: 1.5; }
+  .strip a:hover .display { color: var(--color-primary); }
+  .nav { display: flex; gap: var(--space-3); margin-block: var(--space-2) 0; }
+  .nav button { width: 3.25rem; height: 3.25rem; border: 0; border-radius: 50%; font: inherit; font-weight: 700; cursor: pointer; background: var(--chart-stone-black); color: var(--color-white); }
+  .nav button + button { background: var(--color-white); color: var(--chart-stone-black); box-shadow: 0 0 0 2px var(--chart-stone-black); }
+  .use { margin: var(--space-12) 0 0; font-size: var(--text-base); max-width: var(--measure); }
 </style>

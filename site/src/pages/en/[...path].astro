@@ -3,6 +3,7 @@ import 'katex/dist/katex.min.css';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { allPages } from '../../lib/pages';
+import Article from '../../components/mdx/Article.astro';
 import { site } from '../../data/site.js';
 export async function getStaticPaths() {
   return (await getCollection('en')).map((page) => ({ params: { path: page.data.path.replace(/^\/en\/|\/$/g, '') }, props: { page } }));
@@ -17,6 +18,20 @@ for (let p = parent(d.path); ; p = parent(p)) {
   crumbs.unshift({ name: byPath.get(p)?.data.title ?? 'Go and AI', href: p });
   if (p === '/en/knowledge/') break;
 }
+const siblings = all.filter((p) => parent(p.data.path) === parent(d.path)).sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999) || a.data.title.localeCompare(b.data.title));
+const at = siblings.indexOf(page);
+const item = (p?: CollectionEntry<'en'>) => p && { href: p.data.path, title: p.data.title, description: p.data.description };
+const up = crumbs.at(-2);
+// 插畫裡有中文字的不用在英文頁，改用沒有字的動作圖。
+const arts: [string, string, number, number, string][] = [
+  ['/en/knowledge/go/history/', 'tell', 900, 528, 'The fox tells a story beside a campfire while the raccoon dog listens'],
+  ['/en/knowledge/go/', 'play', 900, 492, 'The fox is about to place a black stone while the raccoon dog watches, chin in hand'],
+  ['/en/knowledge/ai-go/alphago/', 'think', 887, 1421, 'The fox holds up a black stone, thinking'],
+  ['/en/knowledge/ai-go/technical/', 'write', 900, 715, 'The fox writes on a long paper scroll with a brush'],
+  ['/en/knowledge/ai-go/', 'laptop', 900, 578, 'The raccoon dog works on a laptop while the fox points at the screen'],
+  ['/en/knowledge/', 'read', 900, 659, 'The raccoon dog and the fox read a large picture book together'],
+];
+const [, name, width, height, alt] = arts.find(([p]) => d.path.startsWith(p))!;
 const zh = d.path.replace('/en', ''), hasZh = (await allPages()).some((p) => p.data.path === zh);
 const updated = (d.dateModified ?? d.datePublished)?.toISOString();
 const schema = [{
@@ -25,17 +40,9 @@ const schema = [{
   author: { '@id': `${site.url}/#organization` }, publisher: { '@id': `${site.url}/#organization` }, isAccessibleForFree: true, mainEntityOfPage: `${site.url}${d.path}`,
 }];
 ---
-<BaseLayout lang="en" title={d.title} description={d.description} breadcrumbs={crumbs} schema={schema} ogType="article" published={d.datePublished} modified={d.dateModified} alternate={hasZh ? zh : undefined}>
-  <article class="prose">
-    <h1>{d.title}</h1>
-    {updated && <p class="muted meta">Last updated <time datetime={updated.slice(0, 10)}>{updated.slice(0, 10)}</time></p>}
+<BaseLayout lang="en" title={d.title} description={d.description} breadcrumbs={crumbs} schema={schema} ogType="article" published={d.datePublished} modified={d.dateModified} alternate={hasZh ? zh : undefined} wide>
+  <Article lang="en" title={d.title} art={{ src: `/media/scroll/${name}.webp`, width, height }} alt={alt} updated={updated?.slice(0, 10)}
+    below={children.map((c) => item(c)!)} prev={item(siblings[at - 1])} next={item(siblings[at + 1])} parent={up}>
     <Content />
-  </article>
-  {children.length > 0 && (
-    <section class="children">
-      <h2>In this section</h2>
-      <ul class="card-grid">{children.map((c) => <li><a class="card" href={c.data.path}><h3>{c.data.title}</h3><p class="muted">{c.data.description}</p></a></li>)}</ul>
-    </section>
-  )}
+  </Article>
 </BaseLayout>
-<style>.meta { font-size: var(--text-xs); } .children { margin-top: var(--space-12); }</style>

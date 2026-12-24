@@ -150,8 +150,8 @@ function PolicyHeatmapInner({
         const tooltip = d3.select(tooltipRef.current);
         tooltip
           .style('display', 'block')
-          .style('left', `${event.pageX + 10}px`)
-          .style('top', `${event.pageY - 10}px`)
+          .style('left', `${event.clientX + 10}px`)
+          .style('top', `${event.clientY - 10}px`)
           .html(`${t('位置')}: ${String.fromCharCode(65 + d.x)}${19 - d.y}<br>${t('機率')}: ${(d.prob * 100).toFixed(2)}%`);
       })
       .on('mouseout', function() {
@@ -239,7 +239,7 @@ function PolicyHeatmapInner({
         .attr('y', margin / 2)
         .attr('text-anchor', 'middle')
         .style('fill', 'var(--chart-ink-soft)')
-        .attr('font-size', 10)
+        .attr('font-size', 14)
         .text(letters[i]);
 
       coordGroup.append('text')
@@ -248,7 +248,7 @@ function PolicyHeatmapInner({
         .attr('dy', '0.35em')
         .attr('text-anchor', 'middle')
         .style('fill', 'var(--chart-ink-soft)')
-        .attr('font-size', 10)
+        .attr('font-size', 14)
         .text(BOARD_SIZE - i);
     }
 
@@ -286,6 +286,7 @@ function PolicyHeatmapInner({
       <div className="go-board-container">
         <svg
           ref={svgRef}
+          viewBox={`0 0 ${size} ${size}`}
           width={size}
           height={size}
           className="go-board"

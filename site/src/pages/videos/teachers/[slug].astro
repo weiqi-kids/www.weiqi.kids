@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Land from '../../../components/Land.astro';
+import PageHead from '../../../components/PageHead.astro';
 import { render, type CollectionEntry } from 'astro:content';
 import { publicTeachers, fmtDuration, LEVELS } from '../../../lib/teachers';
 import { site } from '../../../data/site.js';
@@ -33,18 +35,19 @@ const schema = [{
   description={`${d.name}（${d.rank}，${d.city}）的圍棋教學影片與 YouTube 頻道。${d.summary}`}
   breadcrumbs={[{ name: '圍棋教學影片', href: '/videos/' }, { name: d.name, href: path }]}
   schema={schema}
+  wide
 >
-  <article class="prose">
-    <h1>{d.name}</h1>
-    <p class="rank">{d.rank}．{d.city}{d.district && `．${d.district}`}</p>
+  <Land tone="paper" first>
+    <PageHead title={d.name} art={{ src: '/media/scroll/tell.webp', width: 900, height: 528 }} alt="狐狸在營火旁說故事，狸貓抱著膝蓋聽">
+      <p class="rank">{d.rank}．{d.city}{d.district && `．${d.district}`}</p>
+      <div class="key-answer" data-question={`${d.name}的圍棋教學影片在哪裡看？`}>
+        <p>{d.summary}</p>
+        <p><a class="btn" href={d.channelUrl} rel="noopener">前往 {d.channelName ?? `${d.name}的 YouTube 頻道`}</a></p>
+      </div>
+    </PageHead>
+  </Land>
 
-    <div class="key-answer" data-question={`${d.name}的圍棋教學影片在哪裡看？`}>
-      <p>{d.summary}</p>
-      <p class="channel">
-        <a class="btn" href={d.channelUrl} rel="noopener">前往 {d.channelName ?? `${d.name}的 YouTube 頻道`}</a>
-      </p>
-    </div>
-
+  <Land tone="earth" shape={2}>
     {(d.recruiting || d.teaching.length > 0) && (
       <section class="recruit">
         <h2>授課資訊</h2>
@@ -57,8 +60,10 @@ const schema = [{
       </section>
     )}
 
-    <Content />
+    <div class="prose"><Content /></div>
+  </Land>
 
+  <Land tone="meadow" shape={3}>
     <h2>收錄的影片（{videos.length} 支）</h2>
     {videos.length === 0 ? <p>尚未收錄影片。</p> : (
       <ul class="vids">
@@ -77,30 +82,27 @@ const schema = [{
       </ul>
     )}
 
+  </Land>
+
+  <Land tone="paper" shape={1}>
     <h2>關於這份收錄</h2>
     <p>影片由協會整理分類，收錄前已取得{d.name}同意。影片放在老師自己的 YouTube 頻道，協會不轉載也不重新上傳，點擊會連回原頻道。</p>
     <p>資料有誤或要撤下收錄，請來信 <a href={`mailto:${site.email}`}>{site.email}</a>。</p>
     <p><a href="/videos/">← 回圍棋教學影片</a></p>
-  </article>
+  </Land>
 </BaseLayout>
 
 <style>
-  .rank { font-size: var(--text-sm); color: var(--color-ink-muted); margin-top: calc(-1 * var(--space-2)); }
-  .channel { margin-bottom: 0; }
-  .recruit { margin-block: var(--space-8); }
-  .vids { list-style: none; padding: 0; margin: 0 0 var(--space-8); display: grid; gap: var(--space-4); }
-  @media (min-width: 640px) { .vids { grid-template-columns: repeat(2, 1fr); } }
-  .vids li { display: flex; flex-direction: column; gap: var(--space-2); }
-  .thumb { position: relative; display: block; border-radius: var(--radius-sm); overflow: hidden; }
+  .rank { font-weight: 700; margin: var(--space-2) 0 0; }
+  .key-answer { margin: var(--space-4) 0 0; }
+  h2 { margin-bottom: var(--space-4); }
+  .vids { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-8) var(--space-6); }
+  @media (min-width: 640px) { .vids { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .vids { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .vtitle { margin: 0; line-height: 1.5; font-weight: 700; }
+  .thumb { position: relative; display: block; }
   .thumb img { display: block; width: 100%; height: auto; }
-  .dur {
-    position: absolute; right: var(--space-2); bottom: var(--space-2);
-    background: var(--color-overlay); color: var(--color-white);
-    font-size: var(--text-xs); padding: 0 var(--space-2); border-radius: var(--radius-sm);
-  }
-  .tags { margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-1); }
-  .lv, .tp { font-size: var(--text-xs); padding: 0 var(--space-2); border-radius: var(--radius-sm); }
-  .lv { background: var(--color-warn-bg); color: var(--color-warn-line); font-weight: 700; }
-  .tp { background: var(--color-bg-soft); color: var(--color-ink-soft); }
-  .vtitle { margin: 0; font-size: var(--text-sm); line-height: 1.5; }
+  .dur { position: absolute; right: 0; bottom: 0; background: var(--chart-stone-black); color: var(--color-white); font-size: var(--text-xs); line-height: 1.6; padding: 0 var(--space-2); }
+  .tags { margin: 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-3); font-size: var(--text-xs); }
+  .lv { color: var(--color-primary); font-weight: 700; }
 </style>

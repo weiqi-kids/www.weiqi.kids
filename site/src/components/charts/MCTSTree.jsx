@@ -53,7 +53,7 @@ const EXAMPLE_TREE = {
 function MCTSTreeInner({
   data = EXAMPLE_TREE,
   width = 700,
-  height = 450,
+  height = 500,
   showPUCT = true,
   cPuct = 1.5,
   interactive = true,
@@ -65,7 +65,7 @@ function MCTSTreeInner({
   const [selectedNode, setSelectedNode] = useState(null);
   const [currentCPuct, setCurrentCPuct] = useState(cPuct);
 
-  const margin = { top: 40, right: 40, bottom: 40, left: 40 };
+  const margin = { top: 72, right: 40, bottom: 40, left: 40 };
   const innerWidth = width - margin.left - margin.right;
   const innerHeight = height - margin.top - margin.bottom;
 
@@ -135,8 +135,8 @@ function MCTSTreeInner({
         const tooltip = d3.select(tooltipRef.current);
         tooltip
           .style('display', 'block')
-          .style('left', `${event.pageX + 15}px`)
-          .style('top', `${event.pageY - 10}px`)
+          .style('left', `${event.clientX + 15}px`)
+          .style('top', `${event.clientY - 10}px`)
           .html(`
             <strong>${d.data.name}</strong><br>
             ${t('訪問次數 (N)')}: ${d.data.visits}<br>
@@ -171,27 +171,28 @@ function MCTSTreeInner({
 
     // 節點標籤（名稱）
     nodes.append('text')
-      .attr('dy', -5)
+      .attr('dy', '0.35em')
       .attr('text-anchor', 'middle')
       .style('fill', d => d.data.selected ? 'var(--chart-white)' : 'var(--chart-ink)')
-      .attr('font-size', 11)
+      .attr('font-size', 18)
       .attr('font-weight', 'bold')
       .text(d => d.data.name);
 
     // 節點標籤（訪問次數）
     nodes.append('text')
-      .attr('dy', 10)
+      .attr('dy', 45)
+      .style('paint-order', 'stroke').style('stroke', 'var(--color-paper)').style('stroke-width', 6)
       .attr('text-anchor', 'middle')
-      .style('fill', d => d.data.selected ? 'var(--chart-white)' : 'var(--chart-ink-soft)')
-      .attr('font-size', 9)
+      .style('fill', 'var(--chart-ink)')
+      .attr('font-size', 18)
       .text(d => `N=${d.data.visits}`);
 
     // 標題
     svg.append('text')
       .attr('x', width / 2)
-      .attr('y', 20)
+      .attr('y', 24)
       .attr('text-anchor', 'middle')
-      .attr('font-size', 14)
+      .attr('font-size', 20)
       .attr('font-weight', 'bold')
       .style('fill', 'var(--chart-ink)')
       .text(t('MCTS 搜索樹'));
@@ -202,7 +203,7 @@ function MCTSTreeInner({
         .attr('x', width / 2)
         .attr('y', height - 10)
         .attr('text-anchor', 'middle')
-        .attr('font-size', 11)
+        .attr('font-size', 18)
         .style('fill', 'var(--chart-ink-soft)')
         .text(t('藍色路徑：PUCT 選擇的最佳路徑'));
     }
@@ -230,6 +231,7 @@ function MCTSTreeInner({
       <div className="mcts-tree-container">
         <svg
           ref={svgRef}
+          viewBox={`0 0 ${width} ${height}`}
           width={width}
           height={height}
           className="mcts-tree"
@@ -243,11 +245,11 @@ function MCTSTreeInner({
       />
 
       {selectedNode && (
-        <div className="d3-legend" style={{ background: 'var(--chart-stone-white)', padding: '1rem', borderRadius: '4px' }}>
+        <div className="d3-legend">
           <strong>{t('已選擇節點')}: {selectedNode.name}</strong>
           <div>{t('訪問次數')}: {selectedNode.visits}</div>
           <div>{t('平均價值')}: {selectedNode.value.toFixed(3)}</div>
-          <div>先驗機率: {(selectedNode.prior * 100).toFixed(1)}%</div>
+          <div>{t('先驗機率')}: {(selectedNode.prior * 100).toFixed(1)}%</div>
         </div>
       )}
 
@@ -261,7 +263,7 @@ function MCTSTreeInner({
           {t('其他節點')}
         </div>
         <div className="d3-legend-item">
-          <span style={{ fontSize: '12px' }}>{t('節點大小 ∝ 訪問次數')}</span>
+          <span >{t('節點大小 ∝ 訪問次數')}</span>
         </div>
       </div>
     </div>

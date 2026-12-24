@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import FAQ from '../../components/mdx/FAQ.astro';
+import Land from '../../components/Land.astro';
+import PageHead from '../../components/PageHead.astro';
 import { campRules } from '../../data/site.js';
 const fee = campRules.minFee.toLocaleString('zh-TW');
 const items = [
@@ -19,10 +20,55 @@ const items = [
   { question: '怎麼成為講師？', answer: `先成為協會會員（常年會費 ${campRules.membershipFee.toLocaleString('zh-TW')} 元），再到講師後台建立成果，填完 8 項資料、開團設定和開課表單送審（也可以用好棋寶寶講師 skill 讓 AI 帶你做），通過就公開。團費由協會與講師各分一半。` },
   { question: '參加好棋寶寶棋聚可以抵共學營嗎？', answer: '不行。棋聚與共學營是兩種不同的活動。' },
 ];
+// 依題目分組；FAQPage 結構化資料仍是同一份。
+const pick = (...n: number[]) => n.map((x) => items[x]);
+const groups = [
+  { id: 'start', name: '登記與開團', list: pick(0, 1, 8, 9) },
+  { id: 'fee', name: '費用與退款', list: pick(2, 3, 6, 7) },
+  { id: 'make', name: '自己做與實作', list: pick(4, 5) },
+  { id: 'after', name: '作品與論壇', list: pick(10, 11) },
+  { id: 'teach', name: '講師與棋聚', list: pick(12, 13) },
+];
+const faq = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: items.map((i) => ({ '@type': 'Question', name: i.question, acceptedAnswer: { '@type': 'Answer', text: i.answer } })),
+};
 ---
-<BaseLayout title="AI 共學營常見問題" description="AI 共學營的開團方式、登記想學、團費、3 週實作、付款與退款、通知、作品公開與成為講師。" breadcrumbs={[{ name: 'AI 共學營', href: '/camp/' }, { name: '常見問題', href: '/camp/faq/' }]}>
-  <div class="prose">
-    <h1>AI 共學營常見問題</h1>
-    <FAQ items={items} title="問與答" />
-  </div>
+<BaseLayout title="AI 共學營常見問題" description="AI 共學營的開團方式、登記想學、團費、3 週實作、付款與退款、通知、作品公開與成為講師。" breadcrumbs={[{ name: 'AI 共學營', href: '/camp/' }, { name: '常見問題', href: '/camp/faq/' }]} schema={[faq]} image="/media/scroll/read.webp" wide>
+  <Land first>
+    <PageHead title="AI 共學營常見問題" art={{ src: '/media/scroll/read.webp', width: 900, height: 659 }} alt="狸貓和狐狸並肩看一本攤開的書">
+      <ul class="jump">{groups.map((g) => <li><a href={`#${g.id}`}>{g.name}</a></li>)}</ul>
+    </PageHead>
+  </Land>
+  {[groups.slice(0, 2), groups.slice(2)].map((set, n) => (
+    <Land tone={n ? 'paper' : 'earth'} shape={n ? 3 : 1}>
+      {set.map((g) => (
+        <section class="faq group" id={g.id}>
+          <h2>{g.name}</h2>
+          <div>
+            {g.list.map((i) => <details><summary>{i.question}</summary><p>{i.answer}</p></details>)}
+          </div>
+        </section>
+      ))}
+      {n === 1 && <p class="more"><a class="go" href="/camp/how-it-works/">參加流程</a><a class="go" href="/camp/teach/">成為講師</a><a class="go" href="/camp/ai/">裝進你的 AI</a></p>}
+    </Land>
+  ))}
 </BaseLayout>
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); list-style: none; margin: var(--space-6) 0 0; padding: 0; }
+  .jump a { display: inline-block; padding-block: var(--space-1); }
+  .group { display: grid; gap: var(--space-4) clamp(2rem, 6vw, 6rem); scroll-margin-top: var(--space-8); }
+  .group + .group { margin-top: clamp(3rem, 7vw, 6rem); }
+  .group h2 { margin: 0; }
+  .group > div { border-top: 2px solid var(--color-text); }
+  @media (min-width: 900px) { .group { grid-template-columns: 17rem minmax(0, 1fr); } }
+  .faq details { border-bottom: 1px solid var(--color-wood-line); padding: 0; }
+  .faq summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-4); list-style: none; line-height: 1.6; }
+  .faq summary::-webkit-details-marker { display: none; }
+  /* 右邊一顆棋子：收起是黑子，打開是白子 */
+  .faq summary::after { content: ''; flex: none; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--chart-stone-black); box-shadow: inset 0 0 0 2px var(--chart-stone-black); }
+  .faq details[open] summary::after { background: var(--color-white); }
+  .faq summary:hover { color: var(--color-primary); }
+  .faq details p { margin: 0; padding: 0 2.5rem var(--space-6) 0; max-width: 36em; }
+  .more { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-8); margin-top: var(--space-16); }
+</style>

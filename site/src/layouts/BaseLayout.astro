@@ -30,7 +30,7 @@ const current = Astro.url.pathname;
 const swap = alternate ?? (en ? '/' : '/en/');
 // 手機底部固定四格：三個常用入口加選單。
 const tabs = en
-  ? [{ label: 'Situations', href: '/en/', on: current === '/en/', icon: 'stone' }, { label: 'Go and AI', href: '/en/knowledge/', on: current.startsWith('/en/knowledge/'), icon: 'book' }, { label: 'About', href: '/en/about/', on: current.startsWith('/en/about/'), icon: 'house' }]
+  ? [{ label: 'Moves', href: '/en/', on: current === '/en/', icon: 'stone' }, { label: 'Articles', href: '/en/knowledge/', on: current.startsWith('/en/knowledge/'), icon: 'book' }, { label: 'About', href: '/en/about/', on: current.startsWith('/en/about/'), icon: 'house' }]
   : [{ label: '道理', href: '/moves/', on: current.startsWith('/moves/'), icon: 'stone' }, { label: '直播', href: '/live/', on: current.startsWith('/live/'), icon: 'lantern' }, { label: '知識', href: '/knowledge/', on: current.startsWith('/knowledge/'), icon: 'book' }];
 const icons: Record<string, string> = {
   stone: '<circle cx="9.5" cy="13.5" r="6.5" fill="currentColor"/><circle cx="16.5" cy="9" r="5.2"/>',
@@ -164,7 +164,7 @@ const allSchema = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
     <main id="main" class={wide ? 'wide' : 'container'}>
       <slot />
     </main>
-    <div class="village" aria-hidden="true"><img src="/media/scroll/footer.webp" srcset="/media/scroll/footer-s.webp 800w, /media/scroll/footer.webp 2000w" sizes="100vw" alt="" width="2000" height="700" loading="lazy" /></div>
+    <div class="village" aria-hidden="true"><img src="/media/scroll/footer.webp" srcset="/media/scroll/footer-s.webp 800w, /media/scroll/footer.webp 2000w" sizes="(max-width: 640px) 260px, 100vw" alt="" width="2000" height="700" loading="lazy" /></div>
     <footer class="site-footer night">
       {en ? (
         <div class="container footer-inner">
@@ -264,10 +264,10 @@ const allSchema = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
   @media (min-width: 1024px) {
     .tabbar { display: none; }
     .site-footer { padding-bottom: 0; }
-    .account { display: inline; }
+    .account { display: inline; white-space: nowrap; }
     .brand img { height: 2.75rem; }
     .main-nav { display: block; margin-left: auto; }
-    .main-nav ul { display: flex; gap: var(--space-6); list-style: none; margin: 0; padding: 0; }
+    .main-nav ul { display: flex; gap: clamp(1rem, 1.7vw, 1.5rem); list-style: none; margin: 0; padding: 0; }
     .main-nav a { display: block; position: relative; color: var(--color-text); text-decoration: none; font-size: var(--text-xs); font-weight: 700; padding-block: var(--space-2) var(--space-4); white-space: nowrap; }
     .main-nav a::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 0.6rem; height: 0.6rem; margin-left: -0.3rem; border-radius: 50%; background: var(--color-text); opacity: 0; transition: opacity 0.2s; }
     .main-nav a:hover::after, .main-nav [aria-current='page']::after { opacity: 1; }

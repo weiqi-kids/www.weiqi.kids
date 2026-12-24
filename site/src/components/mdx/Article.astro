@@ -1,0 +1,191 @@
+---
+// 文章、成員、夥伴與活動紀錄共用的版面（中英文都用這一個）。
+// 長文：右側目錄跟著捲動，手機改成貼在上方的可收合目錄。短頁：標題在左、內容在右。
+import Land from '../Land.astro';
+import Art from '../Art.astro';
+import PageHead from '../PageHead.astro';
+import Phrases from '../Phrases.astro';
+interface Item { href: string; title: string; description?: string }
+interface Props {
+  title: string;
+  lang?: 'zh' | 'en';
+  brief?: boolean;
+  hero?: string;
+  art?: { src: string; width: number; height: number };
+  alt?: string;
+  caption?: string;
+  meta?: string;
+  updated?: string;
+  byline?: boolean; // 更新日期後面加「協會整理」
+  below?: Item[];
+  prev?: Item | null;
+  next?: (Item & { hero?: string }) | null;
+  parent?: { href: string; name: string } | null;
+}
+const { title, lang = 'zh', brief = false, hero, art, alt, caption, meta, updated, byline = true, below = [], prev, next, parent } = Astro.props;
+const en = lang === 'en';
+const t = en
+  ? { toc: 'On this page', now: 'Contents', updated: 'Last updated', by: '', inside: 'In this section', next: 'Next article', prev: 'Previous', up: 'Back to', pager: 'Previous and next article', table: 'Table, scrolls sideways' }
+  : { toc: '這篇的段落', now: '目錄', updated: '最後更新', by: '．台灣好棋寶寶協會整理', inside: '這個單元的文章', next: '下一篇', prev: '上一篇', up: '回到', pager: '上一篇與下一篇', table: '表格，可左右捲動' };
+
+// 內容不動，只在輸出時整理：程式碼底色交給站內樣式、表格包一層捲動框、獨立成段的公式標成區塊。
+let html = (await Astro.slots.render('default'))
+  .replace(/background-color:#f+;?/g, '')
+  .replace(/<table\b[\s\S]*?<\/table>/g, (m) => `<div class="table" role="region" tabindex="0" aria-label="${t.table}">${m}</div>`)
+  .replace(/<p>\s*(<span class="katex">(?:(?!<\/p>|<span class="katex">)[\s\S])*<\/span>)\s*<\/p>/g, '<p class="formula" tabindex="0">$1</p>');
+
+// 自己寫的頁面（隱私權政策）小標沒有 id，補上編號給目錄用。
+let n = 0;
+html = html.replace(/<h2(?![^>]*\bid=)/g, () => `<h2 id="part-${++n}"`);
+
+// 短頁把第一個小標前的內容（頭銜、照片、一句話）移到頁首。
+let intro = '';
+const firstH2 = html.search(/<h2\b/);
+if (brief && firstH2 > 0) { intro = html.slice(0, firstH2); html = html.slice(firstH2); }
+const plain = (s: string) => s.replace(/<span class="katex-mathml">[\s\S]*?<\/math><\/span>/g, '').replace(/<[^>]+>/g, '').trim();
+const decode = (s: string) => s.replace(/&#(x?)([0-9a-f]+);/gi, (_, x, n) => String.fromCodePoint(parseInt(n, x ? 16 : 10))).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+const toc = brief ? [] : [...html.matchAll(/<h2\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], text: decode(plain(m[2])) }));
+const guided = toc.length > 2;
+---
+<Land tone="earth" shape={3} class={`article-head${title.length > (en ? 28 : 16) ? ' long' : ''}`}>
+  <PageHead title={title} hero={hero} art={art} alt={alt} caption={caption}>
+    {intro && <div class="prose intro" set:html={intro} />}
+    {meta && !intro.includes(meta) && <p class="meta muted">{meta}</p>}
+    {updated && <p class="meta muted">{en ? `${t.updated} ` : `${t.updated}：`}<time datetime={updated}>{updated}</time>{byline && t.by}</p>}
+  </PageHead>
+</Land>
+
+<Land tone="paper" shape={2} class="article-body">
+  {guided && (
+    <details class="toc-bar">
+      <summary><span class="toc-now">{t.now}</span></summary>
+      <ol>{toc.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
+    </details>
+  )}
+  <div class:list={['columns', { guided, brief }]}>
+    <article class="prose" set:html={html} />
+    {guided && (
+      <nav class="toc-side" aria-label={t.toc}>
+        <p class="display">{t.toc}</p>
+        <ol>{toc.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
+      </nav>
+    )}
+  </div>
+</Land>
+
+<slot name="after" />
+
+{below.length > 0 && (
+  <Land tone="meadow" shape={1} class="article-below">
+    <h2>{t.inside}</h2>
+    <ul class="index">{below.map((c) => <li><a href={c.href}>{c.title}</a>{c.description && <p>{c.description}</p>}</li>)}</ul>
+  </Land>
+)}
+
+{(prev || next) && (
+  <Land tone={below.length ? 'paper' : 'meadow'} shape={3} class="article-next">
+    <nav class:list={['pager', { pair: next?.hero }]} aria-label={t.pager}>
+      {next?.hero && <a class="picture" href={next.href} tabindex="-1" aria-hidden="true"><img src={`/media/illustrations/${next.hero}.webp`} alt="" width="1600" height="900" loading="lazy" decoding="async" /></a>}
+      <div>
+        {next && <p class="label">{t.next}</p>}
+        {next && <p class="next display"><a href={next.href} rel="next"><Phrases text={next.title} /></a></p>}
+        {next?.description && <p class="desc">{next.description}</p>}
+        <ul class="back">
+          {prev && <li>{t.prev}{en ? ': ' : '：'}<a href={prev.href} rel="prev">{prev.title}</a></li>}
+          {parent && <li><a href={parent.href}>{t.up}{en ? ` ${parent.name}` : `「${parent.name}」`}</a></li>}
+        </ul>
+      </div>
+    </nav>
+  </Land>
+)}
+<slot name="end" />
+{!((prev || next) && below.length) && <Land tone="paper" shape={2} class="article-tail" />}
+
+<script>
+  // 目錄標出正在讀的段落；手機點選後收起來。
+  const heads = [...document.querySelectorAll<HTMLElement>('.article-body .prose h2[id]')];
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc-side a, .toc-bar a')];
+  const bar = document.querySelector<HTMLDetailsElement>('.toc-bar');
+  const side = document.querySelector<HTMLElement>('.toc-side ol');
+  if (links.length && heads.length) {
+    let last = '';
+    const mark = () => {
+      const now = heads.filter((h) => h.getBoundingClientRect().top < innerHeight * 0.3).at(-1)?.id ?? '';
+      if (now === last) return;
+      last = now;
+      for (const a of links) {
+        const on = decodeURIComponent(a.hash.slice(1)) === now;
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        if (on && side?.contains(a)) side.scrollTop = a.offsetTop - side.clientHeight / 2;
+      }
+    };
+    let queued = false;
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; mark(); }); } }, { passive: true });
+    mark();
+    bar?.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) bar.open = false; });
+  }
+</script>
+<style>
+  @media (max-width: 899px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+  :global(.land.article-head) { margin-top: clamp(2.25rem, 7vw, 5rem); padding-top: var(--space-4); }
+  :global(.article-head.long h1) { font-size: var(--text-2xl); }
+  :global(.article-head .page-head) { margin-bottom: 0; }
+  :global(.article-head .page-head.drawn > img) { width: min(100%, 34rem); max-height: clamp(15rem, 40vw, 26rem); object-fit: contain; margin-inline: auto; }
+  :global(.land.article-tail) { padding: 0; }
+  .meta { margin: var(--space-3) 0 0; font-size: var(--text-xs); }
+  .intro { margin-top: var(--space-4); }
+  .intro > :global(blockquote) { margin: 0 0 var(--space-2); padding: 0; font-size: var(--text-lg); }
+  .intro > :global(blockquote::before) { content: none; }
+  .intro > :global(p) { margin: 0 0 var(--space-2); }
+  .intro :global(p > img) { width: 9rem; height: 9rem; object-fit: cover; object-position: center 20%; margin-block: var(--space-2); }
+
+  .columns { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .columns :global(.prose > :first-child) { margin-top: 0; }
+  .toc-side { display: none; }
+  .toc-bar { position: sticky; top: 0; z-index: 5; margin: calc(-1 * var(--space-6)) calc(-1 * clamp(1rem, 4vw, 2rem)) var(--space-6); background: var(--color-paper); border-block: 2px solid var(--color-text); }
+  .toc-bar summary { display: flex; align-items: center; justify-content: space-between; min-height: 3rem; padding-inline: clamp(1rem, 4vw, 2rem); font-weight: 700; cursor: pointer; list-style: none; }
+  .toc-bar summary::-webkit-details-marker { display: none; }
+  .toc-bar summary::after { content: ''; width: 0.6rem; height: 0.6rem; border: solid currentColor; border-width: 0 3px 3px 0; rotate: 45deg; translate: 0 -0.15rem; }
+  .toc-bar[open] summary::after { rotate: 225deg; translate: 0 0.15rem; }
+  .toc-bar ol { max-height: min(60vh, 30rem); overflow-y: auto; overscroll-behavior: contain; padding: 0 clamp(1rem, 4vw, 2rem) var(--space-3); }
+  ol { list-style: none; margin: 0; padding: 0; }
+  .toc-bar a { display: flex; align-items: center; min-height: 2.75rem; }
+  /* 目錄：一串棋子，讀到的那一段是黑子 */
+  .toc-side a, .toc-bar a { position: relative; padding-left: 2rem; color: var(--color-ink-soft); text-decoration: none; font-size: var(--text-xs); line-height: 1.5; }
+  .toc-side a { display: block; padding-block: var(--space-2); }
+  :is(.toc-side, .toc-bar) a::before { content: ''; position: absolute; z-index: 1; left: 0.15rem; top: 50%; margin-top: -0.45rem; width: 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--color-white); box-shadow: inset 0 0 0 2px var(--color-ink-muted); }
+  :is(.toc-side, .toc-bar) a[aria-current]::before { background: var(--chart-stone-black); box-shadow: none; }
+  :is(.toc-side, .toc-bar) a[aria-current] { color: var(--color-text); font-weight: 700; }
+  :is(.toc-side, .toc-bar) a:hover { color: var(--color-primary); }
+  .toc-side li { position: relative; }
+  .toc-side li + li::before { content: ''; position: absolute; left: 0.6rem; top: -50%; height: 100%; margin-left: -1px; border-left: 2px solid var(--color-wood); }
+  @media (min-width: 1100px) {
+    .toc-bar { display: none; }
+    .guided { grid-template-columns: minmax(0, var(--measure)) minmax(14rem, 1fr); gap: clamp(3rem, 6vw, 5.5rem); }
+    .toc-side { display: flex; flex-direction: column; position: sticky; top: var(--space-6); align-self: start; max-height: calc(100vh - 3rem); }
+    .toc-side p { margin: 0 0 var(--space-3); font-size: var(--text-lg); }
+    .toc-side ol { overflow-y: auto; scrollbar-width: thin; position: relative; }
+  }
+  .columns:not(.guided, .brief) :global(.prose) { max-width: 52rem; }
+  @media (min-width: 900px) {
+    .brief :global(.prose) { display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 5rem); max-width: none; }
+    .brief :global(.prose > *) { grid-column: 2; }
+    .columns.brief :global(.prose > h2) { grid-column: 1; margin-block: 0 -3.5rem; padding-top: 0; }
+    .columns.brief :global(.prose > h2:not(:first-child)), .columns.brief :global(.prose > h2:not(:first-child) + *) { margin-top: 3.5rem; }
+    .brief :global(.prose > h2 + *) { padding-top: 0.45em; }
+    .brief :global(.prose > hr) { display: none; }
+  }
+
+  .article-below :global(h2) { margin-bottom: var(--space-6); }
+  @media (max-width: 767px) { .index p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: var(--text-sm); } }
+  .index p { line-height: 1.7; }
+  .picture { display: block; }
+  .picture img { display: block; width: 100%; clip-path: polygon(0 3%, 34% 0, 70% 3%, 100% 1%, 98% 48%, 100% 97%, 62% 100%, 28% 97%, 1% 100%, 2% 50%); }
+  .label { margin: 0; font-weight: 700; color: var(--color-primary); }
+  .next { margin: var(--space-1) 0 var(--space-3); font-size: var(--text-2xl); line-height: 1.4; }
+  .next a { color: inherit; text-decoration: none; }
+  .next a:hover { color: var(--color-primary); }
+  .desc { margin: 0; max-width: 36em; }
+  .back { list-style: none; margin: var(--space-6) 0 0; padding: 0; }
+  .back li { padding-block: var(--space-1); }
+</style>

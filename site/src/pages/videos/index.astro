@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Land from '../../components/Land.astro';
+import PageHead from '../../components/PageHead.astro';
 import { allVideos, publicTeachers, byCity, fmtDuration, LEVELS, TOPICS } from '../../lib/teachers';
 
 const videos = await allVideos();
@@ -11,33 +13,36 @@ const recruiting = teachers.filter((t) => t.data.recruiting);
   title="圍棋教學影片"
   description="依難度、主題與地區收錄圍棋老師的教學影片，可以直接連到老師的 YouTube 頻道。"
   breadcrumbs={[{ name: '圍棋教學影片', href: '/videos/' }]}
+  wide
 >
-  <div class="prose">
-    <h1>圍棋教學影片</h1>
-    <div class="key-answer" data-question="這裡收錄了哪些圍棋教學影片？">
-      <p>目前收錄 {teachers.length} 位老師、{videos.length} 支影片，依難度、主題與地區分類。影片都在原作者的 YouTube 頻道上，點下去會直接連過去。有招生的老師會標示授課方式與所在地。</p>
-    </div>
-  </div>
+  <Land tone="paper" first>
+    <PageHead title="圍棋教學影片" art={{ src: '/media/scroll/laptop.webp', width: 900, height: 578 }} alt="狸貓在木箱上用筆電，狐狸在旁邊指著螢幕">
+      <div class="key-answer" data-question="這裡收錄了哪些圍棋教學影片？">
+        <p>目前收錄 {teachers.length} 位老師、{videos.length} 支影片，依難度、主題與地區分類。影片都在原作者的 YouTube 頻道上，點下去會直接連過去。有招生的老師會標示授課方式與所在地。</p>
+      </div>
+    </PageHead>
+  </Land>
 
+  <Land tone="earth" shape={2}>
   {videos.length === 0 ? (
-    <div class="prose"><p>還沒有收錄影片。</p></div>
+    <p>還沒有收錄影片。</p>
   ) : (
     <>
       <div class="filters">
         <div class="filter-group">
           <span class="filter-label">難度</span>
-          <button type="button" class="chip is-on" data-kind="level" data-value="">全部</button>
-          {LEVELS.map((l) => <button type="button" class="chip" data-kind="level" data-value={l}>{l}</button>)}
+          <button type="button" class="chip is-on" aria-pressed="true" data-kind="level" data-value="">全部</button>
+          {LEVELS.map((l) => <button type="button" class="chip" aria-pressed="false" data-kind="level" data-value={l}>{l}</button>)}
         </div>
         <div class="filter-group">
           <span class="filter-label">主題</span>
-          <button type="button" class="chip is-on" data-kind="topic" data-value="">全部</button>
-          {TOPICS.map((t) => <button type="button" class="chip" data-kind="topic" data-value={t}>{t}</button>)}
+          <button type="button" class="chip is-on" aria-pressed="true" data-kind="topic" data-value="">全部</button>
+          {TOPICS.map((t) => <button type="button" class="chip" aria-pressed="false" data-kind="topic" data-value={t}>{t}</button>)}
         </div>
         <div class="filter-group">
           <span class="filter-label">地區</span>
-          <button type="button" class="chip is-on" data-kind="city" data-value="">全部</button>
-          {cities.map(([c]) => <button type="button" class="chip" data-kind="city" data-value={c}>{c}</button>)}
+          <button type="button" class="chip is-on" aria-pressed="true" data-kind="city" data-value="">全部</button>
+          {cities.map(([c]) => <button type="button" class="chip" aria-pressed="false" data-kind="city" data-value={c}>{c}</button>)}
         </div>
         <p class="count" role="status" aria-live="polite" id="count"></p>
       </div>
@@ -60,30 +65,38 @@ const recruiting = teachers.filter((t) => t.data.recruiting);
     </>
   )}
 
-  <section class="prose teachers-section">
+  </Land>
+
+  <Land tone="meadow" shape={3}>
     <h2>依地區找老師</h2>
     {recruiting.length > 0 && <p>標示招生中的老師共 {recruiting.length} 位。</p>}
-    {cities.map(([city, list]) => (
-      <>
-        <h3>{city}</h3>
-        <ul>
-          {list.map((t) => (
-            <li>
-              <a href={`/videos/teachers/${t.data.slug}/`}>{t.data.name}</a>．{t.data.rank}
-              {t.data.district && `．${t.data.district}`}
-              {t.data.recruiting && <span class="badge">招生中</span>}
-            </li>
-          ))}
-        </ul>
-      </>
-    ))}
-  </section>
+    <ul class="index">
+      {cities.map(([city, list]) => (
+        <li>
+          <h3>{city}</h3>
+          <ul class="names">
+            {list.map((t) => (
+              <li>
+                <a href={`/videos/teachers/${t.data.slug}/`}>{t.data.name}</a>．{t.data.rank}
+                {t.data.district && `．${t.data.district}`}
+                {t.data.recruiting && <strong class="badge">招生中</strong>}
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </Land>
 
-  <section class="prose">
-    <h2>收錄方式</h2>
-    <p>影片由協會整理，收錄前都會取得老師同意。影片本身放在老師自己的 YouTube 頻道，協會不轉載、不重新上傳，點擊會連回原頻道。</p>
-    <p>老師想加入收錄、修改資料或撤下，請來信協會，見<a href="/contact/">聯絡協會</a>。</p>
-  </section>
+  <Land tone="paper" shape={1}>
+    <div class="how">
+      <h2>收錄方式</h2>
+      <div>
+        <p>影片由協會整理，收錄前都會取得老師同意。影片本身放在老師自己的 YouTube 頻道，協會不轉載、不重新上傳，點擊會連回原頻道。</p>
+        <p>老師想加入收錄、修改資料或撤下，請來信協會，見<a href="/contact/">聯絡協會</a>。</p>
+      </div>
+    </div>
+  </Land>
 </BaseLayout>
 
 <script>
@@ -110,7 +123,7 @@ const recruiting = teachers.filter((t) => t.data.recruiting);
     btn.addEventListener('click', () => {
       const kind = btn.dataset.kind!;
       state[kind] = btn.dataset.value ?? '';
-      document.querySelectorAll<HTMLButtonElement>(`.chip[data-kind="${kind}"]`).forEach((b) => b.classList.toggle('is-on', b === btn));
+      document.querySelectorAll<HTMLButtonElement>(`.chip[data-kind="${kind}"]`).forEach((b) => { b.classList.toggle('is-on', b === btn); b.setAttribute('aria-pressed', String(b === btn)); });
       apply();
     });
   });
@@ -118,38 +131,31 @@ const recruiting = teachers.filter((t) => t.data.recruiting);
 </script>
 
 <style>
-  .filters { display: grid; gap: var(--space-3); margin-bottom: var(--space-6); }
-  .filter-group { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: baseline; }
-  .filter-label { font-weight: 700; font-size: var(--text-sm); min-width: 3em; }
-  .chip {
-    font: inherit; font-size: var(--text-xs); padding: var(--space-1) var(--space-3);
-    border: 1px solid var(--color-line); border-radius: 999px; background: var(--color-surface);
-    color: var(--color-ink-soft); cursor: pointer;
-  }
-  .chip:hover { border-color: var(--color-primary); color: var(--color-primary); }
-  .chip.is-on { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-white); }
-  .count { font-size: var(--text-xs); color: var(--color-ink-muted); margin: 0; }
-
-  .video-list { list-style: none; padding: 0; margin: 0 0 var(--space-12); display: grid; gap: var(--space-6); }
-  @media (min-width: 640px) { .video-list { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1024px) { .video-list { grid-template-columns: repeat(3, 1fr); } }
-  .video-list li { display: flex; flex-direction: column; gap: var(--space-2); }
-  .thumb { position: relative; display: block; border-radius: var(--radius-sm); overflow: hidden; }
-  .thumb img { display: block; width: 100%; height: auto; }
-  .dur {
-    position: absolute; right: var(--space-2); bottom: var(--space-2);
-    background: var(--color-overlay); color: var(--color-white);
-    font-size: var(--text-xs); padding: 0 var(--space-2); border-radius: var(--radius-sm);
-  }
-  .meta h2 { font-size: var(--text-base); margin: 0; line-height: 1.5; }
-  .meta h2 a { text-decoration: none; }
+  .key-answer { margin: var(--space-4) 0 0; font-size: var(--text-base); }
+  .filters { display: grid; gap: var(--space-2); margin-bottom: var(--space-8); }
+  .filter-group { display: flex; gap: 0 var(--space-6); align-items: baseline; overflow-x: auto; scrollbar-width: none; white-space: nowrap; border-bottom: 1px solid var(--color-wood-line); }
+  .filter-label { font-weight: 700; }
+  .chip { flex: none; font: inherit; min-height: 3rem; padding: 0; border: 0; background: none; color: var(--color-primary); cursor: pointer; }
+  .chip.is-on { color: var(--color-text); font-weight: 700; box-shadow: inset 0 -4px 0 var(--color-text); }
+  .count { font-weight: 700; margin: var(--space-2) 0 0; }
+  .video-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-8) var(--space-6); }
+  @media (min-width: 640px) { .video-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .video-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .video-list li[hidden] { display: none; }
+  .meta { padding-top: var(--space-2); }
+  .meta h2 { font-size: var(--text-base); font-family: inherit; margin: 0; line-height: 1.5; }
+  .meta h2 a { color: inherit; text-decoration: none; }
   .meta h2 a:hover { text-decoration: underline; }
-  .tags { margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-1); }
-  .lv, .tp { font-size: var(--text-xs); padding: 0 var(--space-2); border-radius: var(--radius-sm); }
-  .lv { background: var(--color-warn-bg); color: var(--color-warn-line); font-weight: 700; }
-  .tp { background: var(--color-bg-soft); color: var(--color-ink-soft); }
-  .who { margin: 0; font-size: var(--text-xs); color: var(--color-ink-muted); }
-
-  .teachers-section h3 { margin-bottom: var(--space-2); }
-  .badge { margin-left: var(--space-2); font-size: var(--text-xs); background: var(--color-tip-bg); color: var(--color-tip-line); padding: 0 var(--space-2); border-radius: var(--radius-sm); }
+  .who { margin: 0; font-size: var(--text-xs); }
+  .thumb { position: relative; display: block; }
+  .thumb img { display: block; width: 100%; height: auto; }
+  .dur { position: absolute; right: 0; bottom: 0; background: var(--chart-stone-black); color: var(--color-white); font-size: var(--text-xs); line-height: 1.6; padding: 0 var(--space-2); }
+  .tags { margin: 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-3); font-size: var(--text-xs); }
+  .lv { color: var(--color-primary); font-weight: 700; }
+  h3 { margin: 0; }
+  .names { list-style: none; margin: 0; padding: 0; }
+  .names a { font-weight: 700; }
+  .badge { margin-left: var(--space-2); color: var(--color-tip-line); }
+  .how { display: grid; gap: var(--space-4) var(--space-12); }
+  @media (min-width: 900px) { .how { grid-template-columns: 16rem minmax(0, var(--measure)); } }
 </style>

@@ -1,12 +1,115 @@
 ---
+// 十個處境：沿著棋子小路走過三段地面。手機是左右交錯的窄列，一眼掃完十個。
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import SituationGrid from '../../components/moves/SituationGrid.astro';
+import Land from '../../components/Land.astro';
+import PageHead from '../../components/PageHead.astro';
+import Trail from '../../components/Trail.astro';
+import Art from '../../components/Art.astro';
 import principles from '../../data/principles.json';
 export const prerender = false;
+const clauses = (t: string) => t.replace(/[「」。]/g, '').split(/(?<=，)/);
+const stops = principles.map((p, i) => ({ ...p, i }));
+const legs = [
+  { tone: 'earth', shape: 1, items: stops.slice(0, 3), way: 1, to: 'right' },
+  { tone: 'meadow', shape: 3, items: stops.slice(3, 7), way: 2, to: 'left' },
+  { tone: 'paper', shape: 2, items: stops.slice(7), way: 1, to: 'right' },
+] as const;
 ---
-<BaseLayout title="這一手的道理：十個人生處境" description="圍棋十訣對應十個人生處境：捨不得放手、贏了還想再贏、對手太強要不要硬拚。每個處境都有棋盤上的一手，和商場、歷史、生活裡的真實故事。" image="/media/moves/holding.webp" breadcrumbs={[{ name: '這一手的道理', href: '/moves/' }]}>
-  <h1>這一手的道理</h1>
-  <p class="lead">圍棋十訣是古人留下的十句下棋要領。每一句，都對應一個人生會遇到的處境。</p>
-  <SituationGrid items={principles} />
+<BaseLayout title="這一手的道理：十個人生處境" description="圍棋十訣對應十個人生處境：捨不得放手、贏了還想再贏、對手太強要不要硬拚。每個處境都有棋盤上的一手，和商場、歷史、生活裡的真實故事。" image="/media/moves/holding.webp" breadcrumbs={[{ name: '這一手的道理', href: '/moves/' }]} wide>
+  <Land first class="opening">
+    <PageHead title="這一手的道理" lead="圍棋十訣是古人留下的十句下棋要領。每一句，都對應一個人生會遇到的處境。" art={{ src: '/media/scroll/walk.webp', width: 900, height: 590 }} alt="狐狸提著燈籠，狸貓背著布包指向前方，一起往前走" />
+  </Land>
+  {legs.map((leg) => (
+    <Land tone={leg.tone} shape={leg.shape}>
+      <ol class="walk" start={leg.items[0].i + 1}>
+        {leg.items.map((p, n) => (
+          <>
+            {n === leg.way && <li class="way" aria-hidden="true"><Trail to={leg.to} /></li>}
+            <li class:list={['stop', `s${p.i}`, `cut-${p.i % 3}`, { even: p.i % 2 }]}>
+              <a href={`/moves/${p.id}/`}>
+                <Art src={`/media/moves/${p.image}.webp`} alt="" sizes="(min-width: 900px) 46rem, (min-width: 640px) 50vw, 42vw" eager={p.i === 0} />
+                <div>
+                  <h2>{clauses(p.situation).map((c) => <span>{c}</span>)}</h2>
+                  <p class="rule">{p.rule}</p>
+                </div>
+              </a>
+            </li>
+          </>
+        ))}
+      </ol>
+      {leg.tone === 'paper' && (
+        <div class="none">
+          <Art src="/media/scroll/think.webp" width={887} height={1421} alt="" sizes="12rem" />
+          <p><span class="display">都不像？</span><a class="go" href="/#find">寫下你的處境</a></p>
+        </div>
+      )}
+    </Land>
+  ))}
 </BaseLayout>
-<style>.lead { font-size: var(--text-lg); margin-bottom: var(--space-8); }</style>
+<style>
+  :global(.land.opening) { padding-top: var(--space-6); }
+  :global(.opening .page-head img) { width: min(76%, 26rem); justify-self: center; }
+  .walk { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-6); }
+  .way { display: none; }
+  .stop { min-width: 0; }
+  .stop a { color: inherit; text-decoration: none; display: grid; grid-template-columns: 40% minmax(0, 1fr); gap: var(--space-3); align-items: center; }
+  .stop :global(img) { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .even a { grid-template-columns: minmax(0, 1fr) 40%; }
+  .even a > :global(img) { order: 2; }
+  .stop h2 { margin: 0; font-size: var(--text-base); line-height: 1.5; }
+  h2 span { display: inline-block; }
+  .stop a:hover h2 { color: var(--color-primary); }
+  .rule { display: flex; align-items: center; gap: var(--space-2); margin: var(--space-1) 0 0; font-size: var(--text-xs); color: var(--color-ink-soft); }
+  .rule::before { content: ''; flex: none; width: 0.8em; height: 0.8em; border-radius: 50%; background: var(--chart-stone-black); }
+  .even .rule::before { background: var(--color-white); box-shadow: inset 0 0 0 1.5px var(--color-ink-muted); }
+  .cut-0 :global(img) { clip-path: polygon(0 3%, 34% 0, 70% 3%, 100% 1%, 98% 48%, 100% 97%, 62% 100%, 28% 97%, 1% 100%, 2% 50%); }
+  .cut-1 :global(img) { clip-path: polygon(1% 0, 45% 3%, 100% 0, 99% 36%, 100% 99%, 72% 96%, 36% 100%, 0 97%, 2% 60%); }
+  .cut-2 :global(img) { clip-path: polygon(0 1%, 28% 3%, 66% 0, 99% 3%, 100% 62%, 98% 100%, 52% 97%, 0 100%, 1% 40%); }
+  .none { display: flex; align-items: end; gap: var(--space-6); margin-top: var(--space-12); }
+  .none :global(img) { width: 5.6rem; flex: none; }
+  .none .display { display: block; font-size: var(--text-xl); line-height: 1.5; margin-bottom: var(--space-2); }
+
+  @media (min-width: 640px) {
+    .walk { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
+    .stop a, .even a { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+    .even a > :global(img) { order: 0; }
+    .stop h2 { font-size: var(--text-lg); }
+    .s0, .s7 { grid-column: 1 / -1; }
+    .s0 :global(img), .s7 :global(img) { aspect-ratio: 2 / 1; }
+    .s2, .s4, .s6, .s9 { margin-top: var(--space-12); }
+  }
+  /* 桌機：大小不一，左右交錯，中間用棋子小路接起來 */
+  @media (min-width: 900px) {
+    :global(.opening .page-head img) { width: 100%; }
+    .walk { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-6) var(--space-6); align-items: start; }
+    .way { display: block; grid-column: 1 / -1; margin-block: calc(-1 * var(--space-4)); }
+    .stop :global(img), .s0 :global(img), .s7 :global(img) { aspect-ratio: 16 / 10; }
+    .s2, .s4, .s6, .s9 { margin-top: 0; }
+    .s0, .s5 { grid-column: 1 / -1; }
+    .s0 a { grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); gap: var(--space-12); }
+    .s5 a { grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: var(--space-12); }
+    .s5 a > :global(img) { order: 2; }
+    .s5 a > div { justify-self: end; }
+    /* 大圖旁的處境直排 */
+    .s0 a > div, .s5 a > div { writing-mode: vertical-rl; }
+    .s0 h2, .s5 h2 { font-size: clamp(2.2rem, 3.4vw, 3rem); line-height: 1.5; letter-spacing: 0.04em; }
+    .s0 h2 span, .s5 h2 span { display: block; white-space: nowrap; }
+    .s0 h2 span + span, .s5 h2 span + span { padding-top: 1.2em; }
+    .s0 a > div { justify-self: start; }
+    .s0 .rule, .s5 .rule { font-family: var(--font-display); font-weight: 700; white-space: nowrap; margin: 0 var(--space-4) 0 0; font-size: var(--text-base); }
+    .s1 { grid-column: 1 / 6; margin-top: var(--space-16); }
+    .s2 { grid-column: 6 / 13; }
+    .s3 { grid-column: 1 / 8; }
+    .s4 { grid-column: 8 / 13; margin-top: 7rem; }
+    .s6 { grid-column: 2 / 11; margin-top: var(--space-12); }
+    .s6 a { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-8); }
+    .s7 { grid-column: 1 / -1; }
+    .s7 a { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-12); align-items: end; }
+    .s7 h2 { font-size: clamp(1.6rem, 2.8vw, 2.4rem); }
+    .s7 h2 span { display: block; white-space: nowrap; }
+    .s8 { grid-column: 1 / 8; }
+    .s9 { grid-column: 8 / 13; margin-top: 7rem; }
+    .none { justify-content: center; margin-top: var(--space-16); }
+    .none :global(img) { width: 9rem; }
+  }
+</style>

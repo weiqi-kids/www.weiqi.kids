@@ -143,7 +143,7 @@ export default function GoBoard({
           .attr('y', margin / 2)
           .attr('text-anchor', 'middle')
           .style('fill', 'var(--chart-ink-soft)')
-          .attr('font-size', 10)
+          .attr('font-size', 14)
           .text(letters[i]);
       }
 
@@ -155,7 +155,7 @@ export default function GoBoard({
           .attr('dy', '0.35em')
           .attr('text-anchor', 'middle')
           .style('fill', 'var(--chart-ink-soft)')
-          .attr('font-size', 10)
+          .attr('font-size', 14)
           .text(BOARD_SIZE - i);
       }
     }
@@ -187,6 +187,7 @@ export default function GoBoard({
     <div className="go-board-container">
       <svg
         ref={svgRef}
+        viewBox={`0 0 ${size} ${size}`}
         width={size}
         height={size}
         className="go-board"

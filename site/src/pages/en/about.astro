@@ -1,27 +1,55 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Land from '../../components/Land.astro';
+import PageHead from '../../components/PageHead.astro';
+import Art from '../../components/Art.astro';
 import { site, association, campRules } from '../../data/site.js';
 import { founders } from '../../data/legacy/members.js';
 ---
-<BaseLayout lang="en" title="About the Good Move Association" description="A registered non-profit in Taichung, Taiwan. Members from many professions, brought together by Go, run Go meetups and AI workshops." breadcrumbs={[{ name: 'About us', href: '/en/about/' }]} alternate="/association/about/">
-  <article class="prose">
-    <h1>About the Good Move Association</h1>
-    <div class="key-answer" data-question="What is the Good Move Association?">
-      <p>The {site.alternateName} ({site.legalName}) is a registered non-profit association in Taichung, Taiwan, founded on 5 January 2024. Its {founders.length} members work in many different fields and met through the game of Go.</p>
-    </div>
+<BaseLayout lang="en" title="About the Good Move Association" description="A registered non-profit in Taichung, Taiwan. Members from many professions, brought together by Go, run Go meetups and AI workshops." breadcrumbs={[{ name: 'About us', href: '/en/about/' }]} alternate="/association/about/" wide>
+  <Land tone="paper" first>
+    <PageHead title="About the Good Move Association" art={{ src: '/media/scroll/house.webp', width: 1400, height: 936 }} alt="Small animals carrying a stethoscope, a camera and paintbrushes climb the stone steps to a meeting house">
+      <div class="key-answer" data-question="What is the Good Move Association?">
+        <p>The {site.alternateName} ({site.legalName}) is a registered non-profit association in Taichung, Taiwan, founded on 5 January 2024. Its {founders.length} members work in many different fields and met through the game of Go.</p>
+      </div>
+    </PageHead>
+  </Land>
+  <Land tone="earth" shape={2}>
     <h2>What we do</h2>
-    <ul>
-      <li><a href="/gatherings/">Go meetups</a>: talks, friendly games and help for new players (in Chinese).</li>
-      <li><a href="/camp/">AI workshops</a>: members share what they built with AI. Each group has {campRules.teaching} class and {campRules.practice} weeks of practice (in Chinese).</li>
-      <li><a href="/live/">Live board</a>: watch someone play through a Go or chess game and explain it (in Chinese).</li>
-      <li><a href="/en/knowledge/">Articles</a> on Go, AlphaGo and KataGo, in English.</li>
+    <ul class="index">
+      <li><a href="/gatherings/">Go meetups</a><p>Talks, friendly games and help for new players (in Chinese).</p></li>
+      <li><a href="/camp/">AI workshops</a><p>Members share what they built with AI. Each group has {campRules.teaching} class and {campRules.practice} weeks of practice (in Chinese).</p></li>
+      <li><a href="/live/">Live board</a><p>Watch someone play through a Go or chess game and explain it (in Chinese).</p></li>
+      <li><a href="/en/knowledge/">Articles</a><p>On Go, AlphaGo and KataGo, in English.</p></li>
     </ul>
-    <h2>Facts</h2>
-    <dl class="facts">
-      <dt>Registration</dt><dd>Ministry of the Interior, Taiwan: {association.registrationNo}</dd>
-      <dt>Address</dt><dd>13F, No. 239, Sec. 2, Taiwan Blvd., West Dist., Taichung City, Taiwan</dd>
-      <dt>Chair</dt><dd><a href={`/association/members/${association.chairman.slug}/`}>Lightman Chang</a></dd>
-      <dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
-    </dl>
-  </article>
+  </Land>
+  <Land tone="paper" shape={3}>
+    <div class="who">
+      <Art src="/media/scroll/wave.webp" width={875} height={1408} alt="The raccoon dog waves, holding a bowl of Go stones" sizes="16rem" />
+      <div>
+        <h2>Facts</h2>
+        <dl>
+          <dt>Registration</dt><dd>Ministry of the Interior, Taiwan: {association.registrationNo}</dd>
+          <dt>Address</dt><dd>13F, No. 239, Sec. 2, Taiwan Blvd., West Dist., Taichung City, Taiwan</dd>
+          <dt>Chair</dt><dd><a href={`/association/members/${association.chairman.slug}/`}>Lightman Chang</a></dd>
+          <dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+        </dl>
+      </div>
+    </div>
+  </Land>
 </BaseLayout>
+<style>
+  .key-answer { margin: var(--space-4) 0 0; font-size: var(--text-base); }
+  h2 { margin-bottom: var(--space-6); }
+  .who { display: grid; gap: var(--space-8) clamp(2rem, 6vw, 6rem); align-items: center; }
+  .who :global(img) { width: 9rem; }
+  dl { margin: 0; }
+  dt { font-weight: 700; color: var(--color-primary); }
+  dd { margin: 0 0 var(--space-4); }
+  @media (min-width: 768px) {
+    .who { grid-template-columns: 16rem minmax(0, 1fr); }
+    .who :global(img) { width: 100%; }
+    dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-3) var(--space-8); }
+    dd { margin: 0; }
+  }
+</style>

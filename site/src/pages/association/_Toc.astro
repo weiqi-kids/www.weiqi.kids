@@ -1,0 +1,22 @@
+---
+// 長文件的頁內目錄：手機是貼在上緣、可左右滑的一排；桌機是左側固定的一欄。
+interface Props { label: string; items: { id: string; name: string; note?: string }[] }
+const { label, items } = Astro.props;
+---
+<nav class="toc" aria-label={label}>
+  <ul>{items.map((i) => <li><a href={`#${i.id}`}>{i.name}</a>{i.note && <span>{i.note}</span>}</li>)}</ul>
+</nav>
+<style>
+  .toc { position: sticky; top: 0; z-index: 1; background: var(--color-paper); margin-inline: calc(-1 * clamp(1rem, 4vw, 2rem)); border-block: 1px solid var(--color-wood-line); }
+  ul { list-style: none; margin: 0; padding: 0 clamp(1rem, 4vw, 2rem); display: flex; gap: var(--space-6); overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+  a { display: inline-block; padding-block: var(--space-3); font-weight: 700; font-size: var(--text-sm); text-decoration: none; }
+  span { display: none; }
+  @media (min-width: 900px) {
+    .toc { align-self: start; top: var(--space-8); margin: 0; border: 0; border-top: 2px solid var(--color-text); }
+    ul { display: block; padding: 0; white-space: normal; }
+    li { padding-block: var(--space-3); border-bottom: 1px solid var(--color-wood-line); line-height: 1.5; }
+    a { padding: 0; font-size: var(--text-base); }
+    a:hover { text-decoration: underline; }
+    span { display: block; font-size: var(--text-xs); color: var(--color-ink-muted); }
+  }
+</style>

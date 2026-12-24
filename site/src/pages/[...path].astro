@@ -9,6 +9,9 @@ import { mediaByPath, videos as videoData } from '../data/media.js';
 import Gallery from '../components/Gallery.astro';
 import YouTube from '../components/YouTube.astro';
 import VideoGrid from '../components/VideoGrid.astro';
+import Article from '../components/mdx/Article.astro';
+import Land from '../components/Land.astro';
+import Art from '../components/Art.astro';
 
 export async function getStaticPaths() {
   const pages = await allPages();
@@ -32,19 +35,26 @@ const media = (mediaByPath as Record<string, { galleries?: string[]; videos?: st
 const singleVideos = (media?.videos ?? []).map((k) => (videoData as any)[k]);
 const videoList = media?.videoList ? (videoData as any)[media.videoList] : [];
 
-const heroes: Record<string, { src: string; alt: string; caption?: string }> = {
-  '/knowledge/ai/': {
-    src: '/media/illustrations/knowledge-ai.webp',
-    alt: '狐狸與狸貓吉祥物站在醫療、製造、教育三個 AI 應用圖示中間',
-    caption: '圍棋 AI 的做法可以延伸到醫療、製造與教育等產業（示意）',
-  },
-};
-const hero = d.hero
-  ? { src: `/media/illustrations/${d.hero}.webp`, alt: d.heroAlt ?? '', caption: d.heroCaption }
-  : heroes[d.path];
-
 const slug = d.path.split('/').filter(Boolean).at(-1);
 const member = d.kind === 'member' || d.kind === 'partner' ? founders.find((f) => f.slug === slug) : null;
+const person = d.kind === 'member' || d.kind === 'partner';
+// 沒有自己插畫的頁面，頁首改用長卷裡的動作圖。
+const stand: Record<string, { hero?: string; art?: { src: string; width: number; height: number }; alt: string; caption?: string }> = {
+  '/knowledge/ai/': { hero: 'knowledge-ai', alt: '狐狸與狸貓吉祥物站在醫療、製造、教育三個 AI 應用圖示中間', caption: '圍棋 AI 的做法可以延伸到醫療、製造與教育等產業（示意）' },
+  '/knowledge/go/introduction/terminology/': { art: { src: '/media/scroll/play.webp', width: 900, height: 492 }, alt: '狐狸拿著黑子準備放下，狸貓托著腮看' },
+  '/gatherings/archive/': { art: { src: '/media/scroll/gather.webp', width: 1400, height: 886 }, alt: '春天的庭園裡，小動物們在樹下的矮桌兩兩對弈' },
+  '/gatherings/archive/fun-club/': { art: { src: '/media/scroll/walk.webp', width: 900, height: 590 }, alt: '狐狸提著燈籠，狸貓背著布包，一起往前走' },
+};
+const laptop = { art: { src: '/media/scroll/laptop.webp', width: 900, height: 578 }, alt: '狸貓在木箱上用筆電，狐狸在旁邊指著螢幕' };
+const wave = { art: { src: '/media/scroll/wave.webp', width: 875, height: 1408 }, alt: '狸貓抱著棋罐揮手' };
+const top = d.hero
+  ? { hero: d.hero, alt: d.heroAlt ?? '', caption: d.heroCaption }
+  : stand[d.path] ?? (person ? wave : laptop);
+const brief = d.kind !== 'knowledge';
+const item = (p: Page | null) => p && { href: p.data.path, title: p.data.title, description: p.data.description, hero: p.data.hero };
+const parentName = parent && breadcrumbsFor(d.path, d.title, pages).at(-2)?.name;
+const meta = member?.org && member.org !== '資料補充中' ? [...new Set([member.title, member.org])].filter(Boolean).join('．') : undefined;
+
 
 const schema: Record<string, unknown>[] = [];
 if (d.kind === 'knowledge') {
@@ -86,57 +96,41 @@ if (d.kind === 'knowledge') {
   ogType={d.kind === 'knowledge' ? 'article' : 'website'}
   published={d.datePublished}
   modified={d.dateModified ?? d.datePublished}
+  wide
 >
-  <article class="prose">
-    {hero ? (
-      <div class="page-head">
-        <h1>{d.title}</h1>
-        <figure>
-          <img class="page-hero" src={hero.src} alt={hero.alt} width="1600" height="900" loading="eager" fetchpriority="high" />
-          {hero.caption && <figcaption>{hero.caption}</figcaption>}
-        </figure>
-      </div>
-    ) : <h1>{d.title}</h1>}
-    {d.kind === 'knowledge' && d.dateModified && (
-      <p class="meta muted">最後更新：<time datetime={d.dateModified.toISOString().slice(0, 10)}>{d.dateModified.toISOString().slice(0, 10)}</time>．{site.name}整理</p>
-    )}
-    {member && member.org && member.org !== '資料補充中' && (
-      <p class="meta muted">{[member.title, member.org].filter(Boolean).join('．')}</p>
-    )}
+  <Article title={d.title} {...top} brief={brief} meta={meta}
+    updated={d.kind === 'knowledge' ? d.dateModified?.toISOString().slice(0, 10) : undefined}
+    below={children.map((c) => item(c)!)} prev={item(prev)} next={item(next)} parent={parent && parentName ? { href: parent, name: parentName } : null}>
     <Content />
-  </article>
-
-  {singleVideos.length > 0 && <section class="prose media-section">{singleVideos.map((v) => <YouTube {...v} />)}</section>}
-  {videoList.length > 0 && <section class="media-section"><h2>活動影片</h2><VideoGrid items={videoList} /></section>}
-  {(media?.galleries ?? []).map((g) => <Gallery name={g as any} />)}
-
-  {children.length > 0 && (
-    <section class="children">
-      <h2>這個單元的文章</h2>
-      <ul class="card-grid">
-        {children.map((c) => (
-          <li><a class="card" href={c.data.path}><h3>{c.data.title}</h3>{c.data.description && <p class="muted">{c.data.description}</p>}</a></li>
-        ))}
-      </ul>
-    </section>
-  )}
-
-  {(prev || next) && (
-    <nav class="pager" aria-label="上一篇與下一篇">
-      {prev ? <a href={prev.data.path}>← {prev.data.title}</a> : <span />}
-      {next ? <a href={next.data.path}>{next.data.title} →</a> : <span />}
-    </nav>
-  )}
+    <Fragment slot="after">
+      {(singleVideos.length > 0 || videoList.length > 0) && (
+        <Land tone="night" shape={1}>
+          <h2>活動影片</h2>
+          {singleVideos.map((v) => <YouTube {...v} />)}
+          {videoList.length > 0 && <VideoGrid items={videoList} />}
+        </Land>
+      )}
+      {media?.galleries && <Land tone="paper" shape={2} class="photos">{media.galleries.map((g) => <Gallery name={g as any} />)}</Land>}
+    </Fragment>
+    <Fragment slot="end">
+      {person && (
+        <Land tone="meadow" shape={1}>
+          <div class="pair others">
+            <Art src="/media/scroll/house.webp" width={1400} height={936} alt="小動物們帶著聽診器、相機、畫筆走上集會所的石階" />
+            <div>
+              <h2>{d.kind === 'member' ? '協會成員' : '合作夥伴'}</h2>
+              <p><a class="go" href={d.kind === 'member' ? '/association/members/' : '/association/partners/'}>{d.kind === 'member' ? `看全部 ${founders.length} 位成員` : '看全部合作夥伴'}</a></p>
+            </div>
+          </div>
+        </Land>
+      )}
+    </Fragment>
+  </Article>
 </BaseLayout>
 <style>
-  .page-head { display: grid; gap: var(--space-4) var(--space-6); align-items: center; margin-bottom: var(--space-6); }
-  @media (min-width: 640px) { .page-head { grid-template-columns: minmax(0, 1fr) 20rem; } }
-  .page-head h1 { margin: 0; }
-  .page-head figure { margin: 0; }
-  .page-head figcaption { margin-top: var(--space-2); font-size: var(--text-xs); line-height: 1.6; color: var(--color-ink-muted); }
-  .page-hero { width: 100%; max-width: 20rem; height: auto; border-radius: var(--radius); }
-  .meta { font-size: var(--text-xs); }
-  .children { margin-top: var(--space-12); }
-  .media-section { margin-top: var(--space-8); }
-  .pager { display: flex; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--color-line); flex-wrap: wrap; }
+  @media (max-width: 899px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+  .others :global(img) { width: 100%; max-width: 34rem; justify-self: center; }
+  /* 照片集之間的距離 */
+  :global(.photos .gallery) { margin-block: 0; }
+  :global(.photos .gallery + .gallery) { margin-top: var(--space-12); }
 </style>

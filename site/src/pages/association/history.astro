@@ -1,26 +1,56 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHead from '../../components/PageHead.astro';
+import Land from '../../components/Land.astro';
+import Art from '../../components/Art.astro';
+import Shot from './_Shot.astro';
 const events = [
-  { when: '2023 年', what: '好棋同樂會在台中舉辦主題講座與棋聚，講題包含金工微距攝影、健康飲食，並邀請蔡丞韋職業五段分享。', href: '/gatherings/archive/fun-club/' },
+  { when: '2023 年', what: '好棋同樂會在台中舉辦主題講座與棋聚，講題包含金工微距攝影、健康飲食，並邀請蔡丞韋職業五段分享。', href: '/gatherings/archive/fun-club/', shot: ['funclub1217', 3, '好棋同樂會的友誼對局，2023 年 12 月 17 日'] },
   { when: '2024 年 1 月', what: '舉辦城市網路對抗賽 2024 春季賽，10 個縣市組隊在弈客圍棋平台對弈。', href: '/association/activities/city-league/' },
-  { when: '2024 年 1 月 28 日', what: '協辦 113 年臺北市體育總會全國圍棋公開賽春季賽，地點蓬萊國小。', href: '/gatherings/archive/' },
-  { when: '2024 年 6 月', what: '舉辦第一屆好棋寶寶盃親子圍棋嘉年華，地點和平高中。', href: '/gatherings/archive/' },
-  { when: '2026 年', what: '會員合作完成 AI 應用工具、23 條產業供應鏈情報與研究發表，並整理 AlphaGo、KataGo 的公開知識。', href: '/camp/' },
+  { when: '2024 年 1 月 28 日', what: '協辦 113 年臺北市體育總會全國圍棋公開賽春季賽，地點蓬萊國小。', href: '/gatherings/archive/', shot: ['taipei', 10, '開賽前的蓬萊國小體育館'] },
+  { when: '2024 年 6 月', what: '舉辦第一屆好棋寶寶盃親子圍棋嘉年華，地點和平高中。', href: '/gatherings/archive/', shot: ['carnival', 1, '嘉年華的舞台主視覺'] },
+  { when: '2026 年', what: '會員合作完成 AI 應用工具、23 條產業供應鏈情報與研究發表，並整理 AlphaGo、KataGo 的公開知識。', href: '/camp/', art: true },
   { when: '2026 年 9 月', what: '網站改版：以協會、好棋寶寶棋聚、AI 共學營三條服務線重新整理。', href: '/camp/' },
-];
+] as any[];
 ---
-<BaseLayout title="協會歷史" description="台灣好棋寶寶協會的發展紀錄：好棋同樂會、城市網路對抗賽、親子圍棋嘉年華、推廣影片，到 AI 共學營。" breadcrumbs={[{ name: '協會', href: '/association/' }, { name: '協會歷史', href: '/association/history/' }]}>
-  <article class="prose">
-    <PageHead title="協會歷史" hero="association-history" alt="狐狸與狸貓吉祥物在一條直式時間軸兩側，時間軸由上到下標出協會歷年活動" caption="協會從 2023 年棋聚走到 2026 年 AI 共學營" />
+<BaseLayout title="協會歷史" description="台灣好棋寶寶協會的發展紀錄：好棋同樂會、城市網路對抗賽、親子圍棋嘉年華、推廣影片，到 AI 共學營。" breadcrumbs={[{ name: '協會', href: '/association/' }, { name: '協會歷史', href: '/association/history/' }]} image="/media/carnival/01.webp" wide>
+  <Land first>
+    <PageHead title="協會歷史" lead="從 2023 年的棋聚，到 2026 年的 AI 共學營。" art={{ src: '/media/scroll/walk.webp', width: 900, height: 590 }} alt="狐狸提著燈籠，狸貓背著包袱指著前方，一起往前走" />
+  </Land>
+  <Land tone="earth" shape={1}>
     <ol class="timeline">
-      {events.map((e) => <li><strong>{e.when}</strong><p>{e.what} <a href={e.href}>看紀錄</a></p></li>)}
+      {events.map((e, i) => (
+        <li class:list={{ pic: e.shot || e.art }}>
+          <div class="text"><h2>{e.when}</h2><p>{e.what}</p><p><a class="go" href={e.href} aria-label={`${e.when}：看紀錄`}>看紀錄</a></p></div>
+          {e.shot && <Shot class="side" from={e.shot[0]} n={e.shot[1]} cut={(i % 3) as 0 | 1 | 2} caption={e.shot[2]} sizes="(min-width: 900px) 30rem, 90vw" />}
+          {e.art && <Art class="side" src="/media/scroll/laptop.webp" width={900} height={578} alt="狸貓坐在木箱前用筆電，狐狸站在旁邊指著螢幕" sizes="(min-width: 900px) 30rem, 90vw" />}
+        </li>
+      ))}
     </ol>
-    <p>協會也製作了形象影片與 12 部圍棋教育短影音，見<a href="/association/activities/videos/">圍棋推廣影片</a>。</p>
-  </article>
+  </Land>
+  <Land shape={2}>
+    <p class="last">協會也製作了形象影片與 12 部圍棋教育短影音，見<a href="/association/activities/videos/">圍棋推廣影片</a>。</p>
+  </Land>
 </BaseLayout>
 <style>
-  .timeline { list-style: none; padding: 0; border-left: 3px solid var(--color-brand); }
-  .timeline li { padding-left: var(--space-6); margin-bottom: var(--space-6); }
-  .timeline p { margin: 0; }
+  /* 中間（手機在左邊）一路排下來的黑白棋子 */
+  .timeline { --x: 0; position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-12); }
+  .timeline::before {
+    content: ''; position: absolute; left: var(--x); top: 0; bottom: 0; width: 1rem;
+    background:
+      radial-gradient(circle, var(--chart-stone-black) 0.36rem, transparent 0.42rem) 0 -0.625rem / 1rem 2.5rem repeat-y,
+      radial-gradient(circle, var(--color-white) 0.3rem, var(--color-ink-muted) 0.33rem 0.38rem, transparent 0.44rem) 0 0.625rem / 1rem 2.5rem repeat-y;
+  }
+  @supports (height: round(down, 100%, 1.25rem)) { .timeline::before { bottom: auto; height: round(down, 100%, 1.25rem); } }
+  li { display: grid; gap: var(--space-4); padding-left: var(--space-12); }
+  h2 { margin-bottom: var(--space-2); }
+  .text p { margin-bottom: var(--space-3); }
+  .timeline :global(.side) { width: 100%; }
+  @media (min-width: 900px) {
+    .timeline { --x: calc(50% - 0.5rem); gap: var(--space-16); }
+    li { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 9rem; align-items: center; padding: 0; }
+    li:nth-child(even) .text { grid-column: 2; }
+    li:nth-child(even) :global(.side) { grid-column: 1; grid-row: 1; }
+  }
+  .last { font-size: var(--text-lg); }
 </style>

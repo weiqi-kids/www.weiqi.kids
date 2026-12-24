@@ -1,30 +1,69 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Land from '../../components/Land.astro';
+import Art from '../../components/Art.astro';
 import { liveRooms } from '../../server/live';
 import { GAMES } from '../../lib/board-games';
 import { fmtDateTime } from '../../lib/time';
 export const prerender = false;
 const [now, past] = await Promise.all([liveRooms('live'), liveRooms('ended', 20)]);
 ---
-<BaseLayout title="擺棋直播" description="看懂棋的人邊擺棋邊講這一手的道理，也可以一起擺、留言和用語音討論。圍棋與西洋棋都可以，觀看不用登入。" breadcrumbs={[{ name: '擺棋直播', href: '/live/' }]}>
-  <h1>擺棋直播</h1>
-  <p class="lead">一起看一盤棋，聊聊這一手的道理。觀看不用登入，登入就能開自己的直播。</p>
-  <p><a class="btn" href="/live/new/">開一場直播</a></p>
-  <section>
-    <h2>正在直播</h2>
-    {now.length === 0 ? <p>現在沒有人在直播。</p> : <ul class="rooms">{now.map((r) => <li><a href={`/live/${r.id}/`}>{r.title}</a><span>{GAMES[r.game]}．主持人 {r.host}．{fmtDateTime(r.created_at)} 開始</span></li>)}</ul>}
-  </section>
-  {past.length > 0 && (
-    <section>
+<BaseLayout title="擺棋直播" description="看懂棋的人邊擺棋邊講這一手的道理，也可以一起擺、留言和用語音討論。圍棋與西洋棋都可以，觀看不用登入。" breadcrumbs={[{ name: '擺棋直播', href: '/live/' }]} wide>
+  <Land tone="night" shape={2} class="opening">
+    <div class="show">
+      <Art src="/media/scroll/live.webp" width={1400} height={933} alt="夜裡的涼亭掛滿燈籠，狐狸和狸貓坐在棋盤旁講棋，小動物們圍著看" sizes="(min-width: 900px) 48rem, 100vw" eager />
+      <h1>擺棋直播</h1>
+      <div class="lead">
+        <p>一起看一盤棋，聊聊這一手的道理。觀看不用登入，登入就能開自己的直播。</p>
+        <p><a class="btn" href="/live/new/">開一場直播</a></p>
+      </div>
+    </div>
+  </Land>
+
+  <Land tone="earth" shape={1}>
+    {now.length === 0 ? (
+      <div class="pair flip quiet">
+        <Art src="/media/scroll/nap.webp" width={900} height={464} alt="狸貓趴在棋桌上睡著了，狐狸幫牠蓋上被子" sizes="(min-width: 900px) 40rem, 90vw" />
+        <div><h2>正在直播</h2><p>現在沒有人在直播。</p></div>
+      </div>
+    ) : (
+      <>
+        <h2>正在直播</h2>
+        <ul class="now">{now.map((r) => <li><a class="display" href={`/live/${r.id}/`}>{r.title}</a><p>{GAMES[r.game]}．主持人 {r.host}．{fmtDateTime(r.created_at)} 開始</p></li>)}</ul>
+      </>
+    )}
+  </Land>
+
+  <Land tone="paper" shape={3}>
+    <div class="past">
       <h2>回看</h2>
-      <ul class="rooms">{past.map((r) => <li><a href={`/live/${r.id}/`}>{r.title}</a><span>{GAMES[r.game]}．主持人 {r.host}．{fmtDateTime(r.created_at)}</span></li>)}</ul>
-    </section>
-  )}
+      {past.length > 0
+        ? <ul class="index">{past.map((r) => <li><a href={`/live/${r.id}/`}>{r.title}</a><p>{GAMES[r.game]}．主持人 {r.host}．{fmtDateTime(r.created_at)}</p></li>)}</ul>
+        : <p>還沒有可以回看的直播。直播結束後，棋譜和留言會留在這裡。</p>}
+    </div>
+  </Land>
 </BaseLayout>
 <style>
+  /* 夜色從麵包屑下方的山坡開始 */
+  :global(.land.opening) { margin-top: clamp(3rem, 8vw, 7rem); padding-top: var(--space-4); }
+  .show { display: grid; gap: var(--space-4); }
+  .show > :global(img) { display: block; width: calc(100% + 2rem); max-width: none; margin-inline: -1rem; mask-image: linear-gradient(transparent, black 10%); /* 原圖屋頂頂端被裁平，淡進夜色 */ }
+  h1 { margin: 0; font-size: var(--text-3xl); }
   .lead { font-size: var(--text-lg); }
-  section { margin-top: var(--space-12); }
-  .rooms { list-style: none; margin: 0; padding: 0; }
-  .rooms li { padding-block: var(--space-4); border-top: 1px solid var(--color-line); }
-  .rooms a { display: block; font-weight: 700; font-size: var(--text-lg); }
+  .lead .btn { margin-top: var(--space-2); }
+  @media (min-width: 900px) {
+    /* 桌機：標題直排，靠在涼亭旁邊 */
+    .show { grid-template: 'lead title art' auto / minmax(0, 17rem) auto minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: center; }
+    .show > :global(img) { grid-area: art; width: calc(100% + max(1rem, (100vw - 72rem) / 3)); margin: -2rem 0 0; }
+    h1 { grid-area: title; writing-mode: vertical-rl; font-size: clamp(3.4rem, 5.2vw, 5rem); letter-spacing: 0.08em; line-height: 1.2; }
+    .lead { grid-area: lead; align-self: end; padding-bottom: var(--space-8); }
+  }
+  .now { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-6); }
+  .now li { position: relative; padding-left: 2.75rem; }
+  .now li::before { content: ''; position: absolute; left: 0; top: 0.5rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--chart-stone-black); }
+  .now a { font-size: var(--text-xl); line-height: 1.5; }
+  .now p { margin: 0; }
+  .quiet > :global(img) { width: 100%; }
+  @media (min-width: 640px) { .quiet { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } .quiet > :global(img) { order: 2; } }
+  @media (min-width: 900px) { .past { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: var(--space-12); align-items: baseline; } }
 </style>

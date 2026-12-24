@@ -2,6 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { site } from '../../data/site.js';
+import Land from '../../components/Land.astro';
+import Phrases from '../../components/Phrases.astro';
+import Shot from '../association/_Shot.astro';
 
 export async function getStaticPaths() {
   const items = await getCollection('news');
@@ -25,6 +28,12 @@ const schema = [{
   publisher: { '@id': `${site.url}/#organization` },
   mainEntityOfPage: new URL(`/news/${item.id}/`, Astro.site).href,
 }];
+// 有現場照片的消息
+const shots: Record<string, ['taipei' | 'carnival', number, string]> = {
+  '2024-01-28-taipei-open': ['taipei', 9, '開賽前的比賽場地，蓬萊國小'],
+  '2024-06-kids-carnival': ['carnival', 1, '嘉年華的舞台主視覺，和平高中'],
+};
+const shot = shots[item.id];
 ---
 <BaseLayout
   title={d.title}
@@ -33,19 +42,37 @@ const schema = [{
   schema={schema}
   ogType="article"
   published={d.date}
+  image={shot && `/media/${shot[0]}/${String(shot[1]).padStart(2, '0')}.webp`}
+  wide
 >
-  <article class="prose">
-    <p class="meta muted"><time datetime={iso}>{fmt}</time></p>
-    <h1>{d.title}</h1>
-    <div class="key-answer"><p>{d.summary}</p></div>
-    <Content />
-    {d.source && (
-      <p class="source">依據：<a href={d.source}>{d.sourceLabel ?? d.source}</a></p>
-    )}
-    <p><a href="/news/">← 回最新消息</a></p>
-  </article>
+  <Land first>
+    <article class:list={['news', { pic: shot }]}>
+      <header>
+        <p class="meta"><time datetime={iso}>{fmt}</time></p>
+        <h1><Phrases text={d.title} /></h1>
+        <p class="lead">{d.summary}</p>
+      </header>
+      {shot && <Shot class="photo" from={shot[0]} n={shot[1]} caption={shot[2]} sizes="(min-width: 900px) 40rem, 100vw" eager />}
+      <div class="body prose">
+        <Content />
+        {d.source && (
+          <p class="source">依據：<a href={d.source}>{d.sourceLabel ?? d.source}</a></p>
+        )}
+        <p><a href="/news/">← 回最新消息</a></p>
+      </div>
+    </article>
+  </Land>
 </BaseLayout>
 <style>
-  .meta { font-size: var(--text-xs); margin-bottom: var(--space-2); }
-  .source { border-top: 1px solid var(--color-line); padding-top: var(--space-4); font-size: var(--text-sm); }
+  .news { display: grid; gap: var(--space-8) clamp(2rem, 5vw, 5rem); }
+  .meta { font-weight: 700; color: var(--color-primary); margin-bottom: var(--space-2); }
+  h1 { line-height: 1.4; margin-bottom: var(--space-4); }
+  h1 { max-width: 20em; }
+  .lead { max-width: 34em; margin: 0; font-size: var(--text-lg); line-height: 1.75; }
+  .body { border-top: 2px solid var(--color-text); padding-top: var(--space-6); }
+  .source { border-top: 1px solid var(--color-wood-line); padding-top: var(--space-4); }
+  @media (min-width: 900px) {
+    .news { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; }
+    header { grid-column: 1 / -1; }
+  }
 </style>

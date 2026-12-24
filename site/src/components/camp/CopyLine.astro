@@ -17,6 +17,7 @@ const { text, label = '複製' } = Astro.props;
   });
 </script>
 <style>
-  .copy-line { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; background: var(--color-bg-soft); border-radius: var(--radius); padding: var(--space-3) var(--space-4); }
-  .copy-line code { flex: 1 1 16rem; white-space: normal; background: none; font-size: var(--text-sm); }
+  .copy-line { display: grid; gap: var(--space-4); justify-items: start; }
+  .copy-line code { display: block; width: 100%; white-space: normal; overflow-wrap: anywhere; font-family: inherit; font-size: var(--text-base); line-height: 1.7; color: var(--color-text); background: var(--color-surface); border-bottom: 4px solid var(--color-wood); padding: var(--space-4) var(--space-6); }
+  .copy-line .btn::after { background: currentColor; }
 </style>

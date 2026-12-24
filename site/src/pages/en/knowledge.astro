@@ -1,15 +1,53 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Land from '../../components/Land.astro';
+import PageHead from '../../components/PageHead.astro';
+import Art from '../../components/Art.astro';
 const all = await getCollection('en');
 const groups = [
   ['Learn Go', '/en/knowledge/go/'], ['AlphaGo explained', '/en/knowledge/ai-go/alphago/'], ['KataGo and building a Go AI', '/en/knowledge/ai-go/'], ['Playing Go in the AI era', '/en/knowledge/ai/'],
 ].map(([name, prefix]) => ({ name, items: all.filter((p) => p.data.path.startsWith(prefix) && (prefix !== '/en/knowledge/ai-go/' || !p.data.path.startsWith('/en/knowledge/ai-go/alphago/'))).sort((a, b) => a.data.path.split('/').length - b.data.path.split('/').length || (a.data.order ?? 999) - (b.data.order ?? 999)) }));
+const [learn, alphago, katago, era] = groups;
 ---
-<BaseLayout lang="en" title="Go and AI: articles in English" description="Free articles on how to play Go, how AlphaGo works, and how to install and use KataGo, from the Good Move Association in Taiwan." breadcrumbs={[{ name: 'Go and AI', href: '/en/knowledge/' }]} alternate="/knowledge/">
-  <div class="prose">
-    <h1>Go and AI</h1>
-    <p>Articles on how to play Go, how AlphaGo works, and how to install and use KataGo.</p>
-    {groups.map((g) => <section><h2>{g.name}</h2><ul>{g.items.map((p) => <li><a href={p.data.path}>{p.data.title}</a></li>)}</ul></section>)}
-  </div>
+<BaseLayout lang="en" title="Go and AI: articles in English" description="Free articles on how to play Go, how AlphaGo works, and how to install and use KataGo, from the Good Move Association in Taiwan." breadcrumbs={[{ name: 'Go and AI', href: '/en/knowledge/' }]} alternate="/knowledge/" wide>
+  <Land tone="paper" first>
+    <PageHead title="Go and AI" lead="Articles on how to play Go, how AlphaGo works, and how to install and use KataGo." art={{ src: '/media/scroll/library.webp', width: 1400, height: 953 }} alt="Bookshelves fill the hollow trunk of an old tree. The raccoon dog reads on a ladder and the fox reads among the roots" />
+  </Land>
+  <Land tone="earth" shape={2}>
+    <div class="pair flip">
+      <Art src="/media/scroll/play.webp" width={900} height={492} alt="The fox is about to place a black stone while the raccoon dog watches, chin in hand" sizes="(min-width: 900px) 40rem, 100vw" />
+      <div><h2>{learn.name}</h2><ul class="titles">{learn.items.map((p) => <li><a href={p.data.path}>{p.data.title}</a></li>)}</ul></div>
+    </div>
+  </Land>
+  <Land tone="meadow" shape={3}>
+    <h2>{alphago.name}</h2>
+    <ul class="titles two">{alphago.items.map((p) => <li><a href={p.data.path}>{p.data.title}</a></li>)}</ul>
+  </Land>
+  <Land tone="paper" shape={1}>
+    <div class="aside">
+      <div><h2>{katago.name}</h2><Art src="/media/scroll/laptop.webp" width={900} height={578} alt="The raccoon dog works on a laptop while the fox points at the screen" sizes="(min-width: 900px) 24rem, 100vw" /></div>
+      <ul class="titles">{katago.items.map((p) => <li><a href={p.data.path}>{p.data.title}</a></li>)}</ul>
+    </div>
+    <div class="aside era">
+      <h2>{era.name}</h2>
+      <ul class="titles">{era.items.map((p) => <li><a href={p.data.path}>{p.data.title}</a></li>)}</ul>
+    </div>
+  </Land>
 </BaseLayout>
+<style>
+  @media (max-width: 899px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+  .titles { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--color-text); }
+  .titles li { border-bottom: 1px solid var(--color-wood-line); break-inside: avoid; }
+  .titles a { display: flex; align-items: center; min-height: 3.25rem; padding-block: var(--space-2); font-weight: 700; line-height: 1.5; text-decoration: none; }
+  .titles a:hover { text-decoration: underline; }
+  h2 { margin-bottom: var(--space-6); }
+  .aside { display: grid; gap: var(--space-6) clamp(2rem, 5vw, 5rem); align-items: start; }
+  .aside + .aside { margin-top: var(--space-16); }
+  .aside :global(img) { width: min(100%, 24rem); }
+  @media (min-width: 900px) {
+    .two { columns: 2; column-gap: 4rem; border-top: 0; }
+    .aside { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+    .aside > div { position: sticky; top: var(--space-8); }
+  }
+</style>

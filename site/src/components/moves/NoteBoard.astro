@@ -39,4 +39,9 @@ const first = (rules.parse(moves, start) ?? []).slice(0, keyIndex);
     draw();
   });
 </script>
-<style>.said { white-space: pre-line; }</style>
+<style>
+  h2 { margin-top: 0; }
+  .said { white-space: pre-line; }
+  .goban { scroll-margin-block: var(--space-2) calc(var(--tabbar) + var(--space-2)); }
+  .board-steps button { background: transparent; border: 0; border-bottom: 2px solid currentColor; font-weight: 700; padding-inline: var(--space-1); margin-right: var(--space-3); }
+</style>

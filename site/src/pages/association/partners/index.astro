@@ -3,30 +3,45 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { allPages, sortPages } from '../../../lib/pages';
 import { site } from '../../../data/site.js';
 import PageHead from '../../../components/PageHead.astro';
+import Land from '../../../components/Land.astro';
+import Art from '../../../components/Art.astro';
 const partners = sortPages((await allPages()).filter((p) => p.data.kind === 'partner'));
 const roles: Record<string, string> = { 'wu-di': '插畫：角色設計', 'mao-zi': '插畫：圍棋主題桌布', 'da-feng': 'LINE@ 介面與功能開發', 'jing-da': 'WordPress 網站開發', 'ya-he': '網站改版提案', 'yi-chun': '宣傳配音' };
+const mail = `mailto:${site.email}?subject=${encodeURIComponent('【合作提案】')}`;
 ---
-<BaseLayout title="合作夥伴" description="與台灣好棋寶寶協會合作過的插畫、LINE@ 開發、網站與配音夥伴，以及與協會合作的方式。" breadcrumbs={[{ name: '協會', href: '/association/' }, { name: '合作夥伴', href: '/association/partners/' }]}>
-  <div class="prose">
-    <PageHead title="合作夥伴" hero="association-partners" alt="狐狸與狸貓吉祥物站在兩旁，畫面中列出「插畫：角色設計」、「LINE@ 介面與功能開發」、「WordPress 網站開發」、「宣傳配音」" caption="夥伴分插畫、LINE@、網站與配音四類" />
-    <p>以下是和協會合作過的個人與團隊。</p>
-  </div>
-  <ul class="card-grid cols-3">
-    {partners.map((p) => {
-      const slug = p.data.path.split('/').filter(Boolean).at(-1)!;
-      return <li><a class="card" href={p.data.path}><h2>{p.data.title}</h2><p class="muted">{roles[slug] ?? ''}</p></a></li>;
-    })}
-    <li><div class="card"><h2>台灣張家在大陸</h2><p class="muted">社群組織：跨海圍棋交流</p></div></li>
-  </ul>
-  <section class="prose">
-    <h2>和協會合作</h2>
-    <div class="key-answer" data-question="怎麼和台灣好棋寶寶協會合作？">
-      <p>來信 <a href={`mailto:${site.email}?subject=${encodeURIComponent('【合作提案】')}`}>{site.email}</a>，寫下你想合作的方向。還沒有具體想法、想先認識協會也可以來信，理事長會安排見面或線上對談。</p>
+<BaseLayout title="合作夥伴" description="與台灣好棋寶寶協會合作過的插畫、LINE@ 開發、網站與配音夥伴，以及與協會合作的方式。" breadcrumbs={[{ name: '協會', href: '/association/' }, { name: '合作夥伴', href: '/association/partners/' }]} wide>
+  <Land first>
+    <PageHead title="合作夥伴" lead="以下是和協會合作過的個人與團隊。" art={{ src: '/media/scroll/play.webp', width: 900, height: 492 }} alt="狐狸拿著黑子準備放下，狸貓托著腮看" />
+  </Land>
+  <Land tone="earth" shape={2}>
+    <ul class="people">
+      {partners.map((p) => {
+        const slug = p.data.path.split('/').filter(Boolean).at(-1)!;
+        return <li><h2><a href={p.data.path}>{p.data.title}</a></h2><p class="role">{roles[slug] ?? ''}</p><p class="desc">{p.data.description}</p></li>;
+      })}
+      <li><h2>台灣張家在大陸</h2><p class="role">社群組織：跨海圍棋交流</p></li>
+    </ul>
+  </Land>
+  <Land shape={3}>
+    <div class="pair">
+      <Art src="/media/scroll/tell.webp" width={900} height={528} alt="狐狸在營火旁說話，狸貓抱著膝蓋聽" sizes="(min-width: 900px) 38rem, 100vw" />
+      <div>
+        <h2>和協會合作</h2>
+        <div data-question="怎麼和台灣好棋寶寶協會合作？">
+          <p>來信 <a href={mail}>{site.email}</a>，寫下你想合作的方向。還沒有具體想法、想先認識協會也可以來信，理事長會安排見面或線上對談。</p>
+        </div>
+        <p>想把自己用 AI 做出來的成果放上 AI 共學營的人，請看<a href="/camp/teach/">成為講師</a>。</p>
+      </div>
     </div>
-    <p>想把自己用 AI 做出來的成果放上 AI 共學營的人，請看<a href="/camp/teach/">成為講師</a>。</p>
-  </section>
+  </Land>
 </BaseLayout>
 <style>
-  section { margin-top: var(--space-12); }
-  h2 { font-size: var(--text-lg); }
+  .people { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--color-text); }
+  .people li { padding-block: var(--space-4); border-bottom: 1px solid var(--color-wood-line); display: grid; gap: 0 var(--space-8); }
+  .people h2 { margin: 0; font-size: var(--text-xl); }
+  .people p { margin: 0; }
+  .role { font-weight: 700; }
+  .desc { color: var(--color-ink-soft); line-height: 1.65; margin-top: var(--space-1); }
+  @media (min-width: 900px) { .people li { grid-template-columns: 15rem 15rem minmax(0, 1fr); align-items: baseline; padding-block: var(--space-6); } }
+  .pair > div > div { margin-bottom: 1em; }
 </style>

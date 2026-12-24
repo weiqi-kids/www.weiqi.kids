@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Land from '../../components/Land.astro';
+import PageHead from '../../components/PageHead.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { fmtLongDate as fmtDate } from '../../lib/time';
 import { site } from '../../data/site.js';
@@ -23,15 +25,27 @@ const event = {
   organizer: { '@id': `${site.url}/#organization` },
 };
 ---
-<BaseLayout title={d.title} description={`${fmtDate(d.startDate)}．${d.location}．${d.summary}`} breadcrumbs={[{ name: '好棋寶寶棋聚', href: '/gatherings/' }, { name: d.title, href: path }]} schema={[event]}>
-  <article class="prose">
-    <h1>{d.title}</h1>
-    <dl class="facts">
-      <dt>日期</dt><dd>{fmtDate(d.startDate)}</dd>
-      <dt>地點</dt><dd>{d.location}</dd>
-      <dt>形式</dt><dd>{d.format}</dd>
-      <dt>報名方式</dt><dd>{d.signup}</dd>
+<BaseLayout title={d.title} description={`${fmtDate(d.startDate)}．${d.location}．${d.summary}`} breadcrumbs={[{ name: '好棋寶寶棋聚', href: '/gatherings/' }, { name: d.title, href: path }]} schema={[event]} image="/media/scroll/gather.webp" wide>
+  <Land first>
+    <PageHead title={d.title} lead={d.summary} art={{ src: '/media/scroll/gather.webp', width: 1400, height: 886 }} alt="春天的庭園裡，小動物們在樹下的矮桌兩兩對弈" />
+  </Land>
+  <Land tone="earth" shape={1}>
+    <dl class="when">
+      <div><dt>日期</dt><dd>{fmtDate(d.startDate)}</dd></div>
+      <div><dt>地點</dt><dd>{d.location}</dd></div>
+      <div><dt>形式</dt><dd>{d.format}</dd></div>
+      <div><dt>報名方式</dt><dd>{d.signup}</dd></div>
     </dl>
-    <Content />
-  </article>
+  </Land>
+  <Land tone="paper" shape={2}>
+    <article class="prose"><Content /></article>
+    <p class="back"><a class="go" href="/gatherings/">好棋寶寶棋聚</a></p>
+  </Land>
 </BaseLayout>
+<style>
+  .when { display: grid; gap: var(--space-6) clamp(2rem, 6vw, 6rem); margin: 0; }
+  @media (min-width: 640px) { .when { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  dt { font-weight: 700; color: var(--color-primary); }
+  dd { margin: 0; font-size: var(--text-lg); line-height: 1.6; }
+  .back { margin-top: var(--space-8); }
+</style>

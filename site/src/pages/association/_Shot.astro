@@ -1,0 +1,19 @@
+---
+// 活動照片：圖說取自 media.js，邊緣剪成不規則形狀，和首頁的處境圖一致。
+import Art from '../../components/Art.astro';
+import { galleries } from '../../data/media.js';
+interface Props { from: keyof typeof galleries; n: number; caption?: string; cut?: 0 | 1 | 2; sizes?: string; eager?: boolean; class?: string }
+const { from, n, caption, cut = 0, sizes, eager, class: extra } = Astro.props;
+---
+<figure class:list={['shot', `cut-${cut}`, extra]}>
+  <Art src={`/media/${from}/${String(n).padStart(2, '0')}.webp`} width={1600} height={1067} alt={galleries[from].photos[n - 1]} sizes={sizes} eager={eager} />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+<style>
+  .shot { margin: 0; }
+  .shot :global(img) { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .cut-0 :global(img) { clip-path: polygon(0 3%, 34% 0, 70% 3%, 100% 1%, 98% 48%, 100% 97%, 62% 100%, 28% 97%, 1% 100%, 2% 50%); }
+  .cut-1 :global(img) { clip-path: polygon(1% 0, 45% 3%, 100% 0, 99% 36%, 100% 99%, 72% 96%, 36% 100%, 0 97%, 2% 60%); }
+  .cut-2 :global(img) { clip-path: polygon(0 1%, 28% 3%, 66% 0, 99% 3%, 100% 62%, 98% 100%, 52% 97%, 0 100%, 1% 40%); }
+  figcaption { margin-top: var(--space-2); font-size: var(--text-xs); line-height: 1.6; color: var(--color-ink-soft); }
+</style>

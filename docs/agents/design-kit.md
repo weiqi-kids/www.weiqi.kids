@@ -26,6 +26,12 @@
 大場景（1400 寬）：`live` 924、`gather` 886、`camp` 932、`library` 953、`house` 936、`gate`。實際尺寸以檔案為準。
 處境跨頁：`site/public/media/moves/`。
 
+## 字型與圖片重量
+
+- 新增或改頁面標題後重跑 `python3 scripts/build-font.py <LXGWWenKaiTC-Bold.ttf>`，否則標題會多抓好幾個字型檔。
+- 手機一律用 `-s.webp`（`Art` 已處理）。橫滑列的項目加 `content-visibility: auto`，滑到才下載。
+- 首頁第一次載入維持在 1 MB 以內，用 3 倍解析度的手機寬度量。
+
 ## 規則
 
 - 相鄰兩段的構圖、地面顏色要不同；一頁最多三種地面。

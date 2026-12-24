@@ -50,7 +50,7 @@ const work = await workState(topic.id);
 const myDraft = await db().prepare("SELECT id FROM drafts WHERE account_id = ? AND parent_id = ? AND status = 'pending' ORDER BY created_at DESC LIMIT 1").bind(me.id, topic.id).first<{ id: string }>();
 ---
 <AppLayout title={topic.title ?? '課程論壇'} breadcrumbs={[{ name: 'AI 共學營', href: '/camp/' }, { name: `${s.title}．第 ${c.seq} 團`, href: `/camp/g/${c.id}/` }, { name: '課程論壇', href: base }, { name: topic.title ?? '文章', href: here }]}>
-  <div class="prose">
+  <div class="prose thread">
     <p><a href={base}>← 回課程論壇</a></p>
     {error && <p class="notice notice-error">{error}</p>}
     {message && <p class="notice">{message}</p>}
@@ -76,4 +76,5 @@ const myDraft = await db().prepare("SELECT id FROM drafts WHERE account_id = ? A
 <style>
   .quick { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-block: var(--space-4); }
   .work { background: var(--color-bg-soft); border-radius: var(--radius); padding: var(--space-4) var(--space-6); margin-top: var(--space-6); }
+  .thread :global(.form-field input), .thread :global(.form-field select), .thread :global(.form-field textarea) { min-width: 0; width: 100%; }
 </style>

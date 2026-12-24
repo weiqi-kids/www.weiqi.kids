@@ -2,24 +2,63 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../data/site.js';
 import PageHead from '../../components/PageHead.astro';
+import Land from '../../components/Land.astro';
+import Art from '../../components/Art.astro';
+import Phrases from '../../components/Phrases.astro';
+import Shot from './_Shot.astro';
 ---
-<BaseLayout title="協會" description="社團法人台灣好棋寶寶協會：因圍棋結緣的跨產業會員團體，主辦好棋寶寶棋聚與 AI 共學營。" breadcrumbs={[{ name: '協會', href: '/association/' }]}>
-  <div class="prose">
-    <PageHead title={site.legalName} hero="association-index" alt="狐狸與狸貓吉祥物站在兩旁，畫面中列出「好棋寶寶棋聚」、「AI 共學營」" caption="協會主辦棋聚與 AI 共學營兩種活動" />
-    <div class="key-answer" data-question="台灣好棋寶寶協會是什麼組織？">
-      <p>台灣好棋寶寶協會是一群因圍棋認識彼此的各行各業人士組成的社團法人。協會主辦兩種活動：以圍棋交流為主的好棋寶寶棋聚，以及會員一起實作 AI 應用的 AI 共學營。</p>
+<BaseLayout title="協會" description="社團法人台灣好棋寶寶協會：因圍棋結緣的跨產業會員團體，主辦好棋寶寶棋聚與 AI 共學營。" breadcrumbs={[{ name: '協會', href: '/association/' }]} image="/media/scroll/house.webp" wide>
+  <Land first>
+    <PageHead title={site.legalName} art={{ src: '/media/scroll/house.webp', width: 1400, height: 936 }} alt="小動物們帶著聽診器、相機、畫筆走上集會所的石階，狐狸和狸貓在門口迎接">
+      <div class="answer" data-question="台灣好棋寶寶協會是什麼組織？">
+        <p>台灣好棋寶寶協會是一群因圍棋認識彼此的各行各業人士組成的社團法人。協會主辦兩種活動：以圍棋交流為主的好棋寶寶棋聚，以及會員一起實作 AI 應用的 AI 共學營。</p>
+      </div>
+    </PageHead>
+  </Land>
+
+  <Land tone="earth" shape={2}>
+    <div class="guide">
+      <div class="top">
+        <a href="/association/about/"><h2>協會介紹</h2><p>協會在做什麼、怎麼運作、怎麼聯絡。</p></a>
+        <a href="/association/members/"><h2>成員</h2><p>來自醫療、法律、設計、行銷、圍棋等領域的會員。</p></a>
+      </div>
+      <Art class="walkers" src="/media/scroll/walk.webp" width={900} height={590} alt="狐狸提著燈籠，狸貓背著包袱指著前方，一起往前走" sizes="(min-width: 900px) 26rem, 70vw" />
+      <ul class="index">
+        <li><a href="/association/corporate-membership/">企業會員</a><p>常年會費 60,000 元，可用於講座、比賽贊助曝光與商業媒合。</p></li>
+        <li><a href="/association/activities/">協會活動</a><p>城市網路對抗賽、推廣影片等活動紀錄。</p></li>
+        <li><a href="/association/partners/">合作夥伴</a><p>協助插畫、LINE@、網站與配音的夥伴，以及合作方式。</p></li>
+        <li><a href="/association/history/">協會歷史</a><p>從圍棋活動到 AI 共學營的發展紀錄。</p></li>
+        <li><a href="/association/charter/">協會章程</a><p>全文 6 章 38 條，會員種類、理監事、會議與經費的規定。</p></li>
+        <li><a href="/association/registration/">立案文件</a><p>立案證書、負責人當選證明書與內政部核准函全文。</p></li>
+      </ul>
     </div>
-  </div>
-  <ul class="card-grid cols-3">
-    <li><a class="card" href="/association/about/"><h2>協會介紹</h2><p>協會在做什麼、怎麼運作、怎麼聯絡。</p></a></li>
-    <li><a class="card" href="/association/members/"><h2>成員</h2><p>來自醫療、法律、設計、行銷、圍棋等領域的會員。</p></a></li>
-    <li><a class="card" href="/association/partners/"><h2>合作夥伴</h2><p>協助插畫、LINE@、網站與配音的夥伴，以及合作方式。</p></a></li>
-    <li><a class="card" href="/association/activities/"><h2>協會活動</h2><p>城市網路對抗賽、推廣影片等活動紀錄。</p></a></li>
-    <li><a class="card" href="/association/corporate-membership/"><h2>企業會員</h2><p>常年會費 60,000 元，可用於講座、比賽贊助曝光與商業媒合。</p></a></li>
-    <li><a class="card" href="/association/history/"><h2>協會歷史</h2><p>從圍棋活動到 AI 共學營的發展紀錄。</p></a></li>
-    <li><a class="card" href="/association/charter/"><h2>協會章程</h2><p>全文 6 章 38 條，會員種類、理監事、會議與經費的規定。</p></a></li>
-    <li><a class="card" href="/association/registration/"><h2>立案文件</h2><p>立案證書、負責人當選證明書與內政部核准函全文。</p></a></li>
-  </ul>
+  </Land>
+
+  <Land shape={3}>
+    <div class="pair flip">
+      <Shot from="carnival" n={11} />
+      <div>
+        <h2><Phrases text="親子圍棋嘉年華，2024 年 6 月" /></h2>
+        <p>第一屆好棋寶寶盃親子圍棋嘉年華在和平高中舉辦。照片是當天的獎盃。</p>
+        <p><a class="go" href="/gatherings/archive/">看歷史棋聚的照片</a></p>
+      </div>
+    </div>
+  </Land>
 </BaseLayout>
 <style>
+  .answer { margin-top: var(--space-4); }
+  .guide { display: grid; gap: var(--space-8) clamp(2rem, 6vw, 6rem); }
+  .top { display: grid; gap: var(--space-6); }
+  .top a { color: inherit; text-decoration: none; }
+  .top h2 { display: inline; color: var(--color-primary); font-size: var(--text-2xl); border-bottom: 3px solid currentColor; }
+  .top h2::after { content: ' →'; }
+  .top a:hover h2 { color: var(--color-primary-dark); }
+  .top p { margin-top: var(--space-3); }
+  .guide :global(.walkers) { width: 68%; margin: 0 auto calc(-1 * var(--space-8)); display: block; }
+  @media (min-width: 900px) {
+    .guide { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto 1fr; }
+    .guide .index { grid-column: 2; grid-row: 1 / 3; }
+    .guide :global(.walkers) { width: 100%; margin: 0; align-self: end; }
+    .guide .index > li { grid-template-columns: 8rem minmax(0, 1fr); }
+  }
 </style>

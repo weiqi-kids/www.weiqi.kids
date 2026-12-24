@@ -1,19 +1,58 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { allPages, sortPages } from '../../../lib/pages';
-import PageHead from '../../../components/PageHead.astro';
+import Land from '../../../components/Land.astro';
+import Art from '../../../components/Art.astro';
+import Trail from '../../../components/Trail.astro';
+import Shot from '../_Shot.astro';
 const items = sortPages((await allPages()).filter((p) => p.data.kind === 'association' && p.data.path.startsWith('/association/activities/')));
 ---
-<BaseLayout title="協會活動" description="台灣好棋寶寶協會辦過的活動紀錄：城市網路對抗賽、圍棋推廣影片，以及好棋寶寶棋聚的歷史場次。" breadcrumbs={[{ name: '協會', href: '/association/' }, { name: '協會活動', href: '/association/activities/' }]}>
-  <div class="prose">
-    <PageHead title="協會活動" hero="association-activities" alt="狐狸與狸貓吉祥物站在兩旁，畫面中列出「城市網路對抗賽」、「圍棋推廣影片」、「歷史棋聚」" caption="協會活動分對抗賽、推廣影片與歷史棋聚" />
-    <p>協會辦過的活動紀錄。圍棋聚會、同樂會與親子圍棋嘉年華，整理在<a href="/gatherings/archive/">歷史棋聚</a>。</p>
-  </div>
-  <ul class="card-grid">
-    {items.map((p) => <li><a class="card" href={p.data.path}><h2>{p.data.title}</h2>{p.data.description && <p class="muted">{p.data.description}</p>}</a></li>)}
-    <li><a class="card" href="/association/activities/videos/"><h2>圍棋推廣影片</h2><p class="muted">推廣影片、來點覆盤、職業棋士覆盤與圍棋教學。</p></a></li>
-    <li><a class="card" href="/gatherings/archive/"><h2>歷史棋聚</h2><p class="muted">親子圍棋嘉年華、全國圍棋公開賽、好棋同樂會。</p></a></li>
-  </ul>
+<BaseLayout title="協會活動" description="台灣好棋寶寶協會辦過的活動紀錄：城市網路對抗賽、圍棋推廣影片，以及好棋寶寶棋聚的歷史場次。" breadcrumbs={[{ name: '協會', href: '/association/' }, { name: '協會活動', href: '/association/activities/' }]} image="/media/carnival/01.webp" wide>
+  <Land first>
+    <div class="head">
+      <h1>協會活動</h1>
+      <p>協會辦過的活動紀錄。圍棋聚會、同樂會與親子圍棋嘉年華，整理在<a href="/gatherings/archive/">歷史棋聚</a>。</p>
+      <Shot class="wide" from="carnival" n={1} caption="第一屆好棋寶寶盃親子圍棋嘉年華的舞台，2024 年 6 月，和平高中" sizes="(min-width: 900px) 44rem, 100vw" eager />
+    </div>
+  </Land>
+
+  <Land tone="earth" shape={1} bleed>
+    <div class="container"><h2>歷史棋聚</h2><p>親子圍棋嘉年華、全國圍棋公開賽、好棋同樂會。</p></div>
+    <ul class="strip" tabindex="0" aria-label="歷史棋聚照片">
+      <li><Shot from="carnival" n={11} caption="親子圍棋嘉年華，2024 年 6 月" sizes="24rem" /></li>
+      <li><Shot from="taipei" n={12} cut={1} caption="全國圍棋公開賽，2024 年 1 月 28 日" sizes="24rem" /></li>
+      <li><Shot from="funclub1217" n={3} cut={2} caption="好棋同樂會，2023 年 12 月 17 日" sizes="24rem" /></li>
+      <li><Shot from="carnival" n={16} caption="嘉年華對局中的計時棋鐘" sizes="24rem" /></li>
+    </ul>
+    <p class="container more"><a class="go" href="/gatherings/archive/">看歷史棋聚</a></p>
+  </Land>
+
+  <Land shape={2}>
+    <div class="rest">
+      {items.map((p) => (
+        <div class="pair">
+          <Art src="/media/scroll/laptop.webp" width={900} height={578} alt="狸貓坐在木箱前用筆電，狐狸站在旁邊指著螢幕" sizes="(min-width: 900px) 36rem, 100vw" />
+          <div><h2>{p.data.title}</h2>{p.data.description && <p>{p.data.description}</p>}<p><a class="go" href={p.data.path}>看對抗賽紀錄</a></p></div>
+        </div>
+      ))}
+      <Trail to="right" class="path" />
+      <div class="pair flip">
+        <Art src="/media/scroll/live.webp" width={1400} height={924} alt="夜裡的涼亭掛滿燈籠，狐狸和狸貓坐在棋盤旁講棋，小動物們圍著看" sizes="(min-width: 900px) 40rem, 100vw" />
+        <div><h2>圍棋推廣影片</h2><p>推廣影片、來點覆盤、職業棋士覆盤與圍棋教學。</p><p><a class="go" href="/association/activities/videos/">看影片</a></p></div>
+      </div>
+    </div>
+  </Land>
 </BaseLayout>
 <style>
+  .head { display: grid; gap: var(--space-4) clamp(2rem, 5vw, 5rem); }
+  .head p { margin: 0; }
+  h1 { font-size: var(--text-3xl); line-height: 1.3; margin: 0; }
+  @media (min-width: 900px) { .head { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); grid-template-rows: 1fr auto 1fr; } .head h1 { align-self: end; } .head :global(.wide) { grid-column: 2; grid-row: 1 / 4; } }
+  .strip { scrollbar-width: none; margin-top: var(--space-6); }
+  @media (min-width: 900px) and (hover: hover) { .strip { scrollbar-width: thin; scrollbar-color: var(--color-wood-line) transparent; } }
+  .strip li:nth-child(even) { margin-top: var(--space-8); }
+  .more { margin-top: var(--space-2); }
+  .rest { display: grid; gap: var(--space-12); }
+  .rest :global(.path) { display: none; }
+  @media (min-width: 900px) { .rest { gap: var(--space-8); } .rest :global(.path) { display: block; } }
 </style>

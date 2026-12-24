@@ -26,9 +26,9 @@ const mins = duration ? `${Math.floor(duration / 60)}:${String(duration % 60).pa
 </script>
 <style>
   .yt { margin: 0 0 var(--space-6); }
-  .yt-play, .yt :global(iframe) { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius); overflow: hidden; background: var(--color-text); padding: 0; cursor: pointer; position: relative; }
+  .yt-play, .yt :global(iframe) { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; overflow: hidden; background: var(--color-text); padding: 0; cursor: pointer; position: relative; }
   .yt-play img { width: 100%; height: 100%; object-fit: cover; }
-  .yt-icon { position: absolute; inset: 0; margin: auto; width: 4rem; height: 4rem; border-radius: 50%; background: var(--color-primary); color: var(--color-white); display: grid; place-items: center; font-size: var(--text-lg); }
-  .yt-play:hover .yt-icon { background: var(--color-primary-dark); }
-  figcaption { font-size: var(--text-sm); margin-top: var(--space-2); }
+  .yt-icon { position: absolute; inset: 0; margin: auto; width: 4rem; height: 4rem; border-radius: 50%; background: var(--chart-stone-black); color: var(--color-white); display: grid; place-items: center; font-size: var(--text-lg); }
+  .yt-play:hover .yt-icon { background: var(--color-white); color: var(--chart-stone-black); }
+  figcaption { font-size: var(--text-sm); line-height: 1.6; margin-top: var(--space-2); }
 </style>

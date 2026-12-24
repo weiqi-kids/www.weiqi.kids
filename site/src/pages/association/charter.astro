@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import Land from '../../components/Land.astro';
 import { site } from '../../data/site.js';
+import Toc from './_Toc.astro';
 
 // 全文謄錄自協會章程掃描本（內政部 113 年 2 月台內團字第 1130005685 號函准予備查）。
 // 條號、用字與分項一律照原件，未做潤飾。
@@ -238,49 +241,73 @@ const chapters = [
 ];
 
 const count = chapters.reduce((n, c) => n + c.articles.length, 0);
+const toc = chapters.map((c, i) => ({ id: `chapter-${i + 1}`, name: c.title, note: `${c.articles[0].n}到${c.articles.at(-1)!.n}` }));
 ---
 <BaseLayout
   title="協會章程"
   description={`社團法人台灣好棋寶寶協會章程全文，共 6 章 ${count} 條，113 年 1 月 5 日第一屆第一次會員大會通過，內政部台內團字第 1130005685 號函准予備查。`}
   breadcrumbs={[{ name: '協會', href: '/association/' }, { name: '協會章程', href: '/association/charter/' }]}
+  wide
 >
-  <article class="prose">
-    <h1>台灣好棋寶寶協會章程</h1>
-    <p class="approval">內政部 113 年 2 月台內團字第 1130005685 號函准予備查</p>
+  <Land tone="earth" shape={1} class="doc-head">
+    <PageHead title="台灣好棋寶寶協會章程" art={{ src: '/media/scroll/library.webp', width: 1400, height: 953 }} alt="老樹的樹幹裡是一層層書架，狸貓站在梯子上拿書">
+      <p class="approval">內政部 113 年 2 月台內團字第 1130005685 號函准予備查</p>
+      <div data-question="台灣好棋寶寶協會的章程內容是什麼？">
+        <p>章程全文共 6 章 {count} 條，113 年 1 月 5 日經第一屆第一次會員大會通過。內容涵蓋宗旨與任務、三類會員與會費、理監事的名額與任期、會議與決議門檻、經費來源與會計年度。</p>
+      </div>
+    </PageHead>
+  </Land>
 
-    <div class="key-answer" data-question="台灣好棋寶寶協會的章程內容是什麼？">
-      <p>章程全文共 6 章 {count} 條，113 年 1 月 5 日經第一屆第一次會員大會通過。內容涵蓋宗旨與任務、三類會員與會費、理監事的名額與任期、會議與決議門檻、經費來源與會計年度。</p>
-    </div>
-
-    {chapters.map((ch) => (
-      <section class="chapter">
-        <h2>{ch.title}</h2>
-        {ch.articles.map((a) => (
-          <div class="article">
-            <p class="no">{a.n}</p>
-            <div class="text">
-              {a.paras.map((p) => <p>{p}</p>)}
-              {a.items && <ul>{a.items.map((i) => <li>{i}</li>)}</ul>}
-              {a.after && a.after.map((p) => <p>{p}</p>)}
-            </div>
-          </div>
+  <Land shape={3}>
+    <div class="doc">
+      <Toc label="章程目錄" items={toc} />
+      <article>
+        {chapters.map((ch, i) => (
+          <section class="chapter" id={`chapter-${i + 1}`}>
+            <h2>{ch.title}</h2>
+            {ch.articles.map((a) => (
+              <div class="article">
+                <h3 class="no display">{a.n}</h3>
+                <div class="text">
+                  {a.paras.map((p) => <p>{p}</p>)}
+                  {a.items && <ul>{a.items.map((i) => <li>{i}</li>)}</ul>}
+                  {a.after && a.after.map((p) => <p>{p}</p>)}
+                </div>
+              </div>
+            ))}
+          </section>
         ))}
-      </section>
-    ))}
-
-    <h2>關於這份文字</h2>
-    <p>本頁全文謄錄自協會章程的核備本，條號、用字與分項均照原件，未作潤飾。與原件如有出入，以主管機關核備的版本為準。查詢請來信 <a href={`mailto:${site.email}`}>{site.email}</a>。</p>
-    <p>相關頁面：<a href="/association/registration/">立案文件</a>、<a href="/association/about/">協會介紹</a>、<a href="/join/">加入協會</a>、<a href="/association/corporate-membership/">企業會員</a>。</p>
-  </article>
+      </article>
+    </div>
+    <div class="about">
+      <h2>關於這份文字</h2>
+      <div>
+        <p>本頁全文謄錄自協會章程的核備本，條號、用字與分項均照原件，未作潤飾。與原件如有出入，以主管機關核備的版本為準。查詢請來信 <a href={`mailto:${site.email}`}>{site.email}</a>。</p>
+        <p>相關頁面：<a href="/association/registration/">立案文件</a>、<a href="/association/about/">協會介紹</a>、<a href="/join/">加入協會</a>、<a href="/association/corporate-membership/">企業會員</a>。</p>
+      </div>
+    </div>
+  </Land>
 </BaseLayout>
 <style>
-  .approval { font-size: var(--text-sm); color: var(--color-ink-muted); margin-top: calc(-1 * var(--space-2)); }
-  .chapter { margin-bottom: var(--space-8); }
-  .chapter h2 { letter-spacing: 0.1em; }
-  .article { display: grid; gap: var(--space-1) var(--space-4); margin-bottom: var(--space-6); }
-  @media (min-width: 640px) { .article { grid-template-columns: 6rem 1fr; } }
-  .article .no { font-weight: 700; margin: 0; }
-  .article .text > :last-child { margin-bottom: 0; }
-  .article ul { margin: 0 0 1em; padding-left: 0; list-style: none; }
-  .article li { margin-bottom: var(--space-1); }
+  /* 讓出麵包屑下方的山坡 */
+  :global(.doc-head) { margin-top: clamp(2.5rem, 7vw, 6rem); padding-top: var(--space-8); }
+  :global(.page-head h1) { max-width: 6.3em; text-wrap: wrap; }
+  .approval { margin-block: var(--space-4); color: var(--color-ink-soft); }
+  .doc { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8) clamp(2rem, 6vw, 5rem); }
+  @media (min-width: 900px) { .doc { grid-template-columns: 16rem minmax(0, 1fr); } .chapter { scroll-margin-top: var(--space-8); } }
+  .chapter { scroll-margin-top: 5rem; }
+  .chapter + .chapter { margin-top: var(--space-16); }
+  .chapter h2 { padding-bottom: var(--space-3); border-bottom: 2px solid var(--color-text); margin-bottom: 0; }
+  .article { display: grid; gap: var(--space-1) var(--space-6); padding-block: var(--space-6); border-bottom: 1px solid var(--color-line); }
+  .article:last-child { border: 0; }
+  @media (min-width: 640px) { .article { grid-template-columns: 6.5rem minmax(0, 1fr); } }
+  .no { margin: 0; font-size: var(--text-base); line-height: 1.8; color: var(--color-primary); }
+  .text { max-width: 38rem; }
+  .text p { margin-bottom: 0.6em; }
+  .text > :last-child { margin-bottom: 0; }
+  .text ul { margin: 0 0 0.6em; padding: 0; list-style: none; }
+  .text li { margin-bottom: var(--space-2); padding-left: 2em; text-indent: -2em; }
+  .about { scroll-margin-top: 5rem; margin-top: var(--space-16); padding-top: var(--space-8); border-top: 2px solid var(--color-text); display: grid; gap: var(--space-4) clamp(2rem, 6vw, 5rem); }
+  @media (min-width: 900px) { .about { grid-template-columns: 16rem minmax(0, 1fr); } }
+  .about h2 { font-size: var(--text-xl); }
 </style>

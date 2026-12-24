@@ -6,7 +6,7 @@
 
 | 工作 | 先讀 |
 |---|---|
-| 網站優化：版面、手機、速度、SEO、功能維修、部署、切換 | `docs/agents/website.md`、`docs/agents/design.md` |
+| 網站優化：版面、手機、速度、SEO、功能維修、部署、切換 | `docs/agents/website.md`、`docs/agents/design.md`、`docs/agents/design-kit.md` |
 | 內容經營：故事、棋形、棋譜與找對局、文章、投稿審核、共學營成果 | `docs/agents/content.md` |
 
 站主沒有指定時，依任務內容判斷。兩邊用 GitHub Issue 交接，不互相代做。

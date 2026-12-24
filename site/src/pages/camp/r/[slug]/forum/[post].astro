@@ -27,11 +27,14 @@ if (Astro.request.method === 'POST') {
 const { all, files, extra } = await loadThread(space, (await getPost(space, topic.id))!, me, role);
 ---
 <AppLayout title={topic.title ?? '討論'} breadcrumbs={[{ name: 'AI 共學營', href: '/camp/' }, { name: s.title, href: `/camp/r/${s.slug}/` }, { name: '討論區', href: base }, { name: topic.title ?? '文章', href: here }]}>
-  <div class="prose">
-    <p><a href={base}>← 回討論區</a></p>
+  <div class="prose thread">
+    <p><a class="go" href={base}>討論區：{s.title}</a></p>
     {error && <p class="notice notice-error">{error}</p>}
     {message && <p class="notice">{message}</p>}
     <Thread all={all} files={files} extra={extra} me={me} role={role} fileBase="/api/files/" />
     {!me && <p><a class="btn" href={`/auth/login/?next=${encodeURIComponent(here)}`}>登入後回覆</a></p>}
   </div>
 </AppLayout>
+<style>
+  .thread :global(input:not([type='hidden'])), .thread :global(textarea) { min-width: 0; width: 100%; }
+</style>

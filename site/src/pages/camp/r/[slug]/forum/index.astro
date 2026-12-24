@@ -1,5 +1,6 @@
 ---
 import AppLayout from '../../../../../layouts/AppLayout.astro';
+import PageHead from '../../../../../components/PageHead.astro';
 import TopicList from '../../../../../components/forum/TopicList.astro';
 import { getShowcaseBySlug } from '../../../../../server/camp/showcases';
 import { showcaseSpaceRole } from '../../../../../server/camp/access';
@@ -31,10 +32,21 @@ if (Astro.request.method === 'POST' && me) {
 const topics = (await listTopics(space)).filter((t) => t.status === 'published' || role.moderate || t.author_id === me?.id);
 ---
 <AppLayout title={`討論區：${s.title}`} breadcrumbs={[{ name: 'AI 共學營', href: '/camp/' }, { name: s.title, href: `/camp/r/${s.slug}/` }, { name: '討論區', href: base }]}>
-  <div class="prose">
-    <h1>討論區：{s.title}</h1>
-    <p>照做法說明自己試，卡住了在這裡問。講師有空會回，其他人也可以回。</p>
+  <PageHead title="討論區" lead={s.title} art={{ src: '/media/scroll/tell.webp', width: 900, height: 528 }} alt="狐狸在營火旁說話，狸貓抱著膝蓋聽">
+    <p class="intro">照做法說明自己試，卡住了在這裡問。講師有空會回，其他人也可以回。</p>
+    <p class="to"><a class="go" href={`/camp/r/${s.slug}/`}>回到成果</a></p>
+  </PageHead>
+  <div class="list">
     {error && <p class="notice notice-error">{error}</p>}
     <TopicList topics={topics} base={base} role={role} loginHref={`/auth/login/?next=${encodeURIComponent(base)}`} />
   </div>
 </AppLayout>
+<style>
+  .intro { margin: var(--space-4) 0; }
+  .to { margin: 0; }
+  .list :global(input), .list :global(textarea) { min-width: 0; width: 100%; }
+  .list { max-width: 52rem; }
+  .list :global(.topics) { list-style: none; margin: 0 0 var(--space-8); padding: 0; gap: 0; border-top: 2px solid var(--color-text); }
+  .list :global(.topics li) { padding-block: var(--space-4); border-bottom: 1px solid var(--color-wood-line); }
+  .list :global(.topics a) { font-weight: 700; font-size: var(--text-lg); }
+</style>

@@ -24,6 +24,8 @@ const { items, label = '其他處境' } = Astro.props;
 </script>
 <style>
   .strip { scrollbar-width: none; }
+  /* 還沒滑到的先不排版也不下載圖片 */
+  li { content-visibility: auto; contain-intrinsic-size: auto 20rem auto 22rem; }
   li:nth-child(even) { margin-top: var(--space-8); }
   a { display: block; color: inherit; text-decoration: none; }
   a :global(img) { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: var(--space-3); }
