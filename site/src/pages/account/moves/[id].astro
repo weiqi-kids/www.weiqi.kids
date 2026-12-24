@@ -75,7 +75,7 @@ const known = principles.find((p) => p.rule === v.principle);
         </fieldset>
       )}
       <svg id="goban" class="goban" viewBox="0 0 760 760" role="application" tabindex="0" aria-label="棋盤。方向鍵移動，Enter 落子或選棋子。"></svg>
-      <div class="steps">
+      <div class="board-steps">
         <button type="button" id="prev">上一手</button><button type="button" id="next">下一手</button>
         {mine && <button type="button" id="cut">刪掉這手之後</button>}
         <strong id="where" aria-live="polite"></strong>

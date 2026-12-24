@@ -1,0 +1,15 @@
+---
+// 四字口訣寫在四顆棋子上，棋子下在棋盤線的交叉點。
+interface Props { rule: string }
+---
+<div class="stones" role="img" aria-label={`圍棋十訣：${Astro.props.rule}`}>
+  {[...Astro.props.rule].map((c, i) => <span class:list={[i % 2 ? 'white' : 'black']} aria-hidden="true">{c}</span>)}
+</div>
+<style>
+  .stones { --cell: clamp(4.9rem, 21vw, 13rem); position: relative; display: flex; justify-content: center; padding-block: calc(var(--cell) / 2); background-color: var(--color-wood);
+    background-image: linear-gradient(var(--color-wood-line) 2px, transparent 2px), linear-gradient(90deg, var(--color-wood-line) 2px, transparent 2px);
+    background-size: var(--cell) var(--cell); background-position: 50% calc(50% + 1px), calc(50% + var(--cell) / 2 + 1px) 50%; }
+  span { display: grid; place-items: center; flex: none; width: var(--cell); height: var(--cell); border-radius: 50%; font-family: var(--font-display); font-weight: 700; font-size: clamp(2.6rem, 11vw, 6.6rem); line-height: 1; scale: 0.94; box-shadow: 0 6px 10px var(--chart-shadow); }
+  .black { background: var(--chart-stone-black); color: var(--color-white); }
+  .white { background: var(--color-white); color: var(--chart-stone-black); }
+</style>

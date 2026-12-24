@@ -1,0 +1,38 @@
+---
+// 其他處境：左右滑的一排，圖片邊緣像手撕的紙。
+import Art from '../Art.astro';
+import type principles from '../../data/principles.json';
+interface Props { items: typeof principles; label?: string }
+const { items, label = '其他處境' } = Astro.props;
+---
+<div class="wrap">
+  <ul class="strip" tabindex="0" aria-label={label}>
+    {items.map((p, i) => (
+      <li class:list={[`cut-${i % 3}`]}><a href={`/moves/${p.id}/`}><Art src={`/media/moves/${p.image}.webp`} alt="" sizes="(min-width: 640px) 24rem, 78vw" /><span class="display">{p.situation.replace(/[「」]/g, '')}</span></a></li>
+    ))}
+  </ul>
+  <p class="container nav"><button type="button" data-dir="-1" aria-label="往前看">←</button><button type="button" data-dir="1" aria-label="往後看">→</button></p>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.wrap').forEach((w) => {
+    const strip = w.querySelector<HTMLElement>('.strip')!;
+    w.querySelectorAll<HTMLButtonElement>('[data-dir]').forEach((b) => b.addEventListener('click', () => {
+      const li = strip.querySelector('li')!;
+      strip.scrollBy({ left: Number(b.dataset.dir) * (li.getBoundingClientRect().width + 24), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }));
+  });
+</script>
+<style>
+  .strip { scrollbar-width: none; }
+  li:nth-child(even) { margin-top: var(--space-8); }
+  a { display: block; color: inherit; text-decoration: none; }
+  a :global(img) { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: var(--space-3); }
+  .cut-0 :global(img) { clip-path: polygon(0 3%, 34% 0, 70% 3%, 100% 1%, 98% 48%, 100% 97%, 62% 100%, 28% 97%, 1% 100%, 2% 50%); }
+  .cut-1 :global(img) { clip-path: polygon(1% 0, 45% 3%, 100% 0, 99% 36%, 100% 99%, 72% 96%, 36% 100%, 0 97%, 2% 60%); }
+  .cut-2 :global(img) { clip-path: polygon(0 1%, 28% 3%, 66% 0, 99% 3%, 100% 62%, 98% 100%, 52% 97%, 0 100%, 1% 40%); }
+  .display { font-size: var(--text-lg); line-height: 1.5; }
+  a:hover .display { color: var(--color-primary); }
+  .nav { display: flex; gap: var(--space-3); margin-block: var(--space-2) 0; }
+  .nav button { width: 3.25rem; height: 3.25rem; border: 0; border-radius: 50%; font: inherit; font-weight: 700; cursor: pointer; background: var(--chart-stone-black); color: var(--color-white); }
+  .nav button + button { background: var(--color-white); color: var(--chart-stone-black); box-shadow: 0 0 0 2px var(--chart-stone-black); }
+</style>

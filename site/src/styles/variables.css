@@ -1,7 +1,7 @@
 /* 設計 token（全站唯一來源）。
  * - 顏色只在此定義：oklch 為準、hex 為 fallback；元件只准 var(--…)。
  * - 字級一律 --text-* 階梯（最小 18px；內文不得小於 --text-base）。
- * - 字型用系統堆疊，禁外部 CDN。
+ * - 內文用系統字型；標題用自託管的霞鶩文楷（OFL），按字分檔、用到才下載。禁外部 CDN。
  * - RWD mobile-first，斷點只用 min-width（640 / 768 / 1024 / 1280）。
  * 守門：scripts/check-design.mjs（pnpm build 自動先跑）。 */
 
@@ -11,7 +11,7 @@
   --color-primary: #a4520f;
   --color-primary-dark: #7f3d08;
   --color-accent: #2f5d7c;
-  --color-bg: #fffdf9;
+  --color-bg: #fffaf0;
   --color-bg-soft: #fbf3e8;
   --color-surface: #ffffff;
   --color-text: #1f1c19;
@@ -29,6 +29,16 @@
   --color-danger-line: #a33a32;
   --color-code-bg: #f4efe8;
   --color-focus: #2f5d7c;
+
+  /* 長卷的地面：紙、暖土、草地、夜色 */
+  --color-paper: #fffaf0;
+  --color-earth: #fbead2;
+  --color-meadow: #e6efd6;
+  --color-night: #232b4a;
+  --color-night-ink: #fdf3dd;
+  --color-night-link: #ffcf8a;
+  --color-wood: #e9c27c;
+  --color-wood-line: #8a5f26;
 
   /* 影片縮圖上的時長標籤等，壓在圖片上的半透明底 */
   --color-overlay: rgba(31, 28, 25, 0.82);
@@ -53,8 +63,10 @@
   --space-8: 2rem;
   --space-12: 3rem;
   --space-16: 4rem;
-  --radius: 0.75rem;
-  --radius-sm: 0.375rem;
+  /* 不用圓角：形狀交給插畫與地形 */
+  --radius: 0;
+  --radius-sm: 0;
+  --tabbar: 4.25rem;
   --measure: 44rem;
 
 
@@ -84,6 +96,7 @@
   --chart-shadow-soft: rgba(0, 0, 0, 0.1);
   --chart-tooltip-bg: rgba(0, 0, 0, 0.8);
 
+  --font-display: 'LXGW WenKai TC', 'Kaiti TC', 'BiauKai', 'KaiTi', serif;
   --font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 }
@@ -94,7 +107,7 @@
     --color-primary: oklch(0.5 0.14 50);
     --color-primary-dark: oklch(0.41 0.12 48);
     --color-accent: oklch(0.45 0.07 240);
-    --color-bg: oklch(0.994 0.005 80);
+    --color-bg: oklch(0.986 0.014 85);
     --color-bg-soft: oklch(0.967 0.017 75);
     --color-surface: oklch(1 0 0);
     --color-text: oklch(0.225 0.007 60);
@@ -112,6 +125,14 @@
     --color-danger-line: oklch(0.47 0.14 28);
     --color-code-bg: oklch(0.955 0.01 75);
     --color-focus: oklch(0.45 0.07 240);
+    --color-paper: oklch(0.986 0.014 85);
+    --color-earth: oklch(0.945 0.037 78);
+    --color-meadow: oklch(0.938 0.035 125);
+    --color-night: oklch(0.3 0.06 275);
+    --color-night-ink: oklch(0.965 0.032 88);
+    --color-night-link: oklch(0.88 0.1 78);
+    --color-wood: oklch(0.84 0.1 80);
+    --color-wood-line: oklch(0.52 0.09 70);
     --color-overlay: oklch(0.225 0.007 60 / 0.82);
     --shadow-card: 0 2px 12px oklch(0.225 0.007 60 / 0.07);
     --shadow-card-hover: 0 8px 24px oklch(0.225 0.007 60 / 0.12);

@@ -1,0 +1,14 @@
+---
+// 一段滿版的地面。tone 決定顏色，shape 決定上緣的山坡形狀；first 是頁面最上面那段，不畫山坡。
+interface Props { tone?: 'paper' | 'earth' | 'meadow' | 'night'; shape?: 1 | 2 | 3; first?: boolean; bleed?: boolean; id?: string; class?: string }
+const { tone = 'paper', shape = 1, first = false, bleed = false, id, class: extra } = Astro.props;
+const hills = {
+  1: 'M0 120V70C180 10 330 6 520 46s330 50 520 6 300-46 400-20v88z',
+  2: 'M0 120V34c140-26 260-20 420 22s360 44 560-4 330-40 460 2v66z',
+  3: 'M0 120V88c220-14 300-66 520-70s300 62 500 60 290-50 420-62v104z',
+};
+---
+<section id={id} class:list={['land', tone, extra]}>
+  {!first && <svg class="hill" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d={hills[shape]} /></svg>}
+  {bleed ? <slot /> : <div class="container"><slot /></div>}
+</section>

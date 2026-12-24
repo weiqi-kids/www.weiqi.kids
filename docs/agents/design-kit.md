@@ -1,0 +1,36 @@
+# 長卷版面的零件
+
+站主 2026-12-23 選定「繪本長卷」：整頁像一幅連續的畫，狐狸和狸貓沿路帶著讀者往下走。首頁 `site/src/pages/index.astro` 是標準範例，做其他頁前先看它的程式和畫面。
+
+## 零件
+
+| 零件 | 用途 |
+|---|---|
+| `<BaseLayout wide>` | 滿版頁。段落用 `<Land>` 排；不加 `wide` 就是置中的一般頁 |
+| `<Land tone shape first bleed id>` | 一段滿版地面。tone：`paper`、`earth`、`meadow`、`night`；上緣自動是山坡；頁面第一段加 `first` |
+| `<Trail to="left|right">` | 黑白棋子排成的小路，連接上下兩段。一頁最多用在最需要引導的地方 |
+| `<Art src width height alt sizes eager>` | 插畫與照片，自動帶手機小圖（檔名 `-s.webp`，由 `scripts/make-small-images.py` 產生） |
+| `<Phrases text>` | 標題，換行只斷在標點後 |
+| `<PageHead title lead art alt>` | 內頁開頭：大標題配大圖，`slot` 可放按鈕 |
+| `.pair`、`.pair.flip`、`.pair.even` | 圖文並排，左右互換 |
+| `.strip` | 左右滑的一排 |
+| `.index` | 一行一項的目錄，用線分開，取代方塊格子 |
+| `.btn`、`.btn-ghost`、`.go` | 按鈕、次要按鈕、往下讀的連結 |
+| `.display` | 標題字型（霞鶩文楷） |
+
+元件的 class 要從頁面調整時，scoped 樣式寫 `.外層 :global(.名稱)`。
+
+## 插畫（`site/public/media/scroll/`，都已去背）
+
+動作圖：`walk` 900×590、`play` 900×492、`read` 900×659、`think` 887×1421、`wave` 875×1408、`laptop` 900×578、`tell` 900×528、`write` 900×715、`nap`（睡覺，給空狀態用）。
+大場景（1400 寬）：`live` 924、`gather` 886、`camp` 932、`library` 953、`house` 936、`gate`。實際尺寸以檔案為準。
+處境跨頁：`site/public/media/moves/`。
+
+## 規則
+
+- 相鄰兩段的構圖、地面顏色要不同；一頁最多三種地面。
+- 同一頁不重複用同一張圖。
+- 不用方塊格子、陰影卡片、圓角、編號加小圖示。
+- 手機先排：重要的先出現，多個並列項目改成左右滑或目錄，整頁不要太長。
+- 內文字級不小於 18px，淺底深字。`night` 上的連結已自動改色。
+- 事實、數字、規則、SEO 結構化資料、`data-question` 都要保留。介面文字可以精簡，不新增口號或沒有根據的內容。

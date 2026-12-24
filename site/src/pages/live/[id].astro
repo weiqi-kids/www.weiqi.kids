@@ -43,7 +43,7 @@ const login = `/auth/login/?next=${here}`;
   <div class="live" id="live" data-id={room.id} data-game={room.game} data-live={live ? '1' : undefined} data-host={isHost ? '1' : undefined} data-boss={boss ? '1' : undefined} data-me={me?.id} data-moves={room.moves} data-start={room.start}>
     <div>
       <svg id="goban" class="goban" viewBox="0 0 760 760" role="application" tabindex="0" aria-label={`${GAMES[room.game]}棋盤`}></svg>
-      <div class="steps">
+      <div class="board-steps">
         <button type="button" id="prev" disabled>上一手</button><button type="button" id="next" disabled>下一手</button>
         <button type="button" id="cut" hidden>刪掉這手之後</button>
         <strong id="where" aria-live="polite"></strong>

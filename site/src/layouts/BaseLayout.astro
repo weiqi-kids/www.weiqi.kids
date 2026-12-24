@@ -1,4 +1,5 @@
 ---
+import '@fontsource/lxgw-wenkai-tc/700.css';
 import '../styles/variables.css';
 import '../styles/global.css';
 import { site, nav, navEn, ga4Id, association } from '../data/site.js';
@@ -16,8 +17,9 @@ interface Props {
   image?: string;
   lang?: 'zh' | 'en';
   alternate?: string; // 另一個語言的對應頁
+  wide?: boolean; // 滿版長卷，段落自己用 <Land> 排
 }
-const { title, description, breadcrumbs = [], schema = [], noindex = false, ogType = 'website', published, modified, image, lang = 'zh', alternate } = Astro.props;
+const { title, description, breadcrumbs = [], schema = [], noindex = false, ogType = 'website', published, modified, image, lang = 'zh', alternate, wide = false } = Astro.props;
 const en = lang === 'en';
 const menu = en ? navEn : nav;
 const other = alternate && new URL(alternate, Astro.site).href;
@@ -25,6 +27,18 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const fullTitle = title === site.name ? title : en ? (title.length > 34 ? title : `${title} | ${site.alternateName}`) : `${title}｜${site.name}`;
 const ogImage = new URL(image || '/img/social-card.png', Astro.site).href;
 const current = Astro.url.pathname;
+const swap = alternate ?? (en ? '/' : '/en/');
+// 手機底部固定四格：三個常用入口加選單。
+const tabs = en
+  ? [{ label: 'Situations', href: '/en/', on: current === '/en/', icon: 'stone' }, { label: 'Go and AI', href: '/en/knowledge/', on: current.startsWith('/en/knowledge/'), icon: 'book' }, { label: 'About', href: '/en/about/', on: current.startsWith('/en/about/'), icon: 'house' }]
+  : [{ label: '道理', href: '/moves/', on: current.startsWith('/moves/'), icon: 'stone' }, { label: '直播', href: '/live/', on: current.startsWith('/live/'), icon: 'lantern' }, { label: '知識', href: '/knowledge/', on: current.startsWith('/knowledge/'), icon: 'book' }];
+const icons: Record<string, string> = {
+  stone: '<circle cx="9.5" cy="13.5" r="6.5" fill="currentColor"/><circle cx="16.5" cy="9" r="5.2"/>',
+  lantern: '<path d="M8 5h8M9 20h6M12 2v3M12 20v2M8 5c-4 3-4 12 0 15M16 5c4 3 4 12 0 15M12 5v15"/>',
+  book: '<path d="M12 6c-2.500-2-6-2-9-1.500v14c3-.5 6.500-.5 9 1.500 2.500-2 6-2 9-1.500v-14c-3-.5-6.500-.5-9 1.500v14"/>',
+  house: '<path d="M3 11l9-7 9 7M5.500 9.500V20h13V9.500M10 20v-6h4v6"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="17" r="2" fill="currentColor"/>',
+};
 // staging 與預覽網域一律 noindex，只有正式網域才允許索引
 const isProduction = (globalThis.process?.env?.SITE_ENV ?? import.meta.env.SITE_ENV) === 'production';
 
@@ -58,7 +72,7 @@ const allSchema = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
 <html lang={en ? 'en' : 'zh-Hant-TW'}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
@@ -70,6 +84,7 @@ const allSchema = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
       </>
     )}
     {(noindex || !isProduction) && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="preload" href="/fonts/wenkai-core.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icons/icon-180.png" />
@@ -107,17 +122,35 @@ const allSchema = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href={en ? '/en/' : '/'}><img src="/media/brand/logo-horizontal.webp" alt={site.name} width="687" height="139" /></a>
-        <nav aria-label={en ? 'Main' : '主要導覽'}>
+        <nav class="main-nav" aria-label={en ? 'Main' : '主要導覽'}>
           <ul>
             {menu.map((n) => (
               <li><a href={n.href} aria-current={current.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>
             ))}
-            {!en && <li><a href="/account/">帳號</a></li>}
-            <li><a href={alternate ?? (en ? '/' : '/en/')} hreflang={en ? 'zh-Hant' : 'en'} lang={en ? 'zh-Hant' : 'en'}>{en ? '中文' : 'English'}</a></li>
           </ul>
         </nav>
+        <p class="tools">
+          {!en && <a class="account" href="/account/">帳號</a>}
+          <a href={swap} hreflang={en ? 'zh-Hant' : 'en'} lang={en ? 'zh-Hant' : 'en'}>{en ? '中文' : 'English'}</a>
+        </p>
       </div>
     </header>
+    <nav class="tabbar" aria-label={en ? 'Quick links' : '快速導覽'}>
+      {tabs.map((t) => <a href={t.href} aria-current={t.on ? 'page' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[t.icon]} />{t.label}</a>)}
+      <button type="button" popovertarget="menu"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.menu} />{en ? 'Menu' : '選單'}</button>
+    </nav>
+    <div id="menu" class="menu" popover aria-label={en ? 'Menu' : '選單'}>
+      <button type="button" class="close" popovertarget="menu" popovertargetaction="hide">{en ? 'Close' : '關閉'}</button>
+      <nav aria-label={en ? 'All sections' : '全部單元'}>
+        <ul>
+          <li><a href={en ? '/en/' : '/'}>{en ? 'Home' : '首頁'}</a></li>
+          {menu.map((n) => <li><a href={n.href} aria-current={current.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+          {!en && <li><a href="/join/">加入協會</a></li>}
+          {!en && <li><a href="/account/">我的帳號</a></li>}
+        </ul>
+      </nav>
+      <img src="/media/scroll/walk-s.webp" alt="" width="800" height="525" loading="lazy" />
+    </div>
     {breadcrumbs.length > 0 && (
       <nav class="container breadcrumbs" aria-label={en ? 'Breadcrumb' : '麵包屑'}>
         <ol>
@@ -128,14 +161,15 @@ const allSchema = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
         </ol>
       </nav>
     )}
-    <main id="main" class="container">
+    <main id="main" class={wide ? 'wide' : 'container'}>
       <slot />
     </main>
-    <footer class="site-footer">
+    <div class="village" aria-hidden="true"><img src="/media/scroll/footer.webp" srcset="/media/scroll/footer-s.webp 800w, /media/scroll/footer.webp 2000w" sizes="100vw" alt="" width="2000" height="700" loading="lazy" /></div>
+    <footer class="site-footer night">
       {en ? (
         <div class="container footer-inner">
           <div class="footer-brand">
-            <img src="/media/brand/logo-stacked.webp" alt="Good Move Association logo" width="704" height="590" loading="lazy" />
+            <img src="/media/brand/logo-horizontal-white.webp" alt="Good Move Association logo" width="687" height="139" loading="lazy" />
             <p class="footer-name">{site.alternateName}</p>
             <p>Contact: <a href={`mailto:${site.email}`}>{site.email}</a></p>
           </div>
@@ -151,7 +185,7 @@ const allSchema = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
       ) : (
       <div class="container footer-inner">
         <div class="footer-brand">
-          <img src="/media/brand/logo-stacked.webp" alt="台灣好棋寶寶協會 Good Move Association 標誌" width="704" height="590" loading="lazy" />
+          <img src="/media/brand/logo-horizontal-white.webp" alt="台灣好棋寶寶協會 Good Move Association 標誌" width="687" height="139" loading="lazy" />
           <p class="footer-name">{site.legalName}</p>
           <p>聯絡：<a href={`mailto:${site.email}`}>{site.email}</a></p>
         </div>
@@ -208,28 +242,53 @@ const allSchema = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
 </html>
 <style>
   .skip:focus { position: static; width: auto; height: auto; clip: auto; }
-  .site-header { background: var(--color-surface); border-bottom: 1px solid var(--color-line); }
-  .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-6); padding-block: var(--space-3); }
-  .brand { display: block; line-height: 0; }
-  .brand img { height: 2.75rem; width: auto; }
-  .site-header ul { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); list-style: none; margin: 0; padding: 0; }
-  .site-header nav a { color: var(--color-ink-soft); text-decoration: none; font-size: var(--text-sm); }
-  .site-header nav a[aria-current='page'] { color: var(--color-primary); font-weight: 700; }
+  .site-header { background: var(--color-paper); position: relative; z-index: 2; }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); padding-block: var(--space-3); }
+  .brand { display: block; line-height: 0; flex: none; }
+  .brand img { height: 2.5rem; width: auto; }
+  .main-nav { display: none; }
+  .tools { display: flex; gap: var(--space-4); margin: 0; font-size: var(--text-xs); }
+  .tools a { color: var(--color-ink-soft); text-decoration: none; }
+  .account { display: none; }
+  .tabbar { position: fixed; inset: auto 0 0; z-index: 20; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--color-paper); border-top: 2px solid var(--color-text); padding-bottom: env(safe-area-inset-bottom); }
+  .tabbar > * { display: grid; justify-items: center; align-content: center; gap: 0.1rem; min-height: var(--tabbar); padding: 0; font: inherit; font-size: var(--text-xs); line-height: 1.3; font-weight: 700; color: var(--color-ink-soft); text-decoration: none; background: none; border: 0; cursor: pointer; }
+  .tabbar svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tabbar [aria-current='page'] { color: var(--color-primary); box-shadow: inset 0 4px 0 var(--color-primary); }
+  .menu { width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: var(--space-6) clamp(1.5rem, 8vw, 4rem) var(--space-8); background: var(--color-earth); color: var(--color-text); overflow-y: auto; }
+  .menu:popover-open { display: flex; flex-direction: column; }
+  .menu ul { list-style: none; margin: 0; padding: 0; }
+  .menu li a { display: block; padding-block: var(--space-2); font-family: var(--font-display); font-weight: 700; font-size: var(--text-xl); line-height: 1.5; color: inherit; text-decoration: none; }
+  .menu [aria-current='page'] { color: var(--color-primary); }
+  .menu img { width: min(100%, 22rem); margin: auto auto 0; }
+  .close { align-self: flex-end; font: inherit; font-weight: 700; min-height: 3rem; padding: 0 var(--space-2); background: none; border: 0; border-bottom: 2px solid currentColor; color: inherit; cursor: pointer; }
+  @media (min-width: 1024px) {
+    .tabbar { display: none; }
+    .site-footer { padding-bottom: 0; }
+    .account { display: inline; }
+    .brand img { height: 2.75rem; }
+    .main-nav { display: block; margin-left: auto; }
+    .main-nav ul { display: flex; gap: var(--space-6); list-style: none; margin: 0; padding: 0; }
+    .main-nav a { display: block; position: relative; color: var(--color-text); text-decoration: none; font-size: var(--text-xs); font-weight: 700; padding-block: var(--space-2) var(--space-4); white-space: nowrap; }
+    .main-nav a::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 0.6rem; height: 0.6rem; margin-left: -0.3rem; border-radius: 50%; background: var(--color-text); opacity: 0; transition: opacity 0.2s; }
+    .main-nav a:hover::after, .main-nav [aria-current='page']::after { opacity: 1; }
+  }
   .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin: var(--space-4) auto 0; font-size: var(--text-xs); color: var(--color-ink-muted); }
   .breadcrumbs li + li::before { content: '›'; margin-right: var(--space-2); }
-  main { padding-block: var(--space-8) var(--space-16); }
-  .site-footer { background: var(--color-bg-soft); border-top: 1px solid var(--color-line); font-size: var(--text-sm); }
-  .footer-inner { display: grid; gap: var(--space-8) var(--space-6); padding-block: var(--space-8); }
-  @media (min-width: 640px) { .footer-inner { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1024px) { .footer-inner { grid-template-columns: 1.4fr 1fr 1fr 1.2fr; } }
+  main.container { padding-block: var(--space-8) var(--space-16); }
+  .village { line-height: 0; overflow: hidden; }
+  .village img { width: 100%; min-height: 13rem; object-fit: cover; object-position: center bottom; }
+  .site-footer { font-size: var(--text-sm); margin-top: -1px; padding-bottom: calc(var(--tabbar) + env(safe-area-inset-bottom)); }
+  .footer-inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); padding-block: var(--space-8); }
+  .footer-brand { grid-column: 1 / -1; }
+  @media (min-width: 1024px) { .footer-inner { grid-template-columns: 1.4fr 1fr 1fr 1.2fr; } .footer-brand { grid-column: auto; } .footer-social { grid-column: auto; } }
   .footer-head { font-weight: 700; margin-bottom: var(--space-2); }
   .site-footer li { margin-bottom: var(--space-1); }
   .footer-social a { display: block; }
   .footer-social span { display: block; font-size: var(--text-xs); }
   .footer-social li { margin-bottom: var(--space-3); }
-  .footer-legal { grid-column: 1 / -1; border-top: 1px solid var(--color-line); padding-top: var(--space-4); font-size: var(--text-xs); display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+  .footer-legal { grid-column: 1 / -1; border-top: 1px solid var(--color-night-link); padding-top: var(--space-4); font-size: var(--text-xs); display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
   .footer-legal p { margin: 0; }
-  .footer-brand img { display: block; width: 9rem; height: auto; margin-bottom: var(--space-4); }
+  .footer-brand img { display: block; width: 14rem; max-width: 100%; height: auto; margin-bottom: var(--space-4); }
   .footer-name { font-weight: 700; }
   .site-footer ul { list-style: none; margin: 0; padding: 0; }
 </style>

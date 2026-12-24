@@ -1,35 +1,38 @@
 ---
+// 內頁開頭：標題配一張大圖。art 用新的長卷插畫（去背），hero 用 illustrations 裡的舊插畫。
+import Art from './Art.astro';
+import Phrases from './Phrases.astro';
 interface Props {
   title: string;
+  lead?: string;
   hero?: string;
+  art?: { src: string; width: number; height: number };
   alt?: string;
   caption?: string;
 }
-const { title, hero, alt = '', caption } = Astro.props;
+const { title, lead, hero, art, alt = '', caption } = Astro.props;
 ---
-{hero ? (
-  <div class="page-head">
-    <h1>{title}</h1>
+<div class:list={['page-head', { drawn: art, plain: !art && !hero }]}>
+  <div class="words">
+    <h1><Phrases text={title} /></h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+  {art && <Art src={art.src} width={art.width} height={art.height} alt={alt} sizes="(min-width: 900px) 40rem, 100vw" eager />}
+  {hero && (
     <figure>
-      <img
-        class="page-hero"
-        src={`/media/illustrations/${hero}.webp`}
-        alt={alt}
-        width="1600"
-        height="900"
-        loading="eager"
-        fetchpriority="high"
-      />
+      <img src={`/media/illustrations/${hero}.webp`} alt={alt} width="1600" height="900" loading="eager" fetchpriority="high" />
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
-  </div>
-) : <h1>{title}</h1>}
-
+  )}
+</div>
 <style>
-  .page-head { display: grid; gap: var(--space-4) var(--space-6); align-items: center; margin-bottom: var(--space-6); }
-  @media (min-width: 640px) { .page-head { grid-template-columns: minmax(0, 1fr) 20rem; } }
-  .page-head h1 { margin: 0; }
-  .page-head figure { margin: 0; }
-  .page-head figcaption { margin-top: var(--space-2); font-size: var(--text-xs); line-height: 1.6; color: var(--color-ink-muted); }
-  .page-hero { width: 100%; max-width: 20rem; height: auto; border-radius: var(--radius); }
+  .page-head { display: grid; gap: var(--space-6) clamp(2rem, 5vw, 5rem); align-items: center; margin-bottom: var(--space-8); }
+  @media (min-width: 900px) { .page-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } .plain { grid-template-columns: minmax(0, 1fr); } }
+  h1 { margin: 0; font-size: var(--text-3xl); line-height: 1.3; }
+  .lead { margin: var(--space-4) 0 0; font-size: var(--text-lg); line-height: 1.75; }
+  .page-head :global(img) { display: block; width: 100%; height: auto; }
+  figure { margin: 0; }
+  figure img { clip-path: polygon(0 2%, 34% 0, 70% 2%, 100% 0, 99% 48%, 100% 98%, 62% 100%, 28% 98%, 1% 100%, 1% 50%); }
+  figcaption { margin-top: var(--space-2); font-size: var(--text-xs); line-height: 1.6; color: var(--color-ink-muted); }
 </style>

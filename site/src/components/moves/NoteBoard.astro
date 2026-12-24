@@ -14,7 +14,7 @@ const first = (rules.parse(moves, start) ?? []).slice(0, keyIndex);
   </div>
   <div>
     <svg class="goban" viewBox={rules.view} role="img" aria-label={`${GAMES[game]}棋盤，停在關鍵的${rules.label(first, start)}`} set:html={rules.draw(first, start)} />
-    <div class="steps">
+    <div class="board-steps">
       <button type="button" data-prev>上一手</button>
       <button type="button" data-next>下一手</button>
       <strong data-count aria-live="polite">關鍵的這一手</strong>

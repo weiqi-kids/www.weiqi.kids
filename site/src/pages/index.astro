@@ -1,7 +1,15 @@
 ---
 // 首頁（ADR 0017）：每次進站亂數顯示一個處境，其他九個列在下面。
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SituationGrid from '../components/moves/SituationGrid.astro';
+import Land from '../components/Land.astro';
+import Phrases from '../components/Phrases.astro';
+import Trail from '../components/Trail.astro';
+import Art from '../components/Art.astro';
+import RuleStones from '../components/moves/RuleStones.astro';
+import SituationStrip from '../components/moves/SituationStrip.astro';
+import LadderBoard from '../components/moves/LadderBoard.astro';
+import NoteBoard from '../components/moves/NoteBoard.astro';
+import { approvedNotes } from '../server/move-notes';
 import { site } from '../data/site.js';
 import principles from '../data/principles.json';
 import stories from '../data/move-stories.json';
@@ -17,47 +25,104 @@ const website = {
   '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: `${site.url}/`, inLanguage: 'zh-Hant-TW',
   publisher: { '@id': `${site.url}/#organization` },
 };
-const lines = [
-  ['/live/', '擺棋直播', '看人邊擺棋邊講道理，也可以一起擺、留言、用語音討論。'],
-  ['/gatherings/', '好棋寶寶棋聚', '實體聚會、主題講座、友誼對局與新手交流。'],
-  ['/camp/', 'AI 共學營', '看會員講師用 AI 做出來的成果，照著做，或登記想學。'],
-  ['/knowledge/', '公開知識', '圍棋入門、圍棋歷史、AlphaGo 與 KataGo 的原理和操作。'],
-  ['/association/', '協會', '認識協會、成員、合作夥伴與過去辦過的活動。'],
-];
+const notes = await approvedNotes(first.rule);
+const note = notes[0];
+const ladder = first.id === 'letting-go' && !notes.some((n) => n.game === 'go');
+const told = stories.filter((s) => s.rule === first.rule);
+const tale = told[Math.floor(Math.random() * told.length)];
+const excerpt = (t: string) => { const m = t.match(/^.{40,120}?[。！？]/s); return m ? m[0] : t; };
+const clauses = first.situation.replace(/[「」。]/g, '').split('，');
 ---
-<BaseLayout title={site.name} description="台灣好棋寶寶協會用棋盤說人生的道理：從十個處境挑一個，看棋盤怎麼回答。協會也辦好棋寶寶棋聚、AI 共學營與擺棋直播，並整理圍棋與 AI 的公開知識。" image="/media/moves/holding.webp" schema={[website]} alternate="/en/">
-  <section class="spread hero">
-    <a href={`/moves/${first.id}/`} tabindex="-1"><img src={`/media/moves/${first.image}.webp`} alt={first.alt} width="1600" height="900" fetchpriority="high" /></a>
-    <div>
-      <h1>台灣好棋寶寶協會：這一手的道理</h1>
-      <p class="situation">{first.situation}</p>
-      <p>你也遇過嗎？棋盤上，也有人卡在這裡。</p>
-      <p><a class="btn" href={`/moves/${first.id}/`}>看看怎麼回答</a></p>
+<BaseLayout title={site.name} description="台灣好棋寶寶協會用棋盤說人生的道理：從十個處境挑一個，看棋盤怎麼回答。協會也辦好棋寶寶棋聚、AI 共學營與擺棋直播，並整理圍棋與 AI 的公開知識。" image="/media/moves/holding.webp" schema={[website]} alternate="/en/" wide>
+  <section class="hero">
+    <div class="scene"><Art src={`/media/moves/${first.image}.webp`} alt={first.alt} sizes="(min-width: 900px) 72vw, 100vw" eager /></div>
+    <div class="words">
+      <h1>台灣好棋寶寶協會<span>用棋盤，<wbr />說人生遇到的事</span></h1>
+      <p class="situation display">{clauses.map((c) => <span>{c}</span>)}</p>
+      <p class="act"><a class="btn" href="#answer">棋盤怎麼回答</a></p>
     </div>
   </section>
 
-  <section>
-    <h2>還是，你比較像這樣？</h2>
-    <SituationGrid items={others} />
-  </section>
+  <Land tone="earth" shape={1} id="answer" bleed>
+    <div class="container ask-line"><p>下棋的人遇到同樣的事，會想起這四個字。</p></div>
+    <RuleStones rule={first.rule} />
+    <div class="container reply">
+      <p class="line display">{first.line}</p>
+      <Art class="figure" src="/media/scroll/play.webp" width={900} height={492} alt="狐狸拿著黑子準備放下，狸貓托著腮看" sizes="(min-width: 900px) 30rem, 80vw" />
+    </div>
+    {(ladder || note) && <div class="container board">{ladder ? <LadderBoard /> : <NoteBoard id="board" game={note.game} start={note.start} moves={note.moves} keyIndex={note.key_index} explanation={note.explanation} author={note.author} />}</div>}
+  </Land>
 
-  <section class="finder">
-    <h2>都不像？用自己的話找</h2>
-    <p>寫下幾個詞，從故事庫裡找出意思相近的故事。字不必一樣。</p>
-    <form id="find" role="search">
-      <label for="q">你現在的處境</label>
-      <div class="ask"><input id="q" name="q" maxlength="100" required autocomplete="off" /><button class="btn" type="submit">找故事</button></div>
-    </form>
-    <ul class="presets">{presets.map((p) => <li><button type="button" data-q={p}>{p}</button></li>)}</ul>
-    <p id="status" role="status"></p>
-    <ol id="hits" class="story-hits"></ol>
-    <p class="muted">故事庫目前有 {stories.length} 則，每則都附來源。</p>
-  </section>
+  {tale && (
+    <Land tone="paper" shape={2}>
+      <div class="pair flip tale">
+        <Art src="/media/scroll/tell.webp" width={900} height={525} alt="狐狸在營火旁說故事，狸貓抱著膝蓋聽" sizes="(min-width: 900px) 40rem, 100vw" />
+        <div>
+          <p class="where">{tale.kind}裡也發生過</p>
+          <h2><Phrases text={tale.title} /></h2>
+          <p>{excerpt(tale.text)}</p>
+          <p><a class="go" href={`/moves/${first.id}/#stories`}>讀完這個故事</a></p>
+        </div>
+      </div>
+      <Trail to="left" class="trail-gap" />
+    </Land>
+  )}
 
-  <section>
-    <h2>{site.name}在做的事</h2>
-    <ul class="lines">{lines.map(([href, name, text]) => <li><a href={href}>{name}</a><span>{text}</span></li>)}</ul>
-  </section>
+  <Land tone="meadow" shape={3} bleed>
+    <div class="container choose"><h2>你遇到的是哪一種？</h2></div>
+    <SituationStrip items={others} />
+  </Land>
+
+  <Land tone="paper" shape={1}>
+    <div class="finder">
+      <Art class="thinker" src="/media/scroll/think.webp" width={887} height={1421} alt="" sizes="(min-width: 900px) 20rem, 40vw" />
+      <div>
+        <h2><Phrases text="都不像？寫下你的處境" /></h2>
+        <form id="find" role="search">
+          <label for="q">用自己的話寫，會從 {stories.length} 則真實故事裡找出意思相近的</label>
+          <div class="ask"><input id="q" name="q" maxlength="100" required autocomplete="off" /><button class="btn" type="submit">找故事</button></div>
+        </form>
+        <ul class="presets">{presets.map((p) => <li><button type="button" data-q={p}>{p}</button></li>)}</ul>
+        <p id="status" role="status"></p>
+        <ol id="hits" class="story-hits"></ol>
+      </div>
+    </div>
+  </Land>
+
+  <Land tone="night" shape={2} class="live">
+    <div class="pair">
+      <Art src="/media/scroll/live.webp" width={1400} height={933} alt="夜裡的涼亭掛滿燈籠，狐狸和狸貓坐在棋盤旁講棋，小動物們圍著看" sizes="(min-width: 900px) 44rem, 100vw" />
+      <div>
+        <h2>擺棋直播</h2>
+        <p>主持人邊擺棋邊講這一手的道理。可以留言、一起擺棋、用語音討論，觀看不用登入。</p>
+        <p><a class="go" href="/live/">看直播與回放</a></p>
+      </div>
+    </div>
+  </Land>
+
+  <Land tone="paper" shape={3}>
+    <div class="road" tabindex="0" role="group" aria-label="協會在做的事">
+      <article class="stop a">
+        <Art src="/media/scroll/gather.webp" width={1400} height={933} alt="春天的庭園裡，小動物們在樹下的矮桌兩兩對弈" sizes="(min-width: 900px) 40rem, 100vw" />
+        <div><h2>好棋寶寶棋聚</h2><p>實體聚會、主題講座、友誼對局與新手交流。</p><p><a class="go" href="/gatherings/">棋聚介紹</a></p></div>
+      </article>
+      <Trail to="right" />
+      <article class="stop b">
+        <Art src="/media/scroll/camp.webp" width={1400} height={933} alt="木造工坊裡，小動物們各自做著機器人、風車和小車" sizes="(min-width: 900px) 40rem, 100vw" />
+        <div><h2>AI 共學營</h2><p>會員講師公開自己用 AI 做出來的成果。照著做，做不來就登記想學。</p><p><a class="go" href="/camp/">看成果與開團方式</a></p></div>
+      </article>
+      <Trail to="left" />
+      <article class="stop c">
+        <Art src="/media/scroll/library.webp" width={1400} height={933} alt="老樹的樹幹裡是一層層書架，狸貓站在梯子上拿書" sizes="(min-width: 900px) 40rem, 100vw" />
+        <div><h2>公開知識</h2><p>圍棋入門、圍棋歷史、AlphaGo 與 KataGo 的原理和操作。</p><p><a class="go" href="/knowledge/">讀文章</a></p></div>
+      </article>
+      <Trail to="right" />
+      <article class="stop d">
+        <Art src="/media/scroll/house.webp" width={1400} height={933} alt="小動物們帶著聽診器、相機、畫筆走上集會所的石階" sizes="(min-width: 900px) 40rem, 100vw" />
+        <div><h2>協會</h2><p>由醫療、法律、設計、行銷、圍棋等各行各業的會員組成，2024 年立案。</p><p><a class="go" href="/association/">認識協會</a>　<a class="go" href="/join/">加入協會</a></p></div>
+      </article>
+    </div>
+  </Land>
 </BaseLayout>
 <script>
   import { storyFinder } from '../lib/story-finder';
@@ -67,19 +132,61 @@ const lines = [
   document.querySelectorAll<HTMLElement>('[data-q]').forEach((x) => x.addEventListener('click', () => { q.value = x.dataset.q!; find(q.value); }));
 </script>
 <style>
-  section { margin-bottom: var(--space-16); }
-  h1, h2 { margin-top: 0; text-wrap: balance; }
-  .hero h1 { font-size: var(--text-lg); color: var(--color-primary); margin-bottom: var(--space-3); }
-  .situation { font-size: var(--text-3xl); font-weight: 700; line-height: 1.35; text-wrap: balance; }
-  .finder { background: var(--color-bg-soft); border-radius: var(--radius); padding: clamp(1.25rem, 4vw, 3rem); }
-  .finder label { font-weight: 700; }
-  .ask { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block: var(--space-2) var(--space-4); }
-  .ask input { flex: 1 1 16rem; min-width: 0; font: inherit; padding: var(--space-2) var(--space-4); border: 2px solid var(--color-accent); border-radius: var(--radius-sm); background: var(--color-surface); color: inherit; }
-  .presets { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin: 0 0 var(--space-4); }
-  .presets button { font: inherit; font-size: var(--text-xs); cursor: pointer; text-align: left; min-height: 2.75rem; padding: var(--space-1) var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-text); }
-  #status { font-weight: 700; min-height: 1.8em; }
-  .lines { list-style: none; margin: 0; padding: 0; }
-  .lines li { display: grid; gap: var(--space-1) var(--space-6); padding-block: var(--space-4); border-top: 1px solid var(--color-line); }
-  @media (min-width: 768px) { .lines li { grid-template-columns: 14rem 1fr; } }
-  .lines a { font-weight: 700; font-size: var(--text-lg); }
+  .hero { position: relative; display: grid; background: var(--color-paper); padding-bottom: clamp(4rem, 9vw, 7rem); }
+  .scene { line-height: 0; }
+  .scene :global(img) { width: 100%; height: clamp(16rem, 62vw, 30rem); object-fit: cover; mask: url('/media/shapes/hill.svg') center bottom / 100% 100% no-repeat; }
+  .words { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'name situation' 'act situation'; gap: var(--space-6) var(--space-4); align-items: start; padding: var(--space-4) clamp(1rem, 4vw, 2rem) 0; }
+  h1 { grid-area: name; margin: 0; font-size: var(--text-lg); line-height: 1.6; text-wrap: balance; }
+  h1 span { display: block; font-size: var(--text-base); word-break: keep-all; }
+  .situation { grid-area: situation; writing-mode: vertical-rl; margin: 0; font-size: clamp(2.1rem, 9.6vw, 2.9rem); line-height: 1.45; letter-spacing: 0.04em; }
+  .situation span { display: block; white-space: nowrap; }
+  .situation span + span { padding-top: 1.4em; }
+  .act { grid-area: act; align-self: end; margin: 0; }
+  @media (min-width: 900px) {
+    .hero { min-height: max(40rem, 34vw + 5rem); }
+    .scene { position: absolute; top: 0; left: calc(50% - 9.5rem); right: 0; }
+    .scene :global(img) { height: auto; aspect-ratio: 3 / 2; mask-image: url('/media/shapes/shore.svg'); }
+    .words { position: relative; width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 2rem; grid-template-columns: 13rem auto; justify-content: start; padding-top: clamp(2rem, 5vw, 4.5rem); gap: var(--space-8) clamp(1.5rem, 3vw, 3rem); pointer-events: none; }
+    .words > * { pointer-events: auto; }
+    h1 { font-size: var(--text-xl); }
+    h1 span { font-size: var(--text-lg); margin-top: var(--space-2); }
+    .situation { font-size: clamp(2.8rem, 3.9vw, 3.9rem); }
+  }
+  .ask-line { font-size: var(--text-lg); }
+  .ask-line p { margin-bottom: var(--space-6); }
+  .reply { display: grid; gap: var(--space-6); justify-items: center; padding-top: var(--space-8); }
+  .line { font-size: var(--text-xl); line-height: 1.7; margin: 0; max-width: 22em; }
+  .reply :global(.figure) { position: relative; width: min(62%, 30rem); }
+  @media (min-width: 900px) { .reply { grid-template-columns: minmax(0, 1fr) 30rem; align-items: end; gap: var(--space-16); } .reply :global(.figure) { width: 100%; margin-top: -5rem; } .line { justify-self: start; } }
+  .board { margin-top: var(--space-16); }
+  .where { font-weight: 700; color: var(--color-primary); margin-bottom: var(--space-2); }
+  :global(.trail-gap) { display: none; margin-top: var(--space-8); }
+  @media (min-width: 900px) { :global(.trail-gap) { display: block; } }
+  .choose { padding-bottom: var(--space-6); }
+  .finder { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6) var(--space-16); align-items: end; position: relative; }
+  .finder :global(.thinker) { position: absolute; right: 0; top: -5.5rem; width: 5.6rem; }
+  .finder h2 { padding-right: 6.5rem; }
+  @media (min-width: 900px) { .finder { grid-template-columns: 18rem minmax(0, 1fr); } .finder :global(.thinker) { position: static; width: 100%; } .finder h2 { padding-right: 0; } }
+  .ask { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-block: var(--space-3) var(--space-4); }
+  .ask input { flex: 1 1 16rem; min-width: 0; font: inherit; padding: var(--space-3) 0; border: 0; border-bottom: 3px solid var(--color-text); background: transparent; color: inherit; }
+  .presets { display: flex; gap: var(--space-1) var(--space-6); list-style: none; padding: 0; margin: 0; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+  @media (min-width: 900px) { .presets { flex-wrap: wrap; } }
+  .presets button { font: inherit; font-size: var(--text-sm); cursor: pointer; text-align: left; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--color-primary); text-decoration: underline; text-underline-offset: 0.3em; }
+  #status { font-weight: 700; margin: 0; }
+  /* 手機：四個地方排成一條左右滑的路；桌機：沿著棋子小路往下走 */
+  .road { display: flex; gap: var(--space-6); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * clamp(1rem, 4vw, 2rem)); padding-inline: clamp(1rem, 4vw, 2rem); scroll-padding-inline: clamp(1rem, 4vw, 2rem); }
+  .road > :global(.trail) { display: none; }
+  .stop { flex: 0 0 min(80vw, 26rem); scroll-snap-align: start; display: grid; gap: var(--space-4) clamp(1.5rem, 4vw, 4rem); align-content: start; }
+  .stop :global(img) { width: 100%; }
+  .stop > div > :last-child { margin-bottom: 0; }
+  @media (min-width: 900px) {
+    .road { display: grid; gap: var(--space-4); overflow: visible; margin: 0; padding: 0; }
+    .road > :global(.trail) { display: block; }
+    .stop { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; }
+    .stop > :global(*) { grid-row: 1; }
+    .a :global(img) { grid-column: 1 / 8; } .a div { grid-column: 8 / 13; }
+    .b :global(img) { grid-column: 6 / 13; } .b div { grid-column: 1 / 6; }
+    .c :global(img) { grid-column: 2 / 8; } .c div { grid-column: 8 / 13; align-self: end; padding-bottom: var(--space-12); }
+    .d :global(img) { grid-column: 5 / 13; } .d div { grid-column: 1 / 5; }
+  }
 </style>

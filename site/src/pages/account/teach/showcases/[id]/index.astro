@@ -95,7 +95,7 @@ const ex = EXAMPLES;
   <div class="prose">
     <h1>{s.title || '新成果'}</h1>
     <p class="muted">狀態：{label(SHOWCASE_STATUS, s.status)}{s.status === 'published' && <>．<a href={`/camp/r/${s.slug}/`}>看公開頁</a>．修改會直接生效，已開的團不受影響</>}{s.review_note && `．協會意見：${s.review_note}`}．<a href={`/camp/r/${s.slug}/`}>預覽</a>．<a href={`${base}materials/`}>技能單張</a></p>
-    <nav class="steps">{STEPS.map((n, i) => <a href={`${base}?step=${i + 1}`} aria-current={step === i + 1 ? 'step' : undefined}>{i + 1}. {n}</a>)}</nav>
+    <nav class="board-steps">{STEPS.map((n, i) => <a href={`${base}?step=${i + 1}`} aria-current={step === i + 1 ? 'step' : undefined}>{i + 1}. {n}</a>)}</nav>
     {message && <p class="notice">{message}</p>}
     {error && <p class="notice notice-error">{error}</p>}
     {!canEdit && <p class="notice">{s.status === 'submitted' ? '審核中，暫時不能修改。' : '這項成果已下架。'}</p>}

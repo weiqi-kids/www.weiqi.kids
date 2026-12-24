@@ -1,0 +1,7 @@
+---
+// 標題換行只斷在標點後面，不斷在詞中間。
+interface Props { text: string }
+const parts = Astro.props.text.split(/(?<=[，、。；！？])(?![」』])/);
+---
+{parts.map((p) => <span class="phrase">{p}</span>)}
+<style>.phrase { display: inline-block; }</style>

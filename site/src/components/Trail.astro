@@ -1,0 +1,7 @@
+---
+// 黑白棋子排成的小路，把上一段帶到下一段。純裝飾。
+interface Props { to?: 'left' | 'right'; class?: string }
+const { to = 'right', class: extra } = Astro.props;
+const d = to === 'right' ? 'M20 20C60 150 420 40 560 110s200 120 420 90' : 'M980 20C940 150 580 40 440 110S240 230 20 200';
+---
+<svg class:list={['trail', extra]} viewBox="0 0 1000 230" aria-hidden="true"><path class="b" d={d} /><path class="rim" d={d} /><path class="w" d={d} /></svg>
