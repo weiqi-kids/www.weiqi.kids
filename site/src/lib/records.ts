@@ -1,6 +1,6 @@
 // 匯入棋譜：圍棋 SGF、西洋棋 PGN。只取主線；讀不出來回傳 null。
 import { Chess } from 'chess.js';
-import { SIZE, replay, type Move } from './go';
+import { SIZE, legal, type Move } from './go.ts';
 export interface Imported { moves: unknown[]; start: string }
 
 export function readSgf(text: string): Imported | null {
@@ -23,7 +23,7 @@ export function readSgf(text: string): Imported | null {
       if (!/^\s*\[/.test(text.slice(i))) name = '';
     } else { if (/[A-Z]/.test(c)) name += c; i++; }
   }
-  return moves.length && moves.length <= 500 && replay(moves) ? { moves, start: '' } : null;
+  return moves.length && moves.length <= 500 && legal(moves) ? { moves, start: '' } : null;
 }
 // "dd" 一點，或讓子常用的 "dd:pp" 整塊。
 function expand(v: string): number[][] | null {

@@ -33,61 +33,72 @@ const adult = Boolean(status?.adult_declared_at), live = room.status === 'live';
 const isHost = me?.id === room.host_id, boss = isHost || me?.is_admin === 1;
 const old = live ? [] : (await db().prepare('SELECT m.id, m.body, a.display_name AS name FROM live_messages m JOIN accounts a ON a.id = m.account_id WHERE m.room_id = ? AND m.hidden_by IS NULL ORDER BY m.created_at LIMIT 500').bind(room.id).all<{ id: string; body: string; name: string }>()).results;
 const DONE: Record<string, string> = { adult: '已記下你的聲明，可以留言了。', report: '檢舉已送出，協會會處理。', noreport: '檢舉沒有送出：原因要寫，而且一次最多 20 件待處理。' };
-const done = Astro.url.searchParams.has('existed') ? '你已經有一場正在進行的直播，先結束它才能開新的。' : DONE[Astro.url.searchParams.get('done') ?? ''];
+const done = DONE[Astro.url.searchParams.get('done') ?? ''];
 const login = `/auth/login/?next=${here}`;
+// 所有功能都在同一個螢幕裡，用分頁切換，不必捲動頁面。
+const tabs = [['chat', '留言'], ...(live && isHost ? [['host', '主持']] : []), ...(live && room.voice === 1 ? [['voice', '語音']] : []), ...(room.video_id ? [['video', '影片']] : []), ['more', '更多']];
 ---
-<AppLayout title={room.title} breadcrumbs={[{ name: '擺棋直播', href: '/live/' }, { name: room.title, href: here }]}>
-  <h1>{room.title}</h1>
-  <p class="status">{live ? <strong class="on">直播中</strong> : <strong>回看</strong>}．{GAMES[room.game]}．主持人 {room.host}{live && <>．<span id="count">連線中</span></>}</p>
-  {done && <p class="notice" role="status">{done}</p>}
-  <div class="live" id="live" data-id={room.id} data-game={room.game} data-live={live ? '1' : undefined} data-host={isHost ? '1' : undefined} data-boss={boss ? '1' : undefined} data-me={me?.id} data-moves={room.moves} data-start={room.start}>
-    <div>
-      <svg id="goban" class="goban" viewBox="0 0 760 760" role="application" tabindex="0" aria-label={`${GAMES[room.game]}棋盤`}></svg>
+<AppLayout title={room.title} breadcrumbs={[{ name: '擺棋直播', href: '/live/' }, { name: room.title, href: here }]} full>
+  <div class="room" id="live" data-id={room.id} data-game={room.game} data-live={live ? '1' : undefined} data-host={isHost ? '1' : undefined} data-boss={boss ? '1' : undefined} data-me={me?.id} data-moves={room.moves} data-start={room.start}>
+    <header class="bar">
+      <a class="leave" href="/live/">離開</a>
+      <div>
+        <h1>{room.title}</h1>
+        <p class="status">{live ? <strong class="on">直播中</strong> : <strong>回看</strong>}{live && <>．<span id="count">連線中</span></>}．{GAMES[room.game]}．{room.host}</p>
+      </div>
+      {live && boss && <button class="end" type="button" id="end">結束直播</button>}
+    </header>
+    <div class="table"><svg id="goban" class="goban" viewBox="0 0 760 760" role="application" tabindex="0" aria-label={`${GAMES[room.game]}棋盤`}></svg></div>
+    <div class="control">
       <div class="board-steps">
         <button type="button" id="prev" disabled>上一手</button><button type="button" id="next" disabled>下一手</button>
-        <button type="button" id="cut" hidden>刪掉這手之後</button>
         <strong id="where" aria-live="polite"></strong>
       </div>
-      <p id="warn" class="warn" role="alert"></p>
-      {live && <p id="turn"></p>}
-      {live && isHost && (
-        <div class="host">
-          <label class="check"><input type="checkbox" id="open" />讓登入的人一起擺棋</label>
-          <div class="form-field"><label for="rule">這一手的道理（觀眾會看到對應的處境和故事）</label>
-            <select id="rule"><option value="">先不標</option>{principles.map((p) => <option value={p.id}>{p.rule}</option>)}</select></div>
-          <details><summary>匯入棋譜</summary>
-            <div class="form-field"><label for="record">貼上{room.game === 'go' ? ' SGF' : ' PGN'} 內容</label><textarea id="record" rows="4"></textarea></div>
-            <button class="btn btn-ghost" type="button" id="import">讀進棋盤</button>
-          </details>
-        </div>
-      )}
-      <div id="principle" class="principle" hidden><p><strong data-rule></strong></p><p data-line></p><p><a data-link target="_blank">看這個道理的故事</a></p></div>
+      <div class="says">
+        <p id="warn" class="warn" role="alert"></p>
+        <p id="mini" class="mini" hidden><a target="_blank"></a></p>
+        <p id="turn">{!live && '用上一手、下一手看整盤棋。'}</p>
+        <button type="button" id="cut" hidden>刪掉這手之後</button>
+      </div>
     </div>
-    <div>
-      {room.video_id && <YouTube id={room.video_id} title={room.title} />}
-      {live && room.voice === 1 && (
-        <section>
-          <h2>語音</h2>
-          <p id="voices">還沒有人說話</p>
-          <p class="row"><button class="btn btn-ghost" type="button" id="listen">開始聽</button>{adult && <button class="btn btn-ghost" type="button" id="speak">開麥克風說話</button>}</p>
-          <p class="fine">語音是參加者彼此直接連線，其他參加者的電腦可能看得到你的 IP 位址。語音不會錄下來。</p>
-        </section>
-      )}
-      <section>
-        <h2>留言</h2>
+    <div class="side">
+      {done && <p class="notice" role="status">{done}</p>}
+      <div id="principle" class="principle" hidden><p><strong data-rule></strong>　<a data-link target="_blank">看故事</a></p><p data-line></p></div>
+      <div class="tabs" role="tablist" aria-label="直播間功能">
+        {tabs.map(([id, name], i) => <button type="button" role="tab" id={`tab-${id}`} aria-controls={`panel-${id}`} aria-selected={i ? 'false' : 'true'} tabindex={i ? -1 : 0}>{name}</button>)}
+      </div>
+      <section id="panel-chat" class="chat" role="tabpanel" aria-labelledby="tab-chat">
         <ol id="messages" class="messages" tabindex="0" aria-label="留言">{old.map((m) => <li><strong>{m.name}</strong><span>{m.body}</span></li>)}</ol>
         {live && (!me ? <p><a href={login}>登入</a>後可以留言。</p> : status?.muted_at ? <p>你的帳號目前被禁言。</p> : adult ? (
           <form id="say" class="say"><label class="visually-hidden" for="text">留言</label><input id="text" maxlength="200" autocomplete="off" required placeholder="寫下你的想法" /><button class="btn" type="submit">送出</button></form>
         ) : (
-          <form method="post"><input type="hidden" name="action" value="adult" />
+          <form method="post" class="adult"><input type="hidden" name="action" value="adult" />
             <label class="check"><input type="checkbox" name="confirm" value="yes" required />我已滿 18 歲。留言和語音只開放給成年人。</label>
             <button class="btn btn-ghost" type="submit">確認後開始留言</button></form>
         ))}
       </section>
-      <p class="row">
-        {me ? <button class="link-button" type="button" id="report">檢舉這場直播</button> : <a href={login}>登入後可以檢舉</a>}
-        {live && boss && <button class="btn btn-ghost" type="button" id="end">結束直播</button>}
-      </p>
+      {live && isHost && (
+        <section id="panel-host" role="tabpanel" aria-labelledby="tab-host" hidden>
+          <label class="check"><input type="checkbox" id="open" />讓登入的人一起擺棋</label>
+          <div class="form-field"><label for="rule">這一手的道理，觀眾會看到</label>
+            <select id="rule"><option value="">先不標</option>{principles.map((p) => <option value={p.id}>{p.rule}</option>)}</select></div>
+          <div class="form-field"><label for="record">匯入棋譜：貼上{room.game === 'go' ? ' SGF' : ' PGN'}</label><textarea id="record" rows="1"></textarea></div>
+          <button class="btn btn-ghost" type="button" id="import">讀進棋盤</button>
+        </section>
+      )}
+      {live && room.voice === 1 && (
+        <section id="panel-voice" role="tabpanel" aria-labelledby="tab-voice" hidden>
+          <p id="voices">還沒有人說話</p>
+          <p class="row"><button class="btn btn-ghost" type="button" id="listen">開始聽</button>{adult && <button class="btn btn-ghost" type="button" id="speak">開麥克風說話</button>}</p>
+          {!me ? <p><a href={login}>登入</a>後可以說話。</p> : !adult && <p>先在「留言」確認已滿 18 歲，才能說話。</p>}
+          <p class="fine">語音是參加者彼此直接連線，其他參加者的電腦可能看得到你的 IP 位址。語音不會錄下來。</p>
+        </section>
+      )}
+      {room.video_id && <section id="panel-video" class="video" role="tabpanel" aria-labelledby="tab-video" hidden><YouTube id={room.video_id} title={room.title} /></section>}
+      <section id="panel-more" role="tabpanel" aria-labelledby="tab-more" hidden>
+        <p><a class="go" id="find" href="/moves/find/" target="_blank">用這個局面找對局</a></p>
+        <p>{me ? <button class="link-button" type="button" id="report">檢舉這場直播</button> : <a href={login}>登入後可以檢舉</a>}</p>
+      </section>
     </div>
   </div>
   <dialog id="report-box" aria-labelledby="report-title">
@@ -102,7 +113,7 @@ const login = `/auth/login/?next=${here}`;
 </AppLayout>
 <script>
   import principles from '../../data/principles.json';
-  import { loadGame, type GameId } from '../../lib/board-games';
+  import { findHref, loadGame, type GameId } from '../../lib/board-games';
   import { voiceMesh, type Peer } from '../../lib/live-voice';
   const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
   const box = $('live'), d = box.dataset, goban = $<SVGSVGElement>('goban');
@@ -115,6 +126,14 @@ const login = `/auth/login/?next=${here}`;
   const send = (m: unknown) => { if (socket?.readyState === 1) socket.send(JSON.stringify(m)); };
   goban.setAttribute('viewBox', game.view);
 
+  // 功能分頁：點選或用左右鍵切換。
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+  const pick = (t: HTMLButtonElement) => tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; $(x.getAttribute('aria-controls')!).hidden = !on; if (on) x.classList.remove('fresh'); });
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', (e) => { const n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (n) { const x = tabs[(i + n + tabs.length) % tabs.length]; pick(x); x.focus(); e.preventDefault(); } });
+  });
+
   function draw() {
     const now = moves.slice(0, at), free = !live || canPlay();
     goban.innerHTML = game.draw(now, start, { from, cursor });
@@ -122,6 +141,7 @@ const login = `/auth/login/?next=${here}`;
     $<HTMLButtonElement>('prev').disabled = !free || !at;
     $<HTMLButtonElement>('next').disabled = !free || at >= moves.length;
     $('cut').hidden = !canPlay() || at >= moves.length;
+    $<HTMLAnchorElement>('find').href = findHref(game.query(now, start));
     if (live) $('turn').textContent = canPlay() ? '點棋盤就能擺棋。' : open ? '主持人開放大家擺棋，登入就能一起擺。' : '主持人正在擺棋，棋盤會自動更新。';
   }
   const share = (m: unknown[], n: number, s = start) => send({ t: 'board', moves: m, at: n, start: s, rev });
@@ -157,6 +177,7 @@ const login = `/auth/login/?next=${here}`;
 
   if (live) {
     const list = $('messages');
+    new ResizeObserver(() => { list.scrollTop = list.scrollHeight; }).observe(list); // 轉方向或跳出鍵盤後，仍停在最新一則
     const tool = (label: string, run: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'link-button'; b.textContent = label; b.addEventListener('click', run); return b; };
     function say(m: { id: string; body: string; account: string; name: string }) {
       const li = document.createElement('li'), name = document.createElement('strong'), text = document.createElement('span'), tools = document.createElement('span');
@@ -169,6 +190,7 @@ const login = `/auth/login/?next=${here}`;
       list.appendChild(li);
       while (list.children.length > 200) list.firstElementChild!.remove();
       if (bottom) list.scrollTop = list.scrollHeight;
+      if ($('panel-chat').hidden && m.account !== d.me) $('tab-chat').classList.add('fresh'); // 有新留言，在分頁上點一顆紅點
     }
     const voice = voiceMesh(send, `/api/live/${d.id}/ice/`, warn);
     const listen = document.getElementById('listen'), speak = document.getElementById('speak');
@@ -186,7 +208,9 @@ const login = `/auth/login/?next=${here}`;
         else if (m.t === 'board') {
           ({ moves, at, start, rev, open } = m); from = undefined;
           const p = principles.find((x) => x.id === m.rule), card = $('principle');
-          card.hidden = !p;
+          const mini = $('mini'), link = mini.querySelector('a')!;
+          card.hidden = mini.hidden = !p;
+          if (p) { link.href = `/moves/${p.id}/`; link.textContent = `${p.rule}：${p.situation.replace(/[「」。]/g, '')}`; }
           if (p) { card.querySelector('[data-rule]')!.textContent = `${p.rule}：${p.situation}`; card.querySelector('[data-line]')!.textContent = p.line; card.querySelector('a')!.href = `/moves/${p.id}/`; }
           if (isHost) { $<HTMLInputElement>('open').checked = open; (document.getElementById('rule') as unknown as { value: string }).value = m.rule; }
           draw();
@@ -226,61 +250,98 @@ const login = `/auth/login/?next=${here}`;
   draw();
 </script>
 <style>
-  h1 { margin-bottom: var(--space-2); overflow-wrap: anywhere; }
-  .status { margin-bottom: var(--space-6); }
-  .live { display: grid; gap: var(--space-12) clamp(2rem, 5vw, 5rem); align-items: start; }
-  .live > div { min-width: 0; }
-  .goban { touch-action: manipulation; }
-  /* 手機底部有固定選單，跳到任何控制項都留出它的高度 */
-  .live :is(a, button, input, select, textarea, summary, svg) { scroll-margin-block: var(--space-4) calc(var(--tabbar) + var(--space-6)); }
+  /* 整間直播剛好一個螢幕：頁面不捲動，只有留言和面板在自己的框裡捲。 */
+  .room { --bar: 3.5rem; --control: 5.5rem; --tabs: 2.75rem; --board: min(100vw, 100dvh - 20.5rem); position: relative; display: grid; height: 100dvh; overflow: hidden; background: var(--color-paper);
+    grid-template: 'bar' var(--bar) 'table' var(--board) 'control' var(--control) 'side' minmax(0, 1fr) / minmax(0, 1fr); }
+  .bar { grid-area: bar; display: flex; align-items: center; gap: var(--space-3); padding-inline: var(--space-3); min-width: 0; }
+  .bar > div { flex: 1 1 auto; min-width: 0; }
+  h1, .status { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  h1 { font-size: var(--text-base); line-height: 1.35; }
+  .status { font-size: var(--text-xs); line-height: 1.35; }
+  .leave, .end { flex: none; display: grid; place-items: center; min-height: 2.75rem; padding: 0 var(--space-2); font: inherit; font-size: var(--text-xs); font-weight: 700; }
+  .end { border: 2px solid var(--color-danger-line); background: transparent; color: var(--color-danger-line); cursor: pointer; }
   .on { color: var(--color-primary); }
-  .on::before { content: ''; display: inline-block; width: 0.75em; height: 0.75em; margin-right: var(--space-2); border-radius: 50%; background: currentColor; }
-  /* 上一手、下一手是最常按的，在手機各佔一半寬 */
-  .board-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
-  .board-steps button { min-height: 3.25rem; border: 2px solid var(--color-text); background: transparent; font-weight: 700; }
-  .board-steps button:hover:not(:disabled) { background: var(--color-earth); }
-  .board-steps #cut { grid-column: 1 / -1; }
-  .board-steps strong { grid-column: 1 / -1; margin: 0; }
-  .warn { margin-block: var(--space-2); color: var(--color-danger-line); font-weight: 700; }
-  .warn:empty { margin: 0; }
-  #turn { margin-block: var(--space-2) 0; }
-  .host { margin-top: var(--space-6); padding: var(--space-4) var(--space-4) var(--space-6); background: var(--color-earth); }
-  .host .form-field { margin-block: var(--space-3); }
-  .host select, .host textarea { width: 100%; min-width: 0; min-height: 3rem; border: 2px solid var(--color-text); }
-  summary { cursor: pointer; font-weight: 700; padding-block: var(--space-2); }
-  .check { display: flex; align-items: flex-start; gap: var(--space-3); min-height: 2.75rem; padding-block: var(--space-1); cursor: pointer; }
-  .check input { width: 1.5rem; height: 1.5rem; margin: 0.35rem 0 0; flex: none; accent-color: var(--chart-stone-black); }
-  .row { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); align-items: center; }
-  .fine { font-size: var(--text-xs); color: var(--color-ink-soft); }
-  .principle { border-top: 2px solid var(--color-text); padding-top: var(--space-4); margin-top: var(--space-6); }
-  .principle p { margin-bottom: var(--space-2); }
-  .principle [data-rule] { font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.5; }
-  .live section { margin-bottom: var(--space-8); }
-  .live h2 { margin: 0 0 var(--space-3); }
-  .messages { list-style: none; margin: 0 0 var(--space-4); padding: 0; max-height: 26rem; overflow-y: auto; overscroll-behavior: contain; border-block: 2px solid var(--color-text); }
-  .messages:empty { border-bottom: 0; }
-  .messages :global(li) { padding-block: var(--space-3); overflow-wrap: anywhere; }
+  .on::before { content: ''; display: inline-block; width: 0.65em; height: 0.65em; margin-right: var(--space-1); border-radius: 50%; background: currentColor; }
+  .table { grid-area: table; display: grid; justify-items: center; min-height: 0; }
+  .goban { width: var(--board); height: var(--board); max-width: none; box-shadow: none; touch-action: manipulation; }
+  .control { grid-area: control; padding: var(--space-1) var(--space-3) 0; min-width: 0; }
+  .board-steps { flex-wrap: nowrap; margin: 0; }
+  .board-steps button, .says button { flex: none; min-height: 2.9rem; padding: 0 var(--space-3); border: 2px solid var(--color-text); background: transparent; font: inherit; font-size: var(--text-xs); font-weight: 700; cursor: pointer; }
+  .board-steps button:hover:not(:disabled), .says button:hover { background: var(--color-earth); }
+  .board-steps strong { min-width: 0; margin-left: auto; font-size: var(--text-xs); line-height: 1.3; text-align: right; }
+  .says { display: flex; align-items: center; gap: var(--space-2); height: 2.5rem; }
+  .says p { margin: 0; min-width: 0; font-size: var(--text-xs); line-height: 1.2; }
+  .says button { margin-left: auto; min-height: 2.3rem; }
+  .warn { color: var(--color-danger-line); font-weight: 700; }
+  .warn:not(:empty) ~ p, .warn:empty, .mini:not([hidden]) + #turn { display: none; }
+  .mini { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .side { grid-area: side; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .side > .notice { flex: none; margin: 0; padding: var(--space-1) var(--space-3); font-size: var(--text-xs); }
+  .side > .principle { display: none; }
+  .principle { flex: none; padding: var(--space-1) var(--space-3); background: var(--color-meadow); }
+  .principle p { margin: 0; font-size: var(--text-xs); line-height: 1.5; }
+  .tabs { order: 9; margin-top: auto; flex: none; display: flex; background: var(--color-earth); }
+  .tabs button { position: relative; flex: 1 1 0; min-width: 0; min-height: var(--tabs); padding: 0; border: 0; background: transparent; color: var(--color-ink-soft); font: inherit; font-size: var(--text-xs); font-weight: 700; cursor: pointer; }
+  .tabs [aria-selected='true'] { background: var(--color-paper); color: var(--color-primary); box-shadow: inset 0 4px 0 var(--color-primary); }
+  .tabs .fresh::after { content: ''; display: inline-block; width: 0.6em; height: 0.6em; margin-left: 0.3em; border-radius: 50%; background: var(--chart-red); }
+  [role='tabpanel'] { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-2) var(--space-3) calc(var(--space-2) + env(safe-area-inset-bottom)); }
+  [role='tabpanel'] p { margin-bottom: var(--space-2); }
+  /* 手機：分頁在螢幕最底，留言以外的面板往上蓋住棋盤下緣，按「留言」就收起來 */
+  [role='tabpanel']:not(.chat) { position: absolute; inset: auto 0 var(--tabs); z-index: 2; max-height: calc(100dvh - var(--tabs)); background: var(--color-paper); border-top: 3px solid var(--color-text); }
+  .chat { display: flex; flex-direction: column; overflow: hidden; }
+  .chat > p, .chat form { flex: none; margin: 0; }
+  .messages { flex: 1 1 0; min-height: 0; list-style: none; margin: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .messages:empty::before { content: '還沒有留言'; color: var(--color-ink-muted); }
+  .messages :global(li) { padding-block: var(--space-1); line-height: 1.5; overflow-wrap: anywhere; }
   .messages :global(li + li) { border-top: 1px solid var(--color-line); }
-  .messages :global(strong) { margin-right: var(--space-3); color: var(--color-primary); }
-  .messages :global(.tools) { display: flex; gap: var(--space-6); font-size: var(--text-xs); }
+  .messages :global(strong) { margin-right: var(--space-2); color: var(--color-primary); }
+  .messages :global(.tools) { display: inline-flex; gap: var(--space-4); margin-left: var(--space-3); font-size: var(--text-xs); }
   .messages :global(.tools:empty) { display: none; }
   .messages :global(.tools button) { min-height: 2.75rem; }
   .say { display: flex; gap: var(--space-3); align-items: stretch; }
-  .say input { flex: 1 1 auto; min-width: 0; font: inherit; padding: var(--space-2) 0; border: 0; border-bottom: 3px solid var(--color-text); background: transparent; }
-  .say .btn { flex: none; padding-inline: var(--space-4); }
+  .say input { flex: 1 1 auto; min-width: 0; font: inherit; padding: var(--space-1) 0; border: 0; border-bottom: 3px solid var(--color-text); background: transparent; }
+  .say .btn { flex: none; padding: var(--space-1) var(--space-4); }
+  .adult .btn { padding: var(--space-1) var(--space-4); }
+  .check { display: flex; align-items: flex-start; gap: var(--space-3); min-height: 2.75rem; line-height: 1.5; cursor: pointer; }
+  .check input { width: 1.5rem; height: 1.5rem; margin: 0.2rem 0 0; flex: none; accent-color: var(--chart-stone-black); }
+  .form-field { margin-bottom: var(--space-2); }
+  .form-field select, .form-field textarea { width: 100%; min-width: 0; min-height: 2.75rem; padding: var(--space-1) var(--space-2); border: 2px solid var(--color-text); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: center; }
+  .fine { font-size: var(--text-xs); line-height: 1.5; color: var(--color-ink-soft); }
+  .video { display: grid; justify-items: center; }
+  .video :global(.yt) { width: 100%; max-width: 40rem; margin: 0; }
+  .video :global(figcaption) { display: none; }
   dialog { border: 3px solid var(--color-text); background: var(--color-paper); color: var(--color-text); padding: var(--space-6); width: min(32rem, 92vw); }
   dialog h2 { margin-top: 0; }
   dialog textarea { width: 100%; border: 2px solid var(--color-text); }
   dialog .row { margin-bottom: 0; }
-  @media (min-width: 640px) {
-    .board-steps { display: flex; }
-    .board-steps button { padding-inline: var(--space-6); }
-    .board-steps strong { margin-left: auto; }
+  @media (min-width: 640px) { .room { --board: min(100vw, 100dvh - 28rem); } }
+  @media (max-width: 639px) and (max-height: 38rem) { .room { --bar: 3rem; --control: 4.75rem; --board: min(100vw, 100dvh - 17.5rem); } .says { height: 1.75rem; } .says button { min-height: 1.75rem; } }
+  /* 橫的螢幕：棋盤在左，其他在右 */
+  @media (min-aspect-ratio: 1/1) {
+    .room { --bar: 3.75rem; --control: 5.75rem; --board: min(100dvh - var(--bar) - var(--control) - 0.75rem, 100vw - 24rem); grid-template: 'bar bar' var(--bar) 'table side' var(--board) 'control side' minmax(var(--control), 1fr) / var(--board) minmax(0, 1fr); column-gap: var(--space-6); padding-inline: var(--space-4); }
+    .bar, .control { padding-inline: 0; }
+    .side { padding-bottom: var(--space-3); }
+    .side > .principle:not([hidden]) { display: block; }
+    .mini, .mini:not([hidden]) { display: none; }
+    .warn:empty ~ #turn { display: block; }
+    .tabs { order: 0; margin-top: 0; }
+    [role='tabpanel']:not(.chat) { position: static; max-height: none; border: 0; }
   }
-  @media (min-width: 900px) {
-    /* 棋盤不超過視窗高度，連同按鈕一眼看得到 */
-    .live { grid-template-columns: minmax(0, min(38rem, 100vh - 9rem)) minmax(0, 1fr); }
-    .messages { max-height: max(20rem, 100vh - 26rem); }
+  @media (min-width: 1100px) and (min-aspect-ratio: 1/1) {
+    h1 { font-size: var(--text-lg); }
+    .bar > div { display: flex; align-items: baseline; gap: var(--space-4); }
+    .status { font-size: var(--text-sm); }
   }
-  [hidden], .board-steps [hidden] { display: none; }
+  /* 手機橫放：高度很小，棋盤佔滿左邊 */
+  @media (min-aspect-ratio: 1/1) and (max-height: 33rem) {
+    .room { --board: min(100dvh, 100vw - 20rem); grid-template: 'table bar' var(--bar) 'table control' var(--control) 'table side' minmax(0, 1fr) / var(--board) minmax(0, 1fr); column-gap: var(--space-3); padding-inline: 0 var(--space-2); }
+    .side { padding-bottom: 0; }
+    .side > .principle:not([hidden]) { display: none; }
+    .mini:not([hidden]) { display: block; }
+    .mini:not([hidden]) + #turn { display: none; }
+    .tabs { order: 9; margin-top: auto; }
+    [role='tabpanel']:not(.chat) { position: absolute; left: calc(var(--board) + var(--space-3)); max-height: calc(100dvh - var(--tabs)); border-top: 3px solid var(--color-text); }
+  }
+  [hidden], .says [hidden], .chat[hidden], .video[hidden], .side > [hidden] { display: none; }
 </style>

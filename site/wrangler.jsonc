@@ -23,7 +23,11 @@
   "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "f3def0d372114da183d5f25e6cb6d4e5" }],
   // 故事搜尋（ADR 0017）：用 bge-m3 把關鍵字與故事轉成向量；每個 IP 每分鐘限 20 次。
   "ai": { "binding": "AI", "remote": true },
-  "ratelimits": [{ "name": "SEARCH_LIMIT", "namespace_id": "1701", "simple": { "limit": 20, "period": 60 } }],
+  // 找對局一次請求只掃幾千盤，頁面會連續問，所以上限較高。
+  "ratelimits": [
+    { "name": "SEARCH_LIMIT", "namespace_id": "1701", "simple": { "limit": 20, "period": 60 } },
+    { "name": "GAME_LIMIT", "namespace_id": "1702", "simple": { "limit": 120, "period": 60 } }
+  ],
   // 直播間（ADR 0017）：一間一個 Durable Object。
   "durable_objects": { "bindings": [{ "name": "LIVE", "class_name": "LiveRoom" }] },
   "migrations": [{ "tag": "live-v1", "new_sqlite_classes": ["LiveRoom"] }],

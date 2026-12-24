@@ -1,0 +1,65 @@
+---
+// 一盤棋：從找對局點進來，停在棋形出現的那一手。數量很多而且是別處的棋譜，不進搜尋引擎。
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { GAMES, findHref, loadGame } from '../../../lib/board-games';
+import { unpackMoves } from '../../../lib/game-search';
+import { readGame } from '../../../server/games';
+export const prerender = false;
+const found = await readGame(Astro.params.id!);
+if (!found) return new Response('Not found', { status: 404 });
+const { meta, collection } = found, kind = collection.game, rules = await loadGame(kind);
+const moves = unpackMoves(kind, found.moves);
+const at = Math.min(Math.max(Number.parseInt(Astro.url.searchParams.get('at') ?? '', 10) || 0, 0), moves.length), now = moves.slice(0, at);
+const players = meta.b || meta.w ? (kind === 'go' ? [['黑', meta.b], ['白', meta.w]] : [['白', meta.w], ['黑', meta.b]]) : [];
+const title = players.length ? players.map(([side, name]) => `${side} ${name || '不詳'}`).join('．') : `${GAMES[kind]}對局`;
+const facts = [['賽事', meta.e], ['日期', meta.d], ['結果', meta.r], ['手數', `${moves.length} 手`]].filter((f) => f[1]);
+---
+<BaseLayout title={title} noindex breadcrumbs={[{ name: '這一手的道理', href: '/moves/' }, { name: '找對局', href: '/moves/find/' }, { name: '這盤棋', href: `/moves/games/${Astro.params.id}/` }]}>
+  <div class="game" id="game" data-kind={kind} data-start={meta.s} data-moves={JSON.stringify(moves)}>
+    <div>
+      <svg id="goban" class="goban" viewBox={rules.view} role="img" aria-label={`${GAMES[kind]}棋盤`} set:html={rules.draw(now, meta.s)} />
+      <input id="seek" type="range" min="0" max={moves.length} value={at} aria-label="手數" />
+      <div class="board-steps">
+        <button type="button" id="prev">上一手</button><button type="button" id="next">下一手</button>
+        <strong id="where" aria-live="polite">{at ? rules.label(now, meta.s) : '開始的局面'}</strong>
+      </div>
+    </div>
+    <div>
+      <h1>{title}</h1>
+      <dl class="facts">{facts.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+      <p><a class="btn" id="find" href={findHref(rules.query(now, meta.s))} rel="nofollow">用這個局面找對局</a></p>
+      <p class="muted">棋譜來源：{collection.url ? <a href={collection.url} rel="noopener">{collection.name}</a> : collection.name}．授權 {collection.licenseUrl ? <a href={collection.licenseUrl} rel="noopener">{collection.license}</a> : collection.license}{meta.u && <>．<a href={meta.u} rel="noopener nofollow">原始頁面</a></>}</p>
+    </div>
+  </div>
+</BaseLayout>
+<script>
+  import { findHref, loadGame, type GameId } from '../../../lib/board-games';
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const d = $('game').dataset, start = d.start ?? '', moves = JSON.parse(d.moves!) as unknown[], game = await loadGame(d.kind as GameId);
+  const seek = $<HTMLInputElement>('seek'), prev = $<HTMLButtonElement>('prev'), next = $<HTMLButtonElement>('next');
+  function go(n: number) {
+    const now = moves.slice(0, n);
+    document.getElementById('goban')!.innerHTML = game.draw(now, start);
+    $('where').textContent = n ? game.label(now, start) : '開始的局面';
+    $<HTMLAnchorElement>('find').href = findHref(game.query(now, start));
+    seek.value = String(n); prev.disabled = !n; next.disabled = n >= moves.length;
+  }
+  seek.addEventListener('input', () => go(Number(seek.value)));
+  prev.addEventListener('click', () => go(Number(seek.value) - 1));
+  next.addEventListener('click', () => go(Number(seek.value) + 1));
+  document.addEventListener('keydown', (e) => {
+    if (e.target === seek || e.altKey || e.metaKey || e.ctrlKey) return;
+    if (e.key === 'ArrowLeft' && !prev.disabled) prev.click(); else if (e.key === 'ArrowRight' && !next.disabled) next.click();
+  });
+  go(Number(seek.value));
+</script>
+<style>
+  .game { display: grid; gap: var(--space-8) var(--space-12); align-items: start; }
+  .game > div { min-width: 0; }
+  h1 { font-size: var(--text-xl); overflow-wrap: anywhere; }
+  #seek { display: block; width: 100%; height: 2.75rem; margin: var(--space-2) 0 0; accent-color: var(--color-primary); }
+  .board-steps { margin-top: 0; }
+  .facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-1) var(--space-6); margin: 0 0 var(--space-6); }
+  .facts dt { font-weight: 700; } .facts dd { margin: 0; overflow-wrap: anywhere; }
+  @media (min-width: 900px) { .game { grid-template-columns: min(38rem, 100vh - 14rem) minmax(0, 1fr); } }
+</style>

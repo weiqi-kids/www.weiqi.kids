@@ -42,6 +42,32 @@ export function replay(moves: Move[], start: Board = new Map()): Board[] | null 
   return boards;
 }
 
+// 只問整盤合不合法，規則同 replay；匯入上萬盤棋譜時用，快很多。
+export function legal(moves: Move[]): boolean {
+  const board = new Uint8Array(SIZE * SIZE), at = (p: Point) => p[1] * SIZE + p[0];
+  // 沒有氣時回傳整塊，有氣回傳 null。
+  const dead = (p: Point) => {
+    const c = board[at(p)], stones = [p], seen = new Set([at(p)]);
+    for (let i = 0; i < stones.length; i++) for (const n of near(stones[i])) {
+      const q = at(n);
+      if (!board[q]) return null;
+      if (board[q] === c && !seen.has(q)) { seen.add(q); stones.push(n); }
+    }
+    return stones;
+  };
+  let before = -1, took = -1; // 上一手的位置，與它剛好只提一子時的那一點
+  for (const m of moves) {
+    const p = at(m), gone: number[] = [];
+    if (board[p]) return false;
+    board[p] = m[2];
+    for (const n of near(m)) if (board[at(n)] === 3 - m[2]) dead(n)?.forEach((s) => { board[at(s)] = 0; gone.push(at(s)); });
+    if (!gone.length && dead(m)) return false;
+    if (gone.length === 1 && gone[0] === before && took === p) return false; // 立刻提回劫
+    before = p; took = gone.length === 1 ? gone[0] : -1;
+  }
+  return true;
+}
+
 // 表單送來的手順：格式與規則都對才收。
 export function parseMoves(json: string): Move[] | null {
   let v: unknown;

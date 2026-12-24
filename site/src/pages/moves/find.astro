@@ -1,0 +1,225 @@
+---
+// 找對局：擺一個棋形，找出下過同一個形的對局。比對在 server/games.ts，棋譜由 scripts/import-games.mjs 匯入。
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Land from '../../components/Land.astro';
+import Art from '../../components/Art.astro';
+import { GAMES } from '../../lib/board-games';
+import { collections } from '../../server/games';
+export const prerender = false;
+const sources = await collections();
+const count = (g: string) => sources.filter((c) => c.game === g).reduce((n, c) => n + c.count, 0);
+const total = { go: count('go'), chess: count('chess') };
+const first = Astro.url.searchParams.get('game') === 'chess' ? 'chess' : 'go';
+---
+<BaseLayout title="找對局：擺棋形，搜尋棋譜" description="在棋盤上擺一個圍棋棋形或西洋棋局面，找出下過同一個形的對局，直接跳到那一手往下看。轉向、鏡射、黑白對調都會一起找。" breadcrumbs={[{ name: '這一手的道理', href: '/moves/' }, { name: '找對局', href: '/moves/find/' }]} wide>
+  <Land first>
+    <form id="finder" class="finder" data-go={total.go} data-chess={total.chess}>
+      <div class="intro">
+        <h1>找對局</h1>
+        <p>擺一個棋形，看哪些對局下過。</p>
+      </div>
+      <div class="table">
+        <svg id="goban" class="goban" viewBox="0 0 760 760" role="application" tabindex="0" aria-label="棋盤。方向鍵移動，Enter 放棋子或拿掉。"></svg>
+        <p id="warn" class="warn" role="alert"></p>
+      </div>
+      <div class="tools">
+        <fieldset class="kinds">
+          <legend class="visually-hidden">棋種</legend>
+          {Object.entries(GAMES).map(([id, name]) => <label><input type="radio" name="game" value={id} checked={id === first} />{name}</label>)}
+        </fieldset>
+        <fieldset data-for="go" hidden={first !== 'go'}>
+          <legend>點棋盤時放（再點一次拿掉）</legend>
+          {[['0', '黑白輪流'], ['1', '黑子'], ['2', '白子']].map(([id, name], i) => <label><input type="radio" name="pen" value={id} checked={!i} />{name}</label>)}
+        </fieldset>
+        <fieldset data-for="go" hidden={first !== 'go'}>
+          <legend>比對的範圍（虛線框，框裡的空點也要相同）</legend>
+          {[['near', '緊貼棋子'], ['wide', '往外多留'], ['all', '整個棋盤'], ['box', '自己框']].map(([id, name], i) => <label><input type="radio" name="range" value={id} checked={!i} />{name}</label>)}
+        </fieldset>
+        <p data-for="chess" hidden={first !== 'chess'}>從開局走到你要找的局面。不同走法走到同一個局面，也找得到。</p>
+        <div class="form-field"><label for="q">棋手或賽事（可以不寫）</label><input id="q" maxlength="60" autocomplete="off" /></div>
+        <p class="acts"><button class="btn" type="submit">找對局</button><button class="btn btn-ghost" type="button" id="undo">退一步</button><button class="btn btn-ghost" type="button" id="clear">清空</button></p>
+      </div>
+    </form>
+  </Land>
+  <Land tone="earth" shape={1} id="results">
+    <p id="status" class="status" role="status">{total[first] ? '擺好棋形，按「找對局」。' : `${GAMES[first]}的棋譜還沒有匯入，匯入後就能在這裡找。`}</p>
+    <ol id="hits" class="hits"></ol>
+    <p id="more" hidden><button class="btn btn-ghost" type="button">再找一些</button></p>
+  </Land>
+  <Land tone="paper" shape={2}>
+    <div class="pair flip about">
+      <Art src="/media/scroll/read.webp" width={900} height={659} alt="狐狸和狸貓一起看一本攤開的書" sizes="(min-width: 900px) 34rem, 90vw" />
+      <div>
+        <h2>棋譜從哪裡來</h2>
+        {sources.length ? <ul class="index">{sources.map((c) => <li><a href={c.url || c.licenseUrl || undefined} rel="noopener">{c.name}</a><p>{GAMES[c.game]} {c.count.toLocaleString('en-US')} 盤．授權 {c.licenseUrl ? <a href={c.licenseUrl} rel="noopener">{c.license}</a> : c.license}</p></li>)}</ul> : <p>棋譜資料庫還沒有匯入。</p>}
+      </div>
+    </div>
+  </Land>
+</BaseLayout>
+<script>
+  import { findHref, loadGame, type GameId } from '../../lib/board-games';
+  import { SIZE, boardSvg, key } from '../../lib/go';
+  import { areaOf, goQuery, readGoQuery, shapeOf, stonesIn, unpackMoves, type Area, type Range } from '../../lib/game-search';
+  import { areaSvg } from '../../lib/area-svg';
+  import type { Found, FoundGame } from '../../server/games';
+  const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
+  const goban = $<SVGSVGElement>('goban'), text = $<HTMLInputElement>('q'), form = $('finder'), list = $('hits'), more = $('more');
+  const radio = (name: string) => document.querySelector<HTMLInputElement>(`[name=${name}]:checked`)!.value;
+  const check = (name: string, value: string) => { document.querySelector<HTMLInputElement>(`[name=${name}][value="${value}"]`)!.checked = true; };
+  const warn = (t = '') => { $('warn').textContent = t; };
+  let kind = radio('game') as GameId, game = await loadGame(kind);
+  // 圍棋是擺好的棋子（依放的順序），西洋棋是從起始局面走的手順。
+  let stones = new Map<string, number>(), box: Area | null = null, corner: number[] | null = null;
+  let moves: unknown[] = [], start = '', from: number[] | undefined, cursor: number[] | undefined;
+  const range = (): Range => { const r = radio('range'); return r === 'box' ? box ?? 'near' : (r as Range); };
+  const points = () => [...stones.keys()].map((k) => k.split(',').map(Number));
+
+  function draw() {
+    goban.setAttribute('viewBox', game.view);
+    if (kind === 'go') goban.innerHTML = boardSvg(stones, { cursor }) + (corner ? areaSvg([corner[0], corner[1], corner[0], corner[1]]) : stones.size || box ? areaSvg(areaOf(points(), range())) : '');
+    else goban.innerHTML = game.draw(moves, start, { from, cursor });
+    document.querySelectorAll<HTMLElement>('[data-for]').forEach((x) => { x.hidden = x.dataset.for !== kind; });
+    $<HTMLButtonElement>('undo').disabled = kind === 'go' ? !stones.size : !moves.length;
+  }
+  function tap(p: number[]) {
+    warn();
+    if (kind === 'chess') {
+      const r = game.tap(moves, start, p, 'q', from);
+      from = r.from; warn(r.error);
+      if (r.moves) moves = r.moves;
+    } else if (radio('range') === 'box' && !box) {
+      if (!corner) { corner = p; warn('再點對角的那一點。'); }
+      else { box = [Math.min(corner[0], p[0]), Math.min(corner[1], p[1]), Math.max(corner[0], p[0]), Math.max(corner[1], p[1])]; corner = null; }
+    } else if (!stones.delete(key(p))) stones.set(key(p), Number(radio('pen')) || ([...stones.values()].at(-1) === 1 ? 2 : 1));
+    draw();
+  }
+  goban.addEventListener('click', (e) => {
+    const r = goban.getBoundingClientRect(), p = game.cell((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+    if (p.every((v) => v >= 0 && v < game.size)) { cursor = undefined; tap(p); }
+  });
+  goban.addEventListener('keydown', (e) => {
+    const step = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] } as Record<string, number[]>)[e.key];
+    if (step) { cursor = cursor ? cursor.map((v, i) => Math.min(game.size - 1, Math.max(0, v + step[i]))) : game.middle; draw(); }
+    else if ((e.key === 'Enter' || e.key === ' ') && cursor) tap(cursor);
+    else return;
+    e.preventDefault();
+  });
+  document.querySelectorAll<HTMLInputElement>('[name=range]').forEach((x) => x.addEventListener('click', () => {
+    box = null; corner = null; warn(x.value === 'box' ? '在棋盤上點範圍的兩個角。' : ''); draw();
+  }));
+  document.querySelectorAll<HTMLInputElement>('[name=game]').forEach((x) => x.addEventListener('change', async () => {
+    const id = x.value as GameId, next = await loadGame(id);
+    kind = id; game = next; latest++; from = cursor = undefined; list.textContent = ''; more.hidden = true; warn();
+    $('status').textContent = Number(form.dataset[id]) ? '擺好棋形，按「找對局」。' : `${id === 'go' ? '圍棋' : '西洋棋'}的棋譜還沒有匯入，匯入後就能在這裡找。`;
+    draw();
+  }));
+  $('undo').addEventListener('click', () => { if (kind === 'go') { const last = [...stones.keys()].at(-1); if (last) stones.delete(last); } else { moves = moves.slice(0, -1); from = undefined; } warn(); draw(); });
+  $('clear').addEventListener('click', () => { stones = new Map(); moves = []; start = ''; from = undefined; box = corner = null; if (radio('range') === 'box') check('range', 'near'); warn(); draw(); });
+
+  // ── 找 ──
+  const el = (tag: string, t: string, cls = '') => { const n = document.createElement(tag); n.textContent = t; n.className = cls; return n; };
+  let latest = 0, query: URLSearchParams | null = null, next = '', found = 0;
+  function card(h: FoundGame) {
+    const li = document.createElement('li'), a = document.createElement('a'), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    a.href = `/moves/games/${h.id}/?at=${h.at}`;
+    svg.setAttribute('viewBox', game.view); svg.setAttribute('class', 'goban'); svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = game.draw(unpackMoves(kind, h.moves), h.s) + (h.area ? areaSvg(h.area) : '');
+    a.appendChild(svg); a.appendChild(el('strong', h.b || h.w ? (kind === 'go' ? `黑 ${h.b || '不詳'}．白 ${h.w || '不詳'}` : `白 ${h.w || '不詳'}．黑 ${h.b || '不詳'}`) : h.source));
+    li.appendChild(a); li.appendChild(el('p', [query!.has('b') || query!.has('fen') ? `第 ${h.at} 手出現，共 ${h.total} 手` : `共 ${h.total} 手`, h.e, h.d, h.r].filter(Boolean).join('．')));
+    return li;
+  }
+  async function search(fresh: boolean) {
+    const mine = ++latest;
+    if (fresh) { list.textContent = ''; next = ''; found = 0; }
+    more.hidden = true;
+    $('status').textContent = '正在找……';
+    let got = 0;
+    do {
+      const q = new URLSearchParams(query!);
+      if (next) q.set('from', next);
+      let r: Found | { error: string };
+      try { r = await (await fetch(`/api/games/search/?${q}`)).json(); } catch { r = { error: '連不上，請稍後再試。' }; }
+      if (mine !== latest) return;
+      if ('error' in r) { $('status').textContent = r.error; more.hidden = !next; return; }
+      r.hits.forEach((h) => list.appendChild(card(h)));
+      got += r.hits.length; found += r.hits.length; next = r.next;
+      const seen = `看過 ${r.done.toLocaleString('en-US')} 盤，共 ${r.total.toLocaleString('en-US')} 盤`;
+      $('status').textContent = next && got < 24 ? `正在找……${seen}，找到 ${found} 盤` : found ? `找到 ${found} 盤${next ? `（${seen}）` : ''}` : `${r.total.toLocaleString('en-US')} 盤裡沒有下過這個形。可以把範圍縮小，或拿掉離得遠的棋子。`;
+    } while (next && got < 24);
+    more.hidden = !next;
+  }
+  function submit(scroll: boolean) {
+    const words = text.value.trim();
+    let q: URLSearchParams | null = null;
+    if (!Number(form.dataset[kind])) return warn('這種棋的棋譜還沒有匯入。');
+    if (kind === 'go' && stones.size) {
+      const all = [...stones].map(([k, c]) => [...k.split(',').map(Number), c] as [number, number, 1 | 2]);
+      if (corner || stonesIn(shapeOf(all, range())) < 2) return warn('範圍裡至少要有 2 顆棋子。');
+      q = goQuery(stones, range());
+    } else if (kind === 'chess') q = game.query(moves, start);
+    if (!q && !words) return warn(kind === 'go' ? '先在棋盤上擺 2 顆以上的棋子。' : '先在棋盤上走幾步。');
+    q ??= new URLSearchParams({ game: kind });
+    if (words) q.set('q', words);
+    query = q; warn();
+    history.replaceState(null, '', findHref(q));
+    search(true);
+    if (scroll) $('status').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  form.addEventListener('submit', (e) => { e.preventDefault(); submit(true); });
+  more.querySelector('button')!.addEventListener('click', () => search(false));
+
+  // 從別頁帶棋形過來，或打開分享的網址：擺好就直接找。
+  const given = new URLSearchParams(location.search);
+  if (kind === 'go') {
+    const r = readGoQuery(given);
+    if (r?.stones.length) {
+      stones = new Map(r.stones.map(([x, y, c]) => [key([x, y]), c]));
+      if (typeof r.range === 'string') check('range', r.range); else { check('range', 'box'); box = r.range; }
+    }
+  } else if (given.get('fen')) {
+    const full = `${given.get('fen')!.split(' ').slice(0, 2).join(' ')} - - 0 1`;
+    if (game.parse('[]', full)) start = full;
+  }
+  text.value = given.get('q') ?? '';
+  draw();
+  if (stones.size || start || text.value) submit(false);
+</script>
+<style>
+  :global(.land:has(.finder)) { padding-top: var(--space-4); }
+  .finder { display: grid; gap: var(--space-3) var(--space-12); }
+  h1 { margin: 0; }
+  .intro p { margin: 0; }
+  .table, .tools { min-width: 0; }
+  .goban { cursor: crosshair; touch-action: manipulation; }
+  .warn { min-height: 1.6em; margin: var(--space-1) 0 0; line-height: 1.6; color: var(--color-danger-line); font-weight: 700; }
+  fieldset { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); border: 0; padding: 0; margin: 0 0 var(--space-3); }
+  legend { font-weight: 700; padding: 0; line-height: 1.5; }
+  fieldset label { display: flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; cursor: pointer; }
+  fieldset input { width: 1.4rem; height: 1.4rem; margin: 0; accent-color: var(--chart-stone-black); }
+  .kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  .kinds label { padding-inline: var(--space-3); border: 2px solid var(--color-text); font-weight: 700; }
+  .kinds label:has(:checked) { background: var(--color-wood); }
+  .form-field { margin-bottom: var(--space-4); }
+  .form-field input { border: 0; border-bottom: 3px solid var(--color-text); padding-inline: 0; background: transparent; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; }
+  .acts .btn-ghost { padding-inline: var(--space-3); }
+  .acts .btn-ghost::after { display: none; }
+  .acts :disabled { opacity: 0.45; }
+  .status { font-weight: 700; scroll-margin-block: 2rem; }
+  .hits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-4); }
+  .hits :global(.goban) { cursor: pointer; margin-bottom: var(--space-2); }
+  .hits :global(a) { color: inherit; text-decoration: none; }
+  .hits :global(a:hover strong) { text-decoration: underline; }
+  .hits :global(strong) { display: block; font-size: var(--text-sm); line-height: 1.5; overflow-wrap: anywhere; }
+  .hits :global(p) { margin: 0; font-size: var(--text-xs); line-height: 1.5; color: var(--color-ink-soft); }
+  .hits + p { margin: var(--space-8) 0 0; }
+  .about h2 { margin-top: 0; }
+  [hidden], fieldset[hidden] { display: none; }
+  @media (min-width: 640px) { .hits { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 900px) {
+    /* 棋盤不超過視窗高度，棋盤和所有選項同一個畫面 */
+    .finder { grid-template: 'table intro' auto 'table tools' 1fr / min(36rem, 100vh - 18rem) minmax(0, 1fr); }
+    .intro { grid-area: intro; } .table { grid-area: table; } .tools { grid-area: tools; }
+    .hits { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-12) var(--space-6); }
+  }
+</style>

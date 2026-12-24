@@ -14,6 +14,7 @@ declare namespace Cloudflare {
     TURN_KEY_ID?: string;
     TURN_KEY_TOKEN?: string;
     SEARCH_LIMIT?: RateLimit;
+    GAME_LIMIT?: RateLimit;
     UPLOADS?: R2Bucket;
     TURNSTILE_SECRET_KEY?: string;
     IP_HASH_SALT?: string;

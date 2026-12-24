@@ -1,4 +1,5 @@
 // 直播間的資料庫部分；即時同步在 live-room.ts（Durable Object）。
+import { env } from 'cloudflare:workers';
 import { db, audit } from './db';
 import { newId, nowIso } from './crypto';
 import type { GameId } from '../lib/board-games';
@@ -27,12 +28,12 @@ export function youtubeId(url: string): string | null {
   } catch { return null; }
 }
 
-// 一個人同時只能開一間，避免洗版。
+// 一個人同時只能開一間，避免洗版；開新的之前，頁面會先問要不要結束這一間。
+export const myLiveRoom = (me: Account) => db().prepare("SELECT id, title, game FROM live_rooms WHERE host_id = ? AND status = 'live' ORDER BY created_at DESC").bind(me.id).first<{ id: string; title: string; game: GameId }>();
+export const endRoom = (id: string, by: Account) => env.LIVE.get(env.LIVE.idFromName(id)).finish('ended', by.id, id);
 export async function openRoom(me: Account, f: { title: string; game: GameId; video_id: string; voice: boolean }) {
-  const open = await db().prepare("SELECT id FROM live_rooms WHERE host_id = ? AND status = 'live'").bind(me.id).first<{ id: string }>();
-  if (open) return { id: open.id, existed: true };
   const id = newId();
   await db().prepare('INSERT INTO live_rooms (id, host_id, title, game, video_id, voice) VALUES (?, ?, ?, ?, ?, ?)').bind(id, me.id, f.title, f.game, f.video_id, f.voice ? 1 : 0).run();
   await audit(me.id, 'live.open', id);
-  return { id, existed: false };
+  return id;
 }

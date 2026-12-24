@@ -12,7 +12,24 @@
 | 文章 | `site/src/content/pages/`（中文）、`site/src/content/en/`（英文，路徑相同） |
 | 棋聚、消息、老師影片 | `site/src/content/gatherings/`、`news/`、`teachers/` |
 | 共學營成果 | 講師經好棋寶寶 MCP 上架（ADR 0015） |
-| 依棋型找對局 | 尚未開始。棋譜授權見 ADR 0017「已查證的條件」 |
+| 找對局的棋譜資料庫 | 功能已完成（`/moves/find/`），這邊只負責選棋譜與匯入，見下方「匯入棋譜」 |
+
+## 匯入棋譜
+
+在 `site/` 執行。圍棋讀 `.sgf`、`.sgfs`（19 路），西洋棋讀 `.pgn`，可以給檔案或資料夾。
+
+```bash
+pnpm games:import --id <代號> --game go --name "<頁面顯示的名稱>" --license <授權> \
+  --license-url <網址> --url <來源網址> --remote <檔案或資料夾…>
+pnpm games:import --list --remote            # 看現在有哪些
+pnpm games:import --remove <代號> --remote   # 移除一批
+```
+
+- 同一個 `--id` 再跑一次就是整批換掉。不同來源用不同 `--id`，會一起搜尋。匯入後最慢 1 分鐘生效，不必重新部署。
+- 其他選項寫在 `site/scripts/import-games.mjs` 開頭：`--no-names`（不存棋手名字）、`--no-setup`、`--min`、`--limit`、`--encoding gb18030`。
+- 匯入前確認授權允許再散布，見 ADR 0017「已查證的條件」。名稱、授權和來源會顯示在頁面上。
+- 正式站切換後用 `--bucket` 指定正式的檔案空間。
+- 目前 staging 上的 `kata-g170`、`lichess-2013-01` 是試用資料，正式資料匯入後就移除。
 
 ## 規則
 

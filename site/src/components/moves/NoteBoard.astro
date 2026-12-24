@@ -1,6 +1,6 @@
 ---
 // 核可過的一手棋：停在關鍵那一手，可以前後翻看。一頁可以放好幾個。
-import { GAMES, loadGame, type GameId } from '../../lib/board-games';
+import { GAMES, findHref, loadGame, type GameId } from '../../lib/board-games';
 interface Props { id: string; game: GameId; start: string; moves: string; keyIndex: number; explanation: string; author: string }
 const { id, game, start, moves, keyIndex, explanation, author } = Astro.props;
 const rules = await loadGame(game);
@@ -19,10 +19,11 @@ const first = (rules.parse(moves, start) ?? []).slice(0, keyIndex);
       <button type="button" data-next>下一手</button>
       <strong data-count aria-live="polite">關鍵的這一手</strong>
     </div>
+    <p class="seek"><a class="go" data-find href={findHref(rules.query(first, start))} rel="nofollow">還有哪些對局下過這個形</a></p>
   </div>
 </section>
 <script>
-  import { loadGame, type GameId } from '../../lib/board-games';
+  import { findHref, loadGame, type GameId } from '../../lib/board-games';
   document.querySelectorAll<HTMLElement>('[data-board]').forEach(async (box) => {
     const { start = '', key } = box.dataset, turn = Number(key);
     const game = await loadGame(box.dataset.game as GameId), moves = game.parse(box.dataset.moves!, start) ?? [];
@@ -32,6 +33,7 @@ const first = (rules.parse(moves, start) ?? []).slice(0, keyIndex);
       const now = moves.slice(0, at);
       box.querySelector('.goban')!.innerHTML = game.draw(now, start);
       box.querySelector('[data-count]')!.textContent = at === turn ? '關鍵的這一手' : at ? game.label(now, start) : '開始的局面';
+      box.querySelector<HTMLAnchorElement>('[data-find]')!.href = findHref(game.query(now, start));
       prev.disabled = !at; next.disabled = at >= moves.length;
     }
     prev.addEventListener('click', () => { at--; draw(); });
@@ -42,6 +44,7 @@ const first = (rules.parse(moves, start) ?? []).slice(0, keyIndex);
 <style>
   h2 { margin-top: 0; }
   .said { white-space: pre-line; }
+  .seek { margin: var(--space-4) 0 0; }
   .goban { scroll-margin-block: var(--space-2) calc(var(--tabbar) + var(--space-2)); }
   .board-steps button { background: transparent; border: 0; border-bottom: 2px solid currentColor; font-weight: 700; padding-inline: var(--space-1); margin-right: var(--space-3); }
 </style>

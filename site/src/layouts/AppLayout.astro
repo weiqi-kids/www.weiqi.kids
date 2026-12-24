@@ -2,12 +2,12 @@
 // 登入後頁面：不進搜尋引擎。
 import BaseLayout from './BaseLayout.astro';
 import type { Crumb } from './BaseLayout.astro';
-interface Props { title: string; breadcrumbs?: Crumb[] }
-const { title, breadcrumbs } = Astro.props;
+interface Props { title: string; breadcrumbs?: Crumb[]; full?: boolean }
+const { title, breadcrumbs, full = false } = Astro.props;
 const account = Astro.locals.account;
 ---
-<BaseLayout title={title} noindex breadcrumbs={breadcrumbs}>
-  <div class="app-bar">
+<BaseLayout title={title} noindex breadcrumbs={breadcrumbs} full={full}>
+  {!full && <div class="app-bar">
     {account ? (
       <>
         <span>已登入：<a href="/account/">{account.display_name}</a>{account.is_admin === 1 && <> ．<a href="/admin/">管理區</a></>}</span>
@@ -16,7 +16,7 @@ const account = Astro.locals.account;
     ) : (
       <a href={`/auth/login/?next=${encodeURIComponent(Astro.url.pathname)}`}>登入</a>
     )}
-  </div>
+  </div>}
   <slot />
 </BaseLayout>
 <style>

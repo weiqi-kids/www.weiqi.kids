@@ -7,6 +7,7 @@
 | 零件 | 用途 |
 |---|---|
 | `<BaseLayout wide>` | 滿版頁。段落用 `<Land>` 排；不加 `wide` 就是置中的一般頁 |
+| `<AppLayout full>` | 單一螢幕的操作畫面（直播間）：不放頁首、選單、頁尾，整頁不捲動，功能放在分頁裡 |
 | `<Land tone shape first bleed id>` | 一段滿版地面。tone：`paper`、`earth`、`meadow`、`night`；上緣自動是山坡；頁面第一段加 `first` |
 | `<Trail to="left|right">` | 黑白棋子排成的小路，連接上下兩段。一頁最多用在最需要引導的地方 |
 | `<Art src width height alt sizes eager>` | 插畫與照片，自動帶手機小圖（檔名 `-s.webp`，由 `scripts/make-small-images.py` 產生） |

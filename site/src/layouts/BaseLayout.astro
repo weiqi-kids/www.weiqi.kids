@@ -18,8 +18,9 @@ interface Props {
   lang?: 'zh' | 'en';
   alternate?: string; // 另一個語言的對應頁
   wide?: boolean; // 滿版長卷，段落自己用 <Land> 排
+  full?: boolean; // 單一螢幕的操作畫面（直播間）：不放頁首、選單與頁尾
 }
-const { title, description, breadcrumbs = [], schema = [], noindex = false, ogType = 'website', published, modified, image, lang = 'zh', alternate, wide = false } = Astro.props;
+const { title, description, breadcrumbs = [], schema = [], noindex = false, ogType = 'website', published, modified, image, lang = 'zh', alternate, wide = false, full = false } = Astro.props;
 const en = lang === 'en';
 const menu = en ? navEn : nav;
 const other = alternate && new URL(alternate, Astro.site).href;
@@ -27,6 +28,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const fullTitle = title === site.name ? title : en ? (title.length > 34 ? title : `${title} | ${site.alternateName}`) : `${title}｜${site.name}`;
 const ogImage = new URL(image || '/img/social-card.png', Astro.site).href;
 const current = Astro.url.pathname;
+// 目前在哪個單元：網址最長符合的那一個（找對局在「道理」底下，但自己有選單項目）。
+const here = menu.map((n) => n.href).filter((h) => current.startsWith(h)).sort((a, b) => b.length - a.length)[0];
 const swap = alternate ?? (en ? '/' : '/en/');
 // 手機底部固定四格：三個常用入口加選單。
 const tabs = en
@@ -119,13 +122,13 @@ const allSchema = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
   </head>
   <body>
     <a class="visually-hidden skip" href="#main">{en ? 'Skip to content' : '跳到主要內容'}</a>
-    <header class="site-header">
+    {!full && <><header class="site-header">
       <div class="container header-inner">
         <a class="brand" href={en ? '/en/' : '/'}><img src="/media/brand/logo-horizontal.webp" alt={site.name} width="687" height="139" /></a>
         <nav class="main-nav" aria-label={en ? 'Main' : '主要導覽'}>
           <ul>
             {menu.map((n) => (
-              <li><a href={n.href} aria-current={current.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>
+              <li><a href={n.href} aria-current={n.href === here ? 'page' : undefined}>{n.label}</a></li>
             ))}
           </ul>
         </nav>
@@ -144,14 +147,15 @@ const allSchema = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
       <nav aria-label={en ? 'All sections' : '全部單元'}>
         <ul>
           <li><a href={en ? '/en/' : '/'}>{en ? 'Home' : '首頁'}</a></li>
-          {menu.map((n) => <li><a href={n.href} aria-current={current.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+          {menu.map((n) => <li><a href={n.href} aria-current={n.href === here ? 'page' : undefined}>{n.label}</a></li>)}
           {!en && <li><a href="/join/">加入協會</a></li>}
           {!en && <li><a href="/account/">我的帳號</a></li>}
         </ul>
       </nav>
       <img src="/media/scroll/walk-s.webp" alt="" width="800" height="525" loading="lazy" />
     </div>
-    {breadcrumbs.length > 0 && (
+    </>}
+    {!full && breadcrumbs.length > 0 && (
       <nav class="container breadcrumbs" aria-label={en ? 'Breadcrumb' : '麵包屑'}>
         <ol>
           <li><a href={en ? '/en/' : '/'}>{en ? 'Home' : '首頁'}</a></li>
@@ -161,10 +165,10 @@ const allSchema = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
         </ol>
       </nav>
     )}
-    <main id="main" class={wide ? 'wide' : 'container'}>
+    <main id="main" class={full ? 'full' : wide ? 'wide' : 'container'}>
       <slot />
     </main>
-    <div class="village" aria-hidden="true"><img src="/media/scroll/footer.webp" srcset="/media/scroll/footer-s.webp 800w, /media/scroll/footer.webp 2000w" sizes="(max-width: 640px) 260px, 100vw" alt="" width="2000" height="700" loading="lazy" /></div>
+    {!full && <><div class="village" aria-hidden="true"><img src="/media/scroll/footer.webp" srcset="/media/scroll/footer-s.webp 800w, /media/scroll/footer.webp 2000w" sizes="(max-width: 640px) 260px, 100vw" alt="" width="2000" height="700" loading="lazy" /></div>
     <footer class="site-footer night">
       {en ? (
         <div class="container footer-inner">
@@ -222,7 +226,7 @@ const allSchema = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
         </div>
       </div>
       )}
-    </footer>
+    </footer></>}
     <script>
         const blocks = document.querySelectorAll('pre > code.language-mermaid');
         if (blocks.length) {
@@ -267,7 +271,7 @@ const allSchema = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
     .account { display: inline; white-space: nowrap; }
     .brand img { height: 2.75rem; }
     .main-nav { display: block; margin-left: auto; }
-    .main-nav ul { display: flex; gap: clamp(1rem, 1.7vw, 1.5rem); list-style: none; margin: 0; padding: 0; }
+    .main-nav ul { display: flex; gap: clamp(0.65rem, 5vw - 2.55rem, 1.4rem); list-style: none; margin: 0; padding: 0; }
     .main-nav a { display: block; position: relative; color: var(--color-text); text-decoration: none; font-size: var(--text-xs); font-weight: 700; padding-block: var(--space-2) var(--space-4); white-space: nowrap; }
     .main-nav a::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 0.6rem; height: 0.6rem; margin-left: -0.3rem; border-radius: 50%; background: var(--color-text); opacity: 0; transition: opacity 0.2s; }
     .main-nav a:hover::after, .main-nav [aria-current='page']::after { opacity: 1; }

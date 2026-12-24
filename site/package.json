@@ -15,6 +15,7 @@
     "check:content": "node scripts/check-content.mjs",
     "check:content:all": "node scripts/check-content.mjs --all",
     "test": "vitest run",
+    "games:import": "node scripts/import-games.mjs",
     "build:production": "SITE_ENV=production pnpm build"
   },
   "dependencies": {

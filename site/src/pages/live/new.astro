@@ -1,7 +1,7 @@
 ---
 import Art from '../../components/Art.astro';
 import AppLayout from '../../layouts/AppLayout.astro';
-import { openRoom, speaker, youtubeId } from '../../server/live';
+import { endRoom, myLiveRoom, openRoom, speaker, youtubeId } from '../../server/live';
 import { GAMES, isGame } from '../../lib/board-games';
 import { str } from '../../server/http';
 export const prerender = false;
@@ -9,6 +9,7 @@ const me = Astro.locals.account;
 if (!me) return Astro.redirect('/auth/login/?next=/live/new/');
 let error: string | null = null;
 let v = { title: '', game: 'go', video: '', voice: false };
+const open = await myLiveRoom(me);
 if (Astro.request.method === 'POST') {
   const f = await Astro.request.formData();
   v = { title: str(f, 'title', 60), game: str(f, 'game', 10), video: str(f, 'video', 200), voice: f.get('voice') === 'yes' };
@@ -17,9 +18,11 @@ if (Astro.request.method === 'POST') {
   else if (!v.title) error = '請寫直播的名稱。';
   else if (!isGame(v.game)) error = '請選棋種。';
   else if (video === null) error = '影片網址讀不出來，請貼 YouTube 的影片或直播網址。';
+  else if (open && str(f, 'replace', 40) !== open.id) error = '你還有一場直播沒結束，看清楚下面的說明再開始。';
   else {
-    const r = await openRoom(me, { title: v.title, game: v.game, video_id: video, voice: v.voice });
-    return Astro.redirect(`/live/${r.id}/${r.existed ? '?existed=1' : ''}`, 303);
+    if (open) await endRoom(open.id, me);
+    const id = await openRoom(me, { title: v.title, game: v.game, video_id: video, voice: v.voice });
+    return Astro.redirect(`/live/${id}/`, 303);
   }
 }
 ---
@@ -27,6 +30,13 @@ if (Astro.request.method === 'POST') {
   <div class="open">
     <h1>開一場直播</h1>
     <form method="post">
+      {open && (
+        <div class="notice still">
+          <p><strong>你的{GAMES[open.game]}直播「{open.title}」還在進行。</strong>一次只能開一場。開始新的，那一場就會結束，棋譜和留言會留在回看。</p>
+          <p><a class="go" href={`/live/${open.id}/`}>回到「{open.title}」</a></p>
+          <input type="hidden" name="replace" value={open.id} />
+        </div>
+      )}
       {error && <p class="notice notice-error" role="alert">{error}</p>}
       <div class="form-field"><label for="title">直播名稱</label><input id="title" name="title" maxlength="60" required value={v.title} placeholder="例如：為什麼這顆子要放手" /></div>
       <fieldset>
@@ -35,7 +45,7 @@ if (Astro.request.method === 'POST') {
       </fieldset>
       <div class="form-field"><label for="video">YouTube 影片或直播網址（沒有就空著）</label><input id="video" name="video" type="url" maxlength="200" value={v.video} /></div>
       <label class="check"><input type="checkbox" name="voice" value="yes" checked={v.voice} /><span>開放站內語音。說話的人要登入並聲明已滿 18 歲。</span></label>
-      <p class="send"><button class="btn" type="submit">開始直播</button></p>
+      <p class="send"><button class="btn" type="submit">{open ? '結束那一場，開始新的' : '開始直播'}</button></p>
     </form>
     <aside>
       <Art src="/media/scroll/play.webp" width={900} height={492} alt="狐狸拿著黑子準備放下，狸貓托著腮看" sizes="(min-width: 900px) 24rem, 60vw" />
@@ -47,9 +57,9 @@ if (Astro.request.method === 'POST') {
   .open { display: grid; gap: var(--space-6) clamp(2rem, 7vw, 7rem); }
   h1 { margin: 0; }
   form { min-width: 0; }
-  .form-field { gap: var(--space-2); margin-bottom: var(--space-8); }
+  .form-field { gap: var(--space-1); margin-bottom: var(--space-6); }
   .form-field input { width: 100%; min-height: 3.25rem; padding: var(--space-2) 0; border: 0; border-bottom: 3px solid var(--color-text); background: transparent; }
-  fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); border: 0; padding: 0; margin: 0 0 var(--space-8); }
+  fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); border: 0; padding: 0; margin: 0 0 var(--space-6); }
   legend { font-weight: 700; padding: 0; margin-bottom: var(--space-2); }
   /* 棋種：整格都能按，選中的換成木頭色 */
   fieldset label { display: flex; align-items: center; gap: var(--space-3); min-height: 3.5rem; padding: var(--space-2) var(--space-4); border: 2px solid var(--color-text); font-weight: 700; cursor: pointer; }
@@ -57,7 +67,9 @@ if (Astro.request.method === 'POST') {
   .check { display: flex; align-items: flex-start; gap: var(--space-3); min-height: 2.75rem; cursor: pointer; }
   input[type='radio'], input[type='checkbox'] { width: 1.5rem; height: 1.5rem; margin: 0; flex: none; accent-color: var(--chart-stone-black); }
   .check input { margin-top: 0.4rem; }
-  .send { margin: var(--space-8) 0 0; }
+  .send { margin: var(--space-6) 0 0; }
+  .still { margin-bottom: var(--space-6); }
+  .still p:last-of-type { margin: 0; }
   .open :is(input, button) { scroll-margin-block: var(--space-12) calc(var(--tabbar) + var(--space-6)); }
   aside p { margin: 0; }
   aside :global(img) { display: block; width: min(60%, 24rem); margin-bottom: var(--space-4); }
