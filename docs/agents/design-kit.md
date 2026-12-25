@@ -38,8 +38,7 @@
 
 - 手機上任何棋盤都要整盤看得到，不被底部選單蓋住，直拿橫拿都一樣（站主 2026-12-25）。`.goban` 已限制高度。
 - 文章裡用 `. ● ○` 排的棋盤，建置時由 `site/src/lib/remark-boards.mjs` 自動畫成圖，照常用程式碼區塊寫即可。
-
-- 要講解勢力、厚薄、這一手的作用時，用實際對局畫勢力範圍圖（`InfluenceBoard`），不要用簡化的示意棋子（站主 2026-12-25）。資料由 `site/scripts/influence.mjs` 用 KataGo 產生，存 `site/src/data/influence/`；範例見第 37 手文章。
+- 講勢力、厚薄、一手棋的作用，一律用實際對局的勢力範圍圖（`InfluenceBoard`），流程見 `influence-sop.md`。
 
 ## 規則
 

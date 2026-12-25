@@ -2,7 +2,7 @@
 // 勢力範圍圖：同一個棋盤切換看「不下這一手／下了／差在哪裡」。資料由 scripts/influence.mjs 產生。
 // 文字說明放在 slot：before、after、change。areas 是虛線框（例：M8-T13）和名稱。
 import { UNIT, replay, boardSvg, type Move } from '../../lib/go';
-interface Props { data: { moves: string[]; played: number[]; passed: number[] }; name: string; areas?: { at: string; label: string }[]; lang?: 'zh' | 'en' }
+interface Props { data: { source: string; moves: string[]; played: number[]; passed: number[] }; name: string; areas?: { at: string; label: string }[]; lang?: 'zh' | 'en' }
 const { data, name, areas = [], lang = 'zh' } = Astro.props;
 const L = 'ABCDEFGHJKLMNOPQRST', en = lang === 'en';
 const at = (s: string) => [L.indexOf(s[0]), 19 - Number(s.slice(1))];
@@ -43,6 +43,7 @@ const alt = (v: string) => en ? `${name}, ${v === 'before' ? `if ${black ? 'Blac
     <div class="view before"><slot name="before" /></div>
     <div class="view after"><slot name="after" /></div>
     <div class="view change"><slot name="change" /></div>
+    <p class="by">{en ? `Influence estimated by the Go AI KataGo. “Without ${n}” assumes ${black ? 'Black' : 'White'} passes.` : `勢力由圍棋 AI KataGo 推算；「不下 ${n}」是假設${black ? '黑' : '白'}棋這一手虛手。`}<a href={data.source} rel="noopener">{en ? 'Game record' : '棋譜來源'}</a></p>
   </figcaption>
 </figure>
 <style>
@@ -69,7 +70,9 @@ const alt = (v: string) => en ? `${name}, ${v === 'before' ? `if ${black ? 'Blac
   .k { width: 1.25rem; height: 1.25rem; border: 1px solid var(--color-text); }
   .k:not(:first-child) { margin-left: var(--space-3); }
   .hb { background: var(--chart-stone-black); } .hw { background: var(--chart-white); } .gb { background: var(--color-primary-dark); } .gw { background: var(--color-accent); }
-  figcaption :global(p:last-child) { margin-bottom: 0; }
+  figcaption div :global(p) { margin-bottom: 0; }
+  figcaption .by { margin: var(--space-2) 0 0; color: var(--color-ink-muted); }
+  .by a { margin-left: var(--space-2); }
   /* 手機橫放：棋盤在左，切換和說明在右 */
   @media (max-width: 899px) and (min-aspect-ratio: 1/1) {
     .influence { --board: min(50vw, 100svh - var(--tabbar) - 4.5rem); display: grid; grid-template: auto 1fr / var(--board) minmax(0, 1fr); gap: 0 var(--space-4); }

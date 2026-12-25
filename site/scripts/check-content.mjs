@@ -98,6 +98,14 @@ function proseMask(raw) {
   });
 }
 
+// 講勢力、厚薄的文章不可以用文字排的 19 路示意棋盤，要用實際對局的勢力範圍圖（docs/agents/influence-sop.md）。
+// 逐字轉錄的舊文章也要遵守。
+const SKETCH = /^[^\n]*?(?:(?:[.●○╋★] ){18}[.●○╋★]|\|(?:[^|\n]*\|){19,})[^\n]*$/gm;
+function sketchBoard(src) {
+  if (!/勢力|厚勢|外勢|厚薄|\binfluence\b|\bthickness\b/i.test(src)) return false;
+  return (src.match(SKETCH) ?? []).filter((l) => /[●○]/.test(l)).length >= 2;
+}
+
 const verbatimSkipped = [];
 
 function firstProseSentence(masked) {
@@ -111,6 +119,8 @@ function firstProseSentence(masked) {
 function scanFile(file) {
   if (!existsSync(file)) return { errors: [], warns: [] };
   const src = readFileSync(file, "utf8");
+  if (/\.mdx?$/.test(file) && sketchBoard(src))
+    return { errors: [{ loc: file, label: "用示意棋子講勢力", text: "改用 <InfluenceBoard>，做法見 docs/agents/influence-sop.md" }], warns: [] };
   // 逐字轉錄豁免（2026-07-28 ttpa 建站加）：frontmatter 標 `sourceVerbatim: true`
   // ＝一字不改搬自客戶／原站的既有文案。原文若有「不僅…更」這類句型是對方自己寫的，
   // 不是 AI 腔，為了過守門改寫它等於竄改客戶內容——故整檔跳過。

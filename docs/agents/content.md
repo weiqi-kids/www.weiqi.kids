@@ -35,6 +35,7 @@ pnpm games:import --remove <代號> --remote   # 移除一批
 
 - 名詞以 `CONTEXT.md` 為準，方向以 ADR 0017 為準。
 - 棋形由懂棋的人擺，不由 AI 產生。
+- **講勢力、厚薄、一手棋的作用，一律照 `influence-sop.md` 做勢力範圍圖**，不用簡化的示意棋子。
 - 真實故事附來源；AI 整理的內容要經人工核對，註明來源、日期與作者。
 - 不寫空話與 AI 腔，`site/scripts/check-content.mjs` 會擋。文字原則見 `design.md` 的「文字」。
 - 改完在 `site/` 執行 `pnpm build` 確認通過。
