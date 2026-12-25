@@ -54,7 +54,7 @@ function generateCornerPolicy() {
 function generateMove37Policy() {
   // 模擬 AlphaGo 第 37 手時的機率分布
   const policy = [];
-  const move37 = { x: 9, y: 4 }; // 五路肩衝位置
+  const move37 = { x: 14, y: 9 }; // P10，五路肩衝
   const alternativeMoves = [[3, 2], [15, 2], [10, 10], [8, 6]];
 
   for (let y = 0; y < BOARD_SIZE; y++) {

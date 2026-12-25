@@ -1,0 +1,79 @@
+---
+// 勢力範圍圖：同一個棋盤切換看「不下這一手／下了／差在哪裡」。資料由 scripts/influence.mjs 產生。
+// 文字說明放在 slot：before、after、change。areas 是虛線框（例：M8-T13）和名稱。
+import { UNIT, replay, boardSvg, type Move } from '../../lib/go';
+interface Props { data: { moves: string[]; played: number[]; passed: number[] }; name: string; areas?: { at: string; label: string }[]; lang?: 'zh' | 'en' }
+const { data, name, areas = [], lang = 'zh' } = Astro.props;
+const L = 'ABCDEFGHJKLMNOPQRST', en = lang === 'en';
+const at = (s: string) => [L.indexOf(s[0]), 19 - Number(s.slice(1))];
+const moves = data.moves.map((m) => [...at(m.slice(2)), m[0] === 'B' ? 1 : 2] as Move);
+const boards = replay(moves);
+if (!boards) throw new Error(`棋譜有不合法的一手：${name}`);
+const n = moves.length, last = moves[n - 1], black = last[2] === 1;
+const tiles = (values: number[], min: number, kind: [string, string]) => values.map((v, i) => Math.abs(v) < min ? '' :
+  `<rect class="${kind[v > 0 ? 0 : 1]}" x="${(i % 19 + 0.5) * UNIT}" y="${(Math.floor(i / 19) + 0.5) * UNIT}" width="${UNIT}" height="${UNIT}" fill-opacity="${Math.min(0.8, 0.12 + Math.abs(v) / 110).toFixed(2)}"/>`).join('');
+const frames = areas.map(({ at: r, label }) => {
+  const [[x0, y1], [x1, y0]] = r.split('-').map(at);
+  return `<rect class="area" x="${(x0 + 0.5) * UNIT}" y="${(y0 + 0.5) * UNIT}" width="${(x1 - x0 + 1) * UNIT}" height="${(y1 - y0 + 1) * UNIT}"/><g class="tag"><circle cx="${(x0 + 0.5) * UNIT}" cy="${(y1 + 1.5) * UNIT}" r="19"/><text x="${(x0 + 0.5) * UNIT}" y="${(y1 + 1.5) * UNIT}" dy="0.35em" text-anchor="middle">${label}</text></g>`;
+}).join('');
+const number = `<text class="num" x="${(last[0] + 1) * UNIT}" y="${(last[1] + 1) * UNIT}" dy="0.35em" text-anchor="middle">${n}</text>`;
+// 勢力畫在木紋和格線之上、棋子之下。
+const paint = (i: number, t: string, extra = '') => {
+  const svg = boardSvg(boards[i]), k = svg.search(/<circle class="(black|white)"/);
+  return svg.slice(0, k) + t + svg.slice(k) + extra + frames;
+};
+const change = data.played.map((v, i) => v - data.passed[i]);
+const views = [
+  { id: 'before', tab: en ? `Without ${n}` : `不下 ${n}`, svg: paint(boards.length - 2, tiles(data.passed, 6, ['hold-black', 'hold-white'])) },
+  { id: 'after', tab: en ? `With ${n}` : `下了 ${n}`, svg: paint(boards.length - 1, tiles(data.played, 6, ['hold-black', 'hold-white']), number) },
+  { id: 'change', tab: en ? 'Difference' : '差在哪裡', svg: paint(boards.length - 1, tiles(change, 10, ['gain-black', 'gain-white']), number) },
+];
+const id = `inf-${name.replace(/\W+/g, '') || 'x'}-${n}`;
+const alt = (v: string) => en ? `${name}, ${v === 'before' ? `if ${black ? 'Black' : 'White'} does not play move ${n}` : v === 'after' ? `after move ${n}` : `what move ${n} changes`}: influence map. Explanation below.` : `${name}，${v === 'before' ? `${black ? '黑棋' : '白棋'}不下第 ${n} 手時` : v === 'after' ? `下了第 ${n} 手之後` : `第 ${n} 手帶來的差別`}的勢力範圍圖，說明在圖的下方。`;
+---
+<figure class="influence">
+  <fieldset>
+    <legend class="visually-hidden">{en ? 'Choose a view' : '切換要看的圖'}</legend>
+    {views.map((v, i) => <label><input type="radio" name={id} value={v.id} checked={i === 0} />{v.tab}</label>)}
+  </fieldset>
+  {views.map((v) => <svg class={`goban view ${v.id}`} viewBox={`0 0 ${20 * UNIT} ${20 * UNIT}`} role="img" aria-label={alt(v.id)} set:html={v.svg} />)}
+  <figcaption>
+    <p class="key view before after"><span class="k hb"></span>{en ? 'Black' : '黑棋勢力'}<span class="k hw"></span>{en ? 'White' : '白棋勢力'}<small>{en ? 'Stronger = surer' : '越濃越確定'}</small></p>
+    <p class="key view change"><span class="k gb"></span>{en ? 'Black gains' : '黑棋多了'}<span class="k gw"></span>{en ? 'White gains' : '白棋多了'}</p>
+    <div class="view before"><slot name="before" /></div>
+    <div class="view after"><slot name="after" /></div>
+    <div class="view change"><slot name="change" /></div>
+  </figcaption>
+</figure>
+<style>
+  .influence { --board: min(100%, 34rem, 100svh - var(--tabbar) - 15rem); margin: 1.6em 0; }
+  fieldset { display: flex; max-width: 34rem; margin: 0 auto var(--space-2); border: 0; padding: 0; }
+  label { flex: 1 1 0; display: grid; place-items: center; min-height: 2.75rem; border: 2px solid var(--color-text); font-size: var(--text-xs); font-weight: 700; white-space: nowrap; cursor: pointer; }
+  label + label { border-left: 0; }
+  label:has(:checked) { background: var(--color-wood); }
+  label:has(:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .influence .goban { width: var(--board); }
+  .influence:has([value='before']:checked) .view:not(.before), .influence:has([value='after']:checked) .view:not(.after), .influence:has([value='change']:checked) .view:not(.change) { display: none; }
+  .influence :global(.hold-black) { fill: var(--chart-stone-black); }
+  .influence :global(.hold-white) { fill: var(--chart-white); }
+  .influence :global(.gain-black) { fill: var(--color-primary-dark); }
+  .influence :global(.gain-white) { fill: var(--color-accent); }
+  .influence :global(.num) { fill: var(--chart-white); font: 700 1.25rem var(--font-sans); }
+  .influence :global(.tag circle) { fill: var(--color-focus); }
+  .influence :global(.tag text) { fill: var(--color-white); font: 700 1.625rem var(--font-sans); }
+  figcaption { max-width: 34rem; margin: var(--space-2) auto 0; }
+  figcaption :global(p) { font-size: var(--text-xs); line-height: 1.5; }
+  .key { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2); margin: 0 0 var(--space-1); font-size: var(--text-xs); font-weight: 700; }
+  .key small { margin-left: auto; font-size: var(--text-xs); font-weight: 400; }
+  .k { width: 1.25rem; height: 1.25rem; border: 1px solid var(--color-text); }
+  .k:not(:first-child) { margin-left: var(--space-3); }
+  .hb { background: var(--chart-stone-black); } .hw { background: var(--chart-white); } .gb { background: var(--color-primary-dark); } .gw { background: var(--color-accent); }
+  figcaption :global(p:last-child) { margin-bottom: 0; }
+  /* 手機橫放：棋盤在左，切換和說明在右 */
+  @media (max-width: 899px) and (min-aspect-ratio: 1/1) {
+    .influence { --board: min(50vw, 100svh - var(--tabbar) - 4.5rem); display: grid; grid-template: auto 1fr / var(--board) minmax(0, 1fr); gap: 0 var(--space-4); }
+    .influence .goban { grid-area: 1 / 1 / span 2 / auto; }
+    fieldset, figcaption { grid-column: 2; width: auto; margin-inline: 0; }
+  }
+</style>

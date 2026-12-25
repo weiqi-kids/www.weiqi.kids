@@ -1,3 +1,4 @@
+import influence from '../src/data/influence/lee-alphago-2-move-37.json';
 import { expect, test } from 'vitest';
 import { readBoards } from '../src/lib/remark-boards.mjs';
 
@@ -19,4 +20,11 @@ test('沒有列號的 0／1 方格，第一格是資料', () => {
 });
 test('指令輸出、檔案樹不轉', () => {
   for (const t of ['showboard\n=\n 9 . . . . . 9\n 8 . . . . . 8\n 7 . . . . . 7', 'KataGo/\n├── cpp/\n└── docs/', '1 0 1']) expect(readBoards(t)).toBeNull();
+});
+
+test('勢力圖的資料：361 點，第 37 手是黑 P10，棋譜合法', () => {
+  expect(influence.moves).toHaveLength(37);
+  expect(influence.moves[36]).toBe('B P10');
+  expect(influence.played).toHaveLength(361);
+  expect(influence.passed).toHaveLength(361);
 });

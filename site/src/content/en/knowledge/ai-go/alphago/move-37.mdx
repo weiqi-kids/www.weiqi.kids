@@ -5,12 +5,14 @@ path: "/en/knowledge/ai-go/alphago/move-37/"
 kind: "knowledge"
 order: 4
 datePublished: "2024-01-15"
-dateModified: "2024-02-22"
+dateModified: "2026-12-25"
 ---
 
+import InfluenceBoard from '~/components/mdx/InfluenceBoard.astro';
+import move37 from '~/data/influence/lee-alphago-2-move-37.json';
 import PolicyHeatmap from '~/components/charts/PolicyHeatmap.jsx';
 
-On March 10, 2016, during Game 2 between AlphaGo and Lee Sedol, Move 37 saw AlphaGo play a "shoulder hit" on the fifth line in the upper right area.
+On March 10, 2016, during Game 2 between AlphaGo and Lee Sedol, Move 37 saw AlphaGo play a "shoulder hit" on the fifth line on the right side.
 
 This move came to be known as "**The Divine Move**." It not only helped AlphaGo win the game but also changed humanity's understanding of Go.
 
@@ -25,46 +27,23 @@ This article will deeply analyze this move from multiple perspectives: the game 
 After losing Game 1, Lee Sedol made adjustments in Game 2. He chose to play White (second), hoping to observe AlphaGo's opening tendencies before formulating his strategy.
 
 Opening phase:
-- **Black 1**: Star point in the upper right corner
-- **White 2**: Star point in the lower left corner
-- **Black 3-White 4**: Each side occupies a corner
+- **Black 1**: Star point in the upper right corner (Q16)
+- **White 2**: Star point in the lower left corner (D4)
+- **Black 3, White 4**: Black takes the 3-4 point in the upper left (C16), White takes the 3-4 point in the lower right (R4)
 
-Up to Move 36, the game developed normally. AlphaGo played Black and engaged in a local battle in the upper right corner. White (Lee Sedol) had built influence on the right side, while Black had some territorial potential on the top.
+By Move 36 all four corners had been played. White had just placed a stone at Q11, on the fourth line of the right side, aiming to link the lower right corner with the right side. It was Black's (AlphaGo's) turn.
 
-### Position After Move 36
+### Influence After Move 36
 
-Let's look at the board state after Move 36:
+This is the actual position from the game. Dark areas lean towards Black and white areas lean towards White; the stronger the colour, the more certain. Switch between the three views to see what Move 37 changes.
 
-| | A | B | C | D | E | F | G | H | J | K | L | M | N | O | P | Q | R | S | T | |
-|---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---|
-| **19** | | | | | | | | | | | | | | | | | | | | |
-| **18** | | | | | | | | | | | | | | | | | | | | |
-| **17** | | | | ○ | | | | | | | | | | | | ● | | | | |
-| **16** | | | | + | | | | | | + | | | | | | + | | | | |
-| **15** | | | | | | | | | | | | | | | | ● | | | | |
-| **14** | | | | | | | | | | | | | | | ○ | | | | | White's influence |
-| **13** | | | | | | | | | | | | | | | | | | | | |
-| **12** | | | | | | | | | | | | | | | | | | | | |
-| **11** | | | | | | | | | | | | | | | | | | | | |
-| **10** | | | | + | | | | | | + | | | | | | + | | | | |
-| **9** | | | | | | | | | | | | | | | | | | | | |
-| **8** | | | | | | | | | | | | | | | | | | | | |
-| **7** | | | | | | | | | | | | | | | | | | | | |
-| **6** | | | | | | | | | | | | | | | | | | | | |
-| **5** | | | | | | | | | | | | | | | | | | | | |
-| **4** | | | | + | | | | | | + | | | | | | + | | | | |
-| **3** | | | | ○ | | | | | | | | | | | | ● | | | | |
-| **2** | | | | | | | | | | | | | | | | | | | | |
-| **1** | | | | | | | | | | | | | | | | | | | | |
+<InfluenceBoard lang="en" data={move37} name="AlphaGo vs Lee Sedol, Game 2" areas={[{ at: 'M8-T13', label: 'A' }, { at: 'K17-T19', label: 'B' }]}>
+  <p slot="before">**If Black passes**: area A leans White. Q11 links up and down, about 8 points ahead.</p>
+  <p slot="after">**Black 37 at P10**: the inner half of A turns Black. White is held to the edge, about 1 point ahead.</p>
+  <p slot="change">**Black gains A, gives up B**: more from A to the center, about 4 points less at the top.</p>
+</InfluenceBoard>
 
-*Simplified diagram; the actual position was more complex*
-
-Key observations:
-- White has outside influence on the right
-- Black has territorial potential on the top
-- The battle in the upper right corner has paused
-
-It was Black's (AlphaGo's) turn to play.
+The influence was calculated by the Go AI KataGo; it is not AlphaGo's own data from the match. "Without 37" assumes Black passes and White moves next.
 
 ---
 
@@ -97,9 +76,9 @@ Some players thought Black might play in the center to constrain White's right-s
 
 However, AlphaGo chose a position almost no one anticipated:
 
-**E5 (Fifth-line shoulder hit)**
+**P10 (Fifth-line shoulder hit)**
 
-This move was placed on the right half of the board, near the center, a "shoulder hit" against White's right-side influence.
+This move was placed on the fifth line of the right side, next to White's fourth-line stone at Q11: a "shoulder hit" against White's right-side influence.
 
 ---
 
@@ -107,18 +86,13 @@ This move was placed on the right half of the board, near the center, a "shoulde
 
 ### Where Is This Move?
 
-| | A | B | C | D | E | F | G | H | J | K | L | M | N | O | P | Q | R | S | T | |
-|---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---|
-| **19** | | | | | | | | | | | | | | | | | | | | |
-| **18** | | | | | | | | | | | | | | | | | | | | |
-| **17** | | | | ○ | | | | | | | | | | | | ● | | | | |
-| **16** | | | | + | | | | | | + | | | | | | + | | | | |
-| **15** | | | | | | | | | | **37** | | | | | | ● | | | | Move 37 |
-| **14** | | | | | | | | | | | | | | | ○ | | | | | |
-| **13** | | | | | | | | | | | | | | | | | | | | |
-| **12** | | | | | | | | | | | | | | | | | | | | |
+Move 37 was played at **P10**: the fifth line from the right edge, diagonally below White's stone at Q11.
 
-Move 37 was played at **K15** (or J5, depending on the coordinate system).
+The influence map shows three effects:
+
+1. **It keeps White low**: White wanted to grow from Q11 towards the center. P10 stands in the way, so White stays near the edge.
+2. **It helps the whole board**: P10 links Black's influence at the bottom (K4, N4) with the left and center. Even distant areas lean more towards Black.
+3. **It is a trade**: Black leaves the top for now and White gets chances there, in exchange for influence from the right side to the center.
 
 ### What Is a "Shoulder Hit"?
 
@@ -206,7 +180,7 @@ The Policy Network only provides "intuition"; the real decision comes from MCTS'
 For Move 37, the MCTS evaluation process was:
 
 ```
-Position K15 (Move 37):
+Position P10 (Move 37):
 ├── Simulation 1: Black wins (+0.3)
 ├── Simulation 2: Black wins (+0.5)
 ├── Simulation 3: Black wins (+0.2)
@@ -389,7 +363,7 @@ For Move 37's position:
     "R3": 0.12,   # Lower right approach
     "Q17": 0.10,  # Upper right corner
     "C10": 0.09,  # Left side big point
-    "K15": 0.08,  # Move 37's position
+    "P10": 0.08,  # Move 37's position
     "D16": 0.07,  # Upper left corner
     # ... 356 other positions
 }
@@ -419,8 +393,8 @@ The DeepMind team later analyzed that "discovering" Move 37 required sufficient 
 |-----------------|-------------|
 | 100 | R3 (lower right) |
 | 1,000 | Q17 (upper right) |
-| 10,000 | K15 (Move 37) |
-| 100,000 | K15 (more certain) |
+| 10,000 | P10 (Move 37) |
+| 100,000 | P10 (more certain) |
 
 This shows: **deep search can discover good moves that shallow search cannot find**.
 
