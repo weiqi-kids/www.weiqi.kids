@@ -18,9 +18,10 @@ interface Props {
   lang?: 'zh' | 'en';
   alternate?: string; // 另一個語言的對應頁
   wide?: boolean; // 滿版長卷，段落自己用 <Land> 排
+  tool?: boolean; // 以棋盤操作為主的頁面：手機上收起頁首和麵包屑，把整個畫面留給棋盤和按鈕
   full?: boolean; // 單一螢幕的操作畫面（直播間）：不放頁首、選單與頁尾
 }
-const { title, description, breadcrumbs = [], schema = [], noindex = false, ogType = 'website', published, modified, image, lang = 'zh', alternate, wide = false, full = false } = Astro.props;
+const { title, description, breadcrumbs = [], schema = [], noindex = false, ogType = 'website', published, modified, image, lang = 'zh', alternate, wide = false, full = false, tool = false } = Astro.props;
 const en = lang === 'en';
 const menu = en ? navEn : nav;
 const other = alternate && new URL(alternate, Astro.site).href;
@@ -120,7 +121,7 @@ const allSchema = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
       </script>
     )}
   </head>
-  <body>
+  <body class:list={[{ tool }]}>
     <a class="visually-hidden skip" href="#main">{en ? 'Skip to content' : '跳到主要內容'}</a>
     {!full && <><header class="site-header">
       <div class="container header-inner">
@@ -246,6 +247,7 @@ const allSchema = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
 </html>
 <style>
   .skip:focus { position: static; width: auto; height: auto; clip: auto; }
+  @media (max-width: 899px) { .tool .site-header, .tool .breadcrumbs { display: none; } }
   .site-header { background: var(--color-paper); position: relative; z-index: 2; }
   .header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); padding-block: var(--space-3); }
   .brand { display: block; line-height: 0; flex: none; }

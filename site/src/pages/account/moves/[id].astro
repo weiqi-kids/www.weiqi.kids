@@ -50,7 +50,7 @@ const DONE: Record<string, string> = {
 const done = DONE[Astro.url.searchParams.get('saved') ?? ''];
 const known = principles.find((p) => p.rule === v.principle);
 ---
-<AppLayout title={mine ? '寫一手棋' : '看一手棋'}>
+<AppLayout title={mine ? '寫一手棋' : '看一手棋'} tool>
   <h1>{mine ? '寫一手棋' : '看一手棋'}</h1>
   {error && <p class="notice notice-error" role="alert">{error}</p>}
   {!error && done && <p class="notice" role="status">{done}</p>}
@@ -213,6 +213,22 @@ const known = principles.find((p) => p.rule === v.principle);
   fieldset label { display: flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; }
   fieldset input { width: 1.25rem; height: 1.25rem; }
   fieldset.pick { margin: 0 0 var(--space-4); }
+  /* 手機：棋種、棋盤、上一手和下一手、落子選項在同一個畫面 */
+  @media (max-width: 899px) {
+    .goban { width: min(100%, 100svh - var(--tabbar) - 16rem); }
+    h1 { font-size: var(--text-lg); margin: 0; line-height: 2.5rem; }
+    fieldset.pick { margin: 0; }
+    fieldset.pick legend { font-size: var(--text-xs); line-height: 1.4; }
+    .board-steps { margin-top: var(--space-1); }
+    .board-steps strong { font-size: var(--text-xs); }
+    .writer fieldset { margin-top: var(--space-1); }
+    .writer { gap: var(--space-6); }
+  }
+  @media (max-width: 899px) and (min-aspect-ratio: 1/1) {
+    .table { --board: min(50vw, 100svh - var(--tabbar) - 5.5rem); display: grid; grid-template-columns: var(--board) minmax(0, 1fr); column-gap: var(--space-4); align-items: start; }
+    .table > * { grid-column: 2; min-width: 0; }
+    .table > .goban { width: var(--board); grid-area: 1 / 1 / span 8 / auto; }
+  }
   [hidden] { display: none; }
   .warn { min-height: 1.8em; color: var(--color-danger-line); font-weight: 700; }
   .save { display: flex; flex-wrap: wrap; gap: var(--space-3); }

@@ -74,9 +74,20 @@ img, video, svg { max-width: 100%; height: auto; }
 .prose pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
 .prose img { display: block; }
 /* 程式產生的棋盤示意圖 */
-.board-figure { margin: 2em 0; max-width: 34rem; }
+.board-figure { margin: 2em 0; max-width: min(34rem, 100svh - var(--tabbar) - 7rem); }
 .board-figure img { display: block; width: 100%; height: auto; }
 .board-figure figcaption { font-size: var(--text-xs); line-height: 1.6; color: var(--color-ink-muted); margin-top: var(--space-2); }
+/* 文字棋盤轉成的圖（lib/remark-boards.mjs）：寬度跟著版面，高度不超過看得到的範圍 */
+.text-boards { display: flex; flex-wrap: wrap; gap: var(--space-4); margin: 1.6em 0; }
+.text-board { flex: 0 1 auto; width: min(100%, var(--wide), (100svh - var(--tabbar) - 7rem) * var(--ratio)); margin: 0; }
+.text-board figcaption { font-weight: 700; margin-bottom: var(--space-1); }
+.prose .text-board .goban { width: 100%; }
+.text-board text { font-family: var(--font-sans); font-size: 0.875rem; font-weight: 700; fill: var(--color-text); }
+.text-board .plane { fill: var(--color-code-bg); }
+.text-board .on { fill: var(--color-primary); }
+.text-board .one { fill: var(--color-white); }
+.text-board .zero { font-weight: 400; fill: var(--color-ink-muted); }
+.text-boards .board-note { flex: 1 0 100%; margin: calc(-1 * var(--space-4)) 0 0; }
 /* 公式：獨立成段的放大置中，太長時在自己的框裡左右滑 */
 .prose .katex { font-size: 1.1em; }
 .prose .formula, .prose .katex-display { overflow-x: auto; overflow-y: hidden; padding-block: 0.6em; margin-block: 0.8em 1.4em; text-align: center; overscroll-behavior-x: contain; }
@@ -449,7 +460,8 @@ a.card:hover { border-color: var(--color-primary); color: var(--color-primary); 
 .link-button { background: none; border: 0; padding: 0; color: var(--color-primary); text-decoration: underline; cursor: pointer; font: inherit; }
 
 /* 圍棋棋盤（lib/go.ts 畫的 SVG）與故事清單 */
-.goban { display: block; width: 100%; border-radius: var(--radius-sm); box-shadow: var(--shadow-card-hover); scroll-margin-block: var(--space-3) 5rem; }
+/* 任何棋盤都整盤看得到：不高過扣掉底部選單後的螢幕 */
+.goban { display: block; width: min(100%, 100svh - var(--tabbar) - 4.5rem); margin-inline: auto; border-radius: var(--radius-sm); box-shadow: var(--shadow-card-hover); scroll-margin-block: var(--space-3) 5rem; }
 .goban .wood { fill: var(--chart-board); }
 .goban .grid { stroke: var(--color-ink-soft); stroke-width: 1.3; fill: none; }
 .goban .star { fill: var(--color-ink-soft); }

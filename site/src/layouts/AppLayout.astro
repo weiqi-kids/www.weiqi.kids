@@ -2,11 +2,11 @@
 // 登入後頁面：不進搜尋引擎。
 import BaseLayout from './BaseLayout.astro';
 import type { Crumb } from './BaseLayout.astro';
-interface Props { title: string; breadcrumbs?: Crumb[]; full?: boolean }
-const { title, breadcrumbs, full = false } = Astro.props;
+interface Props { title: string; breadcrumbs?: Crumb[]; full?: boolean; tool?: boolean }
+const { title, breadcrumbs, full = false, tool = false } = Astro.props;
 const account = Astro.locals.account;
 ---
-<BaseLayout title={title} noindex breadcrumbs={breadcrumbs} full={full}>
+<BaseLayout title={title} noindex breadcrumbs={breadcrumbs} full={full} tool={tool}>
   {!full && <div class="app-bar">
     {account ? (
       <>
@@ -22,4 +22,5 @@ const account = Astro.locals.account;
 <style>
   .app-bar { display: flex; gap: var(--space-4); justify-content: flex-end; align-items: center; font-size: var(--text-xs); margin-bottom: var(--space-6); flex-wrap: wrap; }
   .app-bar form { margin: 0; }
+  @media (max-width: 899px) { :global(.tool) .app-bar { display: none; } }
 </style>
