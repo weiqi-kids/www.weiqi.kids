@@ -10,13 +10,12 @@ dateModified: "2026-12-25"
 
 import InfluenceBoard from '~/components/mdx/InfluenceBoard.astro';
 import move37 from '~/data/influence/lee-alphago-2-move-37.json';
-import PolicyHeatmap from '~/components/charts/PolicyHeatmap.jsx';
 
 On March 10, 2016, during Game 2 between AlphaGo and Lee Sedol, Move 37 saw AlphaGo play a "shoulder hit" on the fifth line on the right side.
 
-This move came to be known as "**The Divine Move**." It not only helped AlphaGo win the game but also changed humanity's understanding of Go.
+This move came to be known as "**The Divine Move**." It made professional players look again at the value of the center.
 
-This article will deeply analyze this move from multiple perspectives: the game context, traditional Go theory, expert reactions, the AI perspective, and its long-term impact on Go theory.
+The Go analysis here follows DeepMind's [official commentary](https://homepages.cwi.nl/~aeb/go/games/games/AlphaGo/LeeSedol/2c.sgf), written by Fan Hui 2p with analysis by Gu Li 9p and Zhou Ruiyang 9p, alongside influence maps calculated with the Go AI KataGo.
 
 ---
 
@@ -24,7 +23,7 @@ This article will deeply analyze this move from multiple perspectives: the game 
 
 ### The Opening of Game 2
 
-After losing Game 1, Lee Sedol made adjustments in Game 2. He chose to play White (second), hoping to observe AlphaGo's opening tendencies before formulating his strategy.
+After losing Game 1, Lee Sedol had White in Game 2. He spent longer on each move than in Game 1 and opened more quietly.
 
 Opening phase:
 - **Black 1**: Star point in the upper right corner (Q16)
@@ -40,35 +39,18 @@ This is the actual position from the game. Dark areas lean towards Black and whi
 <InfluenceBoard lang="en" data={move37} name="AlphaGo vs Lee Sedol, Game 2" areas={[{ at: 'M8-T13', label: 'A' }, { at: 'K17-T19', label: 'B' }]}>
   <p slot="before">**If Black passes**: area A leans White. Q11 links up and down, about 8 points ahead.</p>
   <p slot="after">**Black 37 at P10**: the inner half of A turns Black. White is held to the edge, about 2 points ahead.</p>
-  <p slot="change">**Black gains A, gives up B**: more from A to the center, about 2 to 3 points less at the top.</p>
+  <p slot="change">**Black wants the center**: A joins up with the bottom. White can take the right side, and Black gives up about 2 to 3 points in B.</p>
 </InfluenceBoard>
 
 These are KataGo's estimates, not AlphaGo's own data from the match.
 
 ---
 
-## Traditional Move Analysis
+## What Would Black Normally Play?
 
-### Professional Players' Expectations
+When Fan Hui looked at AlphaGo's data after the match, he found that only a few moves earlier AlphaGo had not been considering this move either. It had expected to jump to E12, towards the left side and center, and let White live in the upper right corner at the 3-3 point, with an even result. Professionals were playing that way at the time.
 
-Before Move 37, professional players in the commentary room were enthusiastically discussing. They generally expected Black to choose one of the following moves:
-
-**Option A: Approach in the lower right corner**
-
-This was the most "normal" choice. Black could:
-- Claim the last big point (lower right corner)
-- Maintain balance in the game
-- Follow the traditional value of "corner-side-center"
-
-**Option B: Enclose the top**
-
-Black could also extend two or three spaces on the top to solidify his sphere of influence. This would:
-- Convert the potential on top into territory
-- Limit White's development space
-
-**Option C: Center invasion**
-
-Some players thought Black might play in the center to constrain White's right-side influence. While not the most common choice, it was strategically justifiable.
+Only after White's Move 36 at Q11 did AlphaGo find Move 37 and judge that it would work even better.
 
 ---
 
@@ -88,11 +70,11 @@ This move was placed on the fifth line of the right side, next to White's fourth
 
 Move 37 was played at **P10**: the fifth line from the right edge, diagonally below White's stone at Q11.
 
-The influence map shows three effects:
+In the official commentary, Fan Hui says Black 37 casts an invisible net across the board. The influence map shows three parts of that idea:
 
-1. **It keeps White low**: White wanted to grow from Q11 towards the center. P10 stands in the way, so White stays near the edge.
-2. **It helps the whole board**: P10 links Black's influence at the bottom (K4, N4) with the left and center. Even distant areas lean more towards Black.
-3. **It is a trade**: Black leaves the top for now and White gets chances there, in exchange for influence from the right side to the center.
+1. **It works with the bottom to open up the center**: Black already has K4 and N4. Together with P10 they create potential all across the center, and even distant areas lean more towards Black.
+2. **It gives White the right side**: White can make territory on the fourth line. But White already has a stone at R6, so a Black invasion there was never worth much.
+3. **It leaves the top for later**: Black has not reinforced the top, so White has a chance to invade area B.
 
 ### What Is a "Shoulder Hit"?
 
@@ -110,104 +92,48 @@ Traditionally, shoulder hits are played on the third or fourth line. A **fifth-l
 
 ---
 
-## Expert Reactions in Real-Time
+## How Professionals Reacted
 
-### Shock in the Commentary Room
+### During the Broadcast
 
-The moment Move 37 was played, the commentary room fell into brief silence.
+When the move appeared on screen, many players thought the stone had been put in the wrong place. [A report by eweiqi.com that day](http://www.eweiqi.com/index.php?m=content&c=index&a=show&catid=131&id=26621) recorded what commentators said (translated from Chinese):
 
-**Korean commentary (Kim Seong-ryong 9p)**:
+- **Mi Yuting**: "What on earth is this? Was it placed wrong? This is astonishing!"
+- **Gu Li**: "This move is shocking."
+- **Ke Jie**: "A fifth-line shoulder hit. Truly shocking."
+- **Yoo Changhyuk**: "Very unexpected. This is the first time I have seen it."
 
-> "This... what is this? A move on the fifth line? I don't understand. This must be a mistake, right?"
+Fan Hui was in the playing room. He noted that the move went beyond his understanding, that nothing was wrong with it globally, and that a human would never dare play it because it is too difficult to estimate.
 
-**Chinese commentary (Gu Li 9p)**:
+### Not Everyone Agreed
 
-> "I can't understand this move. If one of my students played this, I would scold them severely."
+After the game Mi Yuting still had reservations. He said it needed more study to tell whether Black 37 was good or bad, and that he did not agree with playing this way.
 
-**American commentary (Michael Redmond 9p)**:
+### "One in Ten Thousand"
 
-> "Very unusual move. I don't think any human would play this."
-
-### Real-Time Comments from Professional Players
-
-On various live streaming platforms, professional players were commenting:
-
-**Ke Jie** (World No. 1 at the time):
-
-> "I cannot understand the intention of this move. If AlphaGo wins, I will study it carefully."
-
-**Park Junghwan** (Top Korean player):
-
-> "This move is too strange. Is there a bug in the program?"
-
-**Mi Yuting** (Chinese World Champion):
-
-> "Fifth-line shoulder hit? I've never seen this kind of move."
-
-### "One in Ten Thousand Probability"
-
-After the match, the DeepMind team revealed a stunning statistic:
-
-> "According to our analysis, if a professional player faced the same position, the probability of choosing Move 37's position would be about **one in ten thousand**."
-
-In other words, in the human Go knowledge system, this move was virtually a "non-existent" option.
+[DeepMind's website](https://deepmind.google/research/alphago/) says Move 37 had a 1 in 10,000 chance of being used. The post-match data Fan Hui saw also indicated that a human player would hardly consider it.
 
 ---
 
 ## The AI Perspective
 
-### Policy Network Probability Distribution
+### Policy Network and Search
 
-Let's see how AlphaGo's Policy Network evaluated this position:
+AlphaGo's Policy Network learned from human games and suggests where a human might play, so it gave this move a very low probability. **Monte Carlo Tree Search (MCTS)** then read ahead, with the Value Network judging the positions. The search outweighed the low starting probability, and AlphaGo chose the move.
 
-<PolicyHeatmap client:visible lang="en" initialPosition="move37" size={450} showTopN={5} />
+### How the Win Rate Changed
 
-The chart above shows AlphaGo's probability assessment for each position.
+The official commentary gives several of AlphaGo's win rates during the game:
 
-Key observations:
-- **Move 37's position**: About 8% probability, not the highest
-- **Traditional choices** (like lower right corner): About 12% probability
-- **Other candidate positions**: Scattered across different areas
+| Point in the game | AlphaGo's win rate |
+|---|---|
+| After White 40 | 55% |
+| After Black 49 | 50% |
+| After Black 51 | 59% |
+| After Black 73 | 64% |
+| After Black 99 | 73% |
 
-Interestingly, Move 37 was **not the highest probability choice** in the Policy Network's evaluation. So why did AlphaGo choose it?
-
-### MCTS Deep Evaluation
-
-The answer lies in **Monte Carlo Tree Search (MCTS)**.
-
-The Policy Network only provides "intuition"; the real decision comes from MCTS's deep simulation. AlphaGo simulates thousands of possible futures before making a decision.
-
-For Move 37, the MCTS evaluation process was:
-
-```
-Position P10 (Move 37):
-├── Simulation 1: Black wins (+0.3)
-├── Simulation 2: Black wins (+0.5)
-├── Simulation 3: Black wins (+0.2)
-├── ...
-└── Average win rate: 58%
-
-Position R3 (Lower right approach):
-├── Simulation 1: Black wins (+0.1)
-├── Simulation 2: White wins (-0.2)
-├── Simulation 3: Black wins (+0.2)
-├── ...
-└── Average win rate: 52%
-```
-
-Although the lower right corner had higher "intuitive probability," after deep simulation, Move 37's **expected win rate was higher**.
-
-### Value Network Global Assessment
-
-The Value Network assessed Move 37's value from a global perspective:
-
-**Win rate before Move 37**: About 52% (Black slightly ahead)
-
-**Win rate after Move 37**: About 58% (Black with clear advantage)
-
-This means Move 37 increased AlphaGo's expected win rate by **6 percentage points**.
-
-This improvement is quite significant in Go. Usually, a good move brings only 2-3% win rate improvement.
+The lead was built step by step in the later fighting; it did not jump because of Move 37. We recalculated with today's KataGo, and Black's win rate after Move 37 is about 50%, roughly even.
 
 ---
 
@@ -215,54 +141,19 @@ This improvement is quite significant in Go. Usually, a good move brings only 2-
 
 ### From a Local Perspective
 
-On the surface, Move 37 seems inefficient:
-
-- **Position too high**: Fifth line is closer to the center than fourth or third
-- **No territory**: Unlike corners and sides, it doesn't directly claim territory
-- **Vulnerable to attack**: Isolated stones could be targeted by White
-
-But if we analyze carefully, this move has several subtle benefits:
-
-1. **Disrupts White's influence**: White had planned to develop on the right; Move 37 disrupted this plan
-2. **Establishes presence**: Though not enclosing territory, it establishes presence in the center
-3. **Increases complexity**: Creates a complex position, favoring the side with stronger calculation
+On the right side alone, the move looks like a loss. Fourth-line territory is bigger than third-line territory, so players avoid letting the opponent connect along it. A fifth-line shoulder hit helps White do exactly that, which is why it looked so unreasonable.
 
 ### From a Global Perspective
 
-The true value of this move needs to be understood globally:
+Fan Hui quotes an old saying: a beginner plays the corners, an average player the sides, but a master controls the center. Central control is AlphaGo's great strength.
 
-**The Thickness vs. Territory Trade-off**
+In this position White already has R6 on the right, so a Black invasion there is not worth much, while Black's fairly high stones at the bottom need company in the center. Black gives up a side that was hard to take anyway and gains potential across the whole center. As Fan Hui puts it, one must give to get.
 
-Traditional Go theory holds that "corners are gold, sides are silver, center is grass" — corners are most valuable, center least valuable. But Move 37 challenged this notion.
+### Lee Sedol's Reply
 
-AlphaGo's evaluation showed: in this specific position, **central influence was more valuable than corner territory**.
+After about twelve minutes of thought, Lee pushed up at P11 with Move 38. The official commentary calls this direction problematic, because it helps Black build up the bottom.
 
-This is because:
-- Black already had sufficient territorial foundation
-- White's right-side influence would be powerful if allowed to develop
-- Constraining White was more important than expanding oneself
-
-**The Value of "Sente"**
-
-Move 37 had another underestimated benefit: it maintained "sente" (initiative).
-
-In Go, "sente" means controlling the initiative. After Move 37, White had to respond, allowing Black to continue directing the game's flow.
-
-If Black had chosen a "normal" approach in the lower right corner, both sides might have engaged in joseki, and the position would have balanced. But Move 37 broke this balance, filling the game with uncertainty — exactly what AlphaGo excelled at.
-
-### Lee Sedol's Dilemma
-
-After Move 37, Lee Sedol thought for a long time. His dilemma was:
-
-**If he responds directly (like jumping or flying)**:
-- It acknowledges Move 37's value
-- Black achieves the goal of disrupting White's influence
-
-**If he ignores it**:
-- Black might further develop the center
-- White's right-side influence would struggle to become territory
-
-In the end, Lee Sedol chose to respond. But regardless of his choice, Move 37 had already achieved its purpose.
+AlphaGo recommended pushing along the fourth line to Q10. Black would jump, and White would then be free to invade the top. Shi Yue 9p suggested the same idea, and the commentary describes it as the professional consensus. Area B on the map is where White could invade.
 
 ---
 
@@ -270,21 +161,17 @@ In the end, Lee Sedol chose to respond. But regardless of his choice, Move 37 ha
 
 ### Middle Game Evolution
 
-After Move 37, the game entered a complex middle game battle.
-
-**Key developments**:
-
-- **Moves 40-50**: Both sides engaged in fierce contact fighting on the right
-- **Moves 50-70**: AlphaGo leveraged the influence established by Move 37 to gain advantage in the center
-- **Moves 70-100**: Black gradually converted the advantage into territory
-
-By around Move 100, AlphaGo's lead was quite clear. Although Lee Sedol tried to fight back, he couldn't turn the situation around.
+- **Black 41 (G4)**: Restricts White on the left and enlarges Black's center.
+- **Black 43 (D6)**: The official commentary calls this an overplay, and AlphaGo's win rate dropped.
+- **After Black 49**: The win rate was back to 50%. This may have been Lee's only chance to take control, and White 50 missed it.
+- **Black 67 (L16)**: Black takes the last big point at the top and is clearly ahead.
+- **White 80 (G17)**: Lee invades Black's top in an all-out attempt. Black 81, another shoulder hit, reinforces the center, and White cannot recover.
 
 ### Final Result
 
-**AlphaGo wins by resignation**
+Lee Sedol resigned at Move 211. **AlphaGo won with Black by resignation.**
 
-This game's victory was largely due to Move 37. Post-game analysis showed that without Move 37, the position would have been much closer, and White might even have had the advantage.
+The effect of Move 37 only became clear later: Black's strength in the center made White's invasion and escape very difficult.
 
 ---
 
@@ -300,21 +187,13 @@ Move 37 triggered a reconsideration of the "shoulder hit" technique in the Go wo
 - Isolated stones are vulnerable to attack
 
 **After AlphaGo**:
-- Fifth-line shoulder hits are the best choice in certain positions
+- Fifth-line shoulder hits are playable in certain positions
 - Position "height" matters less than "effect"
 - Each move's value needs to be evaluated from a global perspective
 
 ### Human Players Learning
 
-After Move 37, many professional players began trying similar moves:
-
-**Ke Jie** used fifth-line shoulder hits successfully in several games in 2017:
-
-> "AlphaGo taught me that many moves we thought were 'bad' are simply moves we didn't understand."
-
-**Park Junghwan** also incorporated this way of thinking into his games:
-
-> "The important thing isn't remembering the specific position of Move 37, but learning to see the board with new eyes."
+Looking back, Fan Hui says he felt first confusion, then shock, and finally delight. Most modern players focus on the corners and sides, and AlphaGo drew attention back to the center.
 
 ### Implications for Go AI Training
 
@@ -353,21 +232,7 @@ Total of **48 feature planes of 19x19**, forming the input tensor.
 
 ### Policy Network Output
 
-The Policy Network outputs a **19x19 = 361** dimensional probability distribution.
-
-For Move 37's position:
-
-```python
-# Top 5 candidate positions (simplified)
-{
-    "R3": 0.12,   # Lower right approach
-    "Q17": 0.10,  # Upper right corner
-    "C10": 0.09,  # Left side big point
-    "P10": 0.08,  # Move 37's position
-    "D16": 0.07,  # Upper left corner
-    # ... 356 other positions
-}
-```
+The Policy Network outputs a **19x19 = 361** dimensional probability distribution: one number for each intersection, adding up to 1. DeepMind has not published the full distribution for this position.
 
 ### MCTS Exploration Process
 
@@ -385,18 +250,7 @@ Where:
 
 For Move 37, although the initial probability P was low, after multiple simulations, the Q value kept increasing, eventually surpassing other candidates.
 
-### Impact of Simulation Count
 
-The DeepMind team later analyzed that "discovering" Move 37 required sufficient simulations:
-
-| Simulation Count | Best Choice |
-|-----------------|-------------|
-| 100 | R3 (lower right) |
-| 1,000 | Q17 (upper right) |
-| 10,000 | P10 (Move 37) |
-| 100,000 | P10 (more certain) |
-
-This shows: **deep search can discover good moves that shallow search cannot find**.
 
 ---
 
@@ -473,23 +327,12 @@ Core concepts in this article and their animation numbers:
 
 ---
 
-## Interactive Exploration
 
-### Policy Network Probability Distribution
-
-Use the interactive visualization below to explore the Policy Network's output in different positions:
-
-<PolicyHeatmap client:visible lang="en" initialPosition="move37" size={450} showTopN={5} interactive={true} />
-
-Try switching between different preset positions to observe how AI evaluates each position's probability of being a good move.
-
----
 
 ## References
 
-1. Silver, D., et al. (2016). "Mastering the game of Go with deep neural networks and tree search." *Nature*, 529, 484-489.
-2. DeepMind Blog: "AlphaGo: The story so far"
-3. *AlphaGo* Documentary (2017), Director Greg Kohs.
-4. Lee Sedol vs AlphaGo Game 2 Official Game Record
-5. Go4Go.net Professional Game Analysis
-6. Korea Baduk Association Post-Match Technical Report
+1. DeepMind official commentary, "Game 2 - Invention", by Fan Hui 2p with Gu Li 9p and Zhou Ruiyang 9p ([game record with commentary](https://homepages.cwi.nl/~aeb/go/games/games/AlphaGo/LeeSedol/2c.sgf)).
+2. eweiqi.com (2016-03-10), [match report on Game 2, in Chinese](http://www.eweiqi.com/index.php?m=content&c=index&a=show&catid=131&id=26621).
+3. DeepMind: [AlphaGo](https://deepmind.google/research/alphago/).
+4. Silver, D., et al. (2016). "Mastering the game of Go with deep neural networks and tree search." *Nature*, 529, 484-489.
+5. Influence maps: calculated with KataGo, December 2026.
