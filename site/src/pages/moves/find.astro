@@ -137,10 +137,13 @@ const first = Astro.url.searchParams.get('game') === 'chess' ? 'chess' : 'go';
     let got = 0;
     // 一段一段找，結果照順序排；第一段不夠多時，後面三段先同時問，少等一些。
     const ahead = new Map<string, Promise<Found | { error: string }>>();
-    const ask = (at: string) => {
+    const ask = async (at: string): Promise<Found | { error: string }> => {
       const q = new URLSearchParams(query!);
       if (at) q.set('from', at);
-      return fetch(`/api/games/search/?${q}`).then((x) => x.json(), () => ({ error: '連不上，請稍後再試。' })).catch(() => ({ error: '連不上，請稍後再試。' })) as Promise<Found | { error: string }>;
+      for (let i = 0; ; i++) {
+        try { return await (await fetch(`/api/games/search/?${q}`)).json(); } catch { if (i === 3) return { error: '連不上，請稍後再試。' }; }
+        await new Promise((done) => setTimeout(done, 400 * 2 ** i)); // 偶爾忙不過來，等一下自己再試
+      }
     };
     do {
       const r = await (ahead.get(next) ?? ask(next));

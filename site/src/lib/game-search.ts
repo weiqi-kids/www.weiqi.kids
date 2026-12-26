@@ -86,7 +86,7 @@ for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) [[1, 0], [-1, 0], 
 const turn = (x: number, y: number, t: number) => { if (t & 1) x = SIZE - 1 - x; if (t & 2) y = SIZE - 1 - y; return t & 4 ? [y, x] : [x, y]; };
 
 export function goMatcher(shape: Shape) {
-  const [x0, y0, x1, y1] = shape.area, seen = new Set<string>(), areas: Area[] = [], base: number[] = [];
+  const [x0, y0, x1, y1] = shape.area, seen = new Set<string>(), areas: Area[] = [], base: number[] = [], need: number[][] = []; // need：每個方向要有的棋子 [位置, 顏色, …]
   const touch: number[][] = Array.from({ length: SIZE * SIZE }, () => []); // 每格：[方向, 應該是什麼, …]
   for (let v = 0; v < 16; v++) {
     const want: [number, number][] = [], swap = v >= 8;
@@ -100,6 +100,7 @@ export function goMatcher(shape: Shape) {
     const n = areas.length, p = turn(x0, y0, v & 7), q = turn(x1, y1, v & 7);
     areas.push([Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[0], q[0]), Math.max(p[1], q[1])]);
     base.push(want.filter((w) => w[1]).length);
+    need.push(want.filter((w) => w[1]).flat());
     for (const [at, c] of want) touch[at].push(n, c);
   }
   const lists = touch.map((t) => Uint8Array.from(t)), miss = new Int16Array(base.length), board = new Uint8Array(SIZE * SIZE);
@@ -123,8 +124,20 @@ export function goMatcher(shape: Shape) {
     }
     for (let i = 0; i < n; i++) set(stack[i], 0);
   };
+  // 先看這盤有沒有在那些點下過那些顏色；沒有就不必重放整盤，省掉大部分的計算。
+  const played = new Uint8Array(SIZE * SIZE);
+  const possible = (moves: Uint16Array, from: number, to: number) => {
+    played.fill(0);
+    for (let i = from; i < to; i++) played[moves[i] & 511] |= moves[i] >> 9;
+    next: for (const n of need) {
+      for (let i = 0; i < n.length; i += 2) if (!(played[n[i]] & n[i + 1])) continue next;
+      return true;
+    }
+    return false;
+  };
   // 第一次出現的手數；沒有就回傳 null。
   return (moves: Uint16Array, from: number, to: number): { at: number; area: Area } | null => {
+    if (!possible(moves, from, to)) return null;
     board.fill(0); miss.set(base);
     for (let i = from; i < to; i++) {
       const p = moves[i] & 511, c = moves[i] >> 9;

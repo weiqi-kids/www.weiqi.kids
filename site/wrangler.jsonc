@@ -26,7 +26,7 @@
   // 找對局一次請求只掃幾千盤，頁面會連續問，所以上限較高。
   "ratelimits": [
     { "name": "SEARCH_LIMIT", "namespace_id": "1701", "simple": { "limit": 20, "period": 60 } },
-    { "name": "GAME_LIMIT", "namespace_id": "1702", "simple": { "limit": 120, "period": 60 } }
+    { "name": "GAME_LIMIT", "namespace_id": "1702", "simple": { "limit": 600, "period": 60 } }
   ],
   // 直播間（ADR 0017）：一間一個 Durable Object。
   "durable_objects": { "bindings": [{ "name": "LIVE", "class_name": "LiveRoom" }] },
