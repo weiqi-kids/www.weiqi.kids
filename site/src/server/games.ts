@@ -5,7 +5,7 @@ import { chessMatcher, goMatcher, readGoQuery, readPack, scan, shapeOf, stonesIn
 
 export interface Collection { id: string; game: Kind; name: string; license: string; licenseUrl: string; url: string; count: number; packs: number; version: string; days?: { day: string; games: number }[]; hidden?: boolean } // days：自動更新的棋譜，一天一包
 export const MANIFEST = 'games/index.json';
-const PACKS_PER_CALL = 4; // 一次請求掃幾包（一包 1000 盤）
+const PACKS_PER_CALL = 16; // 一次請求掃幾包（一包約 1000 盤，掃一包約 50 毫秒）
 export const PAGE = 24;
 
 let list: { at: number; items: Collection[] } | null = null;

@@ -3,7 +3,7 @@
 // 重跑不會重複：一天一個檔案，同一天再做一次就是覆蓋。
 import { env } from 'cloudflare:workers';
 import unbzip from 'seek-bzip';
-import { daysIn, fileName, missing, packDay } from '../lib/kata-feed';
+import { KEEP_DAYS, RATING_URL, daysIn, fileName, missing, packDay } from '../lib/kata-feed';
 import { nowIso } from './crypto';
 import { db } from './db';
 import { notifyAdmins } from './notify';
@@ -12,8 +12,8 @@ export const FEED = {
   id: 'kata1', name: 'KataGo 評測對局（AI 對 AI，每日更新）', url: 'https://katagoarchive.org/kata1/',
   license: '官方提供免費下載', licenseUrl: 'https://katagoarchive.org/kata1/DISCLAIMER.txt',
 };
-export const KEEP_DAYS = 30, TRIES = 5;
-const BASE = 'https://katagoarchive.org/kata1/ratinggames/', PER_RUN = 1, CHECK_EVERY = 6 * 3_600_000, MAX_BYTES = 12_000_000;
+export const TRIES = 5;
+const PER_RUN = 1, CHECK_EVERY = 6 * 3_600_000, MAX_BYTES = 12_000_000;
 
 export interface FeedDay { day: string; status: 'ready' | 'failed'; games: number; skipped: number; attempts: number; error: string; updated_at: string }
 export interface Feed { enabled: number; public: number; checked_at: string | null; check_error: string }
@@ -24,7 +24,7 @@ export const dayKey = (day: string | number) => `games/${FEED.id}/${day}.bin`;
 // 429 是官方嫌請求太密：這次就停手，下個小時再來，不算失敗。
 class Busy extends Error {}
 const get = async (path: string) => {
-  const r = await fetch(BASE + path, { headers: { 'User-Agent': 'game-record-sync/1.0' }, signal: AbortSignal.timeout(60_000) });
+  const r = await fetch(RATING_URL + path, { headers: { 'User-Agent': 'game-record-sync/1.0' }, signal: AbortSignal.timeout(60_000) });
   if (r.status === 429) throw new Busy('官方網站請我們慢一點（429），下個小時再試');
   if (!r.ok) throw new Error(`官方網站回應 ${r.status}`);
   return r;

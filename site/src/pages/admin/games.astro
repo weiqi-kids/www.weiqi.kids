@@ -4,7 +4,8 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
 import { requireAdmin } from '../../server/guard';
 import { audit, db } from '../../server/db';
 import { str } from '../../server/http';
-import { FEED, KEEP_DAYS, TRIES, feedDays, feedState, updateFeed } from '../../server/game-feed';
+import { KEEP_DAYS } from '../../lib/kata-feed';
+import { FEED, TRIES, feedDays, feedState, updateFeed } from '../../server/game-feed';
 import { refreshCollections } from '../../server/games';
 import { fmtDateTime } from '../../lib/time';
 export const prerender = false;
@@ -24,13 +25,15 @@ if (Astro.request.method === 'POST') {
   if (message) { await audit(Astro.locals.account!.id, `game-feed.${act}`, FEED.id); refreshCollections(); }
 }
 const state = (await feedState())!, days = await feedDays(), ready = days.filter((d) => d.status === 'ready'), failed = days.filter((d) => d.status === 'failed');
+const months = [...new Set(ready.map((d) => d.day.slice(0, 6)))].map((m) => ({ m, days: ready.filter((d) => d.day.startsWith(m)) }));
+const sum = (list: typeof ready) => list.reduce((n, d) => n + d.games, 0).toLocaleString('en-US');
 ---
 <AdminLayout title="棋譜更新">
   {message && <p class="notice" role="status">{message}</p>}
   <p>網站每小時自己檢查一次，把 KataGo 官方新出的評測對局加進「找對局」。官方大約晚三、四天才放出當天的檔案。</p>
   <dl class="facts">
     <dt>最新的棋譜</dt><dd>{ready[0] ? date(ready[0].day) : '還沒有'}</dd>
-    <dt>目前收錄</dt><dd>{ready.length} 天，共 {ready.reduce((n, d) => n + d.games, 0).toLocaleString('en-US')} 盤（保留最近 {KEEP_DAYS} 天）</dd>
+    <dt>目前收錄</dt><dd>{ready.length} 天，共 {sum(ready)} 盤（保留最近 {KEEP_DAYS} 天）</dd>
     <dt>上次檢查</dt><dd>{state.checked_at ? fmtDateTime(state.checked_at) : '還沒有檢查過'}{state.check_error && `．讀不到官方目錄：${state.check_error}`}</dd>
     <dt>自動更新</dt><dd>{state.enabled ? '進行中' : '已暫停'}</dd>
     <dt>誰看得到</dt><dd>{state.public ? '所有人' : '只有管理員'}</dd>
@@ -42,17 +45,18 @@ const state = (await feedState())!, days = await feedDays(), ready = days.filter
   </form>
   {failed.length > 0 && <><h2>沒有成功的日子</h2><p>每小時會再試，最多 {TRIES} 次。按「現在更新」可以重新試。</p><ul>{failed.map((d) => <li>{date(d.day)}．試過 {d.attempts} 次．{d.error}</li>)}</ul></>}
   <h2>每天收錄的盤數</h2>
-  {ready.length === 0 ? <p>還沒有。按「現在更新」先抓一天，其餘由排程每小時補一天。</p> : (
-    <table class="admin-table">
+  {ready.length === 0 ? <p>還沒有。按「現在更新」先抓一天，其餘由排程每小時補一天。</p> : months.map(({ m, days }, i) => (
+    <details open={!i}><summary>{m.slice(0, 4)} 年 {Number(m.slice(4))} 月．{days.length} 天，{sum(days)} 盤</summary><table class="admin-table">
       <thead><tr><th>日期</th><th>收錄</th><th>不合用</th><th>更新時間</th></tr></thead>
-      <tbody>{ready.map((d) => <tr><td>{date(d.day)}</td><td>{d.games.toLocaleString('en-US')}</td><td>{d.skipped}</td><td>{fmtDateTime(d.updated_at)}</td></tr>)}</tbody>
-    </table>
-  )}
+      <tbody>{days.map((d) => <tr><td>{date(d.day)}</td><td>{d.games.toLocaleString('en-US')}</td><td>{d.skipped}</td><td>{fmtDateTime(d.updated_at)}</td></tr>)}</tbody>
+    </table></details>
+  ))}
   <p><a href="/moves/find/">到「找對局」試用</a></p>
 </AdminLayout>
 <style>
   .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-1) var(--space-4); }
   .facts dt { font-weight: 700; }
   .facts dd { margin: 0; }
+  summary { min-height: 2.75rem; line-height: 2.75rem; cursor: pointer; }
   .acts { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 </style>

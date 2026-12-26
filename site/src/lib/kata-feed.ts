@@ -3,6 +3,7 @@ import { packGo, writePack } from './game-search.ts';
 import { readSgf } from './records.ts';
 import type { Move } from './go.ts';
 
+export const KEEP_DAYS = 365, RATING_URL = 'https://katagoarchive.org/kata1/ratinggames/';
 export const fileName = (day: string) => `${day.slice(0, 4)}-${day.slice(4, 6)}-${day.slice(6)}rating.tar.bz2`;
 
 // 目錄頁列出的日期，新的在前。官方約晚三、四天才上架，沒列出來的檔案會回 403，所以不猜日期。

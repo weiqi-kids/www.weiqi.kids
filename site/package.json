@@ -16,6 +16,7 @@
     "check:content:all": "node scripts/check-content.mjs --all",
     "test": "vitest run",
     "games:import": "node scripts/import-games.mjs",
+    "games:fill": "node scripts/fill-games.mjs",
     "influence": "node scripts/influence.mjs",
     "build:production": "SITE_ENV=production pnpm build"
   },
