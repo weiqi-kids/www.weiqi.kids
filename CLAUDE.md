@@ -110,5 +110,6 @@ pnpm run deploy      # 部署到 staging
 - 工程技能（Matt Pocock，Codex 呼叫方式）：`docs/agents/skills.md`
 - Issue：`docs/agents/issue-tracker.md`；標籤：`docs/agents/triage-labels.md`
 - 探索程式碼前的領域文件：`docs/agents/domain.md`
+- 找對局的棋譜自動更新：`docs/agents/game-feed.md`
 - 流量數據：`docs/agents/traffic.md`
 - AI 共學營接手開發：`revamp/2026-10-11-camp-dev-plan.md`

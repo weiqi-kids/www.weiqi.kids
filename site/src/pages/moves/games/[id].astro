@@ -5,7 +5,7 @@ import { GAMES, findHref, loadGame } from '../../../lib/board-games';
 import { unpackMoves } from '../../../lib/game-search';
 import { readGame } from '../../../server/games';
 export const prerender = false;
-const found = await readGame(Astro.params.id!);
+const found = await readGame(Astro.params.id!, Astro.locals.account?.is_admin === 1);
 if (!found) return new Response('Not found', { status: 404 });
 const { meta, collection } = found, kind = collection.game, rules = await loadGame(kind);
 const moves = unpackMoves(kind, found.moves);

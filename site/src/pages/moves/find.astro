@@ -1,12 +1,12 @@
 ---
-// 找對局：擺一個棋形，找出下過同一個形的對局。比對在 server/games.ts，棋譜由 scripts/import-games.mjs 匯入。
+// 找對局：擺一個棋形，找出下過同一個形的對局。比對在 server/games.ts，棋譜由 scripts/import-games.mjs 匯入，或由 server/game-feed.ts 每天自動更新。
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Land from '../../components/Land.astro';
 import Art from '../../components/Art.astro';
 import { GAMES } from '../../lib/board-games';
 import { collections } from '../../server/games';
 export const prerender = false;
-const sources = await collections();
+const sources = await collections(Astro.locals.account?.is_admin === 1);
 const count = (g: string) => sources.filter((c) => c.game === g).reduce((n, c) => n + c.count, 0);
 const total = { go: count('go'), chess: count('chess') };
 const first = Astro.url.searchParams.get('game') === 'chess' ? 'chess' : 'go';
@@ -52,7 +52,7 @@ const first = Astro.url.searchParams.get('game') === 'chess' ? 'chess' : 'go';
       <Art src="/media/scroll/read.webp" width={900} height={659} alt="狐狸和狸貓一起看一本攤開的書" sizes="(min-width: 900px) 34rem, 90vw" />
       <div>
         <h2>棋譜從哪裡來</h2>
-        {sources.length ? <ul class="index">{sources.map((c) => <li><a href={c.url || c.licenseUrl || undefined} rel="noopener">{c.name}</a><p>{GAMES[c.game]} {c.count.toLocaleString('en-US')} 盤．授權 {c.licenseUrl ? <a href={c.licenseUrl} rel="noopener">{c.license}</a> : c.license}</p></li>)}</ul> : <p>棋譜資料庫還沒有匯入。</p>}
+        {sources.length ? <ul class="index">{sources.map((c) => <li><a href={c.url || c.licenseUrl || undefined} rel="noopener">{c.name}</a>{c.hidden && '（還沒公開，只有管理員看得到）'}<p>{GAMES[c.game]} {c.count.toLocaleString('en-US')} 盤．授權 {c.licenseUrl ? <a href={c.licenseUrl} rel="noopener">{c.license}</a> : c.license}</p></li>)}</ul> : <p>棋譜資料庫還沒有匯入。</p>}
       </div>
     </div>
   </Land>
