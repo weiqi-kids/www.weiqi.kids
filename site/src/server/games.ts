@@ -61,7 +61,8 @@ export async function findGames(q: URLSearchParams, admin = false): Promise<Foun
   const packs = all.flatMap(packsOf);
   const [, p, s] = /^(\d{1,6})\.(\d{1,6})$/.exec(q.get('from') ?? '') ?? [0, '0', '0'];
   let at = Number(p), skip = Number(s);
-  const end = Math.min(packs.length, at + PACKS_PER_CALL), hits: FoundGame[] = [];
+  const step = game === 'chess' && !match ? PACKS_PER_CALL / 2 : PACKS_PER_CALL; // 西洋棋只找名字時，每盤的目錄較長，一次少掃一點
+  const end = Math.min(packs.length, at + step), hits: FoundGame[] = [];
   const loading = packs.slice(at, end).map(({ c, n }) => pack(c, n)), first = at;
   for (; at < end && hits.length < PAGE; at++, skip = 0) {
     const data = await loading[at - first], { c, n } = packs[at];
@@ -74,7 +75,7 @@ export async function findGames(q: URLSearchParams, admin = false): Promise<Foun
     if (r.next >= 0) { skip = r.next; break; }
   }
   const before = packs.slice(0, at).reduce((sum, x) => sum + x.size, 0);
-  return { hits, next: at < packs.length ? `${at}.${skip}` : '', done: before + (at < packs.length ? skip : 0), total, packs: packs.length, step: PACKS_PER_CALL };
+  return { hits, next: at < packs.length ? `${at}.${skip}` : '', done: before + (at < packs.length ? skip : 0), total, packs: packs.length, step };
 }
 const starts = (p: Pack) => { const out = [0]; for (const m of p.meta) out.push(out[out.length - 1] + m.n); return out; };
 
