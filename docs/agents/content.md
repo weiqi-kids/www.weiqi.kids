@@ -29,8 +29,7 @@ pnpm games:import --remove <代號> --remote   # 移除一批
 - 其他選項寫在 `site/scripts/import-games.mjs` 開頭：`--no-names`（不存棋手名字）、`--no-setup`、`--min`、`--limit`、`--encoding gb18030`。
 - 匯入前確認授權允許再散布，見 ADR 0017「已查證的條件」。名稱、授權和來源會顯示在頁面上。
 - 正式站切換後用 `--bucket` 指定正式的檔案空間。
-- 圍棋的 KataGo 棋譜由網站每天自動更新，不用手動匯入，見 `game-feed.md`。下面的指令用於其他來源與西洋棋。
-- staging 上的西洋棋 `lichess-2013-01` 是試用資料，正式資料匯入後就移除。
+- 圍棋與西洋棋的棋譜都會自動更新，不用手動匯入，見 `game-feed.md`。上面的指令用於其他來源。
 
 ## 規則
 

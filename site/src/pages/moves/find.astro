@@ -135,15 +135,20 @@ const first = Astro.url.searchParams.get('game') === 'chess' ? 'chess' : 'go';
     more.hidden = true;
     $('status').textContent = '正在找……';
     let got = 0;
-    do {
+    // 一段一段找，結果照順序排；第一段不夠多時，後面三段先同時問，少等一些。
+    const ahead = new Map<string, Promise<Found | { error: string }>>();
+    const ask = (at: string) => {
       const q = new URLSearchParams(query!);
-      if (next) q.set('from', next);
-      let r: Found | { error: string };
-      try { r = await (await fetch(`/api/games/search/?${q}`)).json(); } catch { r = { error: '連不上，請稍後再試。' }; }
+      if (at) q.set('from', at);
+      return fetch(`/api/games/search/?${q}`).then((x) => x.json(), () => ({ error: '連不上，請稍後再試。' })).catch(() => ({ error: '連不上，請稍後再試。' })) as Promise<Found | { error: string }>;
+    };
+    do {
+      const r = await (ahead.get(next) ?? ask(next));
       if (mine !== latest) return;
       if ('error' in r) { $('status').textContent = r.error; more.hidden = !next; return; }
       r.hits.forEach((h) => list.appendChild(card(h)));
       got += r.hits.length; found += r.hits.length; next = r.next;
+      if (next.endsWith('.0') && got < 24) for (let i = 0, at = Number.parseInt(next, 10); i < 4 && at < r.packs; i++, at += r.step) if (!ahead.has(`${at}.0`)) ahead.set(`${at}.0`, ask(`${at}.0`));
       const seen = `看過 ${r.done.toLocaleString('en-US')} 盤，共 ${r.total.toLocaleString('en-US')} 盤`;
       $('status').textContent = next && got < 24 ? `正在找……${seen}，找到 ${found} 盤` : found ? `找到 ${found} 盤${next ? `（${seen}）` : ''}` : `${r.total.toLocaleString('en-US')} 盤裡沒有下過這個形。可以把範圍縮小，或拿掉離得遠的棋子。`;
     } while (next && got < 24);

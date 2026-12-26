@@ -6,7 +6,7 @@
 import { OAuthProvider } from '@cloudflare/workers-oauth-provider';
 import { handle } from '@astrojs/cloudflare/handler';
 import { runScheduled } from './server/camp/cohorts';
-import { updateFeed } from './server/game-feed';
+import { updateFeeds } from './server/game-feed';
 import { oauthOptions } from './server/oauth';
 import { connectLive } from './server/live-connect';
 
@@ -23,6 +23,6 @@ export default {
   },
   async scheduled(_controller: ScheduledController, _env: Cloudflare.Env, ctx: ExecutionContext) {
     ctx.waitUntil(runScheduled());
-    ctx.waitUntil(updateFeed().catch((e) => console.error('game feed failed', e)));
+    ctx.waitUntil(updateFeeds());
   },
 };
