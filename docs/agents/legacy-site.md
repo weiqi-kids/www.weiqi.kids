@@ -4,7 +4,7 @@
 
 ## 退回舊站
 
-Cloudflare → weiqi.kids → DNS，把 `www`（CNAME `weiqi-kids.github.io`）的 Proxy status 從 Proxied 改成 DNS only。要連網域一起退回，再到 GoDaddy 把 nameserver 改回 `ns1`～`ns5.linode.com`（Linode 的設定保留未刪）。裸網域 `weiqi.kids` 仍靠 GitHub Pages 轉到 `www`，所以 GitHub Pages 不能關。
+Cloudflare → weiqi.kids → DNS，把 `www`（CNAME `weiqi-kids.github.io`）的 Proxy status 從 Proxied 改成 DNS only。要連網域一起退回，再到 GoDaddy 把 nameserver 改回 `ns1`～`ns5.linode.com`（Linode 的設定保留未刪；2026-12-27 請站主把 Linode 的 `www` 改指向 Cloudflare，讓還在問 Linode 的 DNS 也看到新站，要退回時先改回 CNAME `weiqi-kids.github.io`）。裸網域 `weiqi.kids` 仍靠 GitHub Pages 轉到 `www`，所以 GitHub Pages 不能關。
 
 - 位置：repo 根目錄的 `docs/`、`i18n/`、`src/`、`static/`，部署在 GitHub Pages。
 - **推送到 `main` 且動到上述目錄，會直接更新正式官網。** 只改新站或工程文件時，commit 訊息加 `[skip ci]`，推送後用 `gh run list` 確認沒有觸發部署。

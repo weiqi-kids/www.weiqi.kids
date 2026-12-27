@@ -41,6 +41,8 @@ for (const [from, to] of [
   ['/camp/about/', '/camp/how-it-works/'], ['/camp/instructors/', '/camp/teach/'], ['/camp/instructor-application/', '/camp/teach/'],
 ]) add(from, to);
 // 舊站給搜尋引擎與 AI 用的檔案
+add('/index.html', '/');
+add('/en/index.html', '/en/');
 add('/sitemap.xml', '/sitemap-index.xml');
 add('/en/sitemap.xml', '/sitemap-index.xml');
 add('/llms-full.txt', '/llms.txt');
