@@ -2,11 +2,14 @@
 // 登入後頁面：不進搜尋引擎。
 import BaseLayout from './BaseLayout.astro';
 import type { Crumb } from './BaseLayout.astro';
-interface Props { title: string; breadcrumbs?: Crumb[]; full?: boolean; tool?: boolean }
-const { title, breadcrumbs, full = false, tool = false } = Astro.props;
-const account = Astro.locals.account;
+interface Props { title: string; breadcrumbs?: Crumb[]; full?: boolean }
+const { title, breadcrumbs, full = false } = Astro.props;
+const account = Astro.locals.account, path = Astro.url.pathname;
+// 手機沒有頁首和麵包屑，用這個回上一層。
+const up = breadcrumbs?.at(-2) ?? (path.startsWith('/account/') && path !== '/account/' ? { name: '帳號', href: '/account/' } : path.startsWith('/admin/') ? (path === '/admin/' ? { name: '帳號', href: '/account/' } : { name: '待辦', href: '/admin/' }) : null);
 ---
-<BaseLayout title={title} noindex breadcrumbs={breadcrumbs} full={full} tool={tool}>
+<BaseLayout title={title} noindex breadcrumbs={breadcrumbs} full={full} tool plain>
+  {!full && up && <p class="up"><a href={up.href}><span aria-hidden="true">←</span> {up.name}</a></p>}
   {!full && <div class="app-bar">
     {account ? (
       <>
@@ -20,7 +23,10 @@ const account = Astro.locals.account;
   <slot />
 </BaseLayout>
 <style>
+  .up { display: none; margin: 0; }
+  .up a { display: inline-block; min-height: 2.75rem; line-height: 2.75rem; text-decoration: none; }
+  @media (max-width: 899px) { .up { display: block; } }
   .app-bar { display: flex; gap: var(--space-4); justify-content: flex-end; align-items: center; font-size: var(--text-xs); margin-bottom: var(--space-6); flex-wrap: wrap; }
   .app-bar form { margin: 0; }
-  @media (max-width: 899px) { :global(.tool) .app-bar { display: none; } }
+  @media (max-width: 899px) { .app-bar { display: none; } }
 </style>

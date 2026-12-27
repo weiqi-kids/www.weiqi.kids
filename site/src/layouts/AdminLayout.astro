@@ -8,6 +8,7 @@ const links = [
 ];
 ---
 <AppLayout title={`管理區：${title}`}>
+  <nav class="admin-pick" aria-label="管理區選單"><details><summary>管理區選單</summary><div>{links.map(([href, label]) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}</div></details></nav>
   <nav class="admin-nav" aria-label="管理區">
     {links.map(([href, label]) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}
   </nav>
@@ -15,6 +16,15 @@ const links = [
   <slot />
 </AppLayout>
 <style>
+  .admin-pick { display: none; }
+  @media (max-width: 899px) {
+    .admin-pick { display: block; margin-bottom: var(--space-3); border-bottom: 1px solid var(--color-line); }
+    .admin-pick summary { min-height: 2.75rem; line-height: 2.75rem; cursor: pointer; font-weight: 700; }
+    .admin-pick div { display: grid; grid-template-columns: 1fr 1fr; }
+    .admin-pick a { min-height: 2.75rem; line-height: 2.75rem; }
+    .admin-pick a[aria-current='page'] { font-weight: 700; }
+    nav.admin-nav { display: none; }
+  }
   .admin-nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-line); margin-bottom: var(--space-6); font-size: var(--text-sm); }
   .admin-nav a[aria-current='page'] { font-weight: 700; }
   :global(.admin-table) { border-collapse: collapse; width: 100%; font-size: var(--text-xs); display: block; overflow-x: auto; }

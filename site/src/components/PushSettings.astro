@@ -5,9 +5,8 @@ const key = vapidPublicKey();
 ---
 <section class="push" data-key={key}>
   <h2>手機或電腦通知</h2>
-  {!pushEnabled() ? <p class="muted">推播通知尚未開放，通知會顯示在這一頁的「通知」。</p> : (
+  {!pushEnabled() ? <p class="muted">推播通知尚未開放，通知會留在帳號的「通知」。</p> : (
     <>
-      <p>開團、匯款期限、實作提醒等通知，除了顯示在這一頁，也可以直接推播到這台裝置。</p>
       <p class="state" data-state>檢查這台裝置的狀態中…</p>
       <p><button class="btn" type="button" data-on hidden>在這台裝置開啟通知</button> <button class="btn btn-ghost" type="button" data-off hidden>關閉這台裝置的通知</button></p>
       <div class="ios notice" data-ios hidden>
@@ -19,11 +18,11 @@ const key = vapidPublicKey();
         </ol>
         <p>需要 iOS 16.4 以上。</p>
       </div>
-      <ul class="limits form-hint">
+      <details><summary>收不到通知時</summary><ul class="limits form-hint">
         <li>拒絕或關掉瀏覽器的通知權限，就收不到推播；要到瀏覽器或手機設定重新允許。</li>
         <li>通知是跟著裝置與瀏覽器開的。換手機、換瀏覽器或清除網站資料後，要在新的地方重新開啟。</li>
-        <li>沒開推播也不會漏掉：所有通知都會留在這一頁。</li>
-      </ul>
+        <li>沒開推播也不會漏掉：所有通知都會留在帳號的「通知」。</li>
+      </ul></details>
     </>
   )}
 </section>
@@ -43,7 +42,7 @@ const key = vapidPublicKey();
     if (!key || !state) return;
     if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
       if (isIOS && !standalone) { say('這台 iPhone／iPad 還沒把網站加到主畫面，所以不能開通知。'); if (ios) ios.hidden = false; }
-      else say('這個瀏覽器不支援推播通知。通知會留在這一頁。');
+      else say('這個瀏覽器不支援推播通知。通知會留在帳號的「通知」。');
       return;
     }
     if (Notification.permission === 'denied') { say('你封鎖了這個網站的通知。要收推播，請到瀏覽器或手機設定允許「好棋寶寶」的通知。'); return; }

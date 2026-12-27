@@ -50,7 +50,7 @@ const DONE: Record<string, string> = {
 const done = DONE[Astro.url.searchParams.get('saved') ?? ''];
 const known = principles.find((p) => p.rule === v.principle);
 ---
-<AppLayout title={mine ? '寫一手棋' : '看一手棋'} tool>
+<AppLayout title={mine ? '寫一手棋' : '看一手棋'} breadcrumbs={[{ name: '一手棋', href: '/account/moves/' }, { name: mine ? '寫一手棋' : '看一手棋', href: Astro.url.pathname }]}>
   <h1>{mine ? '寫一手棋' : '看一手棋'}</h1>
   {error && <p class="notice notice-error" role="alert">{error}</p>}
   {!error && done && <p class="notice" role="status">{done}</p>}
@@ -66,11 +66,12 @@ const known = principles.find((p) => p.rule === v.principle);
     </div>
   )}
   {!mine && <p>{GAMES[v.game]}</p>}
-  <form method="post" class="writer" id="writer" data-editable={mine ? '1' : undefined}>
+  <div class="steps" role="group" aria-label="步驟"><button type="button" data-step="1">1 棋盤</button><button type="button" data-step="2">2 道理</button></div>
+  <form method="post" class="writer" id="writer" data-editable={mine ? '1' : undefined} data-at={error && !error.includes('擺') ? '2' : '1'}>
     <div class="table">
       {mine && (
         <fieldset class="pick">
-          <legend>下哪一種棋？（擺了棋就不能換）</legend>
+          <legend>棋種</legend>
           {Object.entries(GAMES).map(([id, name]) => <label><input type="radio" name="pick" value={id} checked={v.game === id} />{name}</label>)}
         </fieldset>
       )}
@@ -83,8 +84,8 @@ const known = principles.find((p) => p.rule === v.principle);
       {mine && (
         <>
           <fieldset data-for="go" hidden={v.game !== 'go'}>
-            <legend>點棋盤時放</legend>
-            {[['0', '黑白輪流'], ['1', '只放黑子'], ['2', '只放白子']].map(([id, name]) => <label><input type="radio" name="pen-go" data-pen value={id} checked={id === '0'} />{name}</label>)}
+            <legend>下一子</legend>
+            {[['0', '輪流'], ['1', '黑子'], ['2', '白子']].map(([id, name]) => <label><input type="radio" name="pen-go" data-pen value={id} checked={id === '0'} />{name}</label>)}
           </fieldset>
           <div data-for="chess" hidden={v.game !== 'chess'}>
             <fieldset>
@@ -109,7 +110,7 @@ const known = principles.find((p) => p.rule === v.principle);
       )}
       <p id="warn" class="warn" role="alert"></p>
     </div>
-    <div>
+    <div class="words">
       <p>畫面停在第幾手，那一手就是關鍵的一手。</p>
       <input type="hidden" name="game" id="game" value={v.game} />
       <input type="hidden" name="start" id="start" value={v.start} />
@@ -125,7 +126,6 @@ const known = principles.find((p) => p.rule === v.principle);
   </form>
   <p id="status" class="status" role="status"></p>
   <ol id="hits" class="story-hits"></ol>
-  <p><a href="/account/moves/">回到清單</a></p>
 </AppLayout>
 
 <script>
@@ -196,6 +196,11 @@ const known = principles.find((p) => p.rule === v.principle);
       startField.value = fen; go(0);
     });
   }
+  // 手機分兩步：棋盤、道理。電腦兩邊並排，不分步。
+  const steps = document.querySelectorAll<HTMLButtonElement>('[data-step]');
+  const show = (n: string) => { $('writer').dataset.at = n; steps.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.step === n))); };
+  steps.forEach((b) => b.addEventListener('click', () => { show(b.dataset.step!); scrollTo(0, 0); }));
+  show($('writer').dataset.at!);
   const find = storyFinder($('status'), $('hits'));
   $('try').addEventListener('click', () => {
     const q = $<HTMLInputElement>('keywords').value.trim();
@@ -207,6 +212,7 @@ const known = principles.find((p) => p.rule === v.principle);
   .writer { display: grid; gap: var(--space-8) var(--space-12); align-items: start; }
   @media (min-width: 900px) { .writer { grid-template-columns: minmax(0, 34rem) minmax(0, 1fr); } }
   .writer > div { min-width: 0; }
+  .steps { display: none; }
   .goban { cursor: crosshair; touch-action: manipulation; }
   fieldset { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); border: 0; padding: 0; margin: var(--space-4) 0 0; font-size: var(--text-sm); }
   legend { font-weight: 700; padding: 0; }
@@ -215,10 +221,20 @@ const known = principles.find((p) => p.rule === v.principle);
   fieldset.pick { margin: 0 0 var(--space-4); }
   /* 手機：棋種、棋盤、上一手和下一手、落子選項在同一個畫面 */
   @media (max-width: 899px) {
-    .goban { width: min(100%, 100svh - var(--tabbar) - 16rem); }
-    h1 { font-size: var(--text-lg); margin: 0; line-height: 2.5rem; }
+    .goban { width: min(100%, 100svh - var(--tabbar) - 19rem); }
+    h1 { display: none; }
+    .steps { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: var(--space-2); }
+    .steps button { min-height: 2.75rem; font: inherit; font-weight: 700; background: none; border: 0; border-bottom: 3px solid var(--color-line); color: inherit; cursor: pointer; }
+    .steps [aria-pressed='true'] { border-color: var(--color-primary); color: var(--color-primary); }
+    .writer[data-at='1'] .words, .writer[data-at='2'] .table { display: none; }
+    .words .form-field { gap: var(--space-1); margin-bottom: var(--space-3); }
+    .words p { margin: 0 0 var(--space-3); }
     fieldset.pick { margin: 0; }
     fieldset.pick legend { font-size: var(--text-xs); line-height: 1.4; }
+    fieldset legend { float: left; line-height: 2.75rem; }
+    fieldset.pick legend { line-height: 2.75rem; }
+    .writer fieldset { gap: 0 var(--space-4); }
+    .warn { min-height: 0; margin: 0; }
     .board-steps { margin-top: var(--space-1); }
     .board-steps strong { font-size: var(--text-xs); }
     .writer fieldset { margin-top: var(--space-1); }

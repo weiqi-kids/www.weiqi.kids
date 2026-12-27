@@ -8,6 +8,7 @@
 |---|---|
 | `<BaseLayout wide>` | 滿版頁。段落用 `<Land>` 排；不加 `wide` 就是置中的一般頁 |
 | `<AppLayout full>` | 單一螢幕的操作畫面（直播間）：不放頁首、選單、頁尾，整頁不捲動，功能放在分頁裡 |
+| `<AppLayout>` | 登入後的操作頁：手機沒有頁首和頁尾，只有「← 上一層」和底部選單。**內容放在一個畫面內**（站主 2026-12-25、12-27）：清單一列一項直接寫狀態，次要的收進 `<details>` 或另一頁，長表單分步驟（範例：`account/index`、`account/moves/[id]`） |
 | `<BaseLayout tool>` | 以棋盤操作為主的頁面：手機上收起頁首與麵包屑，棋盤和按鈕放進同一個畫面 |
 | `<Land tone shape first bleed id>` | 一段滿版地面。tone：`paper`、`earth`、`meadow`、`night`；上緣自動是山坡；頁面第一段加 `first` |
 | `<Trail to="left|right">` | 黑白棋子排成的小路，連接上下兩段。一頁最多用在最需要引導的地方 |

@@ -1,156 +1,70 @@
 ---
+// 帳號首頁：一個畫面放完。每列直接看到狀態，細節在各自的頁面（站主 2026-12-27：不要一直往下捲）。
 import AppLayout from '../../layouts/AppLayout.astro';
-import { db, audit } from '../../server/db';
-import { identitiesOf, membershipOf, isMembershipActive, unlinkIdentity } from '../../server/accounts';
-import { requestMagicLink } from '../../server/magic-link';
-import { lineEnabled } from '../../server/line';
-import PushSettings from '../../components/PushSettings.astro';
+import Art from '../../components/Art.astro';
+import { db } from '../../server/db';
+import { membershipOf, isMembershipActive } from '../../server/accounts';
 import { pendingDrafts } from '../../server/camp/drafts';
-import { clientIpHash, str } from '../../server/http';
+import { adminTodo } from '../../server/admin-todo';
 import { fmtDate } from '../../lib/time';
-import { ENROLLMENT_STATUS, COHORT_STATE, label } from '../../lib/labels';
 export const prerender = false;
 
 const me = Astro.locals.account;
 if (!me) return Astro.redirect('/auth/login/?next=/account/');
-
-let message: string | null = null;
-let error: string | null = null;
-let debugLink: string | undefined;
 const linked = Astro.url.searchParams.get('linked');
-if (linked) message = linked === 'line' ? '已綁定 LINE。' : '已綁定 Email。';
-
-if (Astro.request.method === 'POST') {
-  const form = await Astro.request.formData();
-  const action = str(form, 'action', 40);
-  if (action === 'rename') {
-    const name = str(form, 'display_name', 60);
-    if (name) {
-      await db().prepare('UPDATE accounts SET display_name = ? WHERE id = ?').bind(name, me.id).run();
-      await audit(me.id, 'account.rename', me.id);
-      me.display_name = name;
-      message = '已更新顯示名稱。';
-    }
-  } else if (action === 'link-email') {
-    const email = str(form, 'email', 120).toLowerCase();
-    if (form.get('confirm') !== 'yes') error = '請勾選確認，才會綁定。';
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) error = '請填寫有效的 Email。';
-    else {
-      const r = await requestMagicLink({ email, purpose: 'link', accountId: me.id, ipHash: await clientIpHash(Astro.request), origin: Astro.url.origin });
-      if (r.ok) { message = `確認信已寄到 ${email}，點信中連結即完成綁定。`; debugLink = r.debugLink; } else error = r.error;
-    }
-  } else if (action === 'unlink') {
-    const provider = str(form, 'provider', 10) === 'line' ? 'line' : 'email';
-    message = (await unlinkIdentity(me.id, provider)) ? '已解除綁定。' : null;
-    if (!message) error = '至少要保留一種登入方式。';
-  } else if (action === 'read-notifications') {
-    await db().prepare('UPDATE notifications SET read_at = ? WHERE account_id = ? AND read_at IS NULL').bind(new Date().toISOString(), me.id).run();
-  }
-}
-
-const identities = await identitiesOf(me.id);
-const emailIdentity = identities.find((i) => i.provider === 'email');
-const lineIdentity = identities.find((i) => i.provider === 'line');
-const membership = await membershipOf(me.id);
-const { results: wants } = await db().prepare(
-  `SELECT s.title, s.slug, s.min_size, c.id AS cohort_id, c.state, (SELECT COUNT(*) FROM interests x WHERE x.cohort_id = c.id) AS n
-   FROM interests i JOIN cohorts c ON c.id = i.cohort_id JOIN showcases s ON s.id = c.showcase_id
-   WHERE i.account_id = ? AND c.state IN ('gathering', 'scheduling', 'payment') ORDER BY i.created_at DESC`,
-).bind(me.id).all<{ title: string; slug: string; min_size: number; cohort_id: string; state: string; n: number }>();
-const { results: mine } = await db().prepare(
-  `SELECT e.code, e.status, e.amount, s.title, c.id AS cohort_id, c.seq, c.state, c.teaching_start
-   FROM enrollments e JOIN cohorts c ON c.id = e.cohort_id JOIN showcases s ON s.id = c.showcase_id
-   WHERE e.account_id = ? AND e.status != 'cancelled' ORDER BY e.created_at DESC`,
-).bind(me.id).all<{ code: string; status: string; amount: number; title: string; cohort_id: string; seq: number; state: string; teaching_start: string | null }>();
-const { results: notes } = await db().prepare('SELECT message, link, created_at, read_at FROM notifications WHERE account_id = ? ORDER BY created_at DESC LIMIT 30').bind(me.id).all<{ message: string; link: string | null; created_at: string; read_at: string | null }>();
-const teaching = (await db().prepare('SELECT COUNT(*) AS n FROM showcases WHERE owner_id = ?').bind(me.id).first<{ n: number }>())?.n ?? 0;
-const d = (iso: string) => fmtDate(iso);
-const drafts = await pendingDrafts(me.id);
-const DRAFT_KIND: Record<string, string> = { question: '提問', practice: '實作繳交', work: '作品分享', reply: '回覆' };
-
+const [membership, drafts, n, todo] = await Promise.all([
+  membershipOf(me.id), pendingDrafts(me.id),
+  db().prepare(`SELECT (SELECT COUNT(*) FROM notifications WHERE account_id = ?1 AND read_at IS NULL) AS unread,
+    (SELECT COUNT(*) FROM interests i JOIN cohorts c ON c.id = i.cohort_id WHERE i.account_id = ?1 AND c.state IN ('gathering', 'scheduling', 'payment')) AS wants,
+    (SELECT COUNT(*) FROM enrollments WHERE account_id = ?1 AND status != 'cancelled') AS mine,
+    (SELECT COUNT(*) FROM move_notes WHERE author_id = ?1) AS moves,
+    (SELECT COUNT(*) FROM member_stories WHERE author_id = ?1) AS stories`).bind(me.id).first<{ unread: number; wants: number; mine: number; moves: number; stories: number }>(),
+  me.is_admin === 1 ? adminTodo() : [],
+]);
+const active = isMembershipActive(membership), jobs = todo.reduce((sum, t) => sum + t.n, 0);
+const camp = [n!.wants && `登記 ${n!.wants} 項`, n!.mine && `報名 ${n!.mine} 團`].filter(Boolean).join('．');
+// [名稱, 狀態, 連結, 要不要醒目]
+const rows: [string, string, string, boolean?][] = [
+  ...(drafts.length ? [['AI 準備好的草稿', `${drafts.length} 份等你確認`, '/account/drafts/', true] as [string, string, string, boolean]] : []),
+  ['通知', n!.unread ? `${n!.unread} 則未讀` : '沒有未讀', '/account/notices/', n!.unread > 0],
+  ['一手棋的道理', n!.moves ? `寫過 ${n!.moves} 則` : '擺一盤棋，寫關鍵的一手', '/account/moves/'],
+  ['故事', n!.stories ? `寫過 ${n!.stories} 篇` : '還沒寫過', '/account/stories/'],
+  ['共學營', camp || '還沒有登記', camp ? '/account/camp/' : '/camp/'],
+  active ? ['講師後台', `會員到 ${fmtDate(membership!.expires_at)}`, '/account/teach/'] : ['協會會員', membership ? `${fmtDate(membership.expires_at)} 已到期` : '還不是會員', '/account/membership/'],
+  ...(active ? [['續會', '常年會費', '/account/membership/'] as [string, string, string]] : []),
+  ['設定', '名稱、登入方式、手機通知', '/account/settings/'],
+  ...(me.is_admin === 1 ? [['管理區', jobs ? `${jobs} 件待辦` : '沒有待辦', '/admin/', jobs > 0] as [string, string, string, boolean]] : []),
+];
 ---
 <AppLayout title="帳號">
-  <div class="prose">
-    <h1>帳號</h1>
-    {message && <p class="notice">{message}</p>}
-    {debugLink && <p class="notice">測試環境：寄信服務尚未啟用，請直接使用這個連結：<a href={debugLink}>{debugLink}</a></p>}
-    {error && <p class="notice notice-error">{error}</p>}
-
-    {drafts.length > 0 && (
-      <section class="notice">
-        <h2>AI 幫你準備好的草稿（{drafts.length}）</h2>
-        <ul>{drafts.map((x) => <li><a href={`/account/drafts/${x.id}/`}>{DRAFT_KIND[x.kind]}：{x.title ?? x.body.slice(0, 30)}</a>．看過按確定就送出</li>)}</ul>
-      </section>
-    )}
-
-    <section>
-      <h2>通知</h2>
-      {notes.length === 0 ? <p class="muted">沒有通知。</p> : (
-        <>
-          <ul>{notes.map((n) => <li class={n.read_at ? 'muted' : ''}>{d(n.created_at)}：{n.link ? <a href={n.link}>{n.message}</a> : n.message}</li>)}</ul>
-          <form method="post"><input type="hidden" name="action" value="read-notifications" /><button class="link-button" type="submit">全部標為已讀</button></form>
-        </>
-      )}
-    </section>
-
-    <PushSettings />
-
-    <section>
-      <h2>我登記想學的</h2>
-      {wants.length === 0 ? <p>還沒有登記。<a href="/camp/">看講師成果</a></p> : (
-        <ul>{wants.map((w) => <li><a href={w.state === 'gathering' ? `/camp/r/${w.slug}/` : `/camp/g/${w.cohort_id}/`}>{w.title}</a>：{w.state === 'gathering' ? `已登記 ${w.n}／${w.min_size} 人` : `${label(COHORT_STATE, w.state)}，請到團頁${w.state === 'payment' ? '報名匯款' : '看進度'}`}</li>)}</ul>
-      )}
-    </section>
-
-    <section>
-      <h2>我的團</h2>
-      {mine.length === 0 ? <p class="muted">還沒有報名。</p> : (
-        <ul>{mine.map((e) => <li><a href={e.status === 'confirmed' ? `/camp/g/${e.cohort_id}/room/` : `/camp/g/${e.cohort_id}/`}>{e.title}．第 {e.seq} 團</a>：{label(COHORT_STATE, e.state)}．{label(ENROLLMENT_STATUS, e.status)}（報名編號 <code>{e.code}</code>）</li>)}</ul>
-      )}
-    </section>
-
-    <section>
-      <h2>懂棋的人</h2>
-      <p><a href="/account/moves/">寫一手棋的道理</a>：擺一盤棋，替關鍵的那一手寫道理和關鍵字。</p>
-    </section>
-
-    <section>
-      <h2>故事與直播</h2>
-      <p><a href="/account/stories/">寫過的故事</a>．<a href="/live/new/">開一場直播</a></p>
-    </section>
-
-    <section>
-      <h2>會員與講師</h2>
-      {membership && isMembershipActive(membership)
-        ? <p>協會會員，有效到 {d(membership.expires_at)}。<a href="/account/teach/">講師後台</a>（{teaching} 項成果）．<a href="/account/membership/">續會</a></p>
-        : <p>{membership ? `會員已在 ${d(membership.expires_at)} 到期。` : '還不是協會會員。'}上課不需要入會；想把自己的成果放上來當講師，要先<a href="/account/membership/">繳常年會費</a>。</p>}
-    </section>
-    <h2>登入方式</h2>
-    <ul>
-      <li>Email：{emailIdentity ? <>{emailIdentity.subject} {lineIdentity && <form class="inline" method="post"><input type="hidden" name="action" value="unlink" /><input type="hidden" name="provider" value="email" /><button class="link-button" type="submit">解除綁定</button></form>}</> : '尚未綁定'}</li>
-      <li>LINE：{lineIdentity ? <>已綁定 {emailIdentity && <form class="inline" method="post"><input type="hidden" name="action" value="unlink" /><input type="hidden" name="provider" value="line" /><button class="link-button" type="submit">解除綁定</button></form>}</> : (lineEnabled() ? <a href="/auth/line/?link=1">綁定 LINE</a> : '尚未開放')}</li>
-    </ul>
-    {!emailIdentity && (
-      <form method="post">
-        <input type="hidden" name="action" value="link-email" />
-        <div class="form-field">
-          <label for="email">綁定 Email</label>
-          <input id="email" name="email" type="email" required />
-        </div>
-        <div class="form-field"><label><input type="checkbox" name="confirm" value="yes" required /> 我確認這個 Email 是我本人的，要綁定到目前這個帳號。</label></div>
-        <button class="btn btn-ghost" type="submit">寄送確認信</button>
-      </form>
-    )}
-
-    <h2>顯示名稱</h2>
-    <form method="post">
-      <input type="hidden" name="action" value="rename" />
-      <div class="form-field"><label for="display_name">在課程論壇顯示的名稱</label><input id="display_name" name="display_name" value={me.display_name} maxlength="60" required /></div>
-      <button class="btn btn-ghost" type="submit">儲存</button>
-    </form>
+  <div class="hub">
+    <div>
+      <div class="top"><h1>{me.display_name}</h1><form method="post" action="/auth/logout/"><button class="link-button" type="submit">登出</button></form></div>
+      {linked && <p class="notice" role="status">{linked === 'line' ? '已綁定 LINE。' : '已綁定 Email。'}</p>}
+      <p class="start"><a class="btn" href="/live/new/">開直播</a> <a class="btn btn-ghost" href="/moves/find/">找對局</a></p>
+      <ul class="rows">{rows.map(([name, state, href, hot]) => <li><a href={href}><strong>{name}</strong><span class:list={{ hot }}>{state}</span></a></li>)}</ul>
+    </div>
+    <div class="art"><Art src="/media/scroll/walk.webp" width={900} height={590} alt="" sizes="(min-width: 900px) 460px, 1px" /></div>
   </div>
 </AppLayout>
 <style>
-  .inline { display: inline; }
-  section { margin-bottom: var(--space-8); }
+  .hub { display: grid; }
+  .art { display: none; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); }
+  .top h1 { margin: 0; font-size: var(--text-xl); overflow-wrap: anywhere; }
+  .top form { margin: 0; flex: none; }
+  .start { display: flex; gap: var(--space-3); margin: var(--space-3) 0; }
+  .start .btn { flex: 1; text-align: center; }
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-line); }
+  .rows li { margin: 0; border-bottom: 1px solid var(--color-line); }
+  .rows a { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); min-height: 3rem; color: inherit; text-decoration: none; }
+  .rows a:hover strong { text-decoration: underline; }
+  .rows strong { flex: none; }
+  .rows span { font-size: var(--text-xs); text-align: right; }
+  .rows .hot { font-weight: 700; color: var(--color-accent); }
+  @media (min-width: 900px) {
+    .top form { display: none; }
+    .hub { grid-template-columns: minmax(0, 34rem) minmax(0, 1fr); gap: var(--space-8); align-items: center; }
+    .art { display: block; }
+  }
 </style>

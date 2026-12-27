@@ -19,9 +19,10 @@ interface Props {
   alternate?: string; // 另一個語言的對應頁
   wide?: boolean; // 滿版長卷，段落自己用 <Land> 排
   tool?: boolean; // 以棋盤操作為主的頁面：手機上收起頁首和麵包屑，把整個畫面留給棋盤和按鈕
+  plain?: boolean; // 登入後的操作頁：不放頁尾，內容結束畫面就結束
   full?: boolean; // 單一螢幕的操作畫面（直播間）：不放頁首、選單與頁尾
 }
-const { title, description, breadcrumbs = [], schema = [], noindex = false, ogType = 'website', published, modified, image, lang = 'zh', alternate, wide = false, full = false, tool = false } = Astro.props;
+const { title, description, breadcrumbs = [], schema = [], noindex = false, ogType = 'website', published, modified, image, lang = 'zh', alternate, wide = false, full = false, tool = false, plain = false } = Astro.props;
 const en = lang === 'en';
 const menu = en ? navEn : nav;
 const other = alternate && new URL(alternate, Astro.site).href;
@@ -121,7 +122,7 @@ const allSchema = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
       </script>
     )}
   </head>
-  <body class:list={[{ tool }]}>
+  <body class:list={[{ tool, plain }]}>
     <a class="visually-hidden skip" href="#main">{en ? 'Skip to content' : '跳到主要內容'}</a>
     {!full && <><header class="site-header">
       <div class="container header-inner">
@@ -169,7 +170,7 @@ const allSchema = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
     <main id="main" class={full ? 'full' : wide ? 'wide' : 'container'}>
       <slot />
     </main>
-    {!full && <><div class="village" aria-hidden="true"><img src="/media/scroll/footer.webp" srcset="/media/scroll/footer-s.webp 800w, /media/scroll/footer.webp 2000w" sizes="(max-width: 640px) 260px, 100vw" alt="" width="2000" height="700" loading="lazy" /></div>
+    {!full && !plain && <><div class="village" aria-hidden="true"><img src="/media/scroll/footer.webp" srcset="/media/scroll/footer-s.webp 800w, /media/scroll/footer.webp 2000w" sizes="(max-width: 640px) 260px, 100vw" alt="" width="2000" height="700" loading="lazy" /></div>
     <footer class="site-footer night">
       {en ? (
         <div class="container footer-inner">
@@ -247,6 +248,8 @@ const allSchema = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
 </html>
 <style>
   .skip:focus { position: static; width: auto; height: auto; clip: auto; }
+  .plain main { padding-bottom: var(--space-6); }
+  @media (max-width: 899px) { .plain { padding-bottom: calc(var(--tabbar) + env(safe-area-inset-bottom)); } .plain main { padding-top: var(--space-2); padding-bottom: var(--space-3); } }
   @media (max-width: 899px) { .tool .site-header, .tool .breadcrumbs { display: none; } }
   .site-header { background: var(--color-paper); position: relative; z-index: 2; }
   .header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); padding-block: var(--space-3); }

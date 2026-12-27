@@ -1,0 +1,88 @@
+---
+// 帳號設定：名稱、登入方式、手機通知。
+import AppLayout from '../../layouts/AppLayout.astro';
+import PushSettings from '../../components/PushSettings.astro';
+import { db, audit } from '../../server/db';
+import { identitiesOf, unlinkIdentity } from '../../server/accounts';
+import { requestMagicLink } from '../../server/magic-link';
+import { lineEnabled } from '../../server/line';
+import { clientIpHash, str } from '../../server/http';
+export const prerender = false;
+const me = Astro.locals.account;
+if (!me) return Astro.redirect('/auth/login/?next=/account/settings/');
+
+let message: string | null = null;
+let error: string | null = null;
+let debugLink: string | undefined;
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const action = str(form, 'action', 40);
+  if (action === 'rename') {
+    const name = str(form, 'display_name', 60);
+    if (name) {
+      await db().prepare('UPDATE accounts SET display_name = ? WHERE id = ?').bind(name, me.id).run();
+      await audit(me.id, 'account.rename', me.id);
+      me.display_name = name;
+      message = '已更新顯示名稱。';
+    }
+  } else if (action === 'link-email') {
+    const email = str(form, 'email', 120).toLowerCase();
+    if (form.get('confirm') !== 'yes') error = '請勾選確認，才會綁定。';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) error = '請填寫有效的 Email。';
+    else {
+      const r = await requestMagicLink({ email, purpose: 'link', accountId: me.id, ipHash: await clientIpHash(Astro.request), origin: Astro.url.origin });
+      if (r.ok) { message = `確認信已寄到 ${email}，點信中連結即完成綁定。`; debugLink = r.debugLink; } else error = r.error;
+    }
+  } else if (action === 'unlink') {
+    const provider = str(form, 'provider', 10) === 'line' ? 'line' : 'email';
+    message = (await unlinkIdentity(me.id, provider)) ? '已解除綁定。' : null;
+    if (!message) error = '至少要保留一種登入方式。';
+  }
+}
+
+const identities = await identitiesOf(me.id);
+const emailIdentity = identities.find((i) => i.provider === 'email');
+const lineIdentity = identities.find((i) => i.provider === 'line');
+---
+<AppLayout title="設定" breadcrumbs={[{ name: '帳號', href: '/account/' }, { name: '設定', href: '/account/settings/' }]}>
+  <div class="prose">
+    <h1>設定</h1>
+    {message && <p class="notice" role="status">{message}</p>}
+    {debugLink && <p class="notice">測試環境：寄信服務尚未啟用，請直接使用這個連結：<a href={debugLink}>{debugLink}</a></p>}
+    {error && <p class="notice notice-error">{error}</p>}
+    <form class="name" method="post">
+      <input type="hidden" name="action" value="rename" />
+      <label for="display_name">顯示名稱</label>
+      <input id="display_name" name="display_name" value={me.display_name} maxlength="60" required />
+      <button class="btn btn-ghost" type="submit">儲存</button>
+    </form>
+    <h2>登入方式</h2>
+    <ul>
+      <li>Email：{emailIdentity ? <>{emailIdentity.subject} {lineIdentity && <form class="inline" method="post"><input type="hidden" name="action" value="unlink" /><input type="hidden" name="provider" value="email" /><button class="link-button" type="submit">解除綁定</button></form>}</> : '尚未綁定'}</li>
+      <li>LINE：{lineIdentity ? <>已綁定 {emailIdentity && <form class="inline" method="post"><input type="hidden" name="action" value="unlink" /><input type="hidden" name="provider" value="line" /><button class="link-button" type="submit">解除綁定</button></form>}</> : (lineEnabled() ? <a href="/auth/line/?link=1">綁定 LINE</a> : '尚未開放')}</li>
+    </ul>
+    {!emailIdentity && (
+      <form method="post">
+        <input type="hidden" name="action" value="link-email" />
+        <div class="form-field">
+          <label for="email">綁定 Email</label>
+          <input id="email" name="email" type="email" required />
+        </div>
+        <div class="form-field"><label><input type="checkbox" name="confirm" value="yes" required /> 我確認這個 Email 是我本人的，要綁定到目前這個帳號。</label></div>
+        <button class="btn btn-ghost" type="submit">寄送確認信</button>
+      </form>
+    )}
+
+    <PushSettings />
+  </div>
+</AppLayout>
+<style>
+  .inline { display: inline; }
+  h1 { font-size: var(--text-xl); margin: 0 0 var(--space-3); }
+  .prose :global(h2) { font-size: var(--text-lg); margin: var(--space-4) 0 var(--space-2); }
+  .prose :global(h2::before) { display: none; }
+  .prose ul { margin: 0; }
+  .name input { min-width: 0; min-height: 3.25rem; padding: var(--space-2) var(--space-3); font: inherit; border: 1px solid var(--color-line); }
+  .name { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2) var(--space-3); }
+  .name label { grid-column: 1 / -1; font-weight: 700; }
+</style>

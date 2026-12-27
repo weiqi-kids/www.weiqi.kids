@@ -1,0 +1,36 @@
+---
+// 我在共學營的登記與報名。
+import AppLayout from '../../layouts/AppLayout.astro';
+import { db } from '../../server/db';
+import { ENROLLMENT_STATUS, COHORT_STATE, label } from '../../lib/labels';
+export const prerender = false;
+const me = Astro.locals.account;
+if (!me) return Astro.redirect('/auth/login/?next=/account/camp/');
+const { results: wants } = await db().prepare(
+  `SELECT s.title, s.slug, s.min_size, c.id AS cohort_id, c.state, (SELECT COUNT(*) FROM interests x WHERE x.cohort_id = c.id) AS n
+   FROM interests i JOIN cohorts c ON c.id = i.cohort_id JOIN showcases s ON s.id = c.showcase_id
+   WHERE i.account_id = ? AND c.state IN ('gathering', 'scheduling', 'payment') ORDER BY i.created_at DESC`,
+).bind(me.id).all<{ title: string; slug: string; min_size: number; cohort_id: string; state: string; n: number }>();
+const { results: mine } = await db().prepare(
+  `SELECT e.code, e.status, e.amount, s.title, c.id AS cohort_id, c.seq, c.state, c.teaching_start
+   FROM enrollments e JOIN cohorts c ON c.id = e.cohort_id JOIN showcases s ON s.id = c.showcase_id
+   WHERE e.account_id = ? AND e.status != 'cancelled' ORDER BY e.created_at DESC`,
+).bind(me.id).all<{ code: string; status: string; amount: number; title: string; cohort_id: string; seq: number; state: string; teaching_start: string | null }>();
+---
+<AppLayout title="共學營紀錄" breadcrumbs={[{ name: '帳號', href: '/account/' }, { name: '共學營紀錄', href: '/account/camp/' }]}>
+  <div class="prose">
+    <h1>共學營紀錄</h1>
+    <section>
+      <h2>我的團</h2>
+      {mine.length === 0 ? <p class="muted">還沒有報名。</p> : (
+        <ul>{mine.map((e) => <li><a href={e.status === 'confirmed' ? `/camp/g/${e.cohort_id}/room/` : `/camp/g/${e.cohort_id}/`}>{e.title}．第 {e.seq} 團</a>：{label(COHORT_STATE, e.state)}．{label(ENROLLMENT_STATUS, e.status)}（報名編號 <code>{e.code}</code>）</li>)}</ul>
+      )}
+    </section>
+    <section>
+      <h2>我登記想學的</h2>
+      {wants.length === 0 ? <p>還沒有登記。<a href="/camp/">看講師成果</a></p> : (
+        <ul>{wants.map((w) => <li><a href={w.state === 'gathering' ? `/camp/r/${w.slug}/` : `/camp/g/${w.cohort_id}/`}>{w.title}</a>：{w.state === 'gathering' ? `已登記 ${w.n}／${w.min_size} 人` : `${label(COHORT_STATE, w.state)}，請到團頁${w.state === 'payment' ? '報名匯款' : '看進度'}`}</li>)}</ul>
+      )}
+    </section>
+  </div>
+</AppLayout>
