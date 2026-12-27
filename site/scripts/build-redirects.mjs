@@ -40,6 +40,10 @@ for (const [from, to] of [
   ['/camp/topics/', '/camp/'], ['/camp/topics/*', '/camp/'], ['/camp/courses/', '/camp/'], ['/camp/courses/*', '/camp/'],
   ['/camp/about/', '/camp/how-it-works/'], ['/camp/instructors/', '/camp/teach/'], ['/camp/instructor-application/', '/camp/teach/'],
 ]) add(from, to);
+// 舊站給搜尋引擎與 AI 用的檔案
+add('/sitemap.xml', '/sitemap-index.xml');
+add('/en/sitemap.xml', '/sitemap-index.xml');
+add('/llms-full.txt', '/llms.txt');
 writeFileSync('public/_redirects', `${lines.join('\n')}\n`);
 
 // robots.txt：正式站開放索引，staging 一律擋掉

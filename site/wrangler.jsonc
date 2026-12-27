@@ -42,6 +42,9 @@
     "production": {
       "name": "weiqi-kids",
       "workers_dev": true,
+      // DNS 的 www（CNAME weiqi-kids.github.io）開橘色雲（Proxied）時由新站回應；改回灰色雲就回到 GitHub Pages 舊站。
+      // 裸網域 weiqi.kids 仍由 GitHub Pages 轉到 www。
+      "routes": [{ "pattern": "www.weiqi.kids/*", "zone_name": "weiqi.kids" }],
       "vars": { "SITE_ORIGIN": "https://www.weiqi.kids", "MAIL_FROM": "admin@weiqi.kids", "VAPID_PUBLIC_KEY": "BLKqXMtAtEFO1rAHbbXB1Ebz8xuVV8ucBainpyWwhXuOLqLnKcs3dNAOM5O9Y4dr1gli1LfOrThBwpGcVPp8p70" },
       "triggers": { "crons": ["0 * * * *"] },
       "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "fa9a8bc9f95643c39356dbb43dcc0a63" }],
