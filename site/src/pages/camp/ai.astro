@@ -1,11 +1,11 @@
 ---
-// 把好棋寶寶裝進你的 AI（ADR 0015）。網址依目前網域顯示。
+// 把好棋寶寶裝進你的 AI（ADR 0015）。網址依建置的環境（staging 或正式站）決定。
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Land from '../../components/Land.astro';
 import Art from '../../components/Art.astro';
 import PageHead from '../../components/PageHead.astro';
 import CopyLine from '../../components/camp/CopyLine.astro';
-const mcp = 'https://weiqi-kids-staging.weiqi-kids-site.workers.dev/mcp';
+const mcp = `${process.env.SITE_ENV === 'production' ? 'https://www.weiqi.kids' : 'https://weiqi-kids-staging.weiqi-kids-site.workers.dev'}/mcp`;
 const steps = [
   { name: 'Claude（網頁版、桌面版）', items: [
     '設定 → 連接器 → 新增自訂連接器。名稱填「好棋寶寶」，網址貼上方的好棋寶寶 MCP 網址，按新增，再按連線。',

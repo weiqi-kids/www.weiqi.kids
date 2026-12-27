@@ -18,7 +18,8 @@
     "games:import": "node scripts/import-games.mjs",
     "games:fill": "node scripts/fill-games.mjs",
     "influence": "node scripts/influence.mjs",
-    "build:production": "SITE_ENV=production pnpm build"
+    "build:production": "CLOUDFLARE_ENV=production SITE_ENV=production pnpm build",
+    "deploy:production": "pnpm build:production && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.10",

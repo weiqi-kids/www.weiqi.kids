@@ -35,5 +35,25 @@
   "d1_databases": [
     // 共學營重建（ADR 0014）後的資料庫。
     { "binding": "DB", "database_name": "weiqi-kids-staging-camp", "database_id": "f15b1679-dc91-4a43-8cab-a17b0dec75e0", "migrations_dir": "migrations" }
-  ]
+  ],
+  // 正式站（CLOUDFLARE_ENV=production，見 package.json 的 deploy:production）。wrangler 不會把上面的資源帶過來，要各寫一份。
+  // 網域接上之前用 weiqi-kids.weiqi-kids-site.workers.dev 檢查，非 www.weiqi.kids 一律不給搜尋引擎收錄。
+  "env": {
+    "production": {
+      "name": "weiqi-kids",
+      "workers_dev": true,
+      "vars": { "SITE_ORIGIN": "https://www.weiqi.kids", "VAPID_PUBLIC_KEY": "BLKqXMtAtEFO1rAHbbXB1Ebz8xuVV8ucBainpyWwhXuOLqLnKcs3dNAOM5O9Y4dr1gli1LfOrThBwpGcVPp8p70" },
+      "triggers": { "crons": ["0 * * * *"] },
+      "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "fa9a8bc9f95643c39356dbb43dcc0a63" }],
+      "ai": { "binding": "AI", "remote": true },
+      "ratelimits": [
+        { "name": "SEARCH_LIMIT", "namespace_id": "1711", "simple": { "limit": 20, "period": 60 } },
+        { "name": "GAME_LIMIT", "namespace_id": "1712", "simple": { "limit": 600, "period": 60 } }
+      ],
+      "durable_objects": { "bindings": [{ "name": "LIVE", "class_name": "LiveRoom" }] },
+      "migrations": [{ "tag": "live-v1", "new_sqlite_classes": ["LiveRoom"] }],
+      "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "weiqi-kids-uploads" }],
+      "d1_databases": [{ "binding": "DB", "database_name": "weiqi-kids-camp", "database_id": "20608f94-dfae-488e-bd3d-de47e1fb7605", "migrations_dir": "migrations" }]
+    }
+  }
 }

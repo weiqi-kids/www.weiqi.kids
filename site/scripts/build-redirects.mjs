@@ -9,10 +9,12 @@ const map = JSON.parse(readFileSync('data/legacy-map.json', 'utf8'));
 
 const lines = ['# 由 scripts/build-redirects.mjs 產生，勿手動修改'];
 const seen = new Set();
+// 共學營成果還沒公開，先暫時轉到共學營首頁（302），不讓舊網址變 404。成果公開後刪掉對應的一行，就會改用 legacy-map 的 301。
+const SOON = new Set(['/camp/r/ai-tools/', '/camp/r/supply-chain/', '/camp/r/research/']);
 const add = (from, to) => {
   if (from === to || seen.has(from)) return;
   seen.add(from);
-  lines.push(`${from} ${to} 301`);
+  lines.push(SOON.has(to) ? `${from} /camp/ 302` : `${from} ${to} 301`);
 };
 for (const e of map) {
   if (e.old === '/') continue;
