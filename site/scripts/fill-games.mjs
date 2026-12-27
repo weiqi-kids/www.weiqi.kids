@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 一次補滿近一年的棋譜：圍棋 KataGo 評測對局、西洋棋 Lichess 賽事轉播（平常由網站排程每天更新，見 docs/agents/game-feed.md）。
+// 一次補滿近一年的棋譜：圍棋 KataGo 評測對局、西洋棋 Lichess 賽事轉播（平常自動更新，見 docs/agents/game-feed.md）。
 //   pnpm games:fill --remote                 # 圍棋
 //   pnpm games:fill --remote --feed lichess  # 西洋棋
 // 已經有的日子會跳過，中途停掉再跑一次就會接著補。圍棋每個檔間隔 40 秒，遇到 429 停 10 分鐘。
@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs, promisify } from 'node:util';
 import unbzip from 'seek-bzip';
-import { KEEP_MONTHS, LICHESS_URL, PER_PACK, games as pgns, monthFile, monthsIn, packMonth, packNo, unzip } from '../src/lib/lichess-feed.ts';
+import { KEEP_MONTHS, LICHESS_URL, PER_PACK, games as pgns, monthFile, monthsIn, lastMonth, packMonth, packNo, unzip } from '../src/lib/lichess-feed.ts';
 import { KEEP_DAYS, RATING_URL, daysIn, fileName, packDay } from '../src/lib/kata-feed.ts';
 
 const { values: o } = parseArgs({ options: { remote: { type: 'boolean' }, local: { type: 'boolean' }, db: { type: 'string', default: 'weiqi-kids-staging-camp' }, bucket: { type: 'string', default: 'weiqi-kids-staging-uploads' }, feed: { type: 'string', default: 'kata1' } } });
@@ -36,9 +36,10 @@ if (!feed) { console.error(`--feed 要是 ${Object.keys(FEEDS).join(' 或 ')}`);
 const state = (await sql(`SELECT enabled FROM game_feeds WHERE id = '${o.feed}'`))[0];
 if (!state?.enabled) { console.log('已在管理頁暫停，這次不做。'); process.exit(); }
 const checked = (error) => sql(`UPDATE game_feeds SET checked_at = '${new Date().toISOString()}', check_error = '${error}' WHERE id = '${o.feed}'`);
+const have = new Set((await sql(`SELECT day FROM game_feed_days WHERE feed = '${o.feed}' AND status = 'ready'`)).map((r) => r.day));
+if (o.feed === 'lichess' && have.has(lastMonth(new Date())) && have.size >= feed.keep) { console.log('上個月的已經有了，等下個月。'); process.exit(); }
 const index = await get(feed.base + feed.index);
 if (!index.ok) { await checked(`官方網站回應 ${index.status}`); console.error(`讀不到官方目錄：${index.status}`); process.exit(1); }
-const have = new Set((await sql(`SELECT day FROM game_feed_days WHERE feed = '${o.feed}' AND status = 'ready'`)).map((r) => r.day));
 const listed = feed.list(await index.text()).slice(0, feed.keep);
 await checked(listed.length ? '' : '官方目錄的格式變了，讀不到日期');
 if (!listed.length) { console.error('官方目錄的格式變了，讀不到日期'); process.exit(1); }

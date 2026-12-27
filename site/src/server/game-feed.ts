@@ -1,11 +1,11 @@
-// 找對局的棋譜自動更新（流程見 docs/agents/game-feed.md）。每小時的排程呼叫 updateFeeds()：
+// 找對局的棋譜自動更新（流程見 docs/agents/game-feed.md）。每小時的排程呼叫 updateFeeds()，但一天只在台北 22:00 去問官方一次，沒成功才在下個整點再試：
 // 讀官方目錄 → 找出還沒做的日期或月份 → 下載、篩選、打包放進 R2 → 記在資料庫 → 刪掉過期的日子。
 // 重跑不會重複：圍棋一天一包、西洋棋一個月幾包，同一份再做一次就是覆蓋。
 import { env } from 'cloudflare:workers';
 import unbzip from 'seek-bzip';
 import type { Kind } from '../lib/game-search';
 import { KEEP_MONTHS, PER_PACK, packNo } from '../lib/lichess-feed';
-import { KEEP_DAYS, RATING_URL, daysIn, fileName, missing, packDay } from '../lib/kata-feed';
+import { KEEP_DAYS, RATING_URL, daysIn, due, fileName, missing, packDay } from '../lib/kata-feed';
 import { nowIso } from './crypto';
 import { db } from './db';
 import { notifyAdmins } from './notify';
@@ -14,7 +14,7 @@ interface FeedDef {
   id: string; game: Kind; name: string; url: string; license: string; licenseUrl: string;
   unit: '天' | '月'; keep: number;
   packs: (d: { day: string; games: number }) => { n: number; size: number }[];
-  self: boolean; // true：網站自己抓。false：計算量超過 Cloudflare 免費方案，由主機每天執行 scripts/fill-games.mjs
+  self: boolean; // true：網站自己抓。false：計算量超過 Cloudflare 免費方案，由主機執行 scripts/fill-games.mjs
 }
 export const FEEDS: FeedDef[] = [
   {
@@ -31,7 +31,7 @@ export const FEEDS: FeedDef[] = [
   },
 ];
 export const TRIES = 5;
-const PER_RUN = 1, MAX_BYTES = 12_000_000, CHECK_EVERY = 6 * 3_600_000;
+const PER_RUN = 1, MAX_BYTES = 12_000_000;
 
 export interface FeedDay { day: string; status: 'ready' | 'failed'; games: number; skipped: number; attempts: number; error: string; updated_at: string }
 export interface Feed { enabled: number; public: number; checked_at: string | null; check_error: string }
@@ -66,14 +66,13 @@ async function addDay(f: FeedDef, day: string): Promise<void> {
 export async function updateFeeds() {
   for (const f of FEEDS.filter((f) => f.self)) try { await updateFeed(f); } catch (e) { console.error('game feed failed', f.id, e); }
 }
-// force：管理員按「現在更新」，不等六小時，也重試已經放棄的日子。
+// force：管理員按「現在更新」，不等到晚上十點，也重試已經放棄的日子。
 export async function updateFeed(f: FeedDef, force = false): Promise<{ added: string[]; left: number; error: string }> {
   const added: string[] = [], state = await feedState(f.id);
   let error = '';
   if (!state || (!state.enabled && !force)) return { added, left: 0, error };
   const days = await feedDays(f.id), known = new Map(days.map((d) => [d.day, d]));
-  const busy = days.filter((d) => d.status === 'ready').length < f.keep || days.some((d) => d.status === 'failed' && d.attempts < TRIES);
-  if (!force && !busy && state.checked_at && Date.now() - Date.parse(state.checked_at) < CHECK_EVERY) return { added, left: 0, error };
+  if (!force && !due(Date.now(), state, days, f.keep, TRIES)) return { added, left: 0, error };
 
   let listed: string[] = [];
   try {

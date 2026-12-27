@@ -48,3 +48,11 @@ export function packDay(tar: Uint8Array, day: string): { pack: Uint8Array; games
   }
   return { pack: writePack(games), games: games.length, skipped };
 }
+
+// 官方每天台北時間約 21:00 上架一個檔，所以每天 22:00（UTC 14:00）去拿一次。
+// 只有這幾種情況才在下個整點再試：上次沒檢查成、讀不到官方目錄、有日子沒成功、還沒補滿。
+export const CHECK_HOUR = 14;
+export function due(now: number, last: { checked_at: string | null; check_error: string }, days: { status: string; attempts: number }[], keep: number, tries: number): boolean {
+  const today = new Date(now).setUTCHours(CHECK_HOUR, 0, 0, 0), slot = today > now ? today - 86_400_000 : today;
+  return !last.checked_at || Date.parse(last.checked_at) < slot || !!last.check_error || days.length < keep || days.some((d) => d.status === 'failed' && d.attempts < tries);
+}

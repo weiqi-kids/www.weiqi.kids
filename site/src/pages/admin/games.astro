@@ -33,7 +33,7 @@ const sum = (list: { games: number }[]) => list.reduce((n, d) => n + d.games, 0)
 ---
 <AdminLayout title="棋譜更新">
   {message && <p class="notice" role="status">{message}</p>}
-  <p>網站自己檢查官方有沒有新棋譜，有就加進「找對局」。圍棋官方大約晚三天放出，西洋棋每個月初放出上個月的。</p>
+  <p>新棋譜會自動加進「找對局」。圍棋每天晚上十點更新一次，官方大約晚三天放出。西洋棋每月更新一次，官方在月初到月中放出上個月的，拿到後就等下個月。</p>
   {feeds.map(({ f, state, ready, groups, failed }) => (
     <section>
       <h2>{GAMES[f.game]}</h2>

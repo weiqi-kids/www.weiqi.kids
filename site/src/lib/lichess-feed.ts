@@ -64,3 +64,6 @@ export async function packMonth(list: AsyncIterable<string>, save: (pack: Uint8A
   if (batch.length) await flush();
   return { games: total, skipped };
 }
+
+// 官方每月放出上個月的檔，日期不固定（1 日到 16 日都有過）。上個月的拿到了，就等下個月再問。
+export const lastMonth = (now: Date) => new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)).toISOString().slice(0, 7).replace('-', '');

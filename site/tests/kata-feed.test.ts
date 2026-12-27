@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
-import { daysIn, fileName, fitting, missing, packDay, untar } from '../src/lib/kata-feed';
+import { daysIn, due, fileName, fitting, missing, packDay, untar } from '../src/lib/kata-feed';
+import { lastMonth } from '../src/lib/lichess-feed';
 import { readPack, unpackMoves } from '../src/lib/game-search';
 
 function tar(files: Record<string, string>): Uint8Array {
@@ -38,4 +39,22 @@ test('打包：略過重複、太短與別的檔案；讀回來是同一盤', ()
 });
 test('下載不完整的檔案會報錯，不會收進半套', () => {
   expect(() => [...untar(tar({ 'a.sgf': 'x'.repeat(2000) }).slice(0, 1500))]).toThrow('不完整');
+});
+
+test('一天只在台北 22:00 檢查一次，沒成功才在下個整點再試', () => {
+  const ok = [{ status: 'ready', attempts: 1 }], at = (t: string) => Date.parse(t);
+  const run = (now: string, checked_at: string | null, days = ok, check_error = '', keep = 1) => due(at(now), { checked_at, check_error }, days, keep, 5);
+  const hours = Array.from({ length: 48 }, (_, i) => new Date(at('2026-12-27T00:00:05Z') + i * 3_600_000).toISOString());
+  let last = '2026-12-26T14:00:09Z';
+  expect(hours.filter((h) => run(h, last) && (last = h))).toEqual(['2026-12-27T14:00:05.000Z', '2026-12-28T14:00:05.000Z']);
+  expect(run('2026-12-27T15:00:05Z', '2026-12-26T14:00:09Z')).toBe(true); // 錯過或被 429 擋下
+  expect(run('2026-12-27T15:00:05Z', '2026-12-27T14:00:09Z', ok, '讀不到')).toBe(true);
+  expect(run('2026-12-27T15:00:05Z', '2026-12-27T14:00:09Z', [{ status: 'failed', attempts: 1 }])).toBe(true);
+  expect(run('2026-12-27T15:00:05Z', '2026-12-27T14:00:09Z', [{ status: 'failed', attempts: 5 }])).toBe(false);
+  expect(run('2026-12-27T15:00:05Z', '2026-12-27T14:00:09Z', ok, '', 2)).toBe(true);
+  expect(run('2026-12-27T15:00:05Z', null)).toBe(true);
+});
+test('西洋棋等的是上個月，跨年也對', () => {
+  expect(lastMonth(new Date('2027-01-05T00:00:00Z'))).toBe('202612');
+  expect(lastMonth(new Date('2026-12-31T23:00:00Z'))).toBe('202611');
 });
