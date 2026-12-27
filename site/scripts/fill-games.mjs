@@ -2,6 +2,7 @@
 // 一次補滿近一年的棋譜：圍棋 KataGo 評測對局、西洋棋 Lichess 賽事轉播（平常自動更新，見 docs/agents/game-feed.md）。
 //   pnpm games:fill --remote                 # 圍棋
 //   pnpm games:fill --remote --feed lichess  # 西洋棋
+//   pnpm games:fill --production             # 改到正式站（不加就是測試站）
 // 已經有的日子會跳過，中途停掉再跑一次就會接著補。圍棋每個檔間隔 40 秒，遇到 429 停 10 分鐘。
 import { execFile } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -12,11 +13,12 @@ import unbzip from 'seek-bzip';
 import { KEEP_MONTHS, LICHESS_URL, PER_PACK, games as pgns, monthFile, monthsIn, lastMonth, packMonth, packNo, unzip } from '../src/lib/lichess-feed.ts';
 import { KEEP_DAYS, RATING_URL, daysIn, fileName, packDay } from '../src/lib/kata-feed.ts';
 
-const { values: o } = parseArgs({ options: { remote: { type: 'boolean' }, local: { type: 'boolean' }, db: { type: 'string', default: 'weiqi-kids-staging-camp' }, bucket: { type: 'string', default: 'weiqi-kids-staging-uploads' }, feed: { type: 'string', default: 'kata1' } } });
+const { values: o } = parseArgs({ options: { remote: { type: 'boolean' }, production: { type: 'boolean' }, local: { type: 'boolean' }, db: { type: 'string', default: 'weiqi-kids-staging-camp' }, bucket: { type: 'string', default: 'weiqi-kids-staging-uploads' }, feed: { type: 'string', default: 'kata1' } } });
+if (o.production) Object.assign(o, { remote: true, db: 'weiqi-kids-camp', bucket: 'weiqi-kids-uploads' });
 if (Boolean(o.remote) === Boolean(o.local)) { console.error('請指定 --remote（線上）或 --local（本機）。'); process.exit(1); }
 const dir = mkdtempSync(join(tmpdir(), 'fill-')), file = join(dir, 'day.bin'), where = o.remote ? '--remote' : '--local';
 process.on('exit', () => rmSync(dir, { recursive: true, force: true }));
-const run = promisify(execFile), wrangler = async (...a) => (await run('npx', ['wrangler', ...a, where, '-c', 'wrangler.jsonc'], { maxBuffer: 1 << 26 })).stdout;
+const run = promisify(execFile), wrangler = async (...a) => (await run('npx', ['wrangler', ...a, where, '-c', 'wrangler.jsonc', `--env=${o.production ? 'production' : ''}`], { maxBuffer: 1 << 26 })).stdout;
 const sql = async (q) => JSON.parse(await wrangler('d1', 'execute', o.db, '--json', '--command', q))[0].results;
 const sleep = (s) => new Promise((done) => setTimeout(done, s * 1000));
 const get = (url) => fetch(url, { headers: { 'User-Agent': 'game-record-sync/1.0' }, signal: AbortSignal.timeout(900_000) });

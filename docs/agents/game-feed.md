@@ -47,6 +47,6 @@
 - 官方寫的是「provided freely for download」，頁面照實寫「官方提供免費下載」並連到原文，不寫 CC0。
 - 頁面標明 AI 對 AI、兩方的網路名稱、規則與貼目，不稱為職業或最強。
 
-## 切換正式站時
+## 正式站與測試站
 
-正式資料庫套用 `migrations/` 之後就會自己開始更新並公開。要一次補滿 365 天（約 4 到 5 小時），執行 `pnpm games:fill --remote --db <正式資料庫> --bucket <正式檔案空間>`，西洋棋再加 `--feed lichess`；`games-daily.sh` 也要改成正式的名稱；中途停掉再跑會接著補。
+2026-12-27 切換時已把棋譜複製到正式站。圍棋兩邊各自更新；主機排程只更新正式站的西洋棋。要手動補正式站：`pnpm games:fill --production`，西洋棋再加 `--feed lichess`；測試站把 `--production` 換成 `--remote`。

@@ -13,8 +13,8 @@
 
 ## 現況
 
-- **新站** `site/`：Astro 7，部署在 Cloudflare（帳戶 `weiqi.kids`），目前只在 staging。
-- **舊站**：repo 根目錄的 Docusaurus，仍是正式官網。**推送 `docs/`、`i18n/`、`src/`、`static/` 會直接更新正式官網**；規則與緊急修正見 `docs/agents/legacy-site.md`。
+- **新站** `site/`：Astro 7，部署在 Cloudflare（帳戶 `weiqi.kids`）。**2026-12-27 起是正式官網**（Worker `weiqi-kids`，`pnpm deploy:production`）；測試站是 `weiqi-kids-staging`（`pnpm run deploy`）。先上測試站檢查，再上正式站。兩邊的資料庫各自獨立，資料庫變更兩邊都要套用。
+- **舊站**：repo 根目錄的 Docusaurus，已由新站取代，GitHub Pages 保留供回退，不再更新內容。回退方法見 `docs/agents/legacy-site.md`。
 - 進度：`revamp/STATUS.md`。名詞與產品規則：`CONTEXT.md`。架構決策：`docs/adr/`。規格入口：`revamp/README.md`。
 
 ## 站主的要求
@@ -22,7 +22,7 @@
 1. 整體規劃、一次做完，不要做一塊問一塊。
 2. 要問的事用選項，附上建議。只問方向、風格、上線、花錢。
 3. 網址單獨一行。回報簡短：做了什麼、還剩什麼。沒做完直接說。
-4. 切換正式網域要站主看過並同意。
+4. 正式網域已於 2026-12-27 切換；要退回舊站，先問站主。
 5. 講解棋的勢力、厚薄、一手棋的作用，一律用實際對局的勢力範圍圖，照 `docs/agents/influence-sop.md` 做，不用簡化的示意棋子。
 
 ## 新站目錄
@@ -52,6 +52,7 @@ pnpm build           # 守門檢查 + 產生轉址 + 建置 + 站內連結檢查
 pnpm test            # 單元測試
 npx astro check      # 型別檢查
 pnpm run deploy      # 部署到 staging
+pnpm deploy:production # 部署到正式官網
 ```
 
 `wrangler d1` 指令要加 `-c wrangler.jsonc`。部署後幾秒內新舊版本會混著回應，等穩定再驗證。

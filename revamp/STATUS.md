@@ -1,13 +1,10 @@
 # 改版進度總表
 
-最後更新：2026-12-23（第 7 版）　·　staging：https://weiqi-kids-staging.weiqi-kids-site.workers.dev　·　正式站：尚未切換，仍由舊站 GitHub Pages 服務
+最後更新：2026-12-23（第 7 版）　·　staging：https://weiqi-kids-staging.weiqi-kids-site.workers.dev　·　正式站：2026-12-27 已切換，https://www.weiqi.kids
 
 這份是唯一的進度來源。每完成一項就更新這裡，不要只在對話裡回報。
 
-**正式站還沒切換。** 目前線上的 www.weiqi.kids 仍是舊站（GitHub Pages），
-新站只在 staging：https://weiqi-kids-staging.weiqi-kids-site.workers.dev
-`site/wrangler.jsonc` 沒有設 routes 或 custom domain，DNS 的 NS 仍在 Linode。
-在下面「一次切換」那節的條件全部滿足之前，不做任何對外變更。
+**正式站已於 2026-12-27 切換到新站。** 下面「一次切換」各節是切換前的紀錄；退回方法見 `docs/agents/legacy-site.md`。
 
 狀態標記：**完成** ／ **進行中** ／ **卡住**（等別人）／ **不做**（已決定）
 
@@ -20,8 +17,9 @@
 | 正式環境 `weiqi-kids`（獨立的資料庫、檔案空間、金鑰） | 完成，用 `pnpm deploy:production` 部署；網域接上前在 https://weiqi-kids.weiqi-kids-site.workers.dev 檢查 |
 | 全部舊網址重測（340 個，含英文與其他語系） | 沒有 404 |
 | `/intel/`、`/research/`、`/apps/` | 成果公開前先 302 到 `/camp/`；成果公開後刪掉 `scripts/build-redirects.mjs` 的 `SOON` |
-| 網域移到 Cloudflare | 等站主：Linode 匯出 zone → Cloudflare 新增網域並匯入 → 我逐筆比對 → GoDaddy 改 nameserver |
-| 登入信 | 站主選 Brevo，程式完成；等站主在 Cloudflare 的 `weiqi-kids` 加密鑰 `BREVO_API_KEY`，再實際寄一封驗證 |
+| 網域移到 Cloudflare | 完成，132 個名稱與 Linode 逐筆比對一致；`www` 用 Proxied＋Worker 路由接到新站 |
+| HTTP 自動轉 HTTPS | 等站主在 Cloudflare 開啟 Always Use HTTPS |
+| 登入信 | 站主選 Brevo，金鑰已設，Brevo 已接受寄出，等站主確認收到。**金鑰 2027-12-27 到期，連續 90 天沒寄信也會失效** |
 | LINE 登入 | 沒設金鑰前頁面顯示「尚未開放」；要在 LINE 後台加 `https://www.weiqi.kids/auth/callback/line/`，並設 `LINE_CHANNEL_ID`、`LINE_CHANNEL_SECRET` |
 | 管理員 | 站主在正式站第一次登入後，把該帳號設為管理員 |
 
