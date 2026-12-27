@@ -21,7 +21,9 @@
 | 全部舊網址重測（340 個，含英文與其他語系） | 沒有 404 |
 | `/intel/`、`/research/`、`/apps/` | 成果公開前先 302 到 `/camp/`；成果公開後刪掉 `scripts/build-redirects.mjs` 的 `SOON` |
 | 網域移到 Cloudflare | 等站主：Linode 匯出 zone → Cloudflare 新增網域並匯入 → 我逐筆比對 → GoDaddy 改 nameserver |
-| 登入信寄送、LINE 登入 | 等站主決定寄信方式、提供金鑰 |
+| 登入信 | 站主選 Brevo，程式完成；等站主在 Cloudflare 的 `weiqi-kids` 加密鑰 `BREVO_API_KEY`，再實際寄一封驗證 |
+| LINE 登入 | 沒設金鑰前頁面顯示「尚未開放」；要在 LINE 後台加 `https://www.weiqi.kids/auth/callback/line/`，並設 `LINE_CHANNEL_ID`、`LINE_CHANNEL_SECRET` |
+| 管理員 | 站主在正式站第一次登入後，把該帳號設為管理員 |
 
 **注意：2026-12-27 實測，`weiqi.kids` 已有 Google 郵件（MX `smtp.google.com`、SPF、`google._domainkey`）。** 9 月的 DNS 盤點寫「沒有 MX」已過時，匯入時這三筆一定要在，也不要開 Cloudflare Email Routing，否則會收不到信。
 

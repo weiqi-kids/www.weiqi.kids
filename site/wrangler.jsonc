@@ -42,7 +42,7 @@
     "production": {
       "name": "weiqi-kids",
       "workers_dev": true,
-      "vars": { "SITE_ORIGIN": "https://www.weiqi.kids", "VAPID_PUBLIC_KEY": "BLKqXMtAtEFO1rAHbbXB1Ebz8xuVV8ucBainpyWwhXuOLqLnKcs3dNAOM5O9Y4dr1gli1LfOrThBwpGcVPp8p70" },
+      "vars": { "SITE_ORIGIN": "https://www.weiqi.kids", "MAIL_FROM": "admin@weiqi.kids", "VAPID_PUBLIC_KEY": "BLKqXMtAtEFO1rAHbbXB1Ebz8xuVV8ucBainpyWwhXuOLqLnKcs3dNAOM5O9Y4dr1gli1LfOrThBwpGcVPp8p70" },
       "triggers": { "crons": ["0 * * * *"] },
       "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "fa9a8bc9f95643c39356dbb43dcc0a63" }],
       "ai": { "binding": "AI", "remote": true },

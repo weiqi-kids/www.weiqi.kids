@@ -20,6 +20,7 @@ declare namespace Cloudflare {
     IP_HASH_SALT?: string;
     MAGIC_LINK_DEBUG?: string;
     MAIL_FROM?: string;
+    BREVO_API_KEY?: string;
     LINE_CHANNEL_ID?: string;
     LINE_CHANNEL_SECRET?: string;
     VAPID_PUBLIC_KEY?: string;
