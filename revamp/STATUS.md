@@ -20,8 +20,8 @@
 | 網域移到 Cloudflare | 完成，132 個名稱與 Linode 逐筆比對一致；`www` 用 Proxied＋Worker 路由接到新站 |
 | HTTP 自動轉 HTTPS | 等站主在 Cloudflare 開啟 Always Use HTTPS |
 | 登入信 | 站主選 Brevo，金鑰已設，Brevo 已接受寄出，等站主確認收到。**金鑰 2027-12-27 到期，連續 90 天沒寄信也會失效** |
-| LINE 登入 | 沿用測試站的頻道，`LINE_CHANNEL_ID` 已設到正式站；還差在 LINE 後台登記 `https://www.weiqi.kids/auth/callback/line/`、確認頻道為 Published，並設 `LINE_CHANNEL_SECRET` |
-| 語音中繼、版本審核 | 程式已備妥；還差 `TURN_KEY_ID`、`TURN_KEY_TOKEN`、`GITHUB_TOKEN`（公開 repo 唯讀） |
+| LINE 登入 | 金鑰與回呼網址已設（2026-12-28），LINE 接受正式站網址；待真人登入一次，並確認頻道是 Published |
+| 語音中繼、版本審核 | 中繼已開通並實測（2026-12-28）；`GITHUB_TOKEN` 已設，待第一次送審時確認。到期前要更換 |
 | 管理員 | 站主在正式站第一次登入後，把該帳號設為管理員 |
 
 **注意：2026-12-27 實測，`weiqi.kids` 已有 Google 郵件（MX `smtp.google.com`、SPF、`google._domainkey`）。** 9 月的 DNS 盤點寫「沒有 MX」已過時，匯入時這三筆一定要在，也不要開 Cloudflare Email Routing，否則會收不到信。
@@ -43,7 +43,7 @@
 | 寫一手棋（圍棋、西洋棋、匯入棋譜、核可） | 完成 | `/account/moves/` |
 | 故事向量搜尋、會員投稿與審核 | 完成 | `/account/stories/`、`/admin/stories/` |
 | 直播兩個棋盤、變化圖、選點、即時字幕與翻譯 | 完成（2026-12-28）；字幕與翻譯待真人用實機試 | `/live/` |
-| 四種直播、檢舉與禁言 | 完成；語音中繼（TURN）未設定 | `/live/`、`/admin/live/` |
+| 四種直播、檢舉與禁言 | 完成，語音中繼已開通 | `/live/`、`/admin/live/` |
 | 英文版 | 完成 | `/en/` |
 | 其餘九訣的棋形 | 內容經營；等懂棋的人擺 | |
 | 找對局（圍棋棋形、西洋棋局面、棋手與賽事） | 完成；只差匯入正式的棋譜資料庫（內容經營），staging 上是試用資料 | `/moves/find/` |
