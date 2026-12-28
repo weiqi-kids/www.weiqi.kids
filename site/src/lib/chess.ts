@@ -54,7 +54,17 @@ const PIECES: Record<string, string> = {
   q: '<path d="M21 31L34 52L36 25L46 50L50 19L54 50L64 25L66 52L79 31L70 66L64 72L73 79V87H27V79L36 72L30 66Z"/><circle cx="21" cy="28" r="5"/><circle cx="36" cy="21" r="5"/><circle cx="50" cy="15" r="5"/><circle cx="64" cy="21" r="5"/><circle cx="79" cy="28" r="5"/>',
   k: '<path d="M46 9H54V16H61V24H54V33Q81 30 77 50Q75 60 66 68L64 72L73 79V87H27V79L36 72L34 68Q25 60 23 50Q19 30 46 33V24H39V16H46Z"/>',
 };
-export function chessSvg(board: Chess, { last, from, cursor }: { last?: Move; from?: number[]; cursor?: number[] } = {}) {
+// 走法用箭頭表示，圓圈裡寫手數或百分比。
+export interface Arrow { move: string; text: string; cls: string }
+function arrowSvg({ move, text, cls }: Arrow) {
+  const [a, b] = [pointOf(move), pointOf(move.slice(2))].map((p) => p.map((v) => v * 100 + 50));
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]), [ux, uy] = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
+  const p = (along: number, side = 0) => `${(b[0] - ux * along - uy * side).toFixed(1)} ${(b[1] - uy * along + ux * side).toFixed(1)}`;
+  const [mx, my] = [a[0] + (b[0] - a[0]) * 0.5, a[1] + (b[1] - a[1]) * 0.5];
+  return `<g class="arrow ${cls}"><path class="shaft" d="M${a[0]} ${a[1]}L${p(36)}"/><path class="head" d="M${p(8)}L${p(42, 24)}L${p(42, -24)}Z"/>${text ? `<circle class="badge" cx="${mx}" cy="${my}" r="25"/><text class="num on-dark" x="${mx}" y="${my}" font-size="${text.length > 2 ? 24 : 34}">${text}</text>` : ''}</g>`;
+}
+export const sanList = (moves: string[], start: string) => replayChess(moves, start)?.played.map((m) => m.san) ?? [];
+export function chessSvg(board: Chess, { last, from, cursor, arrows = [] }: { last?: Move; from?: number[]; cursor?: number[]; arrows?: Arrow[] } = {}) {
   const rect = (cls: string, [x, y]: number[], inset = 0) => `<rect class="${cls}" x="${x * 100 + inset}" y="${y * 100 + inset}" width="${100 - inset * 2}" height="${100 - inset * 2}"/>`;
   let s = '';
   for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) s += rect((x + y) % 2 ? 'dark' : 'light', [x, y]);
@@ -64,6 +74,7 @@ export function chessSvg(board: Chess, { last, from, cursor }: { last?: Move; fr
     if (p) s += `<g class="piece ${p.color === 'w' ? 'side-white' : 'side-black'}" transform="translate(${x * 100} ${y * 100})">${PIECES[p.type]}</g>`;
   }));
   if (from) for (const m of board.moves({ square: squareAt(from), verbose: true })) { const [x, y] = pointOf(m.to); s += `<circle class="target" cx="${x * 100 + 50}" cy="${y * 100 + 50}" r="13"/>`; }
+  s += arrows.map(arrowSvg).join('');
   if (cursor) s += rect('cursor', cursor, 4);
   return s;
 }

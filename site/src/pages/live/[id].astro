@@ -7,6 +7,7 @@ import { newId } from '../../server/crypto';
 import { notifyAdmins } from '../../server/notify';
 import { declareAdult, liveRoom, speaker } from '../../server/live';
 import { GAMES } from '../../lib/board-games';
+import { READ, SPOKEN } from '../../lib/live-captions';
 import { str } from '../../server/http';
 export const prerender = false;
 const room = await liveRoom(Astro.params.id!);
@@ -31,7 +32,7 @@ if (Astro.request.method === 'POST') {
 const status = me ? await speaker(me.id) : null;
 const adult = Boolean(status?.adult_declared_at), live = room.status === 'live';
 const isHost = me?.id === room.host_id, boss = isHost || me?.is_admin === 1;
-const old = live ? [] : (await db().prepare('SELECT m.id, m.body, a.display_name AS name FROM live_messages m JOIN accounts a ON a.id = m.account_id WHERE m.room_id = ? AND m.hidden_by IS NULL ORDER BY m.created_at LIMIT 500').bind(room.id).all<{ id: string; body: string; name: string }>()).results;
+const old = live ? [] : (await db().prepare('SELECT m.id, m.body, m.board, a.display_name AS name FROM live_messages m JOIN accounts a ON a.id = m.account_id WHERE m.room_id = ? AND m.hidden_by IS NULL ORDER BY m.created_at LIMIT 500').bind(room.id).all<{ id: string; body: string; board: string; name: string }>()).results;
 const DONE: Record<string, string> = { adult: '已記下你的聲明，可以留言了。', report: '檢舉已送出，協會會處理。', noreport: '檢舉沒有送出：原因要寫，而且一次最多 20 件待處理。' };
 const done = DONE[Astro.url.searchParams.get('done') ?? ''];
 const login = `/auth/login/?next=${here}`;
@@ -39,7 +40,7 @@ const login = `/auth/login/?next=${here}`;
 const tabs = [['chat', '留言'], ...(live && isHost ? [['host', '主持']] : []), ...(live && room.voice === 1 ? [['voice', '語音']] : []), ...(room.video_id ? [['video', '影片']] : []), ['more', '更多']];
 ---
 <AppLayout title={room.title} breadcrumbs={[{ name: '擺棋直播', href: '/live/' }, { name: room.title, href: here }]} full>
-  <div class="room" id="live" data-id={room.id} data-game={room.game} data-live={live ? '1' : undefined} data-host={isHost ? '1' : undefined} data-boss={boss ? '1' : undefined} data-me={me?.id} data-moves={room.moves} data-start={room.start}>
+  <div class="room" id="live" data-id={room.id} data-game={room.game} data-live={live ? '1' : undefined} data-host={isHost ? '1' : undefined} data-boss={boss ? '1' : undefined} data-me={me?.id} data-main="host" data-talk={me && adult && !status?.muted_at ? '1' : undefined} data-muted={status?.muted_at ? '1' : undefined} data-moves={room.moves} data-start={room.start}>
     <header class="bar">
       <a class="leave" href="/live/">離開</a>
       <div>
@@ -48,27 +49,48 @@ const tabs = [['chat', '留言'], ...(live && isHost ? [['host', '主持']] : []
       </div>
       {live && boss && <button class="end" type="button" id="end">結束直播</button>}
     </header>
-    <div class="table"><svg id="goban" class="goban" viewBox="0 0 760 760" role="application" tabindex="0" aria-label={`${GAMES[room.game]}棋盤`}></svg></div>
-    <div class="control">
-      <div class="board-steps">
-        <button type="button" id="prev" disabled>上一手</button><button type="button" id="next" disabled>下一手</button>
-        <strong id="where" aria-live="polite"></strong>
+    <section class="unit host" aria-label="直播主的棋盤">
+      <h2 class="tag">{isHost ? '直播棋盤' : '直播主'}<span>{isHost ? '，大家都看得到' : '的棋盤'}</span></h2>
+      <svg id="goban" class="goban" viewBox="0 0 760 760" role="application" tabindex="0" aria-label={`直播主的${GAMES[room.game]}棋盤`}></svg>
+      <div class="control">
+        <div class="board-steps">
+          <button type="button" id="prev" disabled>上一手</button><button type="button" id="next" disabled>下一手</button>
+          <strong aria-live="polite"><span class="who">{isHost ? '直播棋盤' : '直播主的'}</span><span id="where" class="full"></span><span id="where-short" class="short"></span></strong>
+        </div>
+        <div class="says">
+          <p class="warn" role="alert"></p>
+          <p id="mini" class="mini" hidden><a target="_blank"></a></p>
+          <p id="turn">{!live && '用上一手、下一手看整盤棋。'}</p>
+          <button type="button" id="cut" hidden>刪掉後面</button>
+          {live && isHost && <button type="button" id="ask" hidden>請大家選點</button>}
+        </div>
       </div>
-      <div class="says">
-        <p id="warn" class="warn" role="alert"></p>
-        <p id="mini" class="mini" hidden><a target="_blank"></a></p>
-        <p id="turn">{!live && '用上一手、下一手看整盤棋。'}</p>
-        <button type="button" id="cut" hidden>刪掉這手之後</button>
+    </section>
+    <section class="unit mine" aria-label="我的棋盤">
+      <h2 class="tag">我的棋盤<span>，只有自己看得到</span></h2>
+      <svg id="mine" class="goban" viewBox="0 0 760 760" role="application" tabindex="0" aria-label={`我的${GAMES[room.game]}棋盤`}></svg>
+      <div class="control">
+        <div class="board-steps">
+          <button type="button" id="my-prev" disabled>上一手</button><button type="button" id="my-next" disabled>下一手</button>
+          <strong aria-live="polite"><span class="who">我的棋盤</span><span id="my-where" class="full"></span><span id="my-short" class="short"></span></strong>
+        </div>
+        <div class="says">
+          <p class="warn" role="alert"></p>
+          <p id="my-turn"></p>
+          <button type="button" id="follow" hidden>跟上直播</button>
+          {live && <button type="button" id="post" hidden>發到聊天室</button>}
+        </div>
       </div>
-    </div>
+    </section>
     <div class="side">
       {done && <p class="notice" role="status">{done}</p>}
+      {live && room.voice === 1 && <div id="captions" class="captions" role="region" aria-label="即時字幕" hidden><ol></ol><button type="button" hidden></button></div>}
       <div id="principle" class="principle" hidden><p><strong data-rule></strong>　<a data-link target="_blank">看故事</a></p><p data-line></p></div>
       <div class="tabs" role="tablist" aria-label="直播間功能">
         {tabs.map(([id, name], i) => <button type="button" role="tab" id={`tab-${id}`} aria-controls={`panel-${id}`} aria-selected={i ? 'false' : 'true'} tabindex={i ? -1 : 0}>{name}</button>)}
       </div>
       <section id="panel-chat" class="chat" role="tabpanel" aria-labelledby="tab-chat">
-        <ol id="messages" class="messages" tabindex="0" aria-label="留言">{old.map((m) => <li><strong>{m.name}</strong><span>{m.body}</span></li>)}</ol>
+        <ol id="messages" class="messages" tabindex="0" aria-label="留言">{old.map((m) => <li data-board={m.board || undefined}><strong>{m.name}</strong><span>{m.body}</span></li>)}</ol>
         {live && (!me ? <p><a href={login}>登入</a>後可以留言。</p> : status?.muted_at ? <p>你的帳號目前被禁言。</p> : adult ? (
           <form id="say" class="say"><label class="visually-hidden" for="text">留言</label><input id="text" maxlength="200" autocomplete="off" required placeholder="寫下你的想法" /><button class="btn" type="submit">送出</button></form>
         ) : (
@@ -91,6 +113,10 @@ const tabs = [['chat', '留言'], ...(live && isHost ? [['host', '主持']] : []
           <p id="voices">還沒有人說話</p>
           <p class="row"><button class="btn btn-ghost" type="button" id="listen">開始聽</button>{adult && <button class="btn btn-ghost" type="button" id="speak">開麥克風說話</button>}</p>
           {!me ? <p><a href={login}>登入</a>後可以說話。</p> : !adult && <p>先在「留言」確認已滿 18 歲，才能說話。</p>}
+          {adult && <div class="caps" id="cap-me"><label class="check"><input type="checkbox" id="cap-on" />把我說的話變成字幕</label><label>我說<select id="cap-from">{SPOKEN.map(([c, n]) => <option value={c}>{n}</option>)}</select></label></div>}
+          <div class="caps"><label>字幕顯示<select id="cap-to"><option value="">原文</option>{READ.map(([c, n]) => <option value={c}>{n}</option>)}<option value="off">不顯示</option></select></label></div>
+          <p class="fine" id="cap-note"></p>
+          <p class="fine">字幕和翻譯由瀏覽器處理。產生字幕時，你的聲音可能會送到瀏覽器公司（例如 Google）辨識；本站只轉送文字，不保存。</p>
           <p class="fine">語音是參加者彼此直接連線，其他參加者的電腦可能看得到你的 IP 位址。語音不會錄下來。</p>
         </section>
       )}
@@ -101,6 +127,12 @@ const tabs = [['chat', '留言'], ...(live && isHost ? [['host', '主持']] : []
       </section>
     </div>
   </div>
+  <dialog id="look" class="look" aria-labelledby="look-title">
+    <h2 id="look-title"></h2>
+    <svg id="look-board" class="goban" role="img"></svg>
+    <p id="look-note"></p>
+    <div class="board-steps"><button type="button" id="look-prev">上一手</button><button type="button" id="look-next">下一手</button><button type="button" id="look-take">放到我的棋盤</button><button type="button" id="look-close">關閉</button></div>
+  </dialog>
   <dialog id="report-box" aria-labelledby="report-title">
     <form method="post">
       <h2 id="report-title">檢舉</h2>
@@ -113,18 +145,30 @@ const tabs = [['chat', '留言'], ...(live && isHost ? [['host', '主持']] : []
 </AppLayout>
 <script>
   import principles from '../../data/principles.json';
-  import { findHref, loadGame, type GameId } from '../../lib/board-games';
+  import { findHref, loadGame, type Diagram, type GameId, type Share } from '../../lib/board-games';
   import { voiceMesh, type Peer } from '../../lib/live-voice';
+  import { canCaption, canTranslate, captionView, captioner, readCode, spokenFor, READ } from '../../lib/live-captions';
   const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
   const box = $('live'), d = box.dataset, goban = $<SVGSVGElement>('goban');
   const live = d.live === '1', isHost = d.host === '1', boss = d.boss === '1';
   const game = await loadGame(d.game as GameId);
+  const mineSvg = $<SVGSVGElement>('mine');
   let moves = game.parse(d.moves!, d.start!) ?? [], start = d.start!, at = moves.length, rev = 0, open = false, connected = false;
   let from: number[] | undefined, cursor: number[] | undefined, socket: WebSocket | null = null;
-  const warn = (text = '') => { $('warn').textContent = text; };
-  const canPlay = () => live && connected && (isHost || (open && Boolean(d.me)));
+  // 我的棋盤：沒動過就跟著直播走；一落子就停在那裡，從第 after 手之後開始編號。
+  const mine = { start, moves, at, after: at, follow: true, from: undefined as number[] | undefined, cursor: undefined as number[] | undefined };
+  let poll: { state: '' | 'open' | 'done'; total: number; pick: unknown; votes: Share[] | null } = { state: '', total: 0, pick: null, votes: null };
+  let hush = 0;
+  const warn = (text = '') => { clearTimeout(hush); document.querySelectorAll('.warn').forEach((w) => { w.textContent = text; }); if (text) hush = window.setTimeout(warn, 6000); };
+  const canPlay = () => live && connected && poll.state !== 'open' && (isHost || (open && Boolean(d.me)));
+  const canVote = () => live && connected && poll.state === 'open' && !isHost && Boolean(d.me) && !d.muted;
   const send = (m: unknown) => { if (socket?.readyState === 1) socket.send(JSON.stringify(m)); };
-  goban.setAttribute('viewBox', game.view);
+  for (const g of [goban, mineSvg]) g.setAttribute('viewBox', game.view);
+  // 電腦兩個棋盤並排；窄的螢幕一大一小，點小的就互換。
+  const wide = matchMedia('(min-width: 1100px) and (min-aspect-ratio: 1/1) and (min-height: 33rem)');
+  const front = (unit: string) => { if (box.dataset.main !== unit) { box.dataset.main = unit; warn(); draw(); } };
+  const small = (unit: string) => !wide.matches && box.dataset.main !== unit;
+  wide.addEventListener('change', () => draw());
 
   // 功能分頁：點選或用左右鍵切換。
   const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role=tab]')];
@@ -135,40 +179,118 @@ const tabs = [['chat', '留言'], ...(live && isHost ? [['host', '主持']] : []
   });
 
   function draw() {
-    const now = moves.slice(0, at), free = !live || canPlay();
-    goban.innerHTML = game.draw(now, start, { from, cursor });
+    const now = moves.slice(0, at), free = !live || canPlay(), asking = poll.state === 'open';
+    goban.innerHTML = game.draw(now, start, { from, cursor, votes: poll.votes ?? undefined, pick: poll.pick ?? undefined });
     $('where').textContent = at ? `${game.label(now, start)}（${at}／${moves.length}）` : '開始的局面';
+    $('where-short').textContent = `${at}／${moves.length} 手`;
     $<HTMLButtonElement>('prev').disabled = !free || !at;
     $<HTMLButtonElement>('next').disabled = !free || at >= moves.length;
     $('cut').hidden = !canPlay() || at >= moves.length;
-    $<HTMLAnchorElement>('find').href = findHref(game.query(now, start));
-    if (live) $('turn').textContent = canPlay() ? '點棋盤就能擺棋。' : open ? '主持人開放大家擺棋，登入就能一起擺。' : '主持人正在擺棋，棋盤會自動更新。';
+    const ask = document.getElementById('ask');
+    if (ask) { ask.hidden = !connected; ask.textContent = asking ? '結束選點' : '請大家選點'; }
+    if (live) {
+      const best = poll.votes?.[0], result = `${poll.total} 人選了${best ? `，最多 ${game.name(now, start, best.pick)} ${best.pct}%` : ''}`;
+      $('turn').textContent = asking ? (isHost ? (poll.total ? result : '等大家選點…') : canVote() ? (poll.pick ? `${result}。可以改選。` : '請選下一手：點這個棋盤回答') : d.me ? '大家正在選下一手。' : '大家正在選下一手，登入就能一起選。')
+        : poll.state === 'done' ? result : canPlay() ? '點棋盤就能擺棋。' : open ? '直播主開放大家擺棋，登入就能一起擺。' : '直播主正在擺棋，會自動更新。';
+      $('mini').hidden = !ruled || poll.state !== '';
+    }
+    if (mine.follow) Object.assign(mine, { start, moves, at, after: at });
+    const my = mine.moves.slice(0, mine.at), extra = mine.at - mine.after;
+    mineSvg.innerHTML = game.draw(my, mine.start, { from: mine.from, cursor: mine.cursor, after: extra > 0 ? mine.after : undefined });
+    const step = extra > 0 ? `變化第 ${extra} 手` : mine.follow ? '和直播主一樣' : mine.at ? game.label(my, mine.start) : '開始的局面';
+    $('my-where').textContent = step; $('my-short').textContent = extra > 0 ? `變化 ${extra} 手` : mine.follow ? '跟著直播' : `${mine.at}／${mine.moves.length} 手`;
+    $<HTMLButtonElement>('my-prev').disabled = !mine.at;
+    $<HTMLButtonElement>('my-next').disabled = mine.at >= mine.moves.length;
+    $('follow').hidden = mine.follow;
+    const post = document.getElementById('post');
+    if (post) post.hidden = extra <= 0;
+    $('my-turn').textContent = mine.follow ? '接著往下擺，試你的想法。' : extra > 0 ? '' : '點棋盤往下擺。';
+    for (const [unit, svg, name] of [['host', goban, '直播主的棋盤'], ['mine', mineSvg, '我的棋盤']] as const) svg.setAttribute('aria-label', small(unit) ? `換成${name}` : name);
+    $<HTMLAnchorElement>('find').href = findHref(box.dataset.main === 'mine' ? game.query(my, mine.start) : game.query(now, start));
   }
+  let ruled = false; // 直播主有沒有標出這一手的道理
   const share = (m: unknown[], n: number, s = start) => send({ t: 'board', moves: m, at: n, start: s, rev });
   const step = (n: number) => { from = undefined; warn(); if (live) share(moves, n); else { at = n; draw(); } };
   $('prev').addEventListener('click', () => step(at - 1));
   $('next').addEventListener('click', () => step(at + 1));
   $('cut').addEventListener('click', () => share(moves.slice(0, at), at));
+  const pen = d.game === 'chess' ? 'q' : '0';
   function tap(p: number[]) {
-    if (!canPlay()) return;
-    if (at < moves.length) return warn('後面還有棋。要從這裡改，請先按「刪掉這手之後」。');
+    if (canVote()) {
+      const now = moves.slice(0, at), r = game.tap(now, start, p, pen, from);
+      from = r.from; warn(r.error); draw();
+      if (r.moves) send({ t: 'vote', pick: r.moves.at(-1) });
+      return;
+    }
+    if (isHost && poll.state === 'open') return warn('大家正在選點，先按「結束選點」再擺棋。');
+    if (!canPlay()) return live && poll.state !== 'open' ? warn(wide.matches ? '這是直播主的棋盤。想擺棋，請用「我的棋盤」。' : '這是直播主的棋盤。想擺棋，點小棋盤換成自己的。') : undefined;
+    if (at < moves.length) return warn('後面還有棋。要從這裡改，請先按「刪掉後面」。');
     if (moves.length >= game.max) return warn(`最多 ${game.max} 手。`);
-    const r = game.tap(moves, start, p, d.game === 'chess' ? 'q' : '0', from);
+    const r = game.tap(moves, start, p, pen, from);
     from = r.from; warn(r.error); draw();
     if (r.moves) share(r.moves, r.moves.length);
   }
-  goban.addEventListener('click', (e) => {
-    const r = goban.getBoundingClientRect(), p = game.cell((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
-    if (p.every((v) => v >= 0 && v < game.size)) { cursor = undefined; tap(p); }
+  function myTap(p: number[]) {
+    if (mine.at >= game.max) return warn(`最多 ${game.max} 手。`);
+    const r = game.tap(mine.moves.slice(0, mine.at), mine.start, p, pen, mine.from);
+    mine.from = r.from; warn(r.error);
+    if (r.moves) Object.assign(mine, { moves: r.moves, at: r.moves.length, after: Math.min(mine.after, mine.at), follow: false });
+    draw();
+  }
+  const myStep = (n: number) => { Object.assign(mine, { at: n, from: undefined, follow: false }); warn(); draw(); };
+  $('my-prev').addEventListener('click', () => myStep(mine.at - 1));
+  $('my-next').addEventListener('click', () => myStep(mine.at + 1));
+  $('follow').addEventListener('click', () => { mine.follow = true; warn(); draw(); });
+
+  function bind(svg: SVGSVGElement, unit: 'host' | 'mine', hit: (p: number[]) => void, can: () => boolean, get: () => number[] | undefined, set: (p?: number[]) => void) {
+    svg.addEventListener('click', (e) => {
+      if (small(unit)) return front(unit);
+      box.dataset.main = unit;
+      const r = svg.getBoundingClientRect(), p = game.cell((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+      if (p.every((v) => v >= 0 && v < game.size)) { set(); hit(p); }
+    });
+    svg.addEventListener('keydown', (e) => {
+      const move = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] } as Record<string, number[]>)[e.key], enter = e.key === 'Enter' || e.key === ' ', c = get();
+      if (small(unit)) { if (!enter) return; front(unit); }
+      else if (!can()) return;
+      else if (move) { set(c ? c.map((v, i) => Math.min(game.size - 1, Math.max(0, v + move[i]))) : game.middle); draw(); }
+      else if (enter && c) hit(c);
+      else return;
+      e.preventDefault();
+    });
+  }
+  bind(goban, 'host', tap, () => canPlay() || canVote(), () => cursor, (p) => { cursor = p; });
+  bind(mineSvg, 'mine', myTap, () => true, () => mine.cursor, (p) => { mine.cursor = p; });
+
+  // 聊天室裡的棋盤：小圖只留有變化的那一塊，點開看整盤、一手一手看，也能放到自己的棋盤接著擺。
+  const lookBox = $<HTMLDialogElement>('look');
+  let looking: Diagram | null = null, lookAt = 0;
+  function look() {
+    const g = looking!, line = g.k === 'line', now = g.moves.slice(0, lookAt);
+    $('look-board').innerHTML = game.draw(now, g.start, g.k === 'line' ? { after: g.after } : { votes: g.votes });
+    $('look-note').textContent = g.k === 'line' ? `第 ${lookAt - g.after}／${g.moves.length - g.after} 手　${game.note(now, g.start, g.after)}` : g.votes.slice(0, 5).map((v) => `${game.name(g.moves, g.start, v.pick)} ${v.pct}%`).join('　');
+    $('look-prev').hidden = $('look-next').hidden = !line;
+    if (g.k === 'line') { $<HTMLButtonElement>('look-prev').disabled = lookAt <= g.after; $<HTMLButtonElement>('look-next').disabled = lookAt >= g.moves.length; }
+  }
+  $('look-board').setAttribute('viewBox', game.view);
+  $('look-prev').addEventListener('click', () => { lookAt--; look(); });
+  $('look-next').addEventListener('click', () => { lookAt++; look(); });
+  $('look-close').addEventListener('click', () => lookBox.close());
+  $('look-take').addEventListener('click', () => {
+    const g = looking!;
+    Object.assign(mine, { start: g.start, moves: g.moves, at: lookAt, after: g.k === 'line' ? g.after : g.moves.length, follow: false, from: undefined });
+    lookBox.close(); box.dataset.main = 'mine'; warn(); draw();
   });
-  goban.addEventListener('keydown', (e) => {
-    const move = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] } as Record<string, number[]>)[e.key];
-    if (!canPlay()) return;
-    if (move) { cursor = cursor ? cursor.map((v, i) => Math.min(game.size - 1, Math.max(0, v + move[i]))) : game.middle; draw(); }
-    else if ((e.key === 'Enter' || e.key === ' ') && cursor) tap(cursor);
-    else return;
-    e.preventDefault();
-  });
+  function attach(li: HTMLElement, json: string, name: string) {
+    let g: Diagram;
+    try { g = JSON.parse(json) as Diagram; } catch { return; }
+    const b = document.createElement('button'), title = g.k === 'line' ? `${name}的變化圖` : `大家選點，${g.total} 人回答`;
+    b.type = 'button'; b.className = 'diagram'; b.setAttribute('aria-label', `放大看：${title}`);
+    b.innerHTML = `<svg class="goban" viewBox="${game.crop(g)}" aria-hidden="true">${game.draw(g.moves, g.start, g.k === 'line' ? { after: g.after } : { votes: g.votes })}</svg>`;
+    b.addEventListener('click', () => { looking = g; lookAt = g.moves.length; $('look-title').textContent = title; look(); lookBox.showModal(); });
+    li.appendChild(b);
+  }
+  document.querySelectorAll<HTMLElement>('#messages li[data-board]').forEach((li) => attach(li, li.dataset.board!, li.querySelector('strong')!.textContent!));
 
   const reportBox = $<HTMLDialogElement>('report-box');
   const report = (id = '', text = '') => { $<HTMLInputElement>('report-message').value = id; $('report-what').textContent = text ? `留言：${text}` : '檢舉整場直播。'; reportBox.showModal(); };
@@ -179,13 +301,15 @@ const tabs = [['chat', '留言'], ...(live && isHost ? [['host', '主持']] : []
     const list = $('messages');
     new ResizeObserver(() => { list.scrollTop = list.scrollHeight; }).observe(list); // 轉方向或跳出鍵盤後，仍停在最新一則
     const tool = (label: string, run: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'link-button'; b.textContent = label; b.addEventListener('click', run); return b; };
-    function say(m: { id: string; body: string; account: string; name: string }) {
+    function say(m: { id: string; body: string; board: string; account: string; name: string }) {
       const li = document.createElement('li'), name = document.createElement('strong'), text = document.createElement('span'), tools = document.createElement('span');
       li.dataset.message = m.id; name.textContent = m.name; text.textContent = m.body; tools.className = 'tools';
       if (boss || m.account === d.me) tools.appendChild(tool('刪除', () => send({ t: 'hide', id: m.id })));
       if (boss && m.account !== d.me) tools.appendChild(tool('禁言', () => { if (confirm(`要在這場直播禁言「${m.name}」嗎？`)) send({ t: 'mute', account: m.account }); }));
       if (d.me && m.account !== d.me) tools.appendChild(tool('檢舉', () => report(m.id, m.body)));
-      for (const n of [name, text, tools]) li.appendChild(n);
+      for (const n of [name, text]) li.appendChild(n);
+      if (m.board) attach(li, m.board, m.name);
+      li.appendChild(tools);
       const bottom = list.scrollHeight - list.scrollTop - list.clientHeight < 60;
       list.appendChild(li);
       while (list.children.length > 200) list.firstElementChild!.remove();
@@ -196,6 +320,28 @@ const tabs = [['chat', '留言'], ...(live && isHost ? [['host', '主持']] : []
     const listen = document.getElementById('listen'), speak = document.getElementById('speak');
     const showVoice = () => { if (listen) listen.textContent = voice.mode ? '離開語音' : '開始聽'; if (speak) speak.textContent = voice.mode === 'speak' ? '關麥克風' : '開麥克風說話'; };
     const ask = (mode: '' | 'listen' | 'speak') => voice.ask(mode).catch(() => warn(mode === 'speak' ? '沒有拿到麥克風的使用權限。' : '語音連不上，請稍後再試。'));
+    // 字幕：設定記在這台裝置，預設用瀏覽器的語言。
+    const capBox = document.getElementById('captions'), capTo = document.getElementById('cap-to') as HTMLSelectElement | null;
+    const capOn = document.getElementById('cap-on') as HTMLInputElement | null, capFrom = document.getElementById('cap-from') as HTMLSelectElement | null;
+    const kept = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } }, keep = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* 不能存就算了 */ } };
+    const captions = capBox && capTo ? captionView(capBox, () => capTo.value) : null;
+    const caption = captioner((n, text, final) => send({ t: 'cap', n, text, final, lang: capFrom!.value }), warn);
+    const captionMe = () => { if (voice.mode === 'speak' && capOn?.checked) void caption.start(capFrom!.value, voice.track); else caption.stop(); };
+    if (capTo) {
+      const own = readCode(navigator.language);
+      capTo.value = kept('cap-to') ?? (READ.some(([c]) => c === own) ? own : '');
+      capTo.addEventListener('change', () => { keep('cap-to', capTo.value); captions?.refresh(); });
+      const notes = [capOn && !canCaption() && '這個瀏覽器不能產生字幕，請用 Chrome、Edge 或 Safari。', !canTranslate() && '這個瀏覽器不能翻譯字幕，會顯示原文；要翻譯請用新版的 Chrome 或 Edge。'].filter(Boolean);
+      $('cap-note').textContent = notes.join('');
+    }
+    if (capOn && capFrom) {
+      capFrom.value = spokenFor(kept('cap-from') ?? navigator.language);
+      // 手機的麥克風常常不能同時給語音和字幕用，預設不開，想用再打開。
+      capOn.checked = canCaption() && !matchMedia('(pointer: coarse)').matches;
+      if (!canCaption()) $('cap-me').hidden = true;
+      capOn.addEventListener('change', captionMe);
+      capFrom.addEventListener('change', () => { keep('cap-from', capFrom.value); captionMe(); });
+    }
     listen?.addEventListener('click', () => ask(voice.mode ? '' : 'listen'));
     speak?.addEventListener('click', () => ask(voice.mode === 'speak' ? 'listen' : 'speak'));
 
@@ -207,13 +353,19 @@ const tabs = [['chat', '留言'], ...(live && isHost ? [['host', '主持']] : []
         if (m.t === 'hello') { connected = true; wait = 1000; voice.self = m.peer; voice.set(''); showVoice(); list.textContent = ''; m.messages.forEach(say); }
         else if (m.t === 'board') {
           ({ moves, at, start, rev, open } = m); from = undefined;
+          if (mine.follow) mine.from = undefined;
           const p = principles.find((x) => x.id === m.rule), card = $('principle');
-          const mini = $('mini'), link = mini.querySelector('a')!;
-          card.hidden = mini.hidden = !p;
+          const link = $('mini').querySelector('a')!;
+          card.hidden = !p; ruled = Boolean(p);
           if (p) { link.href = `/moves/${p.id}/`; link.textContent = `${p.rule}：${p.situation.replace(/[「」。]/g, '')}`; }
           if (p) { card.querySelector('[data-rule]')!.textContent = `${p.rule}：${p.situation}`; card.querySelector('[data-line]')!.textContent = p.line; card.querySelector('a')!.href = `/moves/${p.id}/`; }
           if (isHost) { $<HTMLInputElement>('open').checked = open; (document.getElementById('rule') as unknown as { value: string }).value = m.rule; }
           draw();
+        } else if (m.t === 'poll') {
+          const begins = m.state === 'open' && poll.state !== 'open';
+          poll = { state: m.state, total: m.total ?? 0, pick: m.pick ?? null, votes: m.votes ?? null }; from = undefined;
+          if (begins && !isHost) box.dataset.main = 'host'; // 直播主請大家選點，把他的棋盤換到前面
+          warn(); draw();
         } else if (m.t === 'people') {
           $('count').textContent = `${m.count} 人在線上`;
           const names = (m.voice as Peer[]).filter((p) => p.speak).map((p) => p.name), voices = document.getElementById('voices');
@@ -221,14 +373,15 @@ const tabs = [['chat', '留言'], ...(live && isHost ? [['host', '主持']] : []
           voice.sync(m.voice);
         } else if (m.t === 'say') say(m);
         else if (m.t === 'hidden') list.querySelector(`[data-message="${CSS.escape(m.id)}"]`)?.remove();
-        else if (m.t === 'voice') { voice.set(m.mode); showVoice(); }
+        else if (m.t === 'voice') { voice.set(m.mode); showVoice(); captionMe(); }
+        else if (m.t === 'cap') captions?.add(m);
         else if (m.t === 'signal') voice.signal(m.from, m.data);
-        else if (m.t === 'muted') { voice.set(''); showVoice(); document.getElementById('say')?.remove(); warn('你在這場直播被禁言了，還是可以繼續看。'); }
+        else if (m.t === 'muted') { voice.set(''); showVoice(); captionMe(); document.getElementById('say')?.remove(); d.muted = '1'; delete d.talk; draw(); warn('你在這場直播被禁言了，還是可以繼續看。'); }
         else if (m.t === 'error' || m.t === 'note') warn(m.text);
         else if (m.t === 'ended') { over = true; location.replace(`/live/${d.id}/`); }
       });
       socket.addEventListener('close', () => {
-        connected = false; voice.set(''); showVoice(); draw();
+        connected = false; voice.set(''); showVoice(); captionMe(); draw();
         if (over) return;
         $('count').textContent = '斷線了，正在重新連線';
         setTimeout(connect, wait); wait = Math.min(wait * 2, 30_000);
@@ -237,6 +390,15 @@ const tabs = [['chat', '留言'], ...(live && isHost ? [['host', '主持']] : []
     connect();
     document.getElementById('say')?.addEventListener('submit', (e) => { e.preventDefault(); const t = $<HTMLInputElement>('text'); if (!connected) return warn('還沒連上線，請稍等。'); send({ t: 'say', text: t.value }); t.value = ''; });
     document.getElementById('end')?.addEventListener('click', () => { if (confirm('要結束這場直播嗎？結束後不能再開啟。')) send({ t: 'end' }); });
+    document.getElementById('post')?.addEventListener('click', () => {
+      if (!connected) return warn('還沒連上線，請稍等。');
+      if (!d.talk) return warn(d.muted ? '你被禁言了，不能發到聊天室。' : d.me ? '先在「留言」確認已滿 18 歲，才能發到聊天室。' : '登入後才能發到聊天室。');
+      const t = document.getElementById('text') as HTMLInputElement | null; // 輸入框裡寫好的話一起送出
+      send({ t: 'say', text: t?.value ?? '', line: { start: mine.start, moves: mine.moves.slice(0, mine.at), after: mine.after } });
+      if (t) t.value = '';
+      pick(tabs[0]); list.scrollTop = list.scrollHeight;
+    });
+    document.getElementById('ask')?.addEventListener('click', () => send({ t: 'ask', on: poll.state !== 'open' }));
     if (isHost) {
       $('open').addEventListener('change', (e) => send({ t: 'open', on: (e.target as HTMLInputElement).checked }));
       $('rule').addEventListener('change', (e) => send({ t: 'rule', id: (e.target as unknown as { value: string }).value }));
@@ -248,11 +410,12 @@ const tabs = [['chat', '留言'], ...(live && isHost ? [['host', '主持']] : []
     }
   }
   draw();
+  if (live) setTimeout(() => document.querySelector('.side > .notice')?.remove(), 6000); // 看過就收起來，把位置還給留言
 </script>
 <style>
   /* 整間直播剛好一個螢幕：頁面不捲動，只有留言和面板在自己的框裡捲。 */
-  .room { --bar: 3.5rem; --control: 5.5rem; --tabs: 2.75rem; --board: min(100vw, 100dvh - 20.5rem); position: relative; display: grid; height: 100dvh; overflow: hidden; background: var(--color-paper);
-    grid-template: 'bar' var(--bar) 'table' var(--board) 'control' var(--control) 'side' minmax(0, 1fr) / minmax(0, 1fr); }
+  .room { --bar: 3.5rem; --control: 7.25rem; --thumb: 5.5rem; --tabs: 2.75rem; --board: min(100vw, 100dvh - 22.25rem); position: relative; display: grid; height: 100dvh; overflow: hidden; background: var(--color-paper);
+    grid-template: 'bar bar' var(--bar) 'table table' var(--board) 'thumb control' var(--control) 'side side' minmax(0, 1fr) / var(--thumb) minmax(0, 1fr); }
   .bar { grid-area: bar; display: flex; align-items: center; gap: var(--space-3); padding-inline: var(--space-3); min-width: 0; }
   .bar > div { flex: 1 1 auto; min-width: 0; }
   h1, .status { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -262,24 +425,41 @@ const tabs = [['chat', '留言'], ...(live && isHost ? [['host', '主持']] : []
   .end { border: 2px solid var(--color-danger-line); background: transparent; color: var(--color-danger-line); cursor: pointer; }
   .on { color: var(--color-primary); }
   .on::before { content: ''; display: inline-block; width: 0.65em; height: 0.65em; margin-right: var(--space-1); border-radius: 50%; background: currentColor; }
-  .table { grid-area: table; display: grid; justify-items: center; min-height: 0; }
-  .goban { width: var(--board); height: var(--board); max-width: none; box-shadow: none; touch-action: manipulation; }
-  .control { grid-area: control; padding: var(--space-1) var(--space-3) 0; min-width: 0; }
+  /* 兩個棋盤：前面的放大，另一個縮小放在按鈕旁邊，點了就互換 */
+  .unit { display: contents; }
+  .unit > .goban { grid-area: table; justify-self: center; width: var(--board); height: var(--board); max-width: none; margin: 0; box-shadow: none; touch-action: manipulation; }
+  .tag { grid-area: thumb; z-index: 1; align-self: start; margin: var(--thumb) 0 0; padding: 0 var(--space-1); background: var(--color-text); color: var(--color-paper); font-size: var(--text-xs); font-family: inherit; line-height: 1.5; text-align: center; white-space: nowrap; overflow: hidden; pointer-events: none; }
+  .tag span { display: none; }
+  .unit [hidden] { display: none; }
+  .room[data-main='host'] .host > .tag, .room[data-main='mine'] .mine > .tag, .room[data-main='host'] .mine > .control, .room[data-main='mine'] .host > .control { display: none; }
+  .room[data-main='host'] .mine > .goban, .room[data-main='mine'] .host > .goban { grid-area: thumb; align-self: start; width: var(--thumb); height: var(--thumb); cursor: pointer; }
+  .who { display: block; color: var(--color-primary); }
+  .full { display: none; }
+  .control { grid-area: control; padding: var(--space-1) var(--space-2) 0; min-width: 0; }
   .board-steps { flex-wrap: nowrap; margin: 0; }
   .board-steps button, .says button { flex: none; min-height: 2.9rem; padding: 0 var(--space-3); border: 2px solid var(--color-text); background: transparent; font: inherit; font-size: var(--text-xs); font-weight: 700; cursor: pointer; }
   .board-steps button:hover:not(:disabled), .says button:hover { background: var(--color-earth); }
   .board-steps strong { min-width: 0; margin-left: auto; font-size: var(--text-xs); line-height: 1.3; text-align: right; }
-  .says { display: flex; align-items: center; gap: var(--space-2); height: 2.5rem; }
-  .says p { margin: 0; min-width: 0; font-size: var(--text-xs); line-height: 1.2; }
-  .says button { margin-left: auto; min-height: 2.3rem; }
+  .says { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-2); height: 2.9rem; }
+  .says p { flex: 1 1 0; margin: 0; min-width: 0; font-size: var(--text-xs); line-height: 1.2; }
+  .says button { min-height: 2.4rem; padding-inline: var(--space-2); white-space: nowrap; }
+  .says #ask, .says #post { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-white); }
   .warn { color: var(--color-danger-line); font-weight: 700; }
-  .warn:not(:empty) ~ p, .warn:empty, .mini:not([hidden]) + #turn { display: none; }
+  .warn:not(:empty) ~ *, .warn:empty, .mini:not([hidden]) + #turn { display: none; }
   .mini { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .side { grid-area: side; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
   .side > .notice { flex: none; margin: 0; padding: var(--space-1) var(--space-3); font-size: var(--text-xs); }
   .side > .principle { display: none; }
   .principle { flex: none; padding: var(--space-1) var(--space-3); background: var(--color-meadow); }
   .principle p { margin: 0; font-size: var(--text-xs); line-height: 1.5; }
+  .captions { flex: none; padding: var(--space-1) var(--space-3); background: var(--color-text); color: var(--color-paper); }
+  .captions ol { list-style: none; margin: 0; padding: 0; max-height: 6.2rem; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+  .captions :global(li) { font-size: var(--text-sm); line-height: 1.5; overflow-wrap: anywhere; }
+  .captions :global(li strong) { margin-right: var(--space-2); font-size: var(--text-xs); opacity: 0.8; }
+  .captions button { min-height: 2.75rem; padding: 0 var(--space-3); border: 2px solid var(--color-paper); background: transparent; color: inherit; font: inherit; font-size: var(--text-xs); font-weight: 700; cursor: pointer; }
+  .caps { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-4); margin-bottom: var(--space-2); }
+  .caps label { display: flex; align-items: center; gap: var(--space-2); }
+  .caps select { min-height: 2.75rem; padding: 0 var(--space-2); border: 2px solid var(--color-text); background: var(--color-paper); font: inherit; }
   .tabs { order: 9; margin-top: auto; flex: none; display: flex; background: var(--color-earth); }
   .tabs button { position: relative; flex: 1 1 0; min-width: 0; min-height: var(--tabs); padding: 0; border: 0; background: transparent; color: var(--color-ink-soft); font: inherit; font-size: var(--text-xs); font-weight: 700; cursor: pointer; }
   .tabs [aria-selected='true'] { background: var(--color-paper); color: var(--color-primary); box-shadow: inset 0 4px 0 var(--color-primary); }
@@ -298,6 +478,13 @@ const tabs = [['chat', '留言'], ...(live && isHost ? [['host', '主持']] : []
   .messages :global(.tools) { display: inline-flex; gap: var(--space-4); margin-left: var(--space-3); font-size: var(--text-xs); }
   .messages :global(.tools:empty) { display: none; }
   .messages :global(.tools button) { min-height: 2.75rem; }
+  .messages :global(.diagram) { display: block; width: 9.5rem; max-width: 100%; margin-block: var(--space-1); padding: 0; border: 2px solid var(--color-text); background: transparent; cursor: zoom-in; }
+  .messages :global(.diagram .goban) { width: 100%; box-shadow: none; }
+  .look .goban { width: min(100%, 100dvh - 17rem); }
+  .look #look-note { margin: var(--space-2) 0 0; min-height: 1.5em; font-size: var(--text-sm); line-height: 1.5; }
+  .look h2 { margin-bottom: var(--space-2); font-size: var(--text-lg); }
+  .look { padding: var(--space-4); }
+  .look .board-steps { flex-wrap: wrap; margin-top: var(--space-1); }
   .say { display: flex; gap: var(--space-3); align-items: stretch; }
   .say input { flex: 1 1 auto; min-width: 0; font: inherit; padding: var(--space-1) 0; border: 0; border-bottom: 3px solid var(--color-text); background: transparent; }
   .say .btn { flex: none; padding: var(--space-1) var(--space-4); }
@@ -316,10 +503,10 @@ const tabs = [['chat', '留言'], ...(live && isHost ? [['host', '主持']] : []
   dialog textarea { width: 100%; border: 2px solid var(--color-text); }
   dialog .row { margin-bottom: 0; }
   @media (min-width: 640px) { .room { --board: min(100vw, 100dvh - 28rem); } }
-  @media (max-width: 639px) and (max-height: 38rem) { .room { --bar: 3rem; --control: 4.75rem; --board: min(100vw, 100dvh - 17.5rem); } .says { height: 1.75rem; } .says button { min-height: 1.75rem; } }
+  @media (max-width: 639px) and (max-height: 38rem) { .room { --bar: 3rem; --control: 6.5rem; --thumb: 4.75rem; --board: min(100vw, 100dvh - 18.75rem); } .says { height: 2.4rem; } .board-steps button { min-height: 2.75rem; } }
   /* 橫的螢幕：棋盤在左，其他在右 */
   @media (min-aspect-ratio: 1/1) {
-    .room { --bar: 3.75rem; --control: 5.75rem; --board: min(100dvh - var(--bar) - var(--control) - 0.75rem, 100vw - 24rem); grid-template: 'bar bar' var(--bar) 'table side' var(--board) 'control side' minmax(var(--control), 1fr) / var(--board) minmax(0, 1fr); column-gap: var(--space-6); padding-inline: var(--space-4); }
+    .room { --bar: 3.75rem; --board: min(100dvh - var(--bar) - var(--control) - 0.75rem, 100vw - 24rem); grid-template: 'bar bar bar' var(--bar) 'table table side' var(--board) 'thumb control side' minmax(var(--control), 1fr) / var(--thumb) calc(var(--board) - var(--thumb) - var(--space-3)) minmax(0, 1fr); column-gap: var(--space-3); padding-inline: var(--space-4); }
     .bar, .control { padding-inline: 0; }
     .side { padding-bottom: var(--space-3); }
     .side > .principle:not([hidden]) { display: block; }
@@ -328,20 +515,33 @@ const tabs = [['chat', '留言'], ...(live && isHost ? [['host', '主持']] : []
     .tabs { order: 0; margin-top: 0; }
     [role='tabpanel']:not(.chat) { position: static; max-height: none; border: 0; }
   }
-  @media (min-width: 1100px) and (min-aspect-ratio: 1/1) {
+  /* 電腦：兩個棋盤並排，一樣大，各有自己的按鈕 */
+  @media (min-width: 1100px) and (min-aspect-ratio: 1/1) and (min-height: 33rem) {
+    .room { --control: 6.25rem; --board: min(100dvh - var(--bar) - var(--control) - 2.75rem, (100vw - 25rem) / 2); grid-template: 'bar bar bar' var(--bar) 'tag-host tag-mine side' 2rem 'host mine side' var(--board) 'say-host say-mine side' minmax(var(--control), 1fr) / var(--board) var(--board) minmax(0, 1fr); column-gap: var(--space-4); }
+    .room .host > .goban.goban { grid-area: host; width: var(--board); height: var(--board); cursor: auto; }
+    .room .mine > .goban.goban { grid-area: mine; width: var(--board); height: var(--board); cursor: auto; }
+    .room .host > .tag.tag { grid-area: tag-host; }
+    .room .mine > .tag.tag { grid-area: tag-mine; }
+    .room .unit > .tag.tag { display: block; align-self: center; margin: 0; padding: 0; background: transparent; color: var(--color-text); text-align: left; }
+    .tag span { display: inline; font-weight: 400; }
+    .room .host > .control.control { grid-area: say-host; display: block; }
+    .room .mine > .control.control { grid-area: say-mine; display: block; }
+    .who, .short { display: none; }
+    .full { display: inline; }
     h1 { font-size: var(--text-lg); }
     .bar > div { display: flex; align-items: baseline; gap: var(--space-4); }
     .status { font-size: var(--text-sm); }
   }
   /* 手機橫放：高度很小，棋盤佔滿左邊 */
-  @media (min-aspect-ratio: 1/1) and (max-height: 33rem) {
-    .room { --board: min(100dvh, 100vw - 20rem); grid-template: 'table bar' var(--bar) 'table control' var(--control) 'table side' minmax(0, 1fr) / var(--board) minmax(0, 1fr); column-gap: var(--space-3); padding-inline: 0 var(--space-2); }
+  @media (min-aspect-ratio: 1/1) and (max-height: 32.99rem) {
+    .room { --thumb: 5.5rem; --control: 7.25rem; --board: min(100dvh, 100vw - 25rem); grid-template: 'table bar bar' var(--bar) 'table thumb control' var(--control) 'table side side' minmax(0, 1fr) / var(--board) var(--thumb) minmax(0, 1fr); column-gap: var(--space-2); padding-inline: 0 var(--space-2); }
     .side { padding-bottom: 0; }
     .side > .principle:not([hidden]) { display: none; }
     .mini:not([hidden]) { display: block; }
     .mini:not([hidden]) + #turn { display: none; }
     .tabs { order: 9; margin-top: auto; }
-    [role='tabpanel']:not(.chat) { position: absolute; left: calc(var(--board) + var(--space-3)); max-height: calc(100dvh - var(--tabs)); border-top: 3px solid var(--color-text); }
+    [role='tabpanel']:not(.chat) { position: absolute; left: calc(var(--board) + var(--space-2)); max-height: calc(100dvh - var(--tabs)); border-top: 3px solid var(--color-text); }
+    .look .goban { width: min(100%, 100dvh - 12rem); }
   }
-  [hidden], .says [hidden], .chat[hidden], .video[hidden], .side > [hidden] { display: none; }
+  .captions[hidden], .captions [hidden], .caps[hidden], [hidden], .says [hidden], .chat[hidden], .video[hidden], .side > [hidden] { display: none; }
 </style>

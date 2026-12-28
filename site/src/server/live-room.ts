@@ -1,17 +1,28 @@
 // 一間直播一個 Durable Object：同步棋盤、留言、語音連線的牽線。身分由 worker.ts 驗證後帶進來。
 import { DurableObject } from 'cloudflare:workers';
 import principles from '../data/principles.json';
-import { loadGame, type BoardGame, type GameId } from '../lib/board-games';
+import { loadGame, type BoardGame, type Diagram, type GameId, type Share } from '../lib/board-games';
 
-export const LIMITS = { sockets: 300, speakers: 6, voice: 20, text: 200, idleHours: 6 };
+export const LIMITS = { sockets: 300, speakers: 6, voice: 20, text: 200, caption: 300, idleHours: 6 };
 interface Who { peer: string; id: string | null; name: string; admin: boolean; host: boolean; adult: boolean; muted: boolean; voice: '' | 'listen' | 'speak'; tokens: number; at: number }
 interface State { room: string; host: string; game: GameId; start: string; moves: unknown[]; at: number; open: boolean; voice: boolean; rule: string; rev: number; ended: boolean }
+// 請大家選下一手：進行中棋盤鎖住，一個帳號一票，可以改。結束後結果留到棋盤有變動。
+interface Poll { open: boolean; ballots: Record<string, string> }
 
 export class LiveRoom extends DurableObject<Cloudflare.Env> {
   private rules: BoardGame | null = null;
   private state: State | undefined;
+  private poll: Poll | null = null;
+  private flush: ReturnType<typeof setTimeout> | undefined;
 
-  private async load() { return (this.state ??= await this.ctx.storage.get<State>('state')); }
+  private async load() {
+    if (!this.state) {
+      const got = await this.ctx.storage.get<State | Poll>(['state', 'poll']);
+      this.state ??= got.get('state') as State | undefined;
+      this.poll ??= (got.get('poll') as Poll | undefined) ?? null;
+    }
+    return this.state;
+  }
   private async save(s: State) { this.state = s; await this.ctx.storage.put('state', s); }
 
   async fetch(request: Request): Promise<Response> {
@@ -24,9 +35,10 @@ export class LiveRoom extends DurableObject<Cloudflare.Env> {
     this.ctx.acceptWebSocket(server);
     const me: Who = { ...who, peer: crypto.randomUUID().slice(0, 8), host: who.id === room.host_id, voice: '', tokens: 20, at: Date.now() };
     server.serializeAttachment(me);
-    const { results } = await this.env.DB.prepare('SELECT m.id, m.body, m.account_id AS account, a.display_name AS name FROM live_messages m JOIN accounts a ON a.id = m.account_id WHERE m.room_id = ? AND m.hidden_by IS NULL ORDER BY m.created_at DESC LIMIT 50').bind(room.id).all();
+    const { results } = await this.env.DB.prepare('SELECT m.id, m.body, m.board, m.account_id AS account, a.display_name AS name FROM live_messages m JOIN accounts a ON a.id = m.account_id WHERE m.room_id = ? AND m.hidden_by IS NULL ORDER BY m.created_at DESC LIMIT 50').bind(room.id).all();
     this.tell(server, { t: 'hello', peer: me.peer, messages: results.reverse() });
     this.tell(server, this.board());
+    this.tell(server, this.ask(me));
     this.people();
     await this.ctx.storage.setAlarm(Date.now() + LIMITS.idleHours * 3_600_000);
     return new Response(null, { status: 101, webSocket: client });
@@ -36,13 +48,39 @@ export class LiveRoom extends DurableObject<Cloudflare.Env> {
   private all(m: unknown) { for (const ws of this.ctx.getWebSockets()) this.tell(ws, m); }
   private who(ws: WebSocket) { return ws.deserializeAttachment() as Who; }
   private board() { const { start, moves, at, open, rev, voice, rule } = this.state!; return { t: 'board', start, moves, at, open, rev, voice, rule }; }
+  // 每個點有幾成的人選，由多到少。
+  private shares(): Share[] {
+    const n = new Map<string, number>(), all = Object.values(this.poll?.ballots ?? {});
+    for (const b of all) n.set(b, (n.get(b) ?? 0) + 1);
+    return [...n].sort((a, b) => b[1] - a[1]).map(([pick, c]) => ({ pick: JSON.parse(pick) as unknown, pct: Math.round((c / all.length) * 100) }));
+  }
+  // 比例只給主持人和已經選了的人；結束後大家都看得到。
+  private ask(me: Who, shares = this.shares()) {
+    const p = this.poll;
+    if (!p) return { t: 'poll', state: '' };
+    const own = me.id ? p.ballots[me.id] : undefined;
+    return { t: 'poll', state: p.open ? 'open' : 'done', total: Object.keys(p.ballots).length, pick: own ? JSON.parse(own) : null, votes: !p.open || me.host || own ? shares : null };
+  }
+  private tellPoll() {
+    clearTimeout(this.flush); this.flush = undefined;
+    const shares = this.shares();
+    for (const w of this.ctx.getWebSockets()) this.tell(w, this.ask(this.who(w), shares));
+  }
+  private async setPoll(p: Poll | null) { this.poll = p; if (p) await this.ctx.storage.put('poll', p); else await this.ctx.storage.delete('poll'); }
+  private async post(room: string, who: { id: string; name: string }, body: string, diagram: Diagram | null) {
+    const id = crypto.randomUUID();
+    await this.env.DB.prepare('INSERT INTO live_messages (id, room_id, account_id, body, board) VALUES (?, ?, ?, ?, ?)').bind(id, room, who.id, body, diagram ? JSON.stringify(diagram) : '').run();
+    this.all({ t: 'say', id, body, board: diagram ? JSON.stringify(diagram) : '', account: who.id, name: who.name });
+  }
   private people(gone?: WebSocket) {
     const list = this.ctx.getWebSockets().filter((w) => w !== gone).map((w) => this.who(w));
     this.all({ t: 'people', count: list.length, voice: list.filter((w) => w.voice).map((w) => ({ peer: w.peer, name: w.voice === 'speak' ? w.name : '', speak: w.voice === 'speak' })) });
   }
 
   async webSocketMessage(ws: WebSocket, raw: string | ArrayBuffer) {
-    const s = await this.load(), me = this.who(ws);
+    await this.load();
+    const rules = (this.rules ??= await loadGame(this.state?.game ?? 'go'));
+    const s = this.state, me = this.who(ws); // 載入規則之後才讀，避免中途被別人改掉
     if (!s || s.ended || typeof raw !== 'string' || raw.length > 20_000) return;
     // 每秒補 5 次、最多存 20 次，防止灌爆；牽線訊息較密，另外放寬。
     const now = Date.now();
@@ -56,14 +94,46 @@ export class LiveRoom extends DurableObject<Cloudflare.Env> {
 
     switch (m.t) {
       case 'board': {
-        if (!me.host && !(s.open && me.id && !me.muted)) return no('現在只有主持人可以擺棋。');
+        if (!me.host && !(s.open && me.id && !me.muted)) return no('現在只有直播主可以擺棋。');
+        if (this.poll?.open) { this.tell(ws, this.board()); return no('大家正在選點，先按「結束選點」再擺棋。'); }
         if (m.rev !== s.rev) return this.tell(ws, this.board()); // 別人先擺了，以伺服器的為準
-        this.rules ??= await loadGame(s.game);
         const start = s.game === 'chess' && me.host && typeof m.start === 'string' ? m.start.slice(0, 100) : s.start;
-        const moves = this.rules.parse(JSON.stringify(m.moves ?? null), start), at = Number(m.at);
+        const moves = rules.parse(JSON.stringify(m.moves ?? null), start), at = Number(m.at);
         if (!moves || !Number.isInteger(at) || at < 0 || at > moves.length) { this.tell(ws, this.board()); return no('這裡不能下。'); }
         await this.save({ ...s, start, moves, at, rev: s.rev + 1 });
-        return this.all(this.board());
+        this.all(this.board());
+        if (this.poll) { await this.setPoll(null); this.tellPoll(); }
+        return;
+      }
+      case 'ask': { // 開始或結束「請大家選下一手」
+        if (!me.host || !me.id) return;
+        const now = s.moves.slice(0, s.at);
+        if (m.on === true) {
+          if (this.poll?.open) return;
+          if (now.length >= rules.max) return no('手數已滿，不能再選下一手。');
+          await this.setPoll({ open: true, ballots: {} });
+          return this.tellPoll();
+        }
+        if (!this.poll?.open) return;
+        const votes = this.shares(), total = Object.keys(this.poll.ballots).length;
+        await this.setPoll(total ? { ...this.poll, open: false } : null);
+        this.tellPoll();
+        if (!total) return this.tell(ws, { t: 'note', text: '這次沒有人選點。' });
+        const top = votes.slice(0, 3).map((v) => `${rules.name(now, s.start, v.pick)} ${v.pct}%`).join('、');
+        return this.post(s.room, { id: me.id, name: me.name }, `大家選點，${total} 人回答：${top}`, { k: 'poll', start: s.start, moves: now, total, votes: votes.slice(0, 20) });
+      }
+      case 'vote': {
+        if (!this.poll?.open) return no('選點已經結束了。');
+        if (me.host) return;
+        if (!me.id) return no('登入後才能選點。');
+        if (me.muted) return no('你已被禁言。');
+        const pick = rules.next(s.moves.slice(0, s.at), s.start, m.pick);
+        if (pick === null) return no('這裡不能下。');
+        this.poll.ballots[me.id] = JSON.stringify(pick);
+        await this.ctx.storage.put('poll', this.poll);
+        this.tell(ws, this.ask(me));
+        this.flush ??= setTimeout(() => this.tellPoll(), 400); // 很多人同時選，合併成一次通知
+        return;
       }
       case 'open':
         if (!me.host) return;
@@ -74,14 +144,21 @@ export class LiveRoom extends DurableObject<Cloudflare.Env> {
         await this.save({ ...s, rule: m.id, rev: s.rev + 1 });
         return this.all(this.board());
       case 'say': {
-        const body = typeof m.text === 'string' ? m.text.trim().slice(0, LIMITS.text) : '';
-        if (!body) return;
+        const line = m.line as { start?: unknown; moves?: unknown; after?: unknown } | undefined;
+        let body = typeof m.text === 'string' ? m.text.trim().slice(0, LIMITS.text) : '';
+        if (!body && !line) return;
         if (!me.id) return no('登入後才能留言。');
         if (!me.adult) return no('要先聲明已滿 18 歲，才能留言。');
         if (me.muted) return no('你已被禁言。');
-        const id = crypto.randomUUID();
-        await this.env.DB.prepare('INSERT INTO live_messages (id, room_id, account_id, body) VALUES (?, ?, ?, ?)').bind(id, s.room, me.id, body).run();
-        return this.all({ t: 'say', id, body, account: me.id, name: me.name });
+        let diagram: Diagram | null = null;
+        if (line) {
+          const start = s.game === 'chess' && typeof line.start === 'string' ? line.start.slice(0, 100) : '';
+          const moves = rules.parse(JSON.stringify(line.moves ?? null), start), after = Number(line.after);
+          if (!moves || !Number.isInteger(after) || after < 0 || after >= moves.length) return no('這張變化圖讀不出來，請重新擺一次。');
+          diagram = { k: 'line', start, moves, after };
+          body ||= `變化圖，接下來 ${moves.length - after} 手`;
+        }
+        return this.post(s.room, { id: me.id, name: me.name }, body, diagram);
       }
       case 'hide': {
         if (typeof m.id !== 'string') return;
@@ -112,6 +189,11 @@ export class LiveRoom extends DurableObject<Cloudflare.Env> {
         ws.serializeAttachment({ ...me, voice: want });
         this.tell(ws, { t: 'voice', mode: want });
         return this.people();
+      }
+      case 'cap': { // 字幕：只轉送正在說話的人的文字，不保存
+        if (me.voice !== 'speak' || typeof m.text !== 'string' || typeof m.lang !== 'string' || !/^[A-Za-z-]{2,12}$/.test(m.lang) || !Number.isInteger(m.n)) return;
+        const text = m.text.trim().slice(0, LIMITS.caption);
+        return text ? this.all({ t: 'cap', peer: me.peer, n: m.n, name: me.name, text, lang: m.lang, final: m.final === true }) : undefined;
       }
       case 'signal': {
         if (!me.voice || typeof m.to !== 'string') return;

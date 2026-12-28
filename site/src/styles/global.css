@@ -469,6 +469,17 @@ a.card:hover { border-color: var(--color-primary); color: var(--color-primary); 
 .goban .white { fill: var(--chart-white); stroke: var(--chart-ink-muted); }
 .goban .mark { fill: var(--chart-red); }
 .goban .last { fill: none; stroke: var(--chart-red); stroke-width: 4; }
+/* 變化圖的手數、大家選點的比例 */
+.goban .num { text-anchor: middle; dominant-baseline: central; font-family: var(--font-sans); font-weight: 700; pointer-events: none; }
+.goban .on-dark { fill: var(--chart-white); }
+.goban .on-light { fill: var(--chart-stone-black); }
+.goban .vote { fill: var(--color-focus); stroke: var(--chart-white); stroke-width: 2; }
+.goban .vote.top { fill: var(--color-danger-line); }
+.goban .pick { fill: none; stroke: var(--chart-stone-black); stroke-width: 5; }
+.goban .arrow .shaft { fill: none; stroke: var(--color-focus); stroke-width: 12; opacity: 0.75; }
+.goban .arrow .head, .goban .arrow .badge { fill: var(--color-focus); stroke: none; }
+.goban .arrow.top .shaft { stroke: var(--color-danger-line); }
+.goban .arrow.top .head, .goban .arrow.top .badge { fill: var(--color-danger-line); }
 .goban .cursor { fill: none; stroke: var(--color-focus); stroke-width: 4; }
 .goban .area { fill: none; stroke: var(--color-focus); stroke-width: 5; stroke-dasharray: 14 9; }
 .goban .light { fill: var(--chess-light); }

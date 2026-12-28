@@ -23,6 +23,7 @@ export function voiceMesh(send: Send, iceUrl: string, onTrouble: (text: string) 
 
   return {
     get mode() { return mode; },
+    get track() { return mic?.getAudioTracks()[0]; },
     set self(id: string) { self = id; },
     // 先取得麥克風再告訴直播間，被拒絕就不會占名額。
     async ask(want: '' | 'listen' | 'speak') {

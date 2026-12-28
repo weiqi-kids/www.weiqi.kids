@@ -78,7 +78,17 @@ export function parseMoves(json: string): Move[] | null {
 }
 
 export const UNIT = 38;
-export function boardSvg(b: Board, { last, mark, cursor }: { last?: Point; mark?: Point; cursor?: Point } = {}) {
+export const pointName = ([x, y]: Point) => `${'ABCDEFGHJKLMNOPQRST'[x]}${SIZE - y}`;
+// 變化圖的手數：每顆還在棋盤上的子標它是第幾手；被提走的另外列出。
+export function numbered(moves: Move[], after: number, board: Board) {
+  const on = new Map<string, number>(), gone: number[] = [];
+  moves.forEach((m, i) => { if (i >= after) { const old = on.get(key(m)); if (old) gone.push(old); on.set(key(m), i - after + 1); } else on.delete(key(m)); });
+  for (const [k, n] of on) if (!board.has(k)) { on.delete(k); gone.push(n); }
+  return { on, gone: gone.sort((a, b) => a - b) };
+}
+const text = (x: number, y: number, s: string, cls: string) => `<text class="num ${cls}" x="${x}" y="${y}" font-size="${s.length > 2 ? 18 : 25}">${s}</text>`;
+export interface Vote { at: Point; pct: number }
+export function boardSvg(b: Board, { last, mark, cursor, numbers, votes, pick }: { last?: Point; mark?: Point; cursor?: Point; numbers?: Map<string, number>; votes?: Vote[]; pick?: Point } = {}) {
   const at = (n: number) => (n + 1) * UNIT;
   let lines = '';
   for (let i = 0; i < SIZE; i++) lines += `M${at(0)} ${at(i)}H${at(SIZE - 1)}M${at(i)} ${at(0)}V${at(SIZE - 1)}`;
@@ -86,7 +96,10 @@ export function boardSvg(b: Board, { last, mark, cursor }: { last?: Point; mark?
   for (const x of [3, 9, 15]) for (const y of [3, 9, 15]) s += `<circle class="star" cx="${at(x)}" cy="${at(y)}" r="4"/>`;
   b.forEach((c, k) => { const [x, y] = k.split(',').map(Number); s += `<circle class="${c === 1 ? 'black' : 'white'}" cx="${at(x)}" cy="${at(y)}" r="17.5"/>`; });
   if (mark && b.has(key(mark))) s += `<circle class="mark" cx="${at(mark[0])}" cy="${at(mark[1])}" r="7"/>`;
-  if (last && b.has(key(last))) s += `<circle class="last" cx="${at(last[0])}" cy="${at(last[1])}" r="19"/>`;
+  numbers?.forEach((n, k) => { const [x, y] = k.split(',').map(Number); s += text(at(x), at(y), String(n), b.get(k) === 1 ? 'on-dark' : 'on-light'); });
+  votes?.forEach((v, i) => { const [x, y] = v.at.map(at); s += `<circle class="vote${i ? '' : ' top'}" cx="${x}" cy="${y}" r="18"/>${text(x, y, String(v.pct), 'on-dark')}`; });
+  if (pick) s += `<circle class="pick" cx="${at(pick[0])}" cy="${at(pick[1])}" r="${votes ? 21 : 14}"/>`;
+  if (last && !numbers?.size && b.has(key(last))) s += `<circle class="last" cx="${at(last[0])}" cy="${at(last[1])}" r="19"/>`;
   if (cursor) s += `<rect class="cursor" x="${at(cursor[0]) - 17}" y="${at(cursor[1]) - 17}" width="34" height="34"/>`;
   return s;
 }

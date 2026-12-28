@@ -122,7 +122,7 @@ const allSchema = [org, ...(crumbSchema ? [crumbSchema] : []), ...schema];
       </script>
     )}
   </head>
-  <body class:list={[{ tool, plain }]}>
+  <body class:list={[{ tool: tool && !full, plain: plain && !full }]}>
     <a class="visually-hidden skip" href="#main">{en ? 'Skip to content' : '跳到主要內容'}</a>
     {!full && <><header class="site-header">
       <div class="container header-inner">

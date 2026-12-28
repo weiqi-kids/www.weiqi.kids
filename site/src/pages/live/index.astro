@@ -29,7 +29,7 @@ const [now, past] = await Promise.all([liveRooms('live'), liveRooms('ended', 20)
     ) : (
       <>
         <h2>正在直播</h2>
-        <ul class="now">{now.map((r) => <li><a class="display" href={`/live/${r.id}/`}>{r.title}</a><p>{GAMES[r.game]}．主持人 {r.host}．{fmtDateTime(r.created_at)} 開始</p></li>)}</ul>
+        <ul class="now">{now.map((r) => <li><a class="display" href={`/live/${r.id}/`}>{r.title}</a><p>{GAMES[r.game]}．直播主 {r.host}．{fmtDateTime(r.created_at)} 開始</p></li>)}</ul>
       </>
     )}
   </Land>
@@ -38,7 +38,7 @@ const [now, past] = await Promise.all([liveRooms('live'), liveRooms('ended', 20)
     <div class="past">
       <h2>回看</h2>
       {past.length > 0
-        ? <ul class="index">{past.map((r) => <li><a href={`/live/${r.id}/`}>{r.title}</a><p>{GAMES[r.game]}．主持人 {r.host}．{fmtDateTime(r.created_at)}</p></li>)}</ul>
+        ? <ul class="index">{past.map((r) => <li><a href={`/live/${r.id}/`}>{r.title}</a><p>{GAMES[r.game]}．直播主 {r.host}．{fmtDateTime(r.created_at)}</p></li>)}</ul>
         : <p>還沒有可以回看的直播。直播結束後，棋譜和留言會留在這裡。</p>}
     </div>
   </Land>
