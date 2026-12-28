@@ -1,6 +1,6 @@
 {
   "date": "2026-12-28",
-  "generatedAt": "2026-12-27T20:37:01.190Z",
+  "generatedAt": "2026-12-28T13:24:51.304Z",
   "ga4": {
     "range": "7daysAgo..yesterday",
     "sessions": 107,
@@ -9,10 +9,10 @@
     "avgDurationSec": 25,
     "engagedSessions": 66,
     "botFiltered": {
-      "sessions": 509,
-      "engaged": 155,
-      "rawSessions": 616,
-      "rawEngaged": 221,
+      "sessions": 507,
+      "engaged": 156,
+      "rawSessions": 614,
+      "rawEngaged": 222,
       "groups": [
         "China/Direct",
         "China/Unassigned"
@@ -653,34 +653,29 @@
         "sessions": 91,
         "avgDurationSec": 49,
         "engaged": 37,
-        "taiwanOrganic": 2,
-        "attributionPending": true
+        "taiwanOrganic": 2
       },
       {
         "date": "2026-12-27",
         "sessions": 123,
         "avgDurationSec": 61,
-        "engaged": 36,
-        "taiwanOrganic": 4
+        "engaged": 37,
+        "taiwanOrganic": 4,
+        "attributionPending": true
       }
     ]
   },
   "gsc": {
-    "range": "2026-12-17..2026-12-24",
+    "range": "2026-12-18..2026-12-25",
     "totals": {
       "clicks": 16,
       "impressions": 1230,
       "ctr": 0.013008130081300813,
-      "position": 6.38130081300813
+      "position": 6.582926829268293
     },
     "daily": {
-      "range": "2026-11-26..2026-12-24",
+      "range": "2026-11-27..2026-12-25",
       "days": [
-        {
-          "date": "2026-11-26",
-          "impressions": 163,
-          "clicks": 1
-        },
         {
           "date": "2026-11-27",
           "impressions": 133,
@@ -820,36 +815,41 @@
           "date": "2026-12-24",
           "impressions": 142,
           "clicks": 3
+        },
+        {
+          "date": "2026-12-25",
+          "impressions": 116,
+          "clicks": 1
         }
       ]
     },
     "scope": "https://www.weiqi.kids/",
     "domainWide": {
-      "clicks": 28,
-      "impressions": 3861,
+      "clicks": 30,
+      "impressions": 3745,
       "note": "整個網域資源（含所有子網域）的量；本站以外的部分不屬於這個站的成績"
     },
     "topQueries": [
       {
         "query": "katago",
         "clicks": 2,
-        "impressions": 7,
-        "ctr": 0.2857142857142857,
-        "position": 10
+        "impressions": 9,
+        "ctr": 0.2222222222222222,
+        "position": 8.88888888888889
       },
       {
         "query": "katago 安裝",
         "clicks": 2,
         "impressions": 31,
         "ctr": 0.06451612903225806,
-        "position": 1.4193548387096775
+        "position": 1.3870967741935485
       },
       {
         "query": "katago 電腦 版",
         "clicks": 1,
-        "impressions": 5,
-        "ctr": 0.2,
-        "position": 4
+        "impressions": 6,
+        "ctr": 0.16666666666666666,
+        "position": 3.8333333333333335
       },
       {
         "query": "alphago",
@@ -875,9 +875,9 @@
       {
         "query": "ian kuo",
         "clicks": 0,
-        "impressions": 6,
+        "impressions": 7,
         "ctr": 0,
-        "position": 6.166666666666667
+        "position": 5.428571428571429
       },
       {
         "query": "kata go",
@@ -899,13 +899,6 @@
         "impressions": 1,
         "ctr": 0,
         "position": 5
-      },
-      {
-        "query": "katago github",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 7
       },
       {
         "query": "katago github releases",
@@ -952,9 +945,9 @@
       {
         "query": "mcts puct",
         "clicks": 0,
-        "impressions": 2,
+        "impressions": 3,
         "ctr": 0,
-        "position": 2.5
+        "position": 3.6666666666666665
       },
       {
         "query": "policy network machine learning",
@@ -966,30 +959,23 @@
       {
         "query": "puct",
         "clicks": 0,
-        "impressions": 17,
+        "impressions": 11,
         "ctr": 0,
-        "position": 4.117647058823529
+        "position": 3.5454545454545454
       },
       {
         "query": "puct algorithm",
         "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "position": 10.5
-      },
-      {
-        "query": "puct formula",
-        "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 1
+        "position": 11
       },
       {
         "query": "puct mcts",
         "clicks": 0,
-        "impressions": 14,
+        "impressions": 15,
         "ctr": 0,
-        "position": 4.428571428571429
+        "position": 4.4
       },
       {
         "query": "puct search algorithm",
@@ -1004,22 +990,36 @@
         "impressions": 1,
         "ctr": 0,
         "position": 8
+      },
+      {
+        "query": "site:dafengso.cn",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 3
+      },
+      {
+        "query": "site:dafenqi.com",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 9
       }
     ],
     "topPages": [
       {
         "page": "https://www.weiqi.kids/docs/tech/hands-on/setup/",
         "clicks": 5,
-        "impressions": 49,
-        "ctr": 0.10204081632653061,
-        "position": 4.244897959183673
+        "impressions": 56,
+        "ctr": 0.08928571428571429,
+        "position": 4.196428571428571
       },
       {
         "page": "https://www.weiqi.kids/en/docs/tech/hands-on/setup/",
-        "clicks": 5,
-        "impressions": 53,
-        "ctr": 0.09433962264150944,
-        "position": 5.509433962264151
+        "clicks": 4,
+        "impressions": 42,
+        "ctr": 0.09523809523809523,
+        "position": 6.309523809523809
       },
       {
         "page": "https://www.weiqi.kids/ja/docs/tech/deep-dive/gpu-optimization/",
@@ -1038,23 +1038,30 @@
       {
         "page": "https://www.weiqi.kids/docs/alphago/",
         "clicks": 1,
-        "impressions": 5,
-        "ctr": 0.2,
-        "position": 6.4
+        "impressions": 6,
+        "ctr": 0.16666666666666666,
+        "position": 5.5
       },
       {
         "page": "https://www.weiqi.kids/docs/tech/hands-on/basic-usage/",
         "clicks": 1,
-        "impressions": 14,
-        "ctr": 0.07142857142857142,
-        "position": 4
+        "impressions": 15,
+        "ctr": 0.06666666666666667,
+        "position": 3.8
+      },
+      {
+        "page": "https://www.weiqi.kids/en/docs/tech/deep-dive/source-code/",
+        "clicks": 1,
+        "impressions": 59,
+        "ctr": 0.01694915254237288,
+        "position": 6.11864406779661
       },
       {
         "page": "https://www.weiqi.kids/en/docs/tech/hands-on/",
         "clicks": 1,
-        "impressions": 13,
-        "ctr": 0.07692307692307693,
-        "position": 5
+        "impressions": 14,
+        "ctr": 0.07142857142857142,
+        "position": 5.571428571428571
       },
       {
         "page": "https://www.weiqi.kids/",
@@ -1062,6 +1069,13 @@
         "impressions": 10,
         "ctr": 0,
         "position": 11
+      },
+      {
+        "page": "https://www.weiqi.kids/ar/docs/about/members/founding/sih-jie-chou/",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 3
       },
       {
         "page": "https://www.weiqi.kids/ar/docs/tech/deep-dive/training/",
@@ -1087,16 +1101,16 @@
       {
         "page": "https://www.weiqi.kids/docs/about/members/founding/bo-yang-cheng/",
         "clicks": 0,
-        "impressions": 1,
+        "impressions": 7,
         "ctr": 0,
-        "position": 10
+        "position": 9.428571428571429
       },
       {
         "page": "https://www.weiqi.kids/docs/about/members/founding/cheng-wei-hsiao/",
         "clicks": 0,
-        "impressions": 2,
+        "impressions": 1,
         "ctr": 0,
-        "position": 5.5
+        "position": 4
       },
       {
         "page": "https://www.weiqi.kids/docs/about/members/founding/da-feng-hsia/",
@@ -1108,16 +1122,16 @@
       {
         "page": "https://www.weiqi.kids/docs/about/members/founding/dawn-lee/",
         "clicks": 0,
-        "impressions": 3,
+        "impressions": 5,
         "ctr": 0,
-        "position": 1.3333333333333333
+        "position": 1.4
       },
       {
         "page": "https://www.weiqi.kids/docs/about/members/founding/feng-hao-chiang/",
         "clicks": 0,
-        "impressions": 147,
+        "impressions": 153,
         "ctr": 0,
-        "position": 10.755102040816327
+        "position": 10.908496732026144
       },
       {
         "page": "https://www.weiqi.kids/docs/about/members/founding/jing-yan-chou/",
@@ -1129,9 +1143,9 @@
       {
         "page": "https://www.weiqi.kids/docs/about/members/founding/tien-chien-pan/",
         "clicks": 0,
-        "impressions": 17,
+        "impressions": 15,
         "ctr": 0,
-        "position": 7.411764705882353
+        "position": 7.533333333333333
       },
       {
         "page": "https://www.weiqi.kids/docs/about/members/founding/wei-chiu/",
@@ -1141,46 +1155,32 @@
         "position": 3
       },
       {
+        "page": "https://www.weiqi.kids/docs/about/members/founding/yi-fang-wu/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      {
         "page": "https://www.weiqi.kids/docs/about/members/founding/zhen-zhao/",
         "clicks": 0,
-        "impressions": 5,
+        "impressions": 1,
         "ctr": 0,
-        "position": 3.2
+        "position": 4
       },
       {
         "page": "https://www.weiqi.kids/docs/about/members/founding/zi-yan-huang/",
         "clicks": 0,
-        "impressions": 8,
+        "impressions": 10,
         "ctr": 0,
-        "position": 10.5
+        "position": 12.2
       },
       {
         "page": "https://www.weiqi.kids/docs/alphago/key-matches/",
         "clicks": 0,
-        "impressions": 73,
+        "impressions": 76,
         "ctr": 0,
-        "position": 5.972602739726027
-      },
-      {
-        "page": "https://www.weiqi.kids/docs/alphago/legacy-and-impact/",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 8
-      },
-      {
-        "page": "https://www.weiqi.kids/docs/alphago/mcts-neural-combo/",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 5
-      },
-      {
-        "page": "https://www.weiqi.kids/docs/alphago/policy-network",
-        "clicks": 0,
-        "impressions": 3,
-        "ctr": 0,
-        "position": 7.666666666666667
+        "position": 6.0131578947368425
       }
     ],
     "appearance": {
@@ -1189,360 +1189,54 @@
       "note": "searchAppearance 不支援 page filter，此為整顆 GSC 資源的量，非本站"
     },
     "groupTotals": {
-      "產業情報": {
-        "imp": 0,
-        "clk": 0,
-        "n": 0
-      },
-      "論文研究": {
-        "imp": 0,
-        "clk": 0,
-        "n": 0
-      },
-      "技術文件": {
-        "imp": 128,
-        "clk": 6,
-        "n": 13
-      },
-      "AlphaGo 解析": {
-        "imp": 145,
-        "clk": 1,
-        "n": 9
-      },
       "學圍棋": {
-        "imp": 88,
+        "imp": 0,
         "clk": 0,
-        "n": 2
+        "n": 0
+      },
+      "圍棋 AI": {
+        "imp": 0,
+        "clk": 0,
+        "n": 0
+      },
+      "AI 與學習": {
+        "imp": 0,
+        "clk": 0,
+        "n": 0
+      },
+      "棋形故事": {
+        "imp": 0,
+        "clk": 0,
+        "n": 0
+      },
+      "共學營": {
+        "imp": 0,
+        "clk": 0,
+        "n": 0
       },
       "關於協會": {
-        "imp": 191,
-        "clk": 1,
-        "n": 13
+        "imp": 0,
+        "clk": 0,
+        "n": 0
       },
       "英文": {
-        "imp": 577,
+        "imp": 554,
         "clk": 6,
-        "n": 41
+        "n": 42
       }
     },
     "channelHealth": {
-      "產業情報": {
-        "imp": 0,
-        "clk": 0,
-        "ctr": 0,
-        "position": null,
-        "pagesWithImpressions": 0,
-        "bands": {
-          "前3": 0,
-          "4-5": 0,
-          "6-8": 0,
-          "9-15": 0,
-          "16+": 0
-        },
-        "bandStats": {
-          "前3": {
-            "pages": 0,
-            "imp": 0,
-            "clicks": 0,
-            "ctr": 0
-          },
-          "4-5": {
-            "pages": 0,
-            "imp": 0,
-            "clicks": 0,
-            "ctr": 0
-          },
-          "6-8": {
-            "pages": 0,
-            "imp": 0,
-            "clicks": 0,
-            "ctr": 0
-          },
-          "9-15": {
-            "pages": 0,
-            "imp": 0,
-            "clicks": 0,
-            "ctr": 0
-          },
-          "16+": {
-            "pages": 0,
-            "imp": 0,
-            "clicks": 0,
-            "ctr": 0
-          }
-        },
-        "opportunityBands": [
-          {
-            "band": "4-5",
-            "action": "snippet",
-            "pages": 0,
-            "imp": 0,
-            "clicks": 0,
-            "ctr": 0
-          },
-          {
-            "band": "6-8",
-            "action": "intent",
-            "pages": 0,
-            "imp": 0,
-            "clicks": 0,
-            "ctr": 0
-          },
-          {
-            "band": "9-15",
-            "action": "rescue",
-            "pages": 0,
-            "imp": 0,
-            "clicks": 0,
-            "ctr": 0
-          }
-        ],
-        "topPage": null,
-        "cliff": [],
-        "rescue": []
-      },
-      "論文研究": {
-        "imp": 0,
-        "clk": 0,
-        "ctr": 0,
-        "position": null,
-        "pagesWithImpressions": 0,
-        "bands": {
-          "前3": 0,
-          "4-5": 0,
-          "6-8": 0,
-          "9-15": 0,
-          "16+": 0
-        },
-        "bandStats": {
-          "前3": {
-            "pages": 0,
-            "imp": 0,
-            "clicks": 0,
-            "ctr": 0
-          },
-          "4-5": {
-            "pages": 0,
-            "imp": 0,
-            "clicks": 0,
-            "ctr": 0
-          },
-          "6-8": {
-            "pages": 0,
-            "imp": 0,
-            "clicks": 0,
-            "ctr": 0
-          },
-          "9-15": {
-            "pages": 0,
-            "imp": 0,
-            "clicks": 0,
-            "ctr": 0
-          },
-          "16+": {
-            "pages": 0,
-            "imp": 0,
-            "clicks": 0,
-            "ctr": 0
-          }
-        },
-        "opportunityBands": [
-          {
-            "band": "4-5",
-            "action": "snippet",
-            "pages": 0,
-            "imp": 0,
-            "clicks": 0,
-            "ctr": 0
-          },
-          {
-            "band": "6-8",
-            "action": "intent",
-            "pages": 0,
-            "imp": 0,
-            "clicks": 0,
-            "ctr": 0
-          },
-          {
-            "band": "9-15",
-            "action": "rescue",
-            "pages": 0,
-            "imp": 0,
-            "clicks": 0,
-            "ctr": 0
-          }
-        ],
-        "topPage": null,
-        "cliff": [],
-        "rescue": []
-      },
-      "技術文件": {
-        "imp": 128,
-        "clk": 6,
-        "ctr": 0.046875,
-        "position": 4.8671875,
-        "pagesWithImpressions": 13,
-        "bands": {
-          "前3": 30,
-          "4-5": 70,
-          "6-8": 17,
-          "9-15": 11,
-          "16+": 0
-        },
-        "bandStats": {
-          "前3": {
-            "pages": 6,
-            "imp": 30,
-            "clicks": 0,
-            "ctr": 0
-          },
-          "4-5": {
-            "pages": 3,
-            "imp": 70,
-            "clicks": 6,
-            "ctr": 0.08571428571428572
-          },
-          "6-8": {
-            "pages": 2,
-            "imp": 17,
-            "clicks": 0,
-            "ctr": 0
-          },
-          "9-15": {
-            "pages": 2,
-            "imp": 11,
-            "clicks": 0,
-            "ctr": 0
-          },
-          "16+": {
-            "pages": 0,
-            "imp": 0,
-            "clicks": 0,
-            "ctr": 0
-          }
-        },
-        "opportunityBands": [
-          {
-            "band": "4-5",
-            "action": "snippet",
-            "pages": 3,
-            "imp": 70,
-            "clicks": 6,
-            "ctr": 0.08571428571428572
-          },
-          {
-            "band": "6-8",
-            "action": "intent",
-            "pages": 2,
-            "imp": 17,
-            "clicks": 0,
-            "ctr": 0
-          },
-          {
-            "band": "9-15",
-            "action": "rescue",
-            "pages": 2,
-            "imp": 11,
-            "clicks": 0,
-            "ctr": 0
-          }
-        ],
-        "topPage": {
-          "page": "https://www.weiqi.kids/docs/tech/hands-on/setup/",
-          "imp": 49
-        },
-        "cliff": [],
-        "rescue": []
-      },
-      "AlphaGo 解析": {
-        "imp": 145,
-        "clk": 1,
-        "ctr": 0.006896551724137931,
-        "position": 6.089655172413793,
-        "pagesWithImpressions": 9,
-        "bands": {
-          "前3": 0,
-          "4-5": 37,
-          "6-8": 108,
-          "9-15": 0,
-          "16+": 0
-        },
-        "bandStats": {
-          "前3": {
-            "pages": 0,
-            "imp": 0,
-            "clicks": 0,
-            "ctr": 0
-          },
-          "4-5": {
-            "pages": 3,
-            "imp": 37,
-            "clicks": 0,
-            "ctr": 0
-          },
-          "6-8": {
-            "pages": 6,
-            "imp": 108,
-            "clicks": 1,
-            "ctr": 0.009259259259259259
-          },
-          "9-15": {
-            "pages": 0,
-            "imp": 0,
-            "clicks": 0,
-            "ctr": 0
-          },
-          "16+": {
-            "pages": 0,
-            "imp": 0,
-            "clicks": 0,
-            "ctr": 0
-          }
-        },
-        "opportunityBands": [
-          {
-            "band": "4-5",
-            "action": "snippet",
-            "pages": 3,
-            "imp": 37,
-            "clicks": 0,
-            "ctr": 0
-          },
-          {
-            "band": "6-8",
-            "action": "intent",
-            "pages": 6,
-            "imp": 108,
-            "clicks": 1,
-            "ctr": 0.009259259259259259
-          },
-          {
-            "band": "9-15",
-            "action": "rescue",
-            "pages": 0,
-            "imp": 0,
-            "clicks": 0,
-            "ctr": 0
-          }
-        ],
-        "topPage": {
-          "page": "https://www.weiqi.kids/docs/alphago/key-matches/",
-          "imp": 73
-        },
-        "cliff": [],
-        "rescue": []
-      },
       "學圍棋": {
-        "imp": 88,
+        "imp": 0,
         "clk": 0,
         "ctr": 0,
-        "position": 7.909090909090909,
-        "pagesWithImpressions": 2,
+        "position": null,
+        "pagesWithImpressions": 0,
         "bands": {
           "前3": 0,
           "4-5": 0,
-          "6-8": 78,
-          "9-15": 10,
+          "6-8": 0,
+          "9-15": 0,
           "16+": 0
         },
         "bandStats": {
@@ -1559,14 +1253,14 @@
             "ctr": 0
           },
           "6-8": {
-            "pages": 1,
-            "imp": 78,
+            "pages": 0,
+            "imp": 0,
             "clicks": 0,
             "ctr": 0
           },
           "9-15": {
-            "pages": 1,
-            "imp": 10,
+            "pages": 0,
+            "imp": 0,
             "clicks": 0,
             "ctr": 0
           },
@@ -1589,68 +1283,365 @@
           {
             "band": "6-8",
             "action": "intent",
-            "pages": 1,
-            "imp": 78,
+            "pages": 0,
+            "imp": 0,
             "clicks": 0,
             "ctr": 0
           },
           {
             "band": "9-15",
             "action": "rescue",
-            "pages": 1,
-            "imp": 10,
+            "pages": 0,
+            "imp": 0,
             "clicks": 0,
             "ctr": 0
           }
         ],
-        "topPage": {
-          "page": "https://www.weiqi.kids/docs/learn/history/ai-history/alphago-era/",
-          "imp": 78
+        "topPage": null,
+        "cliff": [],
+        "rescue": []
+      },
+      "圍棋 AI": {
+        "imp": 0,
+        "clk": 0,
+        "ctr": 0,
+        "position": null,
+        "pagesWithImpressions": 0,
+        "bands": {
+          "前3": 0,
+          "4-5": 0,
+          "6-8": 0,
+          "9-15": 0,
+          "16+": 0
         },
+        "bandStats": {
+          "前3": {
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          },
+          "4-5": {
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          },
+          "6-8": {
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          },
+          "9-15": {
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          },
+          "16+": {
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          }
+        },
+        "opportunityBands": [
+          {
+            "band": "4-5",
+            "action": "snippet",
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          },
+          {
+            "band": "6-8",
+            "action": "intent",
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          },
+          {
+            "band": "9-15",
+            "action": "rescue",
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          }
+        ],
+        "topPage": null,
+        "cliff": [],
+        "rescue": []
+      },
+      "AI 與學習": {
+        "imp": 0,
+        "clk": 0,
+        "ctr": 0,
+        "position": null,
+        "pagesWithImpressions": 0,
+        "bands": {
+          "前3": 0,
+          "4-5": 0,
+          "6-8": 0,
+          "9-15": 0,
+          "16+": 0
+        },
+        "bandStats": {
+          "前3": {
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          },
+          "4-5": {
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          },
+          "6-8": {
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          },
+          "9-15": {
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          },
+          "16+": {
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          }
+        },
+        "opportunityBands": [
+          {
+            "band": "4-5",
+            "action": "snippet",
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          },
+          {
+            "band": "6-8",
+            "action": "intent",
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          },
+          {
+            "band": "9-15",
+            "action": "rescue",
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          }
+        ],
+        "topPage": null,
+        "cliff": [],
+        "rescue": []
+      },
+      "棋形故事": {
+        "imp": 0,
+        "clk": 0,
+        "ctr": 0,
+        "position": null,
+        "pagesWithImpressions": 0,
+        "bands": {
+          "前3": 0,
+          "4-5": 0,
+          "6-8": 0,
+          "9-15": 0,
+          "16+": 0
+        },
+        "bandStats": {
+          "前3": {
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          },
+          "4-5": {
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          },
+          "6-8": {
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          },
+          "9-15": {
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          },
+          "16+": {
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          }
+        },
+        "opportunityBands": [
+          {
+            "band": "4-5",
+            "action": "snippet",
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          },
+          {
+            "band": "6-8",
+            "action": "intent",
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          },
+          {
+            "band": "9-15",
+            "action": "rescue",
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          }
+        ],
+        "topPage": null,
+        "cliff": [],
+        "rescue": []
+      },
+      "共學營": {
+        "imp": 0,
+        "clk": 0,
+        "ctr": 0,
+        "position": null,
+        "pagesWithImpressions": 0,
+        "bands": {
+          "前3": 0,
+          "4-5": 0,
+          "6-8": 0,
+          "9-15": 0,
+          "16+": 0
+        },
+        "bandStats": {
+          "前3": {
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          },
+          "4-5": {
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          },
+          "6-8": {
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          },
+          "9-15": {
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          },
+          "16+": {
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          }
+        },
+        "opportunityBands": [
+          {
+            "band": "4-5",
+            "action": "snippet",
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          },
+          {
+            "band": "6-8",
+            "action": "intent",
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          },
+          {
+            "band": "9-15",
+            "action": "rescue",
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
+          }
+        ],
+        "topPage": null,
         "cliff": [],
         "rescue": []
       },
       "關於協會": {
-        "imp": 191,
-        "clk": 1,
-        "ctr": 0.005235602094240838,
-        "position": 9.81675392670157,
-        "pagesWithImpressions": 13,
+        "imp": 0,
+        "clk": 0,
+        "ctr": 0,
+        "position": null,
+        "pagesWithImpressions": 0,
         "bands": {
-          "前3": 12,
-          "4-5": 1,
-          "6-8": 21,
-          "9-15": 156,
-          "16+": 1
+          "前3": 0,
+          "4-5": 0,
+          "6-8": 0,
+          "9-15": 0,
+          "16+": 0
         },
         "bandStats": {
           "前3": {
-            "pages": 5,
-            "imp": 12,
+            "pages": 0,
+            "imp": 0,
             "clicks": 0,
             "ctr": 0
           },
           "4-5": {
-            "pages": 1,
-            "imp": 1,
+            "pages": 0,
+            "imp": 0,
             "clicks": 0,
             "ctr": 0
           },
           "6-8": {
-            "pages": 3,
-            "imp": 21,
-            "clicks": 1,
-            "ctr": 0.047619047619047616
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
           },
           "9-15": {
-            "pages": 3,
-            "imp": 156,
+            "pages": 0,
+            "imp": 0,
             "clicks": 0,
             "ctr": 0
           },
           "16+": {
-            "pages": 1,
-            "imp": 1,
+            "pages": 0,
+            "imp": 0,
             "clicks": 0,
             "ctr": 0
           }
@@ -1659,47 +1650,44 @@
           {
             "band": "4-5",
             "action": "snippet",
-            "pages": 1,
-            "imp": 1,
+            "pages": 0,
+            "imp": 0,
             "clicks": 0,
             "ctr": 0
           },
           {
             "band": "6-8",
             "action": "intent",
-            "pages": 3,
-            "imp": 21,
-            "clicks": 1,
-            "ctr": 0.047619047619047616
+            "pages": 0,
+            "imp": 0,
+            "clicks": 0,
+            "ctr": 0
           },
           {
             "band": "9-15",
             "action": "rescue",
-            "pages": 3,
-            "imp": 156,
+            "pages": 0,
+            "imp": 0,
             "clicks": 0,
             "ctr": 0
           }
         ],
-        "topPage": {
-          "page": "https://www.weiqi.kids/docs/about/members/founding/feng-hao-chiang/",
-          "imp": 147
-        },
+        "topPage": null,
         "cliff": [],
         "rescue": []
       },
       "英文": {
-        "imp": 577,
+        "imp": 554,
         "clk": 6,
-        "ctr": 0.010398613518197574,
-        "position": 5.233968804159446,
-        "pagesWithImpressions": 41,
+        "ctr": 0.010830324909747292,
+        "position": 5.51985559566787,
+        "pagesWithImpressions": 42,
         "bands": {
           "前3": 11,
-          "4-5": 343,
-          "6-8": 183,
-          "9-15": 39,
-          "16+": 1
+          "4-5": 311,
+          "6-8": 181,
+          "9-15": 49,
+          "16+": 2
         },
         "bandStats": {
           "前3": {
@@ -1709,26 +1697,26 @@
             "ctr": 0
           },
           "4-5": {
-            "pages": 12,
-            "imp": 343,
-            "clicks": 1,
-            "ctr": 0.0029154518950437317
+            "pages": 13,
+            "imp": 311,
+            "clicks": 0,
+            "ctr": 0
           },
           "6-8": {
-            "pages": 15,
-            "imp": 183,
-            "clicks": 5,
-            "ctr": 0.0273224043715847
+            "pages": 14,
+            "imp": 181,
+            "clicks": 6,
+            "ctr": 0.03314917127071823
           },
           "9-15": {
             "pages": 9,
-            "imp": 39,
+            "imp": 49,
             "clicks": 0,
             "ctr": 0
           },
           "16+": {
-            "pages": 1,
-            "imp": 1,
+            "pages": 2,
+            "imp": 2,
             "clicks": 0,
             "ctr": 0
           }
@@ -1737,31 +1725,31 @@
           {
             "band": "4-5",
             "action": "snippet",
-            "pages": 12,
-            "imp": 343,
-            "clicks": 1,
-            "ctr": 0.0029154518950437317
+            "pages": 13,
+            "imp": 311,
+            "clicks": 0,
+            "ctr": 0
           },
           {
             "band": "6-8",
             "action": "intent",
-            "pages": 15,
-            "imp": 183,
-            "clicks": 5,
-            "ctr": 0.0273224043715847
+            "pages": 14,
+            "imp": 181,
+            "clicks": 6,
+            "ctr": 0.03314917127071823
           },
           {
             "band": "9-15",
             "action": "rescue",
             "pages": 9,
-            "imp": 39,
+            "imp": 49,
             "clicks": 0,
             "ctr": 0
           }
         ],
         "topPage": {
           "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
-          "imp": 201
+          "imp": 178
         },
         "cliff": [],
         "rescue": []
@@ -1771,35 +1759,35 @@
       {
         "band": "前3",
         "pages": 23,
-        "imp": 76,
+        "imp": 75,
         "clicks": 2,
-        "ctr": 0.02631578947368421
+        "ctr": 0.02666666666666667
       },
       {
         "band": "4-5",
         "pages": 24,
-        "imp": 464,
-        "clicks": 7,
-        "ctr": 0.015086206896551725
+        "imp": 413,
+        "clicks": 6,
+        "ctr": 0.014527845036319613
       },
       {
         "band": "6-8",
-        "pages": 40,
-        "imp": 448,
-        "clicks": 7,
-        "ctr": 0.015625
+        "pages": 41,
+        "imp": 472,
+        "clicks": 8,
+        "ctr": 0.01694915254237288
       },
       {
         "band": "9-15",
-        "pages": 24,
-        "imp": 239,
+        "pages": 26,
+        "imp": 266,
         "clicks": 0,
         "ctr": 0
       },
       {
         "band": "16+",
-        "pages": 3,
-        "imp": 3,
+        "pages": 4,
+        "imp": 4,
         "clicks": 0,
         "ctr": 0
       }
@@ -1811,7 +1799,7 @@
         "clicks": 2,
         "impressions": 7,
         "ctr": 0.2857142857142857,
-        "position": 1.1428571428571428
+        "position": 1
       },
       {
         "page": "https://www.weiqi.kids/docs/tech/hands-on/setup/",
@@ -1825,9 +1813,9 @@
         "page": "https://www.weiqi.kids/docs/tech/hands-on/setup/",
         "query": "katago 電腦 版",
         "clicks": 1,
-        "impressions": 3,
-        "ctr": 0.3333333333333333,
-        "position": 4
+        "impressions": 5,
+        "ctr": 0.2,
+        "position": 4.4
       },
       {
         "page": "https://www.weiqi.kids/en/docs/tech/hands-on/setup/",
@@ -1846,20 +1834,44 @@
         "position": 62
       },
       {
+        "page": "https://www.weiqi.kids/ar/docs/about/members/founding/sih-jie-chou/",
+        "query": "周思傑",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 3
+      },
+      {
+        "page": "https://www.weiqi.kids/docs/about/members/founding/bo-yang-cheng/",
+        "query": "博義堂",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 20
+      },
+      {
+        "page": "https://www.weiqi.kids/docs/about/members/founding/dawn-lee/",
+        "query": "李郁萱",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 1.5
+      },
+      {
         "page": "https://www.weiqi.kids/docs/about/members/founding/feng-hao-chiang/",
         "query": "姜封豪",
         "clicks": 0,
-        "impressions": 23,
+        "impressions": 21,
         "ctr": 0,
-        "position": 9.391304347826088
+        "position": 9.666666666666666
       },
       {
         "page": "https://www.weiqi.kids/docs/about/members/founding/feng-hao-chiang/",
         "query": "姜封豪診所",
         "clicks": 0,
-        "impressions": 102,
+        "impressions": 110,
         "ctr": 0,
-        "position": 11.72549019607843
+        "position": 11.790909090909091
       },
       {
         "page": "https://www.weiqi.kids/docs/about/members/founding/feng-hao-chiang/",
@@ -1873,9 +1885,9 @@
         "page": "https://www.weiqi.kids/docs/about/members/founding/tien-chien-pan/",
         "query": "潘天健",
         "clicks": 0,
-        "impressions": 7,
+        "impressions": 6,
         "ctr": 0,
-        "position": 9.142857142857142
+        "position": 8.666666666666668
       },
       {
         "page": "https://www.weiqi.kids/docs/about/members/founding/zi-yan-huang/",
@@ -1927,6 +1939,14 @@
       },
       {
         "page": "https://www.weiqi.kids/docs/learn/history/ai-history/katago-era/",
+        "query": "katago",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 3
+      },
+      {
+        "page": "https://www.weiqi.kids/docs/learn/history/ai-history/katago-era/",
         "query": "katago ai",
         "clicks": 0,
         "impressions": 1,
@@ -1960,6 +1980,22 @@
       {
         "page": "https://www.weiqi.kids/docs/tech/hands-on/setup/",
         "query": "katago 下载",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "page": "https://www.weiqi.kids/docs/tech/hands-on/setup/",
+        "query": "wimdow",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 4
+      },
+      {
+        "page": "https://www.weiqi.kids/docs/tech/hands-on/setup/",
+        "query": "怎麼下載",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
@@ -2006,6 +2042,14 @@
         "position": 1.5
       },
       {
+        "page": "https://www.weiqi.kids/docs/tech/how-it-works/katago-innovations/",
+        "query": "katago",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 7
+      },
+      {
         "page": "https://www.weiqi.kids/en/docs/about/activities/partners/da-feng/",
         "query": "site:dafengso.cn",
         "clicks": 0,
@@ -2020,6 +2064,14 @@
         "impressions": 1,
         "ctr": 0,
         "position": 9
+      },
+      {
+        "page": "https://www.weiqi.kids/en/docs/about/activities/partners/wu-di/",
+        "query": "site:hebeiwoqi.com",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 3
       },
       {
         "page": "https://www.weiqi.kids/en/docs/about/activities/partners/wu-di/",
@@ -2038,6 +2090,14 @@
         "position": 6
       },
       {
+        "page": "https://www.weiqi.kids/en/docs/about/members/founding/bo-jen-tsai/",
+        "query": "蔡博仁",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 31
+      },
+      {
         "page": "https://www.weiqi.kids/en/docs/about/members/founding/hao-de-lin/",
         "query": "林昊德",
         "clicks": 0,
@@ -2049,9 +2109,9 @@
         "page": "https://www.weiqi.kids/en/docs/about/members/founding/ian-kuo/",
         "query": "ian kuo",
         "clicks": 0,
-        "impressions": 5,
+        "impressions": 6,
         "ctr": 0,
-        "position": 6.6
+        "position": 5.666666666666667
       },
       {
         "page": "https://www.weiqi.kids/en/docs/about/members/founding/xin-wei-lin/",
@@ -2060,14 +2120,6 @@
         "impressions": 3,
         "ctr": 0,
         "position": 4.333333333333334
-      },
-      {
-        "page": "https://www.weiqi.kids/en/docs/about/members/founding/yi-chun-hsieh/",
-        "query": "謝依純",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 13
       },
       {
         "page": "https://www.weiqi.kids/en/docs/alphago/move-37/",
@@ -2081,41 +2133,33 @@
         "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
         "query": "mcts puct",
         "clicks": 0,
-        "impressions": 2,
+        "impressions": 3,
         "ctr": 0,
-        "position": 2.5
+        "position": 3.6666666666666665
       },
       {
         "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
         "query": "puct",
         "clicks": 0,
-        "impressions": 6,
+        "impressions": 4,
         "ctr": 0,
-        "position": 5.833333333333333
+        "position": 5
       },
       {
         "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
         "query": "puct algorithm",
         "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "position": 10.5
-      },
-      {
-        "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
-        "query": "puct formula",
-        "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 1
+        "position": 11
       },
       {
         "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
         "query": "puct mcts",
         "clicks": 0,
-        "impressions": 14,
+        "impressions": 15,
         "ctr": 0,
-        "position": 4.428571428571429
+        "position": 4.4
       },
       {
         "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
@@ -2151,14 +2195,6 @@
       },
       {
         "page": "https://www.weiqi.kids/en/docs/tech/hands-on/setup/",
-        "query": "katago github",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 7
-      },
-      {
-        "page": "https://www.weiqi.kids/en/docs/tech/hands-on/setup/",
         "query": "katago github releases",
         "clicks": 0,
         "impressions": 5,
@@ -2169,9 +2205,9 @@
         "page": "https://www.weiqi.kids/en/docs/tech/hands-on/setup/",
         "query": "katago 電腦 版",
         "clicks": 0,
-        "impressions": 2,
+        "impressions": 1,
         "ctr": 0,
-        "position": 4
+        "position": 1
       },
       {
         "page": "https://www.weiqi.kids/hi/docs/about/members/founding/ian-kuo/",
@@ -2201,9 +2237,9 @@
         "page": "https://www.weiqi.kids/ko/docs/alphago/puct-formula/",
         "query": "puct",
         "clicks": 0,
-        "impressions": 8,
+        "impressions": 4,
         "ctr": 0,
-        "position": 3.875
+        "position": 3.75
       },
       {
         "page": "https://www.weiqi.kids/zh-hk/docs/tech/hands-on/setup/",
@@ -2219,17 +2255,17 @@
         "page": "https://www.weiqi.kids/docs/about/members/founding/feng-hao-chiang/",
         "query": "姜封豪診所",
         "clicks": 0,
-        "impressions": 102,
+        "impressions": 110,
         "ctr": 0,
-        "position": 11.72549019607843
+        "position": 11.790909090909091
       },
       {
         "page": "https://www.weiqi.kids/docs/about/members/founding/feng-hao-chiang/",
         "query": "姜封豪",
         "clicks": 0,
-        "impressions": 23,
+        "impressions": 21,
         "ctr": 0,
-        "position": 9.391304347826088
+        "position": 9.666666666666666
       },
       {
         "page": "https://www.weiqi.kids/docs/about/members/founding/feng-hao-chiang/",
@@ -2243,9 +2279,9 @@
         "page": "https://www.weiqi.kids/docs/about/members/founding/tien-chien-pan/",
         "query": "潘天健",
         "clicks": 0,
-        "impressions": 7,
+        "impressions": 6,
         "ctr": 0,
-        "position": 9.142857142857142
+        "position": 8.666666666666668
       },
       {
         "page": "https://www.weiqi.kids/docs/about/members/founding/zi-yan-huang/",
@@ -2256,20 +2292,12 @@
         "position": 10
       },
       {
-        "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
-        "query": "puct",
-        "clicks": 0,
-        "impressions": 6,
-        "ctr": 0,
-        "position": 5.833333333333333
-      },
-      {
         "page": "https://www.weiqi.kids/en/docs/about/members/founding/ian-kuo/",
         "query": "ian kuo",
         "clicks": 0,
-        "impressions": 5,
+        "impressions": 6,
         "ctr": 0,
-        "position": 6.6
+        "position": 5.666666666666667
       },
       {
         "page": "https://www.weiqi.kids/en/docs/tech/hands-on/setup/",
@@ -2288,20 +2316,20 @@
         "position": 12.5
       },
       {
+        "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
+        "query": "puct",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 5
+      },
+      {
         "page": "https://www.weiqi.kids/docs/tech/hands-on/setup/",
         "query": "katago",
         "clicks": 1,
         "impressions": 3,
         "ctr": 0.3333333333333333,
         "position": 6.666666666666667
-      },
-      {
-        "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
-        "query": "puct algorithm",
-        "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "position": 10.5
       },
       {
         "page": "https://www.weiqi.kids/en/docs/learn/ai-era/learning-with-ai/",
@@ -2312,6 +2340,14 @@
         "position": 10
       },
       {
+        "page": "https://www.weiqi.kids/docs/tech/how-it-works/katago-innovations/",
+        "query": "katago",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 7
+      },
+      {
         "page": "https://www.weiqi.kids/en/docs/about/activities/partners/wu-di/",
         "query": "wokiu",
         "clicks": 0,
@@ -2320,20 +2356,20 @@
         "position": 6
       },
       {
-        "page": "https://www.weiqi.kids/en/docs/about/members/founding/yi-chun-hsieh/",
-        "query": "謝依純",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 13
-      },
-      {
         "page": "https://www.weiqi.kids/en/docs/alphago/move-37/",
         "query": "lee sedol vs alphago move 37 reactions and analysis",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
         "position": 8
+      },
+      {
+        "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
+        "query": "puct algorithm",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 11
       },
       {
         "page": "https://www.weiqi.kids/en/docs/tech/hands-on/setup/",
@@ -2350,14 +2386,6 @@
         "impressions": 1,
         "ctr": 0,
         "position": 5
-      },
-      {
-        "page": "https://www.weiqi.kids/en/docs/tech/hands-on/setup/",
-        "query": "katago github",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 7
       },
       {
         "page": "https://www.weiqi.kids/ko/docs/about/members/founding/lightman-chang/",
@@ -2381,25 +2409,25 @@
         "page": "https://www.weiqi.kids/docs/about/members/founding/feng-hao-chiang/",
         "query": "姜封豪診所",
         "clicks": 0,
-        "impressions": 102,
+        "impressions": 110,
         "ctr": 0,
-        "position": 11.72549019607843
+        "position": 11.790909090909091
       },
       {
         "page": "https://www.weiqi.kids/docs/about/members/founding/feng-hao-chiang/",
         "query": "姜封豪",
         "clicks": 0,
-        "impressions": 23,
+        "impressions": 21,
         "ctr": 0,
-        "position": 9.391304347826088
+        "position": 9.666666666666666
       },
       {
         "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
         "query": "puct mcts",
         "clicks": 0,
-        "impressions": 14,
+        "impressions": 15,
         "ctr": 0,
-        "position": 4.428571428571429
+        "position": 4.4
       },
       {
         "page": "https://www.weiqi.kids/docs/about/members/founding/feng-hao-chiang/",
@@ -2408,22 +2436,6 @@
         "impressions": 10,
         "ctr": 0,
         "position": 8.9
-      },
-      {
-        "page": "https://www.weiqi.kids/ko/docs/alphago/puct-formula/",
-        "query": "puct",
-        "clicks": 0,
-        "impressions": 8,
-        "ctr": 0,
-        "position": 3.875
-      },
-      {
-        "page": "https://www.weiqi.kids/docs/about/members/founding/tien-chien-pan/",
-        "query": "潘天健",
-        "clicks": 0,
-        "impressions": 7,
-        "ctr": 0,
-        "position": 9.142857142857142
       },
       {
         "page": "https://www.weiqi.kids/docs/tech/hands-on/setup/#%E6%A8%A1%E5%9E%8B%E9%81%B8%E6%93%87",
@@ -2458,12 +2470,20 @@
         "position": 1.5
       },
       {
-        "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
-        "query": "puct",
+        "page": "https://www.weiqi.kids/en/docs/about/members/founding/ian-kuo/",
+        "query": "ian kuo",
         "clicks": 0,
         "impressions": 6,
         "ctr": 0,
-        "position": 5.833333333333333
+        "position": 5.666666666666667
+      },
+      {
+        "page": "https://www.weiqi.kids/docs/about/members/founding/tien-chien-pan/",
+        "query": "潘天健",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 8.666666666666668
       },
       {
         "page": "https://www.weiqi.kids/docs/about/members/founding/zi-yan-huang/",
@@ -2472,14 +2492,6 @@
         "impressions": 6,
         "ctr": 0,
         "position": 10
-      },
-      {
-        "page": "https://www.weiqi.kids/en/docs/about/members/founding/ian-kuo/",
-        "query": "ian kuo",
-        "clicks": 0,
-        "impressions": 5,
-        "ctr": 0,
-        "position": 6.6
       },
       {
         "page": "https://www.weiqi.kids/en/docs/tech/hands-on/setup/",
@@ -2498,12 +2510,36 @@
         "position": 1.5
       },
       {
+        "page": "https://www.weiqi.kids/ko/docs/alphago/puct-formula/",
+        "query": "puct",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 3.75
+      },
+      {
+        "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
+        "query": "puct",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 5
+      },
+      {
         "page": "https://www.weiqi.kids/docs/alphago/puct-formula/",
         "query": "puct",
         "clicks": 0,
         "impressions": 3,
         "ctr": 0,
         "position": 1.3333333333333333
+      },
+      {
+        "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
+        "query": "mcts puct",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 3.6666666666666665
       },
       {
         "page": "https://www.weiqi.kids/ja/docs/about/members/founding/xin-wei-lin/",
@@ -2524,22 +2560,16 @@
     ],
     "ai": {
       "status": "open",
-      "checkedAt": "2026-12-27T20:35:15.034Z",
+      "checkedAt": "2026-12-28T13:23:24.929Z",
       "scope": "generativeAi",
-      "range": "2026-11-27~2026-12-24",
+      "range": "2026-11-28~2026-12-25",
       "totals": {
-        "clicks": 33,
-        "impressions": 810,
-        "ctr": 0.040740740740740744,
+        "clicks": 32,
+        "impressions": 792,
+        "ctr": 0.04040404040404041,
         "position": null
       },
       "daily": [
-        {
-          "date": "2026-11-27",
-          "clicks": 1,
-          "impressions": 34,
-          "ctr": 0.029411764705882353
-        },
         {
           "date": "2026-11-28",
           "clicks": 4,
@@ -2701,32 +2731,38 @@
           "clicks": 1,
           "impressions": 26,
           "ctr": 0.038461538461538464
+        },
+        {
+          "date": "2026-12-25",
+          "clicks": 0,
+          "impressions": 16,
+          "ctr": 0
         }
       ],
-      "pageCount": 81,
-      "prevPageCount": 65,
+      "pageCount": 80,
+      "prevPageCount": 67,
       "movers": {
         "up": [
           {
             "page": "https://www.weiqi.kids/docs/tech/hands-on/setup/",
-            "clicks": 14,
-            "impressions": 150,
-            "prevClicks": 3,
-            "prevImpressions": 72
+            "clicks": 13,
+            "impressions": 149,
+            "prevClicks": 4,
+            "prevImpressions": 80
           },
           {
             "page": "https://www.weiqi.kids/en/docs/tech/hands-on/setup/",
             "clicks": 4,
-            "impressions": 50,
+            "impressions": 53,
             "prevClicks": 1,
-            "prevImpressions": 9
+            "prevImpressions": 7
           },
           {
             "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
             "clicks": 3,
-            "impressions": 243,
+            "impressions": 232,
             "prevClicks": 0,
-            "prevImpressions": 290
+            "prevImpressions": 296
           },
           {
             "page": "https://www.weiqi.kids/docs/tech/overview/timeline/",
@@ -2738,16 +2774,16 @@
           {
             "page": "https://www.weiqi.kids/docs/tech/how-it-works/katago-innovations/",
             "clicks": 1,
-            "impressions": 10,
+            "impressions": 9,
             "prevClicks": 0,
-            "prevImpressions": 0
+            "prevImpressions": 1
           },
           {
             "page": "https://www.weiqi.kids/ko/docs/alphago/puct-formula/",
             "clicks": 1,
-            "impressions": 12,
+            "impressions": 11,
             "prevClicks": 0,
-            "prevImpressions": 4
+            "prevImpressions": 5
           },
           {
             "page": "https://www.weiqi.kids/docs/about/members/founding/lightman-chang/",
@@ -2787,13 +2823,6 @@
             "prevImpressions": 4
           },
           {
-            "page": "https://www.weiqi.kids/en/docs/alphago/board-representation/",
-            "clicks": 0,
-            "impressions": 0,
-            "prevClicks": 1,
-            "prevImpressions": 2
-          },
-          {
             "page": "https://www.weiqi.kids/docs/tech/",
             "clicks": 0,
             "impressions": 0,
@@ -2802,6 +2831,13 @@
           },
           {
             "page": "https://www.weiqi.kids/hi/docs/about/activities/partners/yi-chun/",
+            "clicks": 0,
+            "impressions": 0,
+            "prevClicks": 1,
+            "prevImpressions": 1
+          },
+          {
+            "page": "https://www.weiqi.kids/en/docs/alphago/board-representation/",
             "clicks": 0,
             "impressions": 0,
             "prevClicks": 1,
@@ -2824,72 +2860,72 @@
         ]
       },
       "groupTotals": {
-        "產業情報": {
-          "imp": 0,
-          "clk": 0,
-          "n": 0,
-          "prev": {
-            "imp": 0,
-            "clk": 0,
-            "n": 0
-          }
-        },
-        "論文研究": {
-          "imp": 0,
-          "clk": 0,
-          "n": 0,
-          "prev": {
-            "imp": 0,
-            "clk": 0,
-            "n": 0
-          }
-        },
-        "技術文件": {
-          "imp": 207,
-          "clk": 18,
-          "n": 10,
-          "prev": {
-            "imp": 83,
-            "clk": 4,
-            "n": 7
-          }
-        },
-        "AlphaGo 解析": {
-          "imp": 77,
-          "clk": 1,
-          "n": 6,
-          "prev": {
-            "imp": 12,
-            "clk": 1,
-            "n": 3
-          }
-        },
         "學圍棋": {
-          "imp": 24,
+          "imp": 0,
           "clk": 0,
-          "n": 4,
+          "n": 0,
           "prev": {
-            "imp": 6,
+            "imp": 0,
             "clk": 0,
-            "n": 1
+            "n": 0
+          }
+        },
+        "圍棋 AI": {
+          "imp": 0,
+          "clk": 0,
+          "n": 0,
+          "prev": {
+            "imp": 0,
+            "clk": 0,
+            "n": 0
+          }
+        },
+        "AI 與學習": {
+          "imp": 0,
+          "clk": 0,
+          "n": 0,
+          "prev": {
+            "imp": 0,
+            "clk": 0,
+            "n": 0
+          }
+        },
+        "棋形故事": {
+          "imp": 0,
+          "clk": 0,
+          "n": 0,
+          "prev": {
+            "imp": 0,
+            "clk": 0,
+            "n": 0
+          }
+        },
+        "共學營": {
+          "imp": 0,
+          "clk": 0,
+          "n": 0,
+          "prev": {
+            "imp": 0,
+            "clk": 0,
+            "n": 0
           }
         },
         "關於協會": {
-          "imp": 56,
-          "clk": 3,
-          "n": 14,
+          "imp": 0,
+          "clk": 0,
+          "n": 0,
           "prev": {
-            "imp": 24,
-            "clk": 1,
-            "n": 6
+            "imp": 0,
+            "clk": 0,
+            "n": 0
           }
         },
         "英文": {
-          "imp": 392,
+          "imp": 384,
           "clk": 8,
           "n": 25,
           "prev": {
-            "imp": 342,
+            "imp": 347,
             "clk": 3,
             "n": 24
           }
@@ -2899,26 +2935,26 @@
         {
           "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
           "clicks": 3,
-          "impressions": 243,
-          "ctr": 0.012345679012345678
+          "impressions": 232,
+          "ctr": 0.01293103448275862
         },
         {
           "page": "https://www.weiqi.kids/docs/tech/hands-on/setup/",
-          "clicks": 14,
-          "impressions": 150,
-          "ctr": 0.09333333333333334
-        },
-        {
-          "page": "https://www.weiqi.kids/docs/alphago/puct-formula/",
-          "clicks": 1,
-          "impressions": 54,
-          "ctr": 0.018518518518518517
+          "clicks": 13,
+          "impressions": 149,
+          "ctr": 0.087248322147651
         },
         {
           "page": "https://www.weiqi.kids/en/docs/tech/hands-on/setup/",
           "clicks": 4,
-          "impressions": 50,
-          "ctr": 0.08
+          "impressions": 53,
+          "ctr": 0.07547169811320754
+        },
+        {
+          "page": "https://www.weiqi.kids/docs/alphago/puct-formula/",
+          "clicks": 1,
+          "impressions": 53,
+          "ctr": 0.018867924528301886
         },
         {
           "page": "https://www.weiqi.kids/en/docs/tech/how-it-works/",
@@ -2929,7 +2965,7 @@
         {
           "page": "https://www.weiqi.kids/docs/about/members/founding/feng-hao-chiang/",
           "clicks": 0,
-          "impressions": 19,
+          "impressions": 14,
           "ctr": 0
         },
         {
@@ -2939,22 +2975,16 @@
           "ctr": 0.07692307692307693
         },
         {
-          "page": "https://www.weiqi.kids/ko/docs/alphago/puct-formula/",
-          "clicks": 1,
-          "impressions": 12,
-          "ctr": 0.08333333333333333
-        },
-        {
           "page": "https://www.weiqi.kids/docs/tech/hands-on/basic-usage/",
           "clicks": 0,
-          "impressions": 12,
+          "impressions": 13,
           "ctr": 0
         },
         {
-          "page": "https://www.weiqi.kids/docs/tech/how-it-works/katago-innovations/",
+          "page": "https://www.weiqi.kids/ko/docs/alphago/puct-formula/",
           "clicks": 1,
-          "impressions": 10,
-          "ctr": 0.1
+          "impressions": 11,
+          "ctr": 0.09090909090909091
         },
         {
           "page": "https://www.weiqi.kids/docs/learn/history/ai-history/alphago-era/",
@@ -2963,13 +2993,13 @@
           "ctr": 0
         },
         {
-          "page": "https://www.weiqi.kids/docs/alphago/policy-network/",
-          "clicks": 0,
+          "page": "https://www.weiqi.kids/docs/tech/how-it-works/katago-innovations/",
+          "clicks": 1,
           "impressions": 9,
-          "ctr": 0
+          "ctr": 0.1111111111111111
         },
         {
-          "page": "https://www.weiqi.kids/en/docs/about/members/founding/chao-hsueh-tsai/",
+          "page": "https://www.weiqi.kids/docs/alphago/policy-network/",
           "clicks": 0,
           "impressions": 9,
           "ctr": 0
@@ -2979,12 +3009,6 @@
           "clicks": 0,
           "impressions": 9,
           "ctr": 0
-        },
-        {
-          "page": "https://www.weiqi.kids/",
-          "clicks": 1,
-          "impressions": 8,
-          "ctr": 0.125
         },
         {
           "page": "https://www.weiqi.kids/docs/about/members/founding/tien-chien-pan/",
@@ -3017,19 +3041,31 @@
           "ctr": 0
         },
         {
+          "page": "https://www.weiqi.kids/en/docs/about/members/founding/ian-kuo/",
+          "clicks": 0,
+          "impressions": 8,
+          "ctr": 0
+        },
+        {
+          "page": "https://www.weiqi.kids/en/docs/tech/deep-dive/source-code/",
+          "clicks": 0,
+          "impressions": 8,
+          "ctr": 0
+        },
+        {
+          "page": "https://www.weiqi.kids/",
+          "clicks": 1,
+          "impressions": 7,
+          "ctr": 0.14285714285714285
+        },
+        {
           "page": "https://www.weiqi.kids/docs/alphago/policy-network",
           "clicks": 0,
           "impressions": 7,
           "ctr": 0
         },
         {
-          "page": "https://www.weiqi.kids/en/docs/about/members/founding/ian-kuo/",
-          "clicks": 0,
-          "impressions": 7,
-          "ctr": 0
-        },
-        {
-          "page": "https://www.weiqi.kids/en/docs/tech/deep-dive/source-code/",
+          "page": "https://www.weiqi.kids/en/docs/about/members/founding/chao-hsueh-tsai/",
           "clicks": 0,
           "impressions": 7,
           "ctr": 0
@@ -3053,12 +3089,6 @@
           "ctr": 0
         },
         {
-          "page": "https://www.weiqi.kids/docs/learn/history/human-history/ancient/",
-          "clicks": 0,
-          "impressions": 5,
-          "ctr": 0
-        },
-        {
           "page": "https://www.weiqi.kids/en/docs/tech/hands-on/",
           "clicks": 0,
           "impressions": 5,
@@ -3075,6 +3105,12 @@
           "clicks": 1,
           "impressions": 4,
           "ctr": 0.25
+        },
+        {
+          "page": "https://www.weiqi.kids/docs/alphago/",
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0
         },
         {
           "page": "https://www.weiqi.kids/ko/docs/learn/",
@@ -3107,7 +3143,7 @@
           "ctr": 0
         },
         {
-          "page": "https://www.weiqi.kids/docs/alphago/",
+          "page": "https://www.weiqi.kids/docs/learn/history/human-history/ancient/",
           "clicks": 0,
           "impressions": 3,
           "ctr": 0
@@ -3123,6 +3159,12 @@
           "clicks": 0,
           "impressions": 3,
           "ctr": 0
+        },
+        {
+          "page": "https://www.weiqi.kids/docs/about/members/founding/yi-fang-wu/",
+          "clicks": 1,
+          "impressions": 2,
+          "ctr": 0.5
         },
         {
           "page": "https://www.weiqi.kids/hi/docs/learn/",
@@ -3197,12 +3239,6 @@
           "ctr": 0
         },
         {
-          "page": "https://www.weiqi.kids/docs/about/members/founding/yi-fang-wu/",
-          "clicks": 1,
-          "impressions": 1,
-          "ctr": 1
-        },
-        {
           "page": "https://www.weiqi.kids/docs/tech/industry/ai-transformation/",
           "clicks": 1,
           "impressions": 1,
@@ -3252,12 +3288,6 @@
         },
         {
           "page": "https://www.weiqi.kids/docs/animations/",
-          "clicks": 0,
-          "impressions": 1,
-          "ctr": 0
-        },
-        {
-          "page": "https://www.weiqi.kids/docs/learn/introduction/",
           "clicks": 0,
           "impressions": 1,
           "ctr": 0
@@ -3388,104 +3418,100 @@
   "index": {
     "sitemaps": [
       {
-        "path": "https://www.weiqi.kids/sitemap-index.xml",
-        "submitted": 1617,
+        "path": "https://www.weiqi.kids/sitemap-moves.xml",
+        "submitted": 14,
         "errors": "0",
         "warnings": "0",
-        "lastDownloaded": "2026-12-23T20:35:35.438Z",
-        "live": 209,
-        "children": [
-          {
-            "path": "https://www.weiqi.kids/sitemap-0.xml",
-            "count": 209
-          }
-        ],
-        "resubmit": "已重送（網址數 1617→209）"
-      },
-      {
-        "path": "https://www.weiqi.kids/sitemap.xml",
-        "submitted": 147,
-        "errors": "0",
-        "warnings": "0",
-        "lastDownloaded": "2026-12-23T20:35:33.668Z",
-        "live": 209,
-        "children": [
-          {
-            "path": "https://www.weiqi.kids/sitemap-0.xml",
-            "count": 209
-          }
-        ],
-        "resubmit": "已重送（網址數 147→209）"
+        "lastDownloaded": "2026-12-27T20:35:34.056Z",
+        "live": 14
       },
       {
         "path": "https://www.weiqi.kids/sitemap-camp.xml",
-        "bootstrap": "robots 有宣告、GSC 原本沒有"
+        "submitted": 1,
+        "errors": "0",
+        "warnings": "0",
+        "lastDownloaded": "2026-12-27T20:35:33.757Z",
+        "live": 1
       },
       {
-        "path": "https://www.weiqi.kids/sitemap-moves.xml",
-        "bootstrap": "robots 有宣告、GSC 原本沒有"
+        "path": "https://www.weiqi.kids/sitemap.xml",
+        "submitted": 209,
+        "errors": "0",
+        "warnings": "0",
+        "lastDownloaded": "2026-12-27T20:35:32.909Z",
+        "live": 209,
+        "children": [
+          {
+            "path": "https://www.weiqi.kids/sitemap-0.xml",
+            "count": 209
+          }
+        ]
+      },
+      {
+        "path": "https://www.weiqi.kids/sitemap-index.xml",
+        "submitted": 209,
+        "errors": "0",
+        "warnings": "0",
+        "lastDownloaded": "2026-12-27T20:35:33.003Z",
+        "live": 209,
+        "children": [
+          {
+            "path": "https://www.weiqi.kids/sitemap-0.xml",
+            "count": 209
+          }
+        ]
       }
     ],
     "coverage": [
       {
         "url": "https://www.weiqi.kids/",
         "coverageState": "Submitted and indexed",
-        "lastCrawlTime": "2026-12-17T01:00:38Z"
+        "lastCrawlTime": "2026-12-28T12:14:47Z"
       },
       {
-        "url": "https://www.weiqi.kids/docs/learn/",
-        "coverageState": "URL is unknown to Google",
+        "url": "https://www.weiqi.kids/moves/",
+        "coverageState": "Submitted and indexed",
+        "lastCrawlTime": "2026-12-28T00:49:16Z"
+      },
+      {
+        "url": "https://www.weiqi.kids/live/",
+        "coverageState": "Discovered - currently not indexed",
         "lastCrawlTime": null
       },
       {
-        "url": "https://www.weiqi.kids/docs/tech/",
-        "coverageState": "Submitted and indexed",
-        "lastCrawlTime": "2026-12-19T02:35:09Z"
+        "url": "https://www.weiqi.kids/association/",
+        "coverageState": "Discovered - currently not indexed",
+        "lastCrawlTime": null
       },
       {
-        "url": "https://www.weiqi.kids/docs/alphago/",
+        "url": "https://www.weiqi.kids/knowledge/",
         "coverageState": "Submitted and indexed",
-        "lastCrawlTime": "2026-12-22T17:40:11Z"
+        "lastCrawlTime": "2026-12-28T06:17:34Z"
       },
       {
-        "url": "https://www.weiqi.kids/docs/about/",
+        "url": "https://www.weiqi.kids/knowledge/go/",
         "coverageState": "Submitted and indexed",
-        "lastCrawlTime": "2026-12-23T20:44:46Z"
+        "lastCrawlTime": "2026-12-27T22:06:30Z"
+      },
+      {
+        "url": "https://www.weiqi.kids/knowledge/ai-go/",
+        "coverageState": "Submitted and indexed",
+        "lastCrawlTime": "2026-12-28T08:08:46Z"
+      },
+      {
+        "url": "https://www.weiqi.kids/knowledge/ai/",
+        "coverageState": "Submitted and indexed",
+        "lastCrawlTime": "2026-12-28T03:39:34Z"
+      },
+      {
+        "url": "https://www.weiqi.kids/camp/",
+        "coverageState": "Submitted and indexed",
+        "lastCrawlTime": "2026-12-28T04:09:49Z"
       },
       {
         "url": "https://www.weiqi.kids/en/",
         "coverageState": "Duplicate, Google chose different canonical than user",
         "lastCrawlTime": "2026-12-27T20:32:59Z"
-      },
-      {
-        "url": "https://www.weiqi.kids/ja/",
-        "coverageState": "Page with redirect",
-        "lastCrawlTime": "2026-12-22T18:49:01Z"
-      },
-      {
-        "url": "https://www.weiqi.kids/zh-cn/",
-        "coverageState": "Page with redirect",
-        "lastCrawlTime": "2026-12-25T23:11:02Z"
-      },
-      {
-        "url": "https://www.weiqi.kids/zh-hk/",
-        "coverageState": "Page with redirect",
-        "lastCrawlTime": "2026-12-17T11:31:57Z"
-      },
-      {
-        "url": "https://www.weiqi.kids/ko/",
-        "coverageState": "Submitted and indexed",
-        "lastCrawlTime": "2026-12-22T00:14:42Z"
-      },
-      {
-        "url": "https://www.weiqi.kids/es/",
-        "coverageState": "Page with redirect",
-        "lastCrawlTime": "2026-12-25T00:11:23Z"
-      },
-      {
-        "url": "https://www.weiqi.kids/pt/",
-        "coverageState": "Page with redirect",
-        "lastCrawlTime": "2026-12-22T15:16:00Z"
       }
     ],
     "autoExcluded": [
@@ -3506,12 +3532,24 @@
         "reason": "HTTP 301 → /association/members/lightman-chang/"
       },
       {
+        "url": "https://www.weiqi.kids/docs/alphago/",
+        "reason": "HTTP 301 → /knowledge/ai-go/alphago/"
+      },
+      {
         "url": "https://www.weiqi.kids/docs/tech/hands-on/basic-usage/",
         "reason": "HTTP 301 → /knowledge/ai-go/kata-go/hands-on/basic-usage/"
       },
       {
+        "url": "https://www.weiqi.kids/en/docs/tech/deep-dive/source-code/",
+        "reason": "HTTP 301 → /en/knowledge/ai-go/technical/source-code/"
+      },
+      {
         "url": "https://www.weiqi.kids/en/docs/tech/hands-on/",
         "reason": "HTTP 301 → /en/knowledge/ai-go/kata-go/hands-on/"
+      },
+      {
+        "url": "https://www.weiqi.kids/ar/docs/about/members/founding/sih-jie-chou/",
+        "reason": "HTTP 301 → /docs/about/members/founding/sih-jie-chou/"
       },
       {
         "url": "https://www.weiqi.kids/ar/docs/tech/deep-dive/training/",
@@ -3558,6 +3596,10 @@
         "reason": "HTTP 301 → /association/members/wei-chiu/"
       },
       {
+        "url": "https://www.weiqi.kids/docs/about/members/founding/yi-fang-wu/",
+        "reason": "HTTP 301 → /association/members/yi-fang-wu/"
+      },
+      {
         "url": "https://www.weiqi.kids/docs/about/members/founding/zhen-zhao/",
         "reason": "HTTP 301 → /association/members/zhen-zhao/"
       },
@@ -3568,18 +3610,6 @@
       {
         "url": "https://www.weiqi.kids/docs/alphago/key-matches/",
         "reason": "HTTP 301 → /knowledge/ai-go/alphago/key-matches/"
-      },
-      {
-        "url": "https://www.weiqi.kids/docs/alphago/legacy-and-impact/",
-        "reason": "HTTP 301 → /knowledge/ai-go/alphago/legacy-and-impact/"
-      },
-      {
-        "url": "https://www.weiqi.kids/docs/alphago/mcts-neural-combo/",
-        "reason": "HTTP 301 → /knowledge/ai-go/alphago/mcts-neural-combo/"
-      },
-      {
-        "url": "https://www.weiqi.kids/docs/alphago/policy-network",
-        "reason": "HTTP 301 → /knowledge/ai-go/alphago/policy-network/"
       }
     ],
     "bingCoverage": {
@@ -3594,40 +3624,51 @@
           "source": "cache"
         },
         {
-          "url": "https://www.weiqi.kids/docs/learn/",
+          "url": "https://www.weiqi.kids/moves/",
           "state": "crawled",
-          "lastCrawled": "2026-10-25",
-          "discovered": "2026-03-10",
+          "lastCrawled": "2026-12-27",
+          "discovered": "2026-12-27",
           "httpStatus": null,
-          "checkedAt": "2026-12-22",
-          "source": "cache"
+          "checkedAt": "2026-12-28",
+          "source": "fresh"
         },
         {
-          "url": "https://www.weiqi.kids/docs/tech/",
-          "state": "crawled",
-          "lastCrawled": "2026-12-14",
-          "discovered": "2026-03-10",
+          "url": "https://www.weiqi.kids/live/",
+          "state": "unknown",
+          "lastCrawled": null,
+          "discovered": null,
           "httpStatus": null,
-          "checkedAt": "2026-12-22",
-          "source": "cache"
+          "checkedAt": "2026-12-28",
+          "source": "fresh"
         },
         {
-          "url": "https://www.weiqi.kids/docs/alphago/",
+          "url": "https://www.weiqi.kids/association/",
           "state": "crawled",
-          "lastCrawled": "2026-10-19",
-          "discovered": "2026-03-10",
+          "lastCrawled": "2026-12-27",
+          "discovered": "2026-12-27",
           "httpStatus": null,
-          "checkedAt": "2026-12-23",
-          "source": "cache"
+          "checkedAt": "2026-12-28",
+          "source": "fresh"
         },
         {
-          "url": "https://www.weiqi.kids/docs/about/",
-          "state": "crawled",
-          "lastCrawled": "2026-11-10",
-          "discovered": "2026-03-10",
-          "httpStatus": null,
-          "checkedAt": "2026-12-23",
-          "source": "cache"
+          "url": "https://www.weiqi.kids/knowledge/",
+          "skipped": "今天分到的 GetUrlInfo 配額已用完"
+        },
+        {
+          "url": "https://www.weiqi.kids/knowledge/go/",
+          "skipped": "今天分到的 GetUrlInfo 配額已用完"
+        },
+        {
+          "url": "https://www.weiqi.kids/knowledge/ai-go/",
+          "skipped": "今天分到的 GetUrlInfo 配額已用完"
+        },
+        {
+          "url": "https://www.weiqi.kids/knowledge/ai/",
+          "skipped": "今天分到的 GetUrlInfo 配額已用完"
+        },
+        {
+          "url": "https://www.weiqi.kids/camp/",
+          "skipped": "今天分到的 GetUrlInfo 配額已用完"
         },
         {
           "url": "https://www.weiqi.kids/en/",
@@ -3637,89 +3678,36 @@
           "httpStatus": null,
           "checkedAt": "2026-12-23",
           "source": "cache"
-        },
-        {
-          "url": "https://www.weiqi.kids/ja/",
-          "state": "crawled",
-          "lastCrawled": "2026-12-05",
-          "discovered": "2026-06-06",
-          "httpStatus": null,
-          "checkedAt": "2026-12-24",
-          "source": "cache"
-        },
-        {
-          "url": "https://www.weiqi.kids/zh-cn/",
-          "state": "crawled",
-          "lastCrawled": "2026-12-10",
-          "discovered": "2026-06-10",
-          "httpStatus": null,
-          "checkedAt": "2026-12-24",
-          "source": "cache"
-        },
-        {
-          "url": "https://www.weiqi.kids/zh-hk/",
-          "state": "crawled",
-          "lastCrawled": "2026-12-21",
-          "discovered": "2026-05-20",
-          "httpStatus": null,
-          "checkedAt": "2026-12-24",
-          "source": "cache"
-        },
-        {
-          "url": "https://www.weiqi.kids/ko/",
-          "state": "crawled",
-          "lastCrawled": "2026-12-11",
-          "discovered": "2026-09-30",
-          "httpStatus": null,
-          "checkedAt": "2026-12-24",
-          "source": "cache"
-        },
-        {
-          "url": "https://www.weiqi.kids/es/",
-          "state": "crawled",
-          "lastCrawled": "2026-12-12",
-          "discovered": "2026-06-11",
-          "httpStatus": null,
-          "checkedAt": "2026-12-25",
-          "source": "cache"
-        },
-        {
-          "url": "https://www.weiqi.kids/pt/",
-          "state": "crawled",
-          "lastCrawled": "2026-12-14",
-          "discovered": "2026-07-23",
-          "httpStatus": null,
-          "checkedAt": "2026-12-25",
-          "source": "cache"
         }
       ],
       "summary": {
-        "total": 12,
-        "known": 12,
-        "crawled": 12,
+        "total": 10,
+        "known": 5,
+        "crawled": 4,
         "discovered": 0,
-        "unknown": 0,
-        "fresh": 0,
-        "cached": 12,
+        "unknown": 1,
+        "fresh": 3,
+        "cached": 2,
         "stale": 0,
         "error": 0,
-        "skipped": 0,
+        "skipped": 5,
         "oldestCheckedAt": "2026-12-22"
       },
+      "stopped": "今天分到的 GetUrlInfo 配額已用完",
       "budget": {
-        "cap": 8,
-        "asked": 0,
-        "day": "2026-12-27"
+        "cap": 6,
+        "asked": 3,
+        "day": "2026-12-28"
       }
     },
     "bingGscGap": {
-      "range": "2026-11-26..2026-12-24",
+      "range": "2026-11-27..2026-12-25",
       "summary": {
-        "total": 30,
-        "crawled": 30,
+        "total": 31,
+        "crawled": 31,
         "uncrawled": 0,
         "unverified": 0,
-        "asked": 1
+        "asked": 0
       },
       "uncrawled": [],
       "unverified": [],
@@ -3994,8 +3982,8 @@
     "line": "ChatGPT：訪客 0（週比 -100%，前 7 天 8；近 28 天 9）；Bing 近似（不是問 ChatGPT 的結果）：10 個重點問題中 1 個在 Bing 前 10、0 個前 3、9 個 Bing 沒有曝光，有曝光的平均名次 4，目標頁 Bing 已抓 6/6；實測：還沒有登記"
   },
   "targetTrend": {
-    "range": "2026-12-18..2026-12-24",
-    "prevRange": "2026-12-11..2026-12-17",
+    "range": "2026-12-19..2026-12-25",
+    "prevRange": "2026-12-12..2026-12-18",
     "rows": [
       {
         "query": "weiqi kids",
@@ -4009,9 +3997,9 @@
       {
         "query": "puct",
         "pinned": true,
-        "position": 3.5454545454545454,
-        "prevPosition": 3.1666666666666665,
-        "impressions": 11,
+        "position": 4.25,
+        "prevPosition": 3.1052631578947367,
+        "impressions": 8,
         "clicks": 0,
         "ctr": 0
       },
@@ -4036,11 +4024,11 @@
       {
         "query": "katago",
         "pinned": true,
-        "position": 10,
-        "prevPosition": 10.333333333333334,
+        "position": 11.142857142857142,
+        "prevPosition": 4,
         "impressions": 7,
-        "clicks": 2,
-        "ctr": 0.2857142857142857
+        "clicks": 1,
+        "ctr": 0.14285714285714285
       },
       {
         "query": "圍棋ai",
@@ -4063,44 +4051,44 @@
       {
         "query": "姜封豪診所",
         "pinned": false,
-        "position": 11.770833333333334,
-        "prevPosition": 10.983333333333333,
-        "impressions": 96,
+        "position": 11.80232558139535,
+        "prevPosition": 11.315068493150685,
+        "impressions": 86,
         "clicks": 0,
         "ctr": 0
       },
       {
         "query": "katago 安裝",
         "pinned": false,
-        "position": 1.3076923076923077,
-        "prevPosition": 3.3333333333333335,
-        "impressions": 26,
+        "position": 1.3870967741935485,
+        "prevPosition": 3.076923076923077,
+        "impressions": 31,
         "clicks": 2,
-        "ctr": 0.07692307692307693
+        "ctr": 0.06451612903225806
       },
       {
         "query": "姜封豪",
         "pinned": false,
-        "position": 9.736842105263158,
-        "prevPosition": 7.363636363636363,
-        "impressions": 19,
+        "position": 9.777777777777779,
+        "prevPosition": 7.46875,
+        "impressions": 18,
         "clicks": 0,
         "ctr": 0
       },
       {
         "query": "姜豐豪",
         "pinned": false,
-        "position": 8.9,
-        "prevPosition": null,
-        "impressions": 10,
+        "position": 8.857142857142858,
+        "prevPosition": 9,
+        "impressions": 7,
         "clicks": 0,
         "ctr": 0
       },
       {
-        "query": "林新為",
+        "query": "潘天健",
         "pinned": false,
-        "position": 4.166666666666666,
-        "prevPosition": null,
+        "position": 8.666666666666668,
+        "prevPosition": 7.7272727272727275,
         "impressions": 6,
         "clicks": 0,
         "ctr": 0
@@ -4115,28 +4103,28 @@
         "ctr": 0
       },
       {
-        "query": "潘天健",
+        "query": "katago 電腦 版",
         "pinned": false,
-        "position": 9.2,
-        "prevPosition": 7.571428571428571,
+        "position": 4.4,
+        "prevPosition": 4,
+        "impressions": 5,
+        "clicks": 1,
+        "ctr": 0.2
+      },
+      {
+        "query": "林新為",
+        "pinned": false,
+        "position": 4.8,
+        "prevPosition": 1,
         "impressions": 5,
         "clicks": 0,
         "ctr": 0
       },
       {
-        "query": "katago 電腦 版",
-        "pinned": false,
-        "position": 3.25,
-        "prevPosition": 7,
-        "impressions": 4,
-        "clicks": 1,
-        "ctr": 0.25
-      },
-      {
         "query": "katago 下載",
         "pinned": false,
         "position": 1.5,
-        "prevPosition": 4.666666666666666,
+        "prevPosition": 4.571428571428571,
         "impressions": 4,
         "clicks": 0,
         "ctr": 0
@@ -4152,2021 +4140,9 @@
       }
     ]
   },
-  "trends": {
-    "schemaVersion": 1,
-    "enabled": true,
-    "date": "2026-12-28",
-    "generatedAt": "2026-12-27T20:35:30.159Z",
-    "methodology": {
-      "external": "Google Trends Trending Now RSS（熱門）＋ Bing Webmaster GetQueryStats（本站 Bing 查詢）",
-      "siteEvidence": "Google Search Console targetTrend（本站查詢的上升／新出現訊號）",
-      "threshold": 55,
-      "note": "分數是內容審核排序，不是搜尋量預測；自動佇列只收 autoEligible；法規事實與個人健康判斷永遠需要人工查證。"
-    },
-    "sources": [
-      {
-        "id": "google-trends",
-        "engine": "google",
-        "kind": "hot",
-        "status": "ok",
-        "url": "https://trends.google.com/trending/rss?geo=TW",
-        "geo": "TW",
-        "items": [
-          {
-            "id": "google-trends:水晶宮 對 兵工廠:0",
-            "query": "水晶宮 對 兵工廠",
-            "approxTraffic": "100+",
-            "approxTrafficNumber": 100,
-            "publishedAt": "2026-12-27T19:30:00.000Z",
-            "link": "https://trends.google.com/trending/rss?geo=TW",
-            "news": [
-              {
-                "title": "足球運彩分析》12/28 兵工廠力拚拉開榜首距離 水晶宮多場不敗仍陷降級區",
-                "source": "Yahoo運動",
-                "url": "https://tw.sports.yahoo.com/news/%E8%B6%B3%E7%90%83%E9%81%8B%E5%BD%A9%E5%88%86%E6%9E%90%E3%80%8B1228-%E5%85%B5%E5%B7%A5%E5%BB%A0%E5%8A%9B%E6%8B%9A%E6%8B%89%E9%96%8B%E6%A6%9C%E9%A6%96%E8%B7%9D%E9%9B%A2-%E6%B0%B4%E6%99%B6%E5%AE%AE%E5%A4%9A%E5%A0%B4%E4%B8%8D%E6%95%97%E4%BB%8D%E9%99%B7%E9%99%8D%E7%B4%9A%E5%8D%80-092621347.html"
-              },
-              {
-                "title": "倫敦打吡！水晶宮靠守細盤袋住「仙」",
-                "source": "波經",
-                "url": "https://football.on.cc/%E8%B6%B3%E7%90%83%E5%BF%AB%E8%A8%8A/bkn-20261227180236604-1227_00882_001/%E5%80%AB%E6%95%A6%E6%89%93%E5%90%A1%EF%BC%81%E6%B0%B4%E6%99%B6%E5%AE%AE%E9%9D%A0%E5%AE%88%E7%B4%B0%E7%9B%A4%E8%A2%8B%E4%BD%8F%E3%80%8C%E4%BB%99%E3%80%8D"
-              },
-              {
-                "title": "阿森納vs水晶宮直播_阿森納對水晶宮比賽直播線上看與交鋒戰績",
-                "source": "懂球帝",
-                "url": "https://m.dongqiudi.com/tw/zhibo/duizhen/50000513-50000532"
-              }
-            ]
-          },
-          {
-            "id": "google-trends:曼聯:1",
-            "query": "曼聯",
-            "approxTraffic": "200+",
-            "approxTrafficNumber": 200,
-            "publishedAt": "2026-12-27T18:20:00.000Z",
-            "link": "https://trends.google.com/trending/rss?geo=TW",
-            "news": [
-              {
-                "title": "[流言板]波切蒂诺：不能被一场胜利就冲昏头脑，曼联还得继续努力",
-                "source": "虎扑体育网",
-                "url": "https://m.hupu.com/bbs/644973419.html"
-              },
-              {
-                "title": "8场仅1胜！曼联高层不满波帅表现 未来2场成保级关键",
-                "source": "搜狐网",
-                "url": "https://m.sohu.com/a/1120030502_548711?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334"
-              },
-              {
-                "title": "拜仁有意拉师傅？波帅：他对我们很重要，目前不讨论冬窗离队可能",
-                "source": "直播吧",
-                "url": "https://news.zhibo8.com/zuqiu/2026-12-28/6b316b519bcc1native.htm"
-              }
-            ]
-          },
-          {
-            "id": "google-trends:man utd đấu với nottm forest:2",
-            "query": "man utd đấu với nottm forest",
-            "approxTraffic": "200+",
-            "approxTrafficNumber": 200,
-            "publishedAt": "2026-12-27T16:50:00.000Z",
-            "link": "https://trends.google.com/trending/rss?geo=TW",
-            "news": [
-              {
-                "title": "Bruno Fernandes có 19 đường kiến tạo, Man United thắng Nottingham Forest 2-0 để rời vùng nguy hiểm",
-                "source": "懂球帝",
-                "url": "https://m.dongqiudi.com/vi/news/533398"
-              },
-              {
-                "title": "Cunha lỡ trận MU gặp Nottingham Forest vì chấn thương và ốm",
-                "source": "yeuthethao.net.vn",
-                "url": "https://yeuthethao.net.vn/cunha-lo-tran-mu-gap-nottingham-forest-vi-chan-thuong-va-om-d907837.html"
-              },
-              {
-                "title": "Rashford phá lời nguyền kéo dài 756 ngày tại MU",
-                "source": "Thể Thao 247",
-                "url": "https://thethao247.vn/426-rashford-pha-loi-nguyen-keo-dai-756-ngay-tai-mu-c2-d453606.html"
-              }
-            ]
-          },
-          {
-            "id": "google-trends:twitch:3",
-            "query": "twitch",
-            "approxTraffic": "200+",
-            "approxTrafficNumber": 200,
-            "publishedAt": "2026-12-27T16:50:00.000Z",
-            "link": "https://trends.google.com/trending/rss?geo=TW",
-            "news": [
-              {
-                "title": "Winter Twitch Drops Campaign in Escape from Tarkov and Tarkov: Arena",
-                "source": "EscapeFromTarkov.com",
-                "url": "https://www.escapefromtarkov.com/news/id/429"
-              },
-              {
-                "title": "How to get the free Holiday 2026 gift in Escape from Tarkov",
-                "source": "Yahoo Tech",
-                "url": "https://tech.yahoo.com/gaming/articles/free-holiday-2026-gift-escape-180825215.html"
-              },
-              {
-                "title": "Escape from Tarkov Winter Twitch Drops: Loot and New Seasonal Quests",
-                "source": "space4games",
-                "url": "https://space4games.com/en/games-en/escape-from-tarkov-winter-twitch-drops-quests-2027/"
-              }
-            ]
-          },
-          {
-            "id": "google-trends:man utd vs nottingham forest:4",
-            "query": "man utd vs nottingham forest",
-            "approxTraffic": "500+",
-            "approxTrafficNumber": 500,
-            "publishedAt": "2026-12-27T16:40:00.000Z",
-            "link": "https://trends.google.com/trending/rss?geo=TW",
-            "news": [
-              {
-                "title": "Manchester United 2-0 Nottingham Forest: Marcus Rashford on target in victory",
-                "source": "BBC",
-                "url": "https://www.bbc.com/sport/football/live/cqkggn2yv8mgt"
-              },
-              {
-                "title": "Manchester United 2-0 Nottingham Forest: Premier League – as it happened",
-                "source": "The Guardian",
-                "url": "https://www.theguardian.com/football/live/2026/dec/27/manchester-united-v-nottingham-forest-premier-league-live"
-              },
-              {
-                "title": "Maguire: Man Utd fans are always with us through the tough times",
-                "source": "Yahoo Sports",
-                "url": "https://sports.yahoo.com/soccer/articles/maguire-man-utd-fans-always-193300054.html"
-              }
-            ]
-          },
-          {
-            "id": "google-trends:แมนยู พบ ฟอเรสต์:5",
-            "query": "แมนยู พบ ฟอเรสต์",
-            "approxTraffic": "200+",
-            "approxTrafficNumber": 200,
-            "publishedAt": "2026-12-27T16:40:00.000Z",
-            "link": "https://trends.google.com/trending/rss?geo=TW",
-            "news": [
-              {
-                "title": "หนีบ๊วยสำเร็จ แมนยู เปิดบ้านอัด ฟอเรสต์ - ทะยานขึ้นอันดับ 17 ตาราง พรีเมียร์ลีก | Khaosod",
-                "source": "LINE TODAY",
-                "url": "https://today.line.me/th/v3/article/60meDqB"
-              },
-              {
-                "title": "Pochettino ยืนยัน Lisandro Martinez และ Matthijs de Ligt พลาดเกมแมนฯ ยูไนเต็ดพบ Nottingham Forest",
-                "source": "懂球帝",
-                "url": "https://m.dongqiudi.com/th/news/524437"
-              },
-              {
-                "title": "สำลักความสุข! โปเช็ตติโน่ ปลื้มฟอร์มแมนยู, ชม แรชฟอร์ด แข้งคนสำคัญ",
-                "source": "Siamsport",
-                "url": "https://www.siamsport.co.th/football-international/premierleague/113790/"
-              }
-            ]
-          },
-          {
-            "id": "google-trends:曼聯 對 諾丁漢森林:6",
-            "query": "曼聯 對 諾丁漢森林",
-            "approxTraffic": "1000+",
-            "approxTrafficNumber": 1000,
-            "publishedAt": "2026-12-27T16:00:00.000Z",
-            "link": "https://trends.google.com/trending/rss?geo=TW",
-            "news": [
-              {
-                "title": "足球運彩分析》12/28 曼聯傷兵滿營仍在降級區掙扎 森林Delap狀態火燙",
-                "source": "Yahoo運動",
-                "url": "https://tw.sports.yahoo.com/news/%E8%B6%B3%E7%90%83%E9%81%8B%E5%BD%A9%E5%88%86%E6%9E%90%E3%80%8B1228-%E6%9B%BC%E8%81%AF%E5%82%B7%E5%85%B5%E6%BB%BF%E7%87%9F%E4%BB%8D%E5%9C%A8%E9%99%8D%E7%B4%9A%E5%8D%80%E6%8E%99%E6%89%8E-%E6%A3%AE%E6%9E%97delap%E7%8B%80%E6%85%8B%E7%81%AB%E7%87%99-082540715.html"
-              },
-              {
-                "title": "足球智庫／曼聯2勝對手都是升班馬 森林5連不敗拼受讓 | Go Goal 勁球網",
-                "source": "LINE TODAY",
-                "url": "https://today.line.me/tw/v3/article/PGYpNor"
-              },
-              {
-                "title": "英超｜曼聯6主力傷缺殘陣迎戰森林 迪歷特利辛度無緣復出 普捷天奴護級添隱憂",
-                "source": "星島頭條",
-                "url": "https://www.stheadline.com/football-news/3652294/%E6%9B%BC%E8%81%AF%E5%B0%8D%E8%AB%BE%E5%AE%9A%E5%92%B8%E6%A3%AE%E6%9E%97now621%E5%8F%B0%E6%B7%B1%E5%A4%9C030%E7%9B%B4%E6%92%AD%E7%B4%85%E9%AD%946%E5%90%8D%E4%B8%BB%E5%B0%87%E9%AB%98%E6%8E%9B%E5%85%8D%E6%88%B0%E7%89%8C-%E4%BB%8A%E6%99%9A%E6%AE%98%E9%99%A3%E4%B8%BB%E5%A0%B4%E8%BF%8E%E6%88%B0%E6%A3%AE%E6%9E%97"
-              }
-            ]
-          },
-          {
-            "id": "google-trends:toyz:7",
-            "query": "toyz",
-            "approxTraffic": "500+",
-            "approxTrafficNumber": 500,
-            "publishedAt": "2026-12-27T16:00:00.000Z",
-            "link": "https://trends.google.com/trending/rss?geo=TW",
-            "news": []
-          },
-          {
-            "id": "google-trends:楊謹華懷孕:8",
-            "query": "楊謹華懷孕",
-            "approxTraffic": "100+",
-            "approxTrafficNumber": 100,
-            "publishedAt": "2026-12-27T15:50:00.000Z",
-            "link": "https://trends.google.com/trending/rss?geo=TW",
-            "news": [
-              {
-                "title": "劉以豪狂操肌體脂9.6 聽楊謹華懷孕秒結巴",
-                "source": "自由娛樂",
-                "url": "https://ent.ltn.com.tw/news/paper/1783749"
-              },
-              {
-                "title": "楊謹華美國待產全公司嘴超緊！劉以豪氣音反應好微妙",
-                "source": "噓！星聞",
-                "url": "https://stars.udn.com/star/story/10089/9963716"
-              },
-              {
-                "title": "師姐楊謹華傳出懷孕喜訊！劉以豪裝傻回應 急拿經紀人當擋箭牌",
-                "source": "TVBS新聞",
-                "url": "https://news.tvbs.com.tw/entertainment/4070966"
-              }
-            ]
-          },
-          {
-            "id": "google-trends:渣打 銀行:9",
-            "query": "渣打 銀行",
-            "approxTraffic": "2000+",
-            "approxTrafficNumber": 2000,
-            "publishedAt": "2026-12-27T15:40:00.000Z",
-            "link": "https://trends.google.com/trending/rss?geo=TW",
-            "news": []
-          }
-        ],
-        "itemCount": 10
-      },
-      {
-        "id": "bing-webmaster",
-        "engine": "bing",
-        "kind": "site-rising",
-        "status": "ok",
-        "siteUrl": "https://www.weiqi.kids/",
-        "hostFilter": "www.weiqi.kids",
-        "freshness": "Bing Webmaster API 官方說明標示資料約每週更新",
-        "items": [
-          {
-            "id": "bing-webmaster:圍棋術語:0",
-            "query": "圍棋術語",
-            "date": "2026-07-24T00:00:00.000Z",
-            "impressions": 19,
-            "clicks": 0,
-            "position": 8,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:https://katagotraining.org/networks/:1",
-            "query": "https://katagotraining.org/networks/",
-            "date": "2026-07-31T00:00:00.000Z",
-            "impressions": 8,
-            "clicks": 0,
-            "position": 8,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct:2",
-            "query": "puct",
-            "date": "2026-05-29T00:00:00.000Z",
-            "impressions": 8,
-            "clicks": 0,
-            "position": 7,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:kata1-zhizi-b40c768nbt:3",
-            "query": "kata1-zhizi-b40c768nbt",
-            "date": "2026-07-17T00:00:00.000Z",
-            "impressions": 6,
-            "clicks": 0,
-            "position": 9,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct:4",
-            "query": "puct",
-            "date": "2026-05-22T00:00:00.000Z",
-            "impressions": 6,
-            "clicks": 0,
-            "position": 6,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct:5",
-            "query": "puct",
-            "date": "2026-06-12T00:00:00.000Z",
-            "impressions": 6,
-            "clicks": 0,
-            "position": 7,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:katago distributed training:6",
-            "query": "katago distributed training",
-            "date": "2026-10-30T00:00:00.000Z",
-            "impressions": 6,
-            "clicks": 0,
-            "position": 8.3,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:https://katagotraining.org/networks/:7",
-            "query": "https://katagotraining.org/networks/",
-            "date": "2026-08-21T00:00:00.000Z",
-            "impressions": 5,
-            "clicks": 0,
-            "position": 9,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct formula:8",
-            "query": "puct formula",
-            "date": "2026-10-16T00:00:00.000Z",
-            "impressions": 5,
-            "clicks": 2,
-            "position": 1.2,
-            "clickPosition": -1
-          },
-          {
-            "id": "bing-webmaster:潘天健:9",
-            "query": "潘天健",
-            "date": "2026-06-19T00:00:00.000Z",
-            "impressions": 5,
-            "clicks": 0,
-            "position": 8,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:kata1-zhizi-b40c768nbt-s11272m-d5935m:10",
-            "query": "kata1-zhizi-b40c768nbt-s11272m-d5935m",
-            "date": "2026-08-07T00:00:00.000Z",
-            "impressions": 4,
-            "clicks": 0,
-            "position": 9,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:https://githubproxy.cc/https://media.katagotraining.org/downloads/kata1-zhizi-b40c768nbt-s11272m-d5935m.bin.gz:11",
-            "query": "https://githubproxy.cc/https://media.katagotraining.org/downloads/kata1-zhizi-b40c768nbt-s11272m-d5935m.bin.gz",
-            "date": "2026-08-07T00:00:00.000Z",
-            "impressions": 4,
-            "clicks": 0,
-            "position": 5,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:https://katagotraining.org/networks/:12",
-            "query": "https://katagotraining.org/networks/",
-            "date": "2026-08-28T00:00:00.000Z",
-            "impressions": 4,
-            "clicks": 0,
-            "position": 8,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:https://ghproxy.com/https://media.katagotraining.org/uploaded/networks/models/kata1/b18c384nbt-s7709731840-d2715431527.bin.gz:13",
-            "query": "https://ghproxy.com/https://media.katagotraining.org/uploaded/networks/models/kata1/b18c384nbt-s7709731840-d2715431527.bin.gz",
-            "date": "2026-08-28T00:00:00.000Z",
-            "impressions": 4,
-            "clicks": 0,
-            "position": 8,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct:14",
-            "query": "puct",
-            "date": "2026-05-08T00:00:00.000Z",
-            "impressions": 4,
-            "clicks": 0,
-            "position": 6,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct:15",
-            "query": "puct",
-            "date": "2026-06-05T00:00:00.000Z",
-            "impressions": 4,
-            "clicks": 0,
-            "position": 8,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:c puct怎么选:16",
-            "query": "c puct怎么选",
-            "date": "2026-08-21T00:00:00.000Z",
-            "impressions": 4,
-            "clicks": 1,
-            "position": 4.5,
-            "clickPosition": -1
-          },
-          {
-            "id": "bing-webmaster:围棋里机器人神之一手是哪步棋:17",
-            "query": "围棋里机器人神之一手是哪步棋",
-            "date": "2026-08-28T00:00:00.000Z",
-            "impressions": 4,
-            "clicks": 0,
-            "position": 4,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:黃子彥校長:18",
-            "query": "黃子彥校長",
-            "date": "2026-05-29T00:00:00.000Z",
-            "impressions": 4,
-            "clicks": 0,
-            "position": 4,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:chinese, japanese, korean, tromp-taylor, aga, chinese-ogs, new-zealand, bga, stone-scoring, aga-button:19",
-            "query": "chinese, japanese, korean, tromp-taylor, aga, chinese-ogs, new-zealand, bga, stone-scoring, aga-button",
-            "date": "2026-08-07T00:00:00.000Z",
-            "impressions": 4,
-            "clicks": 0,
-            "position": 8,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:kata1-zhizi-b40c768nbt-s11272m-d5935m:20",
-            "query": "kata1-zhizi-b40c768nbt-s11272m-d5935m",
-            "date": "2026-07-17T00:00:00.000Z",
-            "impressions": 3,
-            "clicks": 0,
-            "position": 5,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:kata1-zhizi-b40c768nbt-fdx6c:21",
-            "query": "kata1-zhizi-b40c768nbt-fdx6c",
-            "date": "2026-07-24T00:00:00.000Z",
-            "impressions": 3,
-            "clicks": 0,
-            "position": 8,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:kata1-zhizi-b40c768nbt-s11272m-d5935m:22",
-            "query": "kata1-zhizi-b40c768nbt-s11272m-d5935m",
-            "date": "2026-07-31T00:00:00.000Z",
-            "impressions": 3,
-            "clicks": 0,
-            "position": 9,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:kata1-zhizi-b40c768nbt-s11272m-d5935m:23",
-            "query": "kata1-zhizi-b40c768nbt-s11272m-d5935m",
-            "date": "2026-08-14T00:00:00.000Z",
-            "impressions": 3,
-            "clicks": 0,
-            "position": 7,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:kata1-zhizi-b40c768nbt-s11272m-d5935m:24",
-            "query": "kata1-zhizi-b40c768nbt-s11272m-d5935m",
-            "date": "2026-08-21T00:00:00.000Z",
-            "impressions": 3,
-            "clicks": 0,
-            "position": 9,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct 公式:25",
-            "query": "puct 公式",
-            "date": "2026-04-10T00:00:00.000Z",
-            "impressions": 3,
-            "clicks": 0,
-            "position": 3,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct 公式:26",
-            "query": "puct 公式",
-            "date": "2026-06-19T00:00:00.000Z",
-            "impressions": 3,
-            "clicks": 0,
-            "position": 6,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct formula:27",
-            "query": "puct formula",
-            "date": "2026-07-17T00:00:00.000Z",
-            "impressions": 3,
-            "clicks": 0,
-            "position": 9,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct是什么:28",
-            "query": "puct是什么",
-            "date": "2026-08-14T00:00:00.000Z",
-            "impressions": 3,
-            "clicks": 0,
-            "position": 8.7,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct reward:29",
-            "query": "puct reward",
-            "date": "2026-10-30T00:00:00.000Z",
-            "impressions": 3,
-            "clicks": 1,
-            "position": 2,
-            "clickPosition": -1
-          },
-          {
-            "id": "bing-webmaster:mcts formula:30",
-            "query": "mcts formula",
-            "date": "2026-11-13T00:00:00.000Z",
-            "impressions": 3,
-            "clicks": 0,
-            "position": 6,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct:31",
-            "query": "puct",
-            "date": "2026-11-20T00:00:00.000Z",
-            "impressions": 3,
-            "clicks": 0,
-            "position": 7,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct formula:32",
-            "query": "puct formula",
-            "date": "2026-12-18T00:00:00.000Z",
-            "impressions": 3,
-            "clicks": 0,
-            "position": 1,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:圍棋術語:33",
-            "query": "圍棋術語",
-            "date": "2026-04-10T00:00:00.000Z",
-            "impressions": 3,
-            "clicks": 0,
-            "position": 7,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:圍棋術語:34",
-            "query": "圍棋術語",
-            "date": "2026-05-22T00:00:00.000Z",
-            "impressions": 3,
-            "clicks": 0,
-            "position": 9,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:圍棋術語:35",
-            "query": "圍棋術語",
-            "date": "2026-09-04T00:00:00.000Z",
-            "impressions": 3,
-            "clicks": 0,
-            "position": 10,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct是什么:36",
-            "query": "puct是什么",
-            "date": "2026-06-05T00:00:00.000Z",
-            "impressions": 3,
-            "clicks": 0,
-            "position": 4,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct公式:37",
-            "query": "puct公式",
-            "date": "2026-06-19T00:00:00.000Z",
-            "impressions": 3,
-            "clicks": 0,
-            "position": 6,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct 算法 是什么:38",
-            "query": "puct 算法 是什么",
-            "date": "2026-08-14T00:00:00.000Z",
-            "impressions": 3,
-            "clicks": 0,
-            "position": 6,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:katago distributed training:39",
-            "query": "katago distributed training",
-            "date": "2026-09-04T00:00:00.000Z",
-            "impressions": 3,
-            "clicks": 0,
-            "position": 9,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:katago-metal-ios-demo 源代码:40",
-            "query": "katago-metal-ios-demo 源代码",
-            "date": "2026-09-04T00:00:00.000Z",
-            "impressions": 3,
-            "clicks": 0,
-            "position": 6,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:katago程式分析:41",
-            "query": "katago程式分析",
-            "date": "2026-04-24T00:00:00.000Z",
-            "impressions": 3,
-            "clicks": 2,
-            "position": 3,
-            "clickPosition": -1
-          },
-          {
-            "id": "bing-webmaster:champion go weiqi plays against ai:42",
-            "query": "champion go weiqi plays against ai",
-            "date": "2026-10-30T00:00:00.000Z",
-            "impressions": 3,
-            "clicks": 0,
-            "position": 10,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:圍棋的規則:43",
-            "query": "圍棋的規則",
-            "date": "2026-06-26T00:00:00.000Z",
-            "impressions": 3,
-            "clicks": 0,
-            "position": 5,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:顏怡璇:44",
-            "query": "顏怡璇",
-            "date": "2026-06-12T00:00:00.000Z",
-            "impressions": 3,
-            "clicks": 0,
-            "position": 5,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:katago安裝教學:45",
-            "query": "katago安裝教學",
-            "date": "2026-04-03T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 6,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:https://katagotraining.org/networks/kata1-b40c256-s10382453504-d2531003754.bin.gz:46",
-            "query": "https://katagotraining.org/networks/kata1-b40c256-s10382453504-d2531003754.bin.gz",
-            "date": "2026-04-17T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 7,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:kata1-zhizi-b40c768nbt-fdx6c:47",
-            "query": "kata1-zhizi-b40c768nbt-fdx6c",
-            "date": "2026-06-05T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 8,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:\"https://github.com/lightvector/katago\":48",
-            "query": "\"https://github.com/lightvector/katago\"",
-            "date": "2026-06-12T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 6,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:kata1-zhizi-b40c768nbt-s11272m-d5935m:49",
-            "query": "kata1-zhizi-b40c768nbt-s11272m-d5935m",
-            "date": "2026-06-19T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 5,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:https://katagotraining.org/:50",
-            "query": "https://katagotraining.org/",
-            "date": "2026-06-26T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 5,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:katago 安裝:51",
-            "query": "katago 安裝",
-            "date": "2026-07-17T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 4,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:katago 13路設置:52",
-            "query": "katago 13路設置",
-            "date": "2026-07-17T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 9,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:kata1-zhizi-b40c768nbt-s11272m-d5935m.bin.gz 申真谞:53",
-            "query": "kata1-zhizi-b40c768nbt-s11272m-d5935m.bin.gz 申真谞",
-            "date": "2026-07-24T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 7,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:zhizi-b40c768nbt-s11272m:54",
-            "query": "zhizi-b40c768nbt-s11272m",
-            "date": "2026-07-24T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 10,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:kata1-zhizi-b40c768nbt-s11272m-d5935m.bin.gz:55",
-            "query": "kata1-zhizi-b40c768nbt-s11272m-d5935m.bin.gz",
-            "date": "2026-07-31T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 8,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:https://media.katagotraining.org/uploaded/networks/models/kata1/kata1-zhizi-b40c768nbt-s11272m-d5935m.bin.gz:56",
-            "query": "https://media.katagotraining.org/uploaded/networks/models/kata1/kata1-zhizi-b40c768nbt-s11272m-d5935m.bin.gz",
-            "date": "2026-07-31T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 6,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:下katago-v1.15.x-cuda12.x-windows-x64 bs50:57",
-            "query": "下katago-v1.15.x-cuda12.x-windows-x64 bs50",
-            "date": "2026-08-21T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 10,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:https://media.katagotraining.org/uploaded/networks/models/kata1/b18c384nbt-s7709731840-d2715431527.bin.gz:58",
-            "query": "https://media.katagotraining.org/uploaded/networks/models/kata1/b18c384nbt-s7709731840-d2715431527.bin.gz",
-            "date": "2026-08-28T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 10,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:katago下載:59",
-            "query": "katago下載",
-            "date": "2026-09-18T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 9,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:kata1-zhizi-b40c768nbt-fdx6d:60",
-            "query": "kata1-zhizi-b40c768nbt-fdx6d",
-            "date": "2026-09-25T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 9,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:install katago engine:61",
-            "query": "install katago engine",
-            "date": "2026-10-30T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 10,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:[https://media.katagotraining.org/uploaded/networks/models/kata1/kata1-tf3-b11c768-s12501m-d6467m.bin.gz](https://media.katagotraining.org/uploaded/networks/models/kata1/kata1-tf3-b11c768-s12501m-d6467m.bin.gz)katago dis...:62",
-            "query": "[https://media.katagotraining.org/uploaded/networks/models/kata1/kata1-tf3-b11c768-s12501m-d6467m.bin.gz](https://media.katagotraining.org/uploaded/networks/models/kata1/kata1-tf3-b11c768-s12501m-d6467m.bin.gz)katago dis...",
-            "date": "2026-11-06T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 7,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:katago github releases 繁體中文:63",
-            "query": "katago github releases 繁體中文",
-            "date": "2026-11-13T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 5,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:安裝 katago:64",
-            "query": "安裝 katago",
-            "date": "2026-11-13T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 8,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct 公式:65",
-            "query": "puct 公式",
-            "date": "2026-04-17T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 1,
-            "position": 2,
-            "clickPosition": -1
-          },
-          {
-            "id": "bing-webmaster:mcts 搜索和 puct 探索因子:66",
-            "query": "mcts 搜索和 puct 探索因子",
-            "date": "2026-04-24T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 4,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:score(s,a)=q(s,a)+c puct ⋅p(s,a)⋅ 1+n(s,a) n(s):67",
-            "query": "score(s,a)=q(s,a)+c  puct ​  ⋅p(s,a)⋅  1+n(s,a) n(s) ​   ​",
-            "date": "2026-05-08T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 1,
-            "position": 4,
-            "clickPosition": -1
-          },
-          {
-            "id": "bing-webmaster:puct:68",
-            "query": "puct",
-            "date": "2026-05-15T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 8,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct 公式:69",
-            "query": "puct 公式",
-            "date": "2026-05-22T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 4,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct 公式:70",
-            "query": "puct 公式",
-            "date": "2026-06-05T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 10,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct:71",
-            "query": "puct",
-            "date": "2026-06-19T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 6.5,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct 公式:72",
-            "query": "puct 公式",
-            "date": "2026-07-10T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 9,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct公式 围棋:73",
-            "query": "puct公式 围棋",
-            "date": "2026-08-07T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 4.5,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct 公式:74",
-            "query": "puct 公式",
-            "date": "2026-10-30T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 8,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct 公式:75",
-            "query": "puct 公式",
-            "date": "2026-11-13T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 8,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:uct和puct公式:76",
-            "query": "uct和puct公式",
-            "date": "2026-11-20T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 8,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:policy-value model → puct → self-play → (s, π, z) → policy-value optimisation:77",
-            "query": "policy-value model → puct → self-play → (s, π, z) → policy-value optimisation",
-            "date": "2026-10-23T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 3,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct algorithm:78",
-            "query": "puct algorithm",
-            "date": "2026-10-23T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 8,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct formula:79",
-            "query": "puct formula",
-            "date": "2026-10-23T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 4.5,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct mcts explained:80",
-            "query": "puct mcts explained",
-            "date": "2026-10-30T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 2,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct 计算:81",
-            "query": "puct 计算",
-            "date": "2026-11-06T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 8,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct formula:82",
-            "query": "puct formula",
-            "date": "2026-11-06T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 2,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:uct vs puct:83",
-            "query": "uct vs puct",
-            "date": "2026-11-13T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 3,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:mcts puct:84",
-            "query": "mcts puct",
-            "date": "2026-11-13T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 4,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct mcts:85",
-            "query": "puct mcts",
-            "date": "2026-12-04T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 5,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct in agent:86",
-            "query": "puct in agent",
-            "date": "2026-12-11T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 9,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct formula:87",
-            "query": "puct formula",
-            "date": "2026-12-11T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 2,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:圍棋用語:88",
-            "query": "圍棋用語",
-            "date": "2026-04-17T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 7,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:棋盤用語:89",
-            "query": "棋盤用語",
-            "date": "2026-06-26T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 7,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:圍棋術語對照表:90",
-            "query": "圍棋術語對照表",
-            "date": "2026-09-04T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 7,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:從圍棋出來的日常用語:91",
-            "query": "從圍棋出來的日常用語",
-            "date": "2026-09-18T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 4,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:圍棋術語:92",
-            "query": "圍棋術語",
-            "date": "2026-10-23T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 10,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:圍棋高目 小目位置:93",
-            "query": "圍棋高目 小目位置",
-            "date": "2026-11-06T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 10,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct公式:94",
-            "query": "puct公式",
-            "date": "2026-06-05T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 3,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct 预测:95",
-            "query": "puct 预测",
-            "date": "2026-08-14T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 7,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:puct公式:96",
-            "query": "puct公式",
-            "date": "2026-11-13T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 9,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:katago 模型使用的特徵有哪些:97",
-            "query": "katago 模型使用的特徵有哪些",
-            "date": "2026-05-22T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 3,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:katago selfplay:98",
-            "query": "katago selfplay",
-            "date": "2026-10-09T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 9,
-            "clickPosition": 0
-          },
-          {
-            "id": "bing-webmaster:katago distributied:99",
-            "query": "katago distributied",
-            "date": "2026-07-17T00:00:00.000Z",
-            "impressions": 2,
-            "clicks": 0,
-            "position": 6,
-            "clickPosition": 0
-          }
-        ],
-        "itemCount": 100
-      }
-    ],
-    "gsc": {
-      "status": "ok",
-      "range": "2026-12-18..2026-12-24",
-      "rowCount": 17
-    },
-    "summary": {
-      "rawExternalItems": 110,
-      "uniqueQueries": 85,
-      "eligible": 2,
-      "reviewOnly": 0,
-      "manualReview": 0,
-      "watch": 29,
-      "filtered": 76
-    },
-    "automation": {
-      "autoApplySafeCopy": true,
-      "maxAutoRefreshesPerDay": 2,
-      "allowNewPages": true,
-      "requireHumanApproval": false,
-      "requireExternalSignal": false
-    },
-    "candidates": [
-      {
-        "id": "trend-katago",
-        "query": "katago",
-        "normalizedQuery": "katago",
-        "score": 62,
-        "status": "eligible",
-        "autoEligible": true,
-        "action": "refresh-existing-page",
-        "hot": false,
-        "rising": true,
-        "riskFlags": [],
-        "matchedTopics": [
-          {
-            "id": "katago",
-            "label": "KataGo 圍棋 AI",
-            "url": "https://www.weiqi.kids/docs/tech/",
-            "terms": [
-              "katago"
-            ]
-          }
-        ],
-        "matchedTerms": [
-          "katago"
-        ],
-        "targetUrl": "https://www.weiqi.kids/docs/tech/",
-        "signals": {
-          "sources": [],
-          "external": [],
-          "gsc": {
-            "position": 10,
-            "previousPosition": 10.333333333333334,
-            "impressions": 7,
-            "clicks": 2,
-            "ctr": 0.2857142857142857
-          }
-        },
-        "why": [
-          "本站 Google 搜尋位置正在上升或剛出現",
-          "對應既有頁面「KataGo 圍棋 AI」"
-        ],
-        "previousExternalCount": 0,
-        "patch": {
-          "mode": "safe-copy-plus-fact-review",
-          "safeFiles": [
-            "docs/tech/index.md"
-          ],
-          "protectedFiles": [
-            "i18n/**",
-            "docs/about/**",
-            "docusaurus.config.js",
-            "sidebars.js",
-            "src/**",
-            "static/**"
-          ],
-          "instructions": "可以自動優化安全的閱讀動線與入口文字；來源查證失敗就不寫。"
-        }
-      },
-      {
-        "id": "trend-alphago-圍棋",
-        "query": "alphago 圍棋",
-        "normalizedQuery": "alphago 圍棋",
-        "score": 60,
-        "status": "eligible",
-        "autoEligible": true,
-        "action": "refresh-existing-page",
-        "hot": false,
-        "rising": true,
-        "riskFlags": [],
-        "matchedTopics": [
-          {
-            "id": "alphago",
-            "label": "AlphaGo",
-            "url": "https://www.weiqi.kids/docs/alphago/",
-            "terms": [
-              "alphago"
-            ]
-          },
-          {
-            "id": "new-article",
-            "label": "新圍棋主題文章",
-            "url": null,
-            "terms": [
-              "圍棋"
-            ]
-          }
-        ],
-        "matchedTerms": [
-          "alphago",
-          "圍棋"
-        ],
-        "targetUrl": "https://www.weiqi.kids/docs/alphago/",
-        "signals": {
-          "sources": [],
-          "external": [],
-          "gsc": {
-            "position": 1,
-            "previousPosition": null,
-            "impressions": 2,
-            "clicks": 0,
-            "ctr": 0
-          }
-        },
-        "why": [
-          "本站 Google 搜尋位置正在上升或剛出現",
-          "對應既有頁面「AlphaGo」"
-        ],
-        "previousExternalCount": 0,
-        "patch": {
-          "mode": "safe-copy-plus-fact-review",
-          "safeFiles": [
-            "docs/alphago/index.md"
-          ],
-          "protectedFiles": [
-            "i18n/**",
-            "docs/about/**",
-            "docusaurus.config.js",
-            "sidebars.js",
-            "src/**",
-            "static/**"
-          ],
-          "instructions": "可以自動優化安全的閱讀動線與入口文字；來源查證失敗就不寫。"
-        }
-      }
-    ],
-    "rejected": [
-      {
-        "id": "trend-katago-下載",
-        "query": "katago 下載",
-        "normalizedQuery": "katago 下載",
-        "score": 56,
-        "status": "eligible",
-        "autoEligible": true,
-        "action": "refresh-existing-page",
-        "hot": false,
-        "rising": true,
-        "riskFlags": [],
-        "matchedTopics": [
-          {
-            "id": "katago",
-            "label": "KataGo 圍棋 AI",
-            "url": "https://www.weiqi.kids/docs/tech/",
-            "terms": [
-              "katago"
-            ]
-          }
-        ],
-        "matchedTerms": [
-          "katago"
-        ],
-        "targetUrl": "https://www.weiqi.kids/docs/tech/",
-        "signals": {
-          "sources": [],
-          "external": [],
-          "gsc": {
-            "position": 1.5,
-            "previousPosition": 4.666666666666666,
-            "impressions": 4,
-            "clicks": 0,
-            "ctr": 0
-          }
-        },
-        "why": [
-          "本站 Google 搜尋位置正在上升或剛出現",
-          "對應既有頁面「KataGo 圍棋 AI」"
-        ],
-        "previousExternalCount": 0,
-        "patch": {
-          "mode": "safe-copy-plus-fact-review",
-          "safeFiles": [
-            "docs/tech/index.md"
-          ],
-          "protectedFiles": [
-            "i18n/**",
-            "docs/about/**",
-            "docusaurus.config.js",
-            "sidebars.js",
-            "src/**",
-            "static/**"
-          ],
-          "instructions": "可以自動優化安全的閱讀動線與入口文字；來源查證失敗就不寫。"
-        }
-      },
-      {
-        "id": "trend-katago-安裝",
-        "query": "katago 安裝",
-        "normalizedQuery": "katago 安裝",
-        "score": 56,
-        "status": "eligible",
-        "autoEligible": true,
-        "action": "refresh-existing-page",
-        "hot": false,
-        "rising": true,
-        "riskFlags": [],
-        "matchedTopics": [
-          {
-            "id": "katago",
-            "label": "KataGo 圍棋 AI",
-            "url": "https://www.weiqi.kids/docs/tech/",
-            "terms": [
-              "katago"
-            ]
-          }
-        ],
-        "matchedTerms": [
-          "katago"
-        ],
-        "targetUrl": "https://www.weiqi.kids/docs/tech/",
-        "signals": {
-          "sources": [
-            "bing-webmaster"
-          ],
-          "external": [
-            {
-              "source": "bing-webmaster",
-              "engine": "bing",
-              "kind": "site-rising",
-              "newInSource": false,
-              "impressions": 2,
-              "previousImpressions": 2,
-              "impressionDelta": 0,
-              "impressionGrowth": 0,
-              "traffic": null,
-              "publishedAt": "2026-07-17T00:00:00.000Z",
-              "url": "https://www.weiqi.kids/"
-            }
-          ],
-          "gsc": {
-            "position": 1.3076923076923077,
-            "previousPosition": 3.3333333333333335,
-            "impressions": 26,
-            "clicks": 2,
-            "ctr": 0.07692307692307693
-          }
-        },
-        "why": [
-          "本站 Google 搜尋位置正在上升或剛出現",
-          "對應既有頁面「KataGo 圍棋 AI」"
-        ],
-        "previousExternalCount": 1,
-        "patch": {
-          "mode": "safe-copy-plus-fact-review",
-          "safeFiles": [
-            "docs/tech/index.md"
-          ],
-          "protectedFiles": [
-            "i18n/**",
-            "docs/about/**",
-            "docusaurus.config.js",
-            "sidebars.js",
-            "src/**",
-            "static/**"
-          ],
-          "instructions": "可以自動優化安全的閱讀動線與入口文字；來源查證失敗就不寫。"
-        }
-      },
-      {
-        "id": "trend-katago-電腦-版",
-        "query": "katago 電腦 版",
-        "normalizedQuery": "katago 電腦 版",
-        "score": 56,
-        "status": "eligible",
-        "autoEligible": true,
-        "action": "refresh-existing-page",
-        "hot": false,
-        "rising": true,
-        "riskFlags": [],
-        "matchedTopics": [
-          {
-            "id": "katago",
-            "label": "KataGo 圍棋 AI",
-            "url": "https://www.weiqi.kids/docs/tech/",
-            "terms": [
-              "katago"
-            ]
-          }
-        ],
-        "matchedTerms": [
-          "katago"
-        ],
-        "targetUrl": "https://www.weiqi.kids/docs/tech/",
-        "signals": {
-          "sources": [],
-          "external": [],
-          "gsc": {
-            "position": 3.25,
-            "previousPosition": 7,
-            "impressions": 4,
-            "clicks": 1,
-            "ctr": 0.25
-          }
-        },
-        "why": [
-          "本站 Google 搜尋位置正在上升或剛出現",
-          "對應既有頁面「KataGo 圍棋 AI」"
-        ],
-        "previousExternalCount": 0,
-        "patch": {
-          "mode": "safe-copy-plus-fact-review",
-          "safeFiles": [
-            "docs/tech/index.md"
-          ],
-          "protectedFiles": [
-            "i18n/**",
-            "docs/about/**",
-            "docusaurus.config.js",
-            "sidebars.js",
-            "src/**",
-            "static/**"
-          ],
-          "instructions": "可以自動優化安全的閱讀動線與入口文字；來源查證失敗就不寫。"
-        }
-      },
-      {
-        "id": "trend-圍棋術語",
-        "query": "圍棋術語",
-        "normalizedQuery": "圍棋術語",
-        "score": 41,
-        "status": "watch",
-        "autoEligible": false,
-        "action": "refresh-existing-page",
-        "hot": false,
-        "rising": false,
-        "riskFlags": [],
-        "matchedTopics": [
-          {
-            "id": "terminology",
-            "label": "圍棋術語",
-            "url": "https://www.weiqi.kids/docs/learn/introduction/terminology/",
-            "terms": [
-              "圍棋術語"
-            ]
-          },
-          {
-            "id": "new-article",
-            "label": "新圍棋主題文章",
-            "url": null,
-            "terms": [
-              "圍棋"
-            ]
-          }
-        ],
-        "matchedTerms": [
-          "圍棋術語",
-          "圍棋"
-        ],
-        "targetUrl": "https://www.weiqi.kids/docs/learn/introduction/terminology/",
-        "signals": {
-          "sources": [
-            "bing-webmaster"
-          ],
-          "external": [
-            {
-              "source": "bing-webmaster",
-              "engine": "bing",
-              "kind": "site-rising",
-              "newInSource": false,
-              "impressions": 19,
-              "previousImpressions": 19,
-              "impressionDelta": 0,
-              "impressionGrowth": 0,
-              "traffic": null,
-              "publishedAt": "2026-07-24T00:00:00.000Z",
-              "url": "https://www.weiqi.kids/"
-            },
-            {
-              "source": "bing-webmaster",
-              "engine": "bing",
-              "kind": "site-rising",
-              "newInSource": false,
-              "impressions": 3,
-              "previousImpressions": 19,
-              "impressionDelta": -16,
-              "impressionGrowth": -0.8421052631578947,
-              "traffic": null,
-              "publishedAt": "2026-04-10T00:00:00.000Z",
-              "url": "https://www.weiqi.kids/"
-            },
-            {
-              "source": "bing-webmaster",
-              "engine": "bing",
-              "kind": "site-rising",
-              "newInSource": false,
-              "impressions": 3,
-              "previousImpressions": 19,
-              "impressionDelta": -16,
-              "impressionGrowth": -0.8421052631578947,
-              "traffic": null,
-              "publishedAt": "2026-05-22T00:00:00.000Z",
-              "url": "https://www.weiqi.kids/"
-            },
-            {
-              "source": "bing-webmaster",
-              "engine": "bing",
-              "kind": "site-rising",
-              "newInSource": false,
-              "impressions": 3,
-              "previousImpressions": 19,
-              "impressionDelta": -16,
-              "impressionGrowth": -0.8421052631578947,
-              "traffic": null,
-              "publishedAt": "2026-09-04T00:00:00.000Z",
-              "url": "https://www.weiqi.kids/"
-            },
-            {
-              "source": "bing-webmaster",
-              "engine": "bing",
-              "kind": "site-rising",
-              "newInSource": false,
-              "impressions": 2,
-              "previousImpressions": 19,
-              "impressionDelta": -17,
-              "impressionGrowth": -0.8947368421052632,
-              "traffic": null,
-              "publishedAt": "2026-10-23T00:00:00.000Z",
-              "url": "https://www.weiqi.kids/"
-            }
-          ],
-          "gsc": null
-        },
-        "why": [
-          "對應既有頁面「圍棋術語」"
-        ],
-        "previousExternalCount": 5,
-        "patch": {
-          "mode": "human-review-only",
-          "safeFiles": [
-            "docs/learn/introduction/terminology.md"
-          ],
-          "protectedFiles": [
-            "i18n/**",
-            "docs/about/**",
-            "docusaurus.config.js",
-            "sidebars.js",
-            "src/**",
-            "static/**"
-          ],
-          "instructions": "只產生審核 brief，不自動修改站台正文。"
-        }
-      },
-      {
-        "id": "trend-圍棋術語對照表",
-        "query": "圍棋術語對照表",
-        "normalizedQuery": "圍棋術語對照表",
-        "score": 41,
-        "status": "watch",
-        "autoEligible": false,
-        "action": "refresh-existing-page",
-        "hot": false,
-        "rising": false,
-        "riskFlags": [],
-        "matchedTopics": [
-          {
-            "id": "terminology",
-            "label": "圍棋術語",
-            "url": "https://www.weiqi.kids/docs/learn/introduction/terminology/",
-            "terms": [
-              "圍棋術語"
-            ]
-          },
-          {
-            "id": "new-article",
-            "label": "新圍棋主題文章",
-            "url": null,
-            "terms": [
-              "圍棋"
-            ]
-          }
-        ],
-        "matchedTerms": [
-          "圍棋術語",
-          "圍棋"
-        ],
-        "targetUrl": "https://www.weiqi.kids/docs/learn/introduction/terminology/",
-        "signals": {
-          "sources": [
-            "bing-webmaster"
-          ],
-          "external": [
-            {
-              "source": "bing-webmaster",
-              "engine": "bing",
-              "kind": "site-rising",
-              "newInSource": false,
-              "impressions": 2,
-              "previousImpressions": 2,
-              "impressionDelta": 0,
-              "impressionGrowth": 0,
-              "traffic": null,
-              "publishedAt": "2026-09-04T00:00:00.000Z",
-              "url": "https://www.weiqi.kids/"
-            }
-          ],
-          "gsc": null
-        },
-        "why": [
-          "對應既有頁面「圍棋術語」"
-        ],
-        "previousExternalCount": 1,
-        "patch": {
-          "mode": "human-review-only",
-          "safeFiles": [
-            "docs/learn/introduction/terminology.md"
-          ],
-          "protectedFiles": [
-            "i18n/**",
-            "docs/about/**",
-            "docusaurus.config.js",
-            "sidebars.js",
-            "src/**",
-            "static/**"
-          ],
-          "instructions": "只產生審核 brief，不自動修改站台正文。"
-        }
-      },
-      {
-        "id": "trend-alphago",
-        "query": "alphago",
-        "normalizedQuery": "alphago",
-        "score": 41,
-        "status": "watch",
-        "autoEligible": false,
-        "action": "refresh-existing-page",
-        "hot": false,
-        "rising": false,
-        "riskFlags": [],
-        "matchedTopics": [
-          {
-            "id": "alphago",
-            "label": "AlphaGo",
-            "url": "https://www.weiqi.kids/docs/alphago/",
-            "terms": [
-              "alphago"
-            ]
-          }
-        ],
-        "matchedTerms": [
-          "alphago"
-        ],
-        "targetUrl": "https://www.weiqi.kids/docs/alphago/",
-        "signals": {
-          "sources": [],
-          "external": [],
-          "gsc": {
-            "position": 31,
-            "previousPosition": 9.5,
-            "impressions": 1,
-            "clicks": 0,
-            "ctr": 0
-          }
-        },
-        "why": [
-          "對應既有頁面「AlphaGo」"
-        ],
-        "previousExternalCount": 0,
-        "patch": {
-          "mode": "human-review-only",
-          "safeFiles": [
-            "docs/alphago/index.md"
-          ],
-          "protectedFiles": [
-            "i18n/**",
-            "docs/about/**",
-            "docusaurus.config.js",
-            "sidebars.js",
-            "src/**",
-            "static/**"
-          ],
-          "instructions": "只產生審核 brief，不自動修改站台正文。"
-        }
-      },
-      {
-        "id": "trend-https-github-com-lightvector-katago",
-        "query": "\"https://github.com/lightvector/katago\"",
-        "normalizedQuery": "\"https://github.com/lightvector/katago\"",
-        "score": 37,
-        "status": "watch",
-        "autoEligible": false,
-        "action": "refresh-existing-page",
-        "hot": false,
-        "rising": false,
-        "riskFlags": [],
-        "matchedTopics": [
-          {
-            "id": "katago",
-            "label": "KataGo 圍棋 AI",
-            "url": "https://www.weiqi.kids/docs/tech/",
-            "terms": [
-              "katago"
-            ]
-          }
-        ],
-        "matchedTerms": [
-          "katago"
-        ],
-        "targetUrl": "https://www.weiqi.kids/docs/tech/",
-        "signals": {
-          "sources": [
-            "bing-webmaster"
-          ],
-          "external": [
-            {
-              "source": "bing-webmaster",
-              "engine": "bing",
-              "kind": "site-rising",
-              "newInSource": false,
-              "impressions": 2,
-              "previousImpressions": 2,
-              "impressionDelta": 0,
-              "impressionGrowth": 0,
-              "traffic": null,
-              "publishedAt": "2026-06-12T00:00:00.000Z",
-              "url": "https://www.weiqi.kids/"
-            }
-          ],
-          "gsc": null
-        },
-        "why": [
-          "對應既有頁面「KataGo 圍棋 AI」"
-        ],
-        "previousExternalCount": 1,
-        "patch": {
-          "mode": "human-review-only",
-          "safeFiles": [
-            "docs/tech/index.md"
-          ],
-          "protectedFiles": [
-            "i18n/**",
-            "docs/about/**",
-            "docusaurus.config.js",
-            "sidebars.js",
-            "src/**",
-            "static/**"
-          ],
-          "instructions": "只產生審核 brief，不自動修改站台正文。"
-        }
-      },
-      {
-        "id": "trend-https-media-katagotraining-org-uploaded-networks-models-kata1-kata1-tf3-b11c768-",
-        "query": "[https://media.katagotraining.org/uploaded/networks/models/kata1/kata1-tf3-b11c768-s12501m-d6467m.bin.gz](https://media.katagotraining.org/uploaded/networks/models/kata1/kata1-tf3-b11c768-s12501m-d6467m.bin.gz)katago dis...",
-        "normalizedQuery": "[https://media.katagotraining.org/uploaded/networks/models/kata1/kata1-tf3-b11c768-s12501m-d6467m.bin.gz](https://media.katagotraining.org/uploaded/networks/models/kata1/kata1-tf3-b11c768-s12501m-d6467m.bin.gz)katago dis...",
-        "score": 37,
-        "status": "watch",
-        "autoEligible": false,
-        "action": "refresh-existing-page",
-        "hot": false,
-        "rising": false,
-        "riskFlags": [],
-        "matchedTopics": [
-          {
-            "id": "katago",
-            "label": "KataGo 圍棋 AI",
-            "url": "https://www.weiqi.kids/docs/tech/",
-            "terms": [
-              "katago"
-            ]
-          }
-        ],
-        "matchedTerms": [
-          "katago"
-        ],
-        "targetUrl": "https://www.weiqi.kids/docs/tech/",
-        "signals": {
-          "sources": [
-            "bing-webmaster"
-          ],
-          "external": [
-            {
-              "source": "bing-webmaster",
-              "engine": "bing",
-              "kind": "site-rising",
-              "newInSource": false,
-              "impressions": 2,
-              "previousImpressions": 2,
-              "impressionDelta": 0,
-              "impressionGrowth": 0,
-              "traffic": null,
-              "publishedAt": "2026-11-06T00:00:00.000Z",
-              "url": "https://www.weiqi.kids/"
-            }
-          ],
-          "gsc": null
-        },
-        "why": [
-          "對應既有頁面「KataGo 圍棋 AI」"
-        ],
-        "previousExternalCount": 1,
-        "patch": {
-          "mode": "human-review-only",
-          "safeFiles": [
-            "docs/tech/index.md"
-          ],
-          "protectedFiles": [
-            "i18n/**",
-            "docs/about/**",
-            "docusaurus.config.js",
-            "sidebars.js",
-            "src/**",
-            "static/**"
-          ],
-          "instructions": "只產生審核 brief，不自動修改站台正文。"
-        }
-      },
-      {
-        "id": "trend-下katago-v1-15-x-cuda12-x-windows-x64-bs50",
-        "query": "下katago-v1.15.x-cuda12.x-windows-x64 bs50",
-        "normalizedQuery": "下katago-v1.15.x-cuda12.x-windows-x64 bs50",
-        "score": 37,
-        "status": "watch",
-        "autoEligible": false,
-        "action": "refresh-existing-page",
-        "hot": false,
-        "rising": false,
-        "riskFlags": [],
-        "matchedTopics": [
-          {
-            "id": "katago",
-            "label": "KataGo 圍棋 AI",
-            "url": "https://www.weiqi.kids/docs/tech/",
-            "terms": [
-              "katago"
-            ]
-          }
-        ],
-        "matchedTerms": [
-          "katago"
-        ],
-        "targetUrl": "https://www.weiqi.kids/docs/tech/",
-        "signals": {
-          "sources": [
-            "bing-webmaster"
-          ],
-          "external": [
-            {
-              "source": "bing-webmaster",
-              "engine": "bing",
-              "kind": "site-rising",
-              "newInSource": false,
-              "impressions": 2,
-              "previousImpressions": 2,
-              "impressionDelta": 0,
-              "impressionGrowth": 0,
-              "traffic": null,
-              "publishedAt": "2026-08-21T00:00:00.000Z",
-              "url": "https://www.weiqi.kids/"
-            }
-          ],
-          "gsc": null
-        },
-        "why": [
-          "對應既有頁面「KataGo 圍棋 AI」"
-        ],
-        "previousExternalCount": 1,
-        "patch": {
-          "mode": "human-review-only",
-          "safeFiles": [
-            "docs/tech/index.md"
-          ],
-          "protectedFiles": [
-            "i18n/**",
-            "docs/about/**",
-            "docusaurus.config.js",
-            "sidebars.js",
-            "src/**",
-            "static/**"
-          ],
-          "instructions": "只產生審核 brief，不自動修改站台正文。"
-        }
-      },
-      {
-        "id": "trend-安裝-katago",
-        "query": "安裝 katago",
-        "normalizedQuery": "安裝 katago",
-        "score": 37,
-        "status": "watch",
-        "autoEligible": false,
-        "action": "refresh-existing-page",
-        "hot": false,
-        "rising": false,
-        "riskFlags": [],
-        "matchedTopics": [
-          {
-            "id": "katago",
-            "label": "KataGo 圍棋 AI",
-            "url": "https://www.weiqi.kids/docs/tech/",
-            "terms": [
-              "katago"
-            ]
-          }
-        ],
-        "matchedTerms": [
-          "katago"
-        ],
-        "targetUrl": "https://www.weiqi.kids/docs/tech/",
-        "signals": {
-          "sources": [
-            "bing-webmaster"
-          ],
-          "external": [
-            {
-              "source": "bing-webmaster",
-              "engine": "bing",
-              "kind": "site-rising",
-              "newInSource": false,
-              "impressions": 2,
-              "previousImpressions": 2,
-              "impressionDelta": 0,
-              "impressionGrowth": 0,
-              "traffic": null,
-              "publishedAt": "2026-11-13T00:00:00.000Z",
-              "url": "https://www.weiqi.kids/"
-            }
-          ],
-          "gsc": null
-        },
-        "why": [
-          "對應既有頁面「KataGo 圍棋 AI」"
-        ],
-        "previousExternalCount": 1,
-        "patch": {
-          "mode": "human-review-only",
-          "safeFiles": [
-            "docs/tech/index.md"
-          ],
-          "protectedFiles": [
-            "i18n/**",
-            "docs/about/**",
-            "docusaurus.config.js",
-            "sidebars.js",
-            "src/**",
-            "static/**"
-          ],
-          "instructions": "只產生審核 brief，不自動修改站台正文。"
-        }
-      }
-    ]
-  },
   "geo": {
     "site": "weiqi.kids",
-    "sampleUrl": "https://www.weiqi.kids/",
+    "sampleUrl": "https://www.weiqi.kids/en/knowledge/ai-go/how-it-works/katago-innovations/",
     "checks": {
       "ai": {
         "s": "✅"
@@ -6187,8 +4163,7 @@
         "s": "✅"
       },
       "content": {
-        "s": "❌",
-        "note": "內容頁缺 Article/BreadcrumbList"
+        "s": "✅"
       },
       "faq": {
         "s": "✅"
@@ -6203,21 +4178,19 @@
         "s": "✅"
       }
     },
-    "gaps": [
-      "內容頁缺 Article/BreadcrumbList"
-    ],
+    "gaps": [],
     "warns": [],
-    "ok": false
+    "ok": true
   },
   "bingIndex": {
     "siteUrl": "https://www.weiqi.kids/",
     "hostFilter": "www.weiqi.kids",
     "inLinks": null,
     "latest": {
-      "date": "2026-12-18",
+      "date": "2026-12-25",
       "inIndex": null,
       "crawled2xx": null,
-      "impressions": 20,
+      "impressions": 15,
       "clicks": 0
     },
     "verdict": {
@@ -6505,6 +4478,13 @@
         "crawled2xx": null,
         "impressions": 20,
         "clicks": 0
+      },
+      {
+        "date": "2026-12-25",
+        "inIndex": null,
+        "crawled2xx": null,
+        "impressions": 15,
+        "clicks": 0
       }
     ]
   },
@@ -6513,18 +4493,13 @@
     "hostFilter": "www.weiqi.kids",
     "range": "2026-12-01..2026-12-28",
     "latest": "2026-12-28",
-    "dataLatest": "2026-12-18",
-    "lastWeekFrom": "2026-12-18",
+    "dataLatest": "2026-12-25",
+    "lastWeekFrom": "2026-12-22",
     "totals": {
       "clicks": 1,
-      "impressions": 73
+      "impressions": 88
     },
     "weekly": [
-      {
-        "date": "2026-10-30",
-        "clicks": 1,
-        "impressions": 46
-      },
       {
         "date": "2026-11-06",
         "clicks": 4,
@@ -6559,6 +4534,11 @@
         "date": "2026-12-18",
         "clicks": 0,
         "impressions": 20
+      },
+      {
+        "date": "2026-12-25",
+        "clicks": 0,
+        "impressions": 15
       }
     ],
     "queries": [
@@ -6591,6 +4571,13 @@
         "position": 7
       },
       {
+        "query": "puct是什么",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 8
+      },
+      {
         "query": "puct seatch machine learning",
         "clicks": 0,
         "impressions": 1,
@@ -6603,13 +4590,6 @@
         "impressions": 1,
         "ctr": 0,
         "position": 9
-      },
-      {
-        "query": "puct是什么",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 8
       },
       {
         "query": "puct vs uct formula for mcts",
@@ -6626,11 +4606,32 @@
         "position": 9
       },
       {
+        "query": "kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08#R##N#文件预览#R##N##R##N#1#R##N#/3#R##N#140#R##N#搜索 pdf#R##N#0/0",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 8
+      },
+      {
         "query": "选 katago distributed training (katagotraining.org)",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
         "position": 10
+      },
+      {
+        "query": "katago distributed training: real-time loss monitoring and forced stop methods for multi-gpu training",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 5
+      },
+      {
+        "query": "performance testing of katago 28b version opencl backend without accelerated search count",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 4
       },
       {
         "query": "圍棋我理想上希望我對ai能全方位輾壓不過現實上我訓練的方向大約是我對ai純官子局面我能佔到優勢大模樣布局我能取得稍優",
@@ -6645,40 +4646,33 @@
         "impressions": 1,
         "ctr": 0,
         "position": 4
-      },
-      {
-        "query": "kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08#R##N#文件预览#R##N##R##N#1#R##N#/3#R##N#140#R##N#搜索 pdf#R##N#0/0",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 8
       }
     ],
     "pages": [
       {
         "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
         "clicks": 0,
-        "impressions": 13,
+        "impressions": 15,
         "ctr": 0,
-        "position": 5.2,
+        "position": 5.5,
         "lastWeek": {
           "clicks": 0,
-          "impressions": 4,
+          "impressions": 2,
           "ctr": 0,
-          "position": 2
+          "position": 8
         }
       },
       {
         "page": "https://www.weiqi.kids/zh-cn/docs/alphago/puct-formula/",
         "clicks": 0,
-        "impressions": 7,
+        "impressions": 8,
         "ctr": 0,
-        "position": 5.3,
+        "position": 5.6,
         "lastWeek": {
           "clicks": 0,
-          "impressions": 5,
+          "impressions": 1,
           "ctr": 0,
-          "position": 5
+          "position": 8
         }
       },
       {
@@ -6747,7 +4741,7 @@
         }
       },
       {
-        "page": "https://www.weiqi.kids/en/docs/tech/overview/",
+        "page": "https://www.weiqi.kids/pt/docs/learn/history/human-history/",
         "clicks": 0,
         "impressions": 2,
         "ctr": 0,
@@ -6760,7 +4754,7 @@
         }
       },
       {
-        "page": "https://www.weiqi.kids/pt/docs/learn/history/human-history/",
+        "page": "https://www.weiqi.kids/en/docs/tech/overview/",
         "clicks": 0,
         "impressions": 2,
         "ctr": 0,
@@ -6786,19 +4780,6 @@
         }
       },
       {
-        "page": "https://www.weiqi.kids/ja/docs/about/members/founding/chiang-hao-chen/",
-        "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "position": 7,
-        "lastWeek": {
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": null
-        }
-      },
-      {
         "page": "https://www.weiqi.kids/docs/tech/overview/landscape/",
         "clicks": 0,
         "impressions": 2,
@@ -6812,6 +4793,32 @@
         }
       },
       {
+        "page": "https://www.weiqi.kids/ja/docs/about/members/founding/chiang-hao-chen/",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 7,
+        "lastWeek": {
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": null
+        }
+      },
+      {
+        "page": "https://www.weiqi.kids/docs/about/members/founding/lightman-chang/",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 8.5,
+        "lastWeek": {
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 9
+        }
+      },
+      {
         "page": "https://www.weiqi.kids/en/docs/tech/deep-dive/distributed-training/",
         "clicks": 0,
         "impressions": 2,
@@ -6819,9 +4826,9 @@
         "position": 7.5,
         "lastWeek": {
           "clicks": 0,
-          "impressions": 1,
+          "impressions": 0,
           "ctr": 0,
-          "position": 5
+          "position": null
         }
       },
       {
@@ -6832,9 +4839,35 @@
         "position": 8,
         "lastWeek": {
           "clicks": 0,
-          "impressions": 2,
+          "impressions": 0,
+          "ctr": 0,
+          "position": null
+        }
+      },
+      {
+        "page": "https://www.weiqi.kids/docs/tech/deep-dive/gpu-optimization/",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 6,
+        "lastWeek": {
+          "clicks": 0,
+          "impressions": 1,
           "ctr": 0,
           "position": 8
+        }
+      },
+      {
+        "page": "https://www.weiqi.kids/en/docs/tech/deep-dive/build-from-scratch/",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 7,
+        "lastWeek": {
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 7
         }
       },
       {
@@ -6843,19 +4876,6 @@
         "impressions": 1,
         "ctr": 0,
         "position": 3,
-        "lastWeek": {
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": null
-        }
-      },
-      {
-        "page": "https://www.weiqi.kids/ja/docs/about/members/founding/betty-shih/",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 5,
         "lastWeek": {
           "clicks": 0,
           "impressions": 0,
@@ -6877,11 +4897,11 @@
         }
       },
       {
-        "page": "https://www.weiqi.kids/zh-cn/",
+        "page": "https://www.weiqi.kids/en/docs/tech/deep-dive/quantization-deploy/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 10,
+        "position": 2,
         "lastWeek": {
           "clicks": 0,
           "impressions": 0,
@@ -6890,11 +4910,11 @@
         }
       },
       {
-        "page": "https://www.weiqi.kids/ja/docs/learn/history/ai-history/",
+        "page": "https://www.weiqi.kids/zh-cn/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 5,
+        "position": 10,
         "lastWeek": {
           "clicks": 0,
           "impressions": 0,
@@ -6916,11 +4936,11 @@
         }
       },
       {
-        "page": "https://www.weiqi.kids/en/docs/tech/deep-dive/quantization-deploy/",
+        "page": "https://www.weiqi.kids/ja/docs/learn/history/ai-history/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 2,
+        "position": 5,
         "lastWeek": {
           "clicks": 0,
           "impressions": 0,
@@ -6929,11 +4949,11 @@
         }
       },
       {
-        "page": "https://www.weiqi.kids/docs/tech/hands-on/setup/",
+        "page": "https://www.weiqi.kids/ja/docs/about/members/founding/betty-shih/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 4,
+        "position": 5,
         "lastWeek": {
           "clicks": 0,
           "impressions": 0,
@@ -6955,50 +4975,11 @@
         }
       },
       {
-        "page": "https://www.weiqi.kids/docs/learn/history/human-history/",
+        "page": "https://www.weiqi.kids/docs/tech/hands-on/setup/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
         "position": 4,
-        "lastWeek": {
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": null
-        }
-      },
-      {
-        "page": "https://www.weiqi.kids/en/docs/tech/hands-on/",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 2,
-        "lastWeek": {
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": null
-        }
-      },
-      {
-        "page": "https://www.weiqi.kids/docs/about/members/founding/lightman-chang/",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 8,
-        "lastWeek": {
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": null
-        }
-      },
-      {
-        "page": "https://www.weiqi.kids/zh-cn/docs/learn/history/human-history/japan-china-korea/",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 5,
         "lastWeek": {
           "clicks": 0,
           "impressions": 0,
@@ -7020,24 +5001,11 @@
         }
       },
       {
-        "page": "https://www.weiqi.kids/zh-hk/docs/about/members/founding/tien-chien-pan/",
+        "page": "https://www.weiqi.kids/docs/learn/history/human-history/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 10,
-        "lastWeek": {
-          "clicks": 0,
-          "impressions": 0,
-          "ctr": 0,
-          "position": null
-        }
-      },
-      {
-        "page": "https://www.weiqi.kids/es/docs/alphago/key-matches/",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 6,
+        "position": 4,
         "lastWeek": {
           "clicks": 0,
           "impressions": 0,
@@ -7059,29 +5027,55 @@
         }
       },
       {
-        "page": "https://www.weiqi.kids/docs/alphago/puct-formula/",
+        "page": "https://www.weiqi.kids/en/docs/tech/hands-on/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 8,
+        "position": 2,
         "lastWeek": {
           "clicks": 0,
-          "impressions": 1,
+          "impressions": 0,
           "ctr": 0,
-          "position": 8
+          "position": null
         }
       },
       {
-        "page": "https://www.weiqi.kids/docs/alphago/",
+        "page": "https://www.weiqi.kids/zh-hk/docs/about/members/founding/tien-chien-pan/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10,
+        "lastWeek": {
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": null
+        }
+      },
+      {
+        "page": "https://www.weiqi.kids/zh-cn/docs/learn/history/human-history/japan-china-korea/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
         "position": 5,
         "lastWeek": {
           "clicks": 0,
-          "impressions": 1,
+          "impressions": 0,
           "ctr": 0,
-          "position": 5
+          "position": null
+        }
+      },
+      {
+        "page": "https://www.weiqi.kids/es/docs/alphago/key-matches/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 6,
+        "lastWeek": {
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": null
         }
       },
       {
@@ -7092,9 +5086,48 @@
         "position": 5,
         "lastWeek": {
           "clicks": 0,
-          "impressions": 1,
+          "impressions": 0,
           "ctr": 0,
-          "position": 5
+          "position": null
+        }
+      },
+      {
+        "page": "https://www.weiqi.kids/docs/alphago/puct-formula/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 8,
+        "lastWeek": {
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": null
+        }
+      },
+      {
+        "page": "https://www.weiqi.kids/docs/alphago/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 5,
+        "lastWeek": {
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": null
+        }
+      },
+      {
+        "page": "https://www.weiqi.kids/zh-cn/docs/tech/hands-on/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10,
+        "lastWeek": {
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": null
         }
       },
       {
@@ -7105,26 +5138,39 @@
         "position": 8,
         "lastWeek": {
           "clicks": 0,
-          "impressions": 1,
+          "impressions": 0,
           "ctr": 0,
-          "position": 8
+          "position": null
         }
       },
       {
-        "page": "https://www.weiqi.kids/docs/tech/deep-dive/gpu-optimization/",
+        "page": "https://www.weiqi.kids/zh-cn/docs/alphago/cnn-and-go/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 4,
+        "position": 3,
         "lastWeek": {
           "clicks": 0,
-          "impressions": 1,
+          "impressions": 0,
           "ctr": 0,
-          "position": 4
+          "position": null
         }
       },
       {
-        "page": "https://www.weiqi.kids/zh-cn/docs/tech/hands-on/",
+        "page": "https://www.weiqi.kids/es/docs/tech/deep-dive/build-from-scratch/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 3,
+        "lastWeek": {
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": null
+        }
+      },
+      {
+        "page": "https://www.weiqi.kids/docs/learn/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
@@ -7137,7 +5183,20 @@
         }
       },
       {
-        "page": "https://www.weiqi.kids/es/docs/tech/deep-dive/build-from-scratch/",
+        "page": "https://www.weiqi.kids/zh-cn/docs/about/members/founding/tien-chien-pan/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 9,
+        "lastWeek": {
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 9
+        }
+      },
+      {
+        "page": "https://www.weiqi.kids/en/docs/learn/introduction/terminology/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
@@ -7150,16 +5209,68 @@
         }
       },
       {
-        "page": "https://www.weiqi.kids/zh-cn/docs/alphago/cnn-and-go/",
+        "page": "https://www.weiqi.kids/en/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 3,
+        "position": 4,
         "lastWeek": {
           "clicks": 0,
           "impressions": 1,
           "ctr": 0,
-          "position": 3
+          "position": 4
+        }
+      },
+      {
+        "page": "https://www.weiqi.kids/en/docs/learn/introduction/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 9,
+        "lastWeek": {
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 9
+        }
+      },
+      {
+        "page": "https://www.weiqi.kids/es/docs/about/members/founding/zack-tsai/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 6,
+        "lastWeek": {
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 6
+        }
+      },
+      {
+        "page": "https://www.weiqi.kids/docs/about/members/founding/james-liao/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 4,
+        "lastWeek": {
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 4
+        }
+      },
+      {
+        "page": "https://www.weiqi.kids/en/docs/about/members/founding/ai-lin-hsiao/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 2,
+        "lastWeek": {
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 2
         }
       }
     ],
@@ -7198,6 +5309,14 @@
       },
       {
         "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
+        "query": "puct是什么",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 8
+      },
+      {
+        "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
         "query": "puct seatch machine learning",
         "clicks": 0,
         "impressions": 1,
@@ -7214,23 +5333,7 @@
       },
       {
         "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
-        "query": "puct是什么",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 8
-      },
-      {
-        "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
         "query": "puct vs uct formula for mcts",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 3
-      },
-      {
-        "page": "https://www.weiqi.kids/zh-cn/docs/alphago/puct-formula/",
-        "query": "puct formula",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
@@ -7245,12 +5348,44 @@
         "position": 9
       },
       {
+        "page": "https://www.weiqi.kids/zh-cn/docs/alphago/puct-formula/",
+        "query": "puct formula",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 3
+      },
+      {
+        "page": "https://www.weiqi.kids/docs/about/members/founding/lightman-chang/",
+        "query": "kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08#R##N#文件预览#R##N##R##N#1#R##N#/3#R##N#140#R##N#搜索 pdf#R##N#0/0",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 8
+      },
+      {
         "page": "https://www.weiqi.kids/en/docs/tech/deep-dive/distributed-training/",
         "query": "选 katago distributed training (katagotraining.org)",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
         "position": 10
+      },
+      {
+        "page": "https://www.weiqi.kids/en/docs/tech/deep-dive/distributed-training/",
+        "query": "katago distributed training: real-time loss monitoring and forced stop methods for multi-gpu training",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 5
+      },
+      {
+        "page": "https://www.weiqi.kids/docs/tech/deep-dive/gpu-optimization/",
+        "query": "performance testing of katago 28b version opencl backend without accelerated search count",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 4
       },
       {
         "page": "https://www.weiqi.kids/docs/tech/how-it-works/",
@@ -7267,14 +5402,6 @@
         "impressions": 1,
         "ctr": 0,
         "position": 4
-      },
-      {
-        "page": "https://www.weiqi.kids/docs/about/members/founding/lightman-chang/",
-        "query": "kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08#R##N#文件预览#R##N##R##N#1#R##N#/3#R##N#140#R##N#搜索 pdf#R##N#0/0",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 8
       }
     ],
     "strikingDistance": [
@@ -7307,6 +5434,15 @@
       },
       {
         "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
+        "query": "puct是什么",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 8,
+        "source": "bing"
+      },
+      {
+        "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
         "query": "puct seatch machine learning",
         "clicks": 0,
         "impressions": 1,
@@ -7324,21 +5460,21 @@
         "source": "bing"
       },
       {
-        "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
-        "query": "puct是什么",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 8,
-        "source": "bing"
-      },
-      {
         "page": "https://www.weiqi.kids/zh-cn/docs/alphago/puct-formula/",
         "query": "搜索的 puct 什么意思",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
         "position": 9,
+        "source": "bing"
+      },
+      {
+        "page": "https://www.weiqi.kids/docs/about/members/founding/lightman-chang/",
+        "query": "kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08#R##N#文件预览#R##N##R##N#1#R##N#/3#R##N#140#R##N#搜索 pdf#R##N#0/0",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 8,
         "source": "bing"
       },
       {
@@ -7351,21 +5487,21 @@
         "source": "bing"
       },
       {
+        "page": "https://www.weiqi.kids/en/docs/tech/deep-dive/distributed-training/",
+        "query": "katago distributed training: real-time loss monitoring and forced stop methods for multi-gpu training",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 5,
+        "source": "bing"
+      },
+      {
         "page": "https://www.weiqi.kids/docs/tech/how-it-works/",
         "query": "圍棋我理想上希望我對ai能全方位輾壓不過現實上我訓練的方向大約是我對ai純官子局面我能佔到優勢大模樣布局我能取得稍優",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
         "position": 6,
-        "source": "bing"
-      },
-      {
-        "page": "https://www.weiqi.kids/docs/about/members/founding/lightman-chang/",
-        "query": "kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08#R##N#文件预览#R##N##R##N#1#R##N#/3#R##N#140#R##N#搜索 pdf#R##N#0/0",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 8,
         "source": "bing"
       }
     ],
@@ -7400,32 +5536,32 @@
         "query": "姜封豪診所",
         "page": "https://www.weiqi.kids/docs/about/members/founding/feng-hao-chiang/",
         "clicks": 0,
-        "impressions": 102,
-        "position": 11.72549019607843,
+        "impressions": 110,
+        "position": 11.790909090909091,
         "sources": [
           "gsc"
         ],
         "gsc": {
           "page": "https://www.weiqi.kids/docs/about/members/founding/feng-hao-chiang/",
           "clicks": 0,
-          "impressions": 102,
-          "position": 11.72549019607843
+          "impressions": 110,
+          "position": 11.790909090909091
         }
       },
       {
         "query": "姜封豪",
         "page": "https://www.weiqi.kids/docs/about/members/founding/feng-hao-chiang/",
         "clicks": 0,
-        "impressions": 23,
-        "position": 9.391304347826088,
+        "impressions": 21,
+        "position": 9.666666666666666,
         "sources": [
           "gsc"
         ],
         "gsc": {
           "page": "https://www.weiqi.kids/docs/about/members/founding/feng-hao-chiang/",
           "clicks": 0,
-          "impressions": 23,
-          "position": 9.391304347826088
+          "impressions": 21,
+          "position": 9.666666666666666
         }
       },
       {
@@ -7448,16 +5584,16 @@
         "query": "潘天健",
         "page": "https://www.weiqi.kids/docs/about/members/founding/tien-chien-pan/",
         "clicks": 0,
-        "impressions": 7,
-        "position": 9.142857142857142,
+        "impressions": 6,
+        "position": 8.666666666666668,
         "sources": [
           "gsc"
         ],
         "gsc": {
           "page": "https://www.weiqi.kids/docs/about/members/founding/tien-chien-pan/",
           "clicks": 0,
-          "impressions": 7,
-          "position": 9.142857142857142
+          "impressions": 6,
+          "position": 8.666666666666668
         }
       },
       {
@@ -7477,35 +5613,19 @@
         }
       },
       {
-        "query": "puct",
-        "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
-        "clicks": 0,
-        "impressions": 6,
-        "position": 5.833333333333333,
-        "sources": [
-          "gsc"
-        ],
-        "gsc": {
-          "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
-          "clicks": 0,
-          "impressions": 6,
-          "position": 5.833333333333333
-        }
-      },
-      {
         "query": "ian kuo",
         "page": "https://www.weiqi.kids/en/docs/about/members/founding/ian-kuo/",
         "clicks": 0,
-        "impressions": 5,
-        "position": 6.6,
+        "impressions": 6,
+        "position": 5.666666666666667,
         "sources": [
           "gsc"
         ],
         "gsc": {
           "page": "https://www.weiqi.kids/en/docs/about/members/founding/ian-kuo/",
           "clicks": 0,
-          "impressions": 5,
-          "position": 6.6
+          "impressions": 6,
+          "position": 5.666666666666667
         }
       },
       {
@@ -7541,19 +5661,19 @@
         }
       },
       {
-        "query": "puct algorithm",
+        "query": "puct",
         "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
         "clicks": 0,
-        "impressions": 2,
-        "position": 10.5,
+        "impressions": 4,
+        "position": 5,
         "sources": [
           "gsc"
         ],
         "gsc": {
           "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
           "clicks": 0,
-          "impressions": 2,
-          "position": 10.5
+          "impressions": 4,
+          "position": 5
         }
       },
       {
@@ -7589,22 +5709,6 @@
         }
       },
       {
-        "query": "謝依純",
-        "page": "https://www.weiqi.kids/en/docs/about/members/founding/yi-chun-hsieh/",
-        "clicks": 0,
-        "impressions": 1,
-        "position": 13,
-        "sources": [
-          "gsc"
-        ],
-        "gsc": {
-          "page": "https://www.weiqi.kids/en/docs/about/members/founding/yi-chun-hsieh/",
-          "clicks": 0,
-          "impressions": 1,
-          "position": 13
-        }
-      },
-      {
         "query": "lee sedol vs alphago move 37 reactions and analysis",
         "page": "https://www.weiqi.kids/en/docs/alphago/move-37/",
         "clicks": 0,
@@ -7621,6 +5725,22 @@
         }
       },
       {
+        "query": "puct algorithm",
+        "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
+        "clicks": 0,
+        "impressions": 1,
+        "position": 11,
+        "sources": [
+          "gsc"
+        ],
+        "gsc": {
+          "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 11
+        }
+      },
+      {
         "query": "katago download",
         "page": "https://www.weiqi.kids/en/docs/tech/hands-on/setup/",
         "clicks": 0,
@@ -7634,22 +5754,6 @@
           "clicks": 0,
           "impressions": 1,
           "position": 5
-        }
-      },
-      {
-        "query": "katago github",
-        "page": "https://www.weiqi.kids/en/docs/tech/hands-on/setup/",
-        "clicks": 0,
-        "impressions": 1,
-        "position": 7,
-        "sources": [
-          "gsc"
-        ],
-        "gsc": {
-          "page": "https://www.weiqi.kids/en/docs/tech/hands-on/setup/",
-          "clicks": 0,
-          "impressions": 1,
-          "position": 7
         }
       },
       {
@@ -7733,6 +5837,22 @@
         }
       },
       {
+        "query": "puct是什么",
+        "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
+        "clicks": 0,
+        "impressions": 1,
+        "position": 8,
+        "sources": [
+          "bing"
+        ],
+        "bing": {
+          "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 8
+        }
+      },
+      {
         "query": "puct seatch machine learning",
         "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
         "clicks": 0,
@@ -7765,22 +5885,6 @@
         }
       },
       {
-        "query": "puct是什么",
-        "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
-        "clicks": 0,
-        "impressions": 1,
-        "position": 8,
-        "sources": [
-          "bing"
-        ],
-        "bing": {
-          "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
-          "clicks": 0,
-          "impressions": 1,
-          "position": 8
-        }
-      },
-      {
         "query": "搜索的 puct 什么意思",
         "page": "https://www.weiqi.kids/zh-cn/docs/alphago/puct-formula/",
         "clicks": 0,
@@ -7794,6 +5898,22 @@
           "clicks": 0,
           "impressions": 1,
           "position": 9
+        }
+      },
+      {
+        "query": "kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08#R##N#文件预览#R##N##R##N#1#R##N#/3#R##N#140#R##N#搜索 pdf#R##N#0/0",
+        "page": "https://www.weiqi.kids/docs/about/members/founding/lightman-chang/",
+        "clicks": 0,
+        "impressions": 1,
+        "position": 8,
+        "sources": [
+          "bing"
+        ],
+        "bing": {
+          "page": "https://www.weiqi.kids/docs/about/members/founding/lightman-chang/",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 8
         }
       },
       {
@@ -7813,6 +5933,22 @@
         }
       },
       {
+        "query": "katago distributed training: real-time loss monitoring and forced stop methods for multi-gpu training",
+        "page": "https://www.weiqi.kids/en/docs/tech/deep-dive/distributed-training/",
+        "clicks": 0,
+        "impressions": 1,
+        "position": 5,
+        "sources": [
+          "bing"
+        ],
+        "bing": {
+          "page": "https://www.weiqi.kids/en/docs/tech/deep-dive/distributed-training/",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 5
+        }
+      },
+      {
         "query": "圍棋我理想上希望我對ai能全方位輾壓不過現實上我訓練的方向大約是我對ai純官子局面我能佔到優勢大模樣布局我能取得稍優",
         "page": "https://www.weiqi.kids/docs/tech/how-it-works/",
         "clicks": 0,
@@ -7827,22 +5963,6 @@
           "impressions": 1,
           "position": 6
         }
-      },
-      {
-        "query": "kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08kid.chang,張文輝,2026-12-08#R##N#文件预览#R##N##R##N#1#R##N#/3#R##N#140#R##N#搜索 pdf#R##N#0/0",
-        "page": "https://www.weiqi.kids/docs/about/members/founding/lightman-chang/",
-        "clicks": 0,
-        "impressions": 1,
-        "position": 8,
-        "sources": [
-          "bing"
-        ],
-        "bing": {
-          "page": "https://www.weiqi.kids/docs/about/members/founding/lightman-chang/",
-          "clicks": 0,
-          "impressions": 1,
-          "position": 8
-        }
       }
     ],
     "highImpZeroClick": [
@@ -7850,40 +5970,40 @@
         "query": "姜封豪診所",
         "page": "https://www.weiqi.kids/docs/about/members/founding/feng-hao-chiang/",
         "clicks": 0,
-        "impressions": 102,
-        "position": 11.72549019607843,
+        "impressions": 110,
+        "position": 11.790909090909091,
         "sources": [
           "gsc"
         ],
         "gsc": {
           "page": "https://www.weiqi.kids/docs/about/members/founding/feng-hao-chiang/",
           "clicks": 0,
-          "impressions": 102,
-          "position": 11.72549019607843
+          "impressions": 110,
+          "position": 11.790909090909091
         }
       },
       {
         "query": "姜封豪",
         "page": "https://www.weiqi.kids/docs/about/members/founding/feng-hao-chiang/",
         "clicks": 0,
-        "impressions": 23,
-        "position": 9.391304347826088,
+        "impressions": 21,
+        "position": 9.666666666666666,
         "sources": [
           "gsc"
         ],
         "gsc": {
           "page": "https://www.weiqi.kids/docs/about/members/founding/feng-hao-chiang/",
           "clicks": 0,
-          "impressions": 23,
-          "position": 9.391304347826088
+          "impressions": 21,
+          "position": 9.666666666666666
         }
       },
       {
         "query": "puct mcts",
         "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
         "clicks": 0,
-        "impressions": 14,
-        "position": 4.428571428571429,
+        "impressions": 15,
+        "position": 4.4,
         "sources": [
           "gsc",
           "bing"
@@ -7891,8 +6011,8 @@
         "gsc": {
           "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
           "clicks": 0,
-          "impressions": 14,
-          "position": 4.428571428571429
+          "impressions": 15,
+          "position": 4.4
         },
         "bing": {
           "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
@@ -7918,38 +6038,6 @@
         }
       },
       {
-        "query": "puct",
-        "page": "https://www.weiqi.kids/ko/docs/alphago/puct-formula/",
-        "clicks": 0,
-        "impressions": 8,
-        "position": 3.875,
-        "sources": [
-          "gsc"
-        ],
-        "gsc": {
-          "page": "https://www.weiqi.kids/ko/docs/alphago/puct-formula/",
-          "clicks": 0,
-          "impressions": 8,
-          "position": 3.875
-        }
-      },
-      {
-        "query": "潘天健",
-        "page": "https://www.weiqi.kids/docs/about/members/founding/tien-chien-pan/",
-        "clicks": 0,
-        "impressions": 7,
-        "position": 9.142857142857142,
-        "sources": [
-          "gsc"
-        ],
-        "gsc": {
-          "page": "https://www.weiqi.kids/docs/about/members/founding/tien-chien-pan/",
-          "clicks": 0,
-          "impressions": 7,
-          "position": 9.142857142857142
-        }
-      },
-      {
         "query": "katago 安裝",
         "page": "https://www.weiqi.kids/docs/tech/hands-on/setup/#%E6%A8%A1%E5%9E%8B%E9%81%B8%E6%93%87",
         "clicks": 0,
@@ -7966,6 +6054,38 @@
         }
       },
       {
+        "query": "ian kuo",
+        "page": "https://www.weiqi.kids/en/docs/about/members/founding/ian-kuo/",
+        "clicks": 0,
+        "impressions": 6,
+        "position": 5.666666666666667,
+        "sources": [
+          "gsc"
+        ],
+        "gsc": {
+          "page": "https://www.weiqi.kids/en/docs/about/members/founding/ian-kuo/",
+          "clicks": 0,
+          "impressions": 6,
+          "position": 5.666666666666667
+        }
+      },
+      {
+        "query": "潘天健",
+        "page": "https://www.weiqi.kids/docs/about/members/founding/tien-chien-pan/",
+        "clicks": 0,
+        "impressions": 6,
+        "position": 8.666666666666668,
+        "sources": [
+          "gsc"
+        ],
+        "gsc": {
+          "page": "https://www.weiqi.kids/docs/about/members/founding/tien-chien-pan/",
+          "clicks": 0,
+          "impressions": 6,
+          "position": 8.666666666666668
+        }
+      },
+      {
         "query": "黃子彥",
         "page": "https://www.weiqi.kids/docs/about/members/founding/zi-yan-huang/",
         "clicks": 0,
@@ -7979,22 +6099,6 @@
           "clicks": 0,
           "impressions": 6,
           "position": 10
-        }
-      },
-      {
-        "query": "ian kuo",
-        "page": "https://www.weiqi.kids/en/docs/about/members/founding/ian-kuo/",
-        "clicks": 0,
-        "impressions": 5,
-        "position": 6.6,
-        "sources": [
-          "gsc"
-        ],
-        "gsc": {
-          "page": "https://www.weiqi.kids/en/docs/about/members/founding/ian-kuo/",
-          "clicks": 0,
-          "impressions": 5,
-          "position": 6.6
         }
       },
       {
@@ -8027,6 +6131,38 @@
           "clicks": 0,
           "impressions": 4,
           "position": 1.5
+        }
+      },
+      {
+        "query": "puct",
+        "page": "https://www.weiqi.kids/ko/docs/alphago/puct-formula/",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 3.75,
+        "sources": [
+          "gsc"
+        ],
+        "gsc": {
+          "page": "https://www.weiqi.kids/ko/docs/alphago/puct-formula/",
+          "clicks": 0,
+          "impressions": 4,
+          "position": 3.75
+        }
+      },
+      {
+        "query": "mcts puct",
+        "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 3.6666666666666665,
+        "sources": [
+          "gsc"
+        ],
+        "gsc": {
+          "page": "https://www.weiqi.kids/en/docs/alphago/puct-formula/",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 3.6666666666666665
         }
       },
       {
@@ -8087,6 +6223,6 @@
         "announced": "2026-12-16T18:00:00+00:00"
       }
     ],
-    "checkedAt": "2026-12-27T20:35:30.235Z"
+    "checkedAt": "2026-12-28T13:23:33.612Z"
   }
 }
