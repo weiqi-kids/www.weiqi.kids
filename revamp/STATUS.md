@@ -20,7 +20,8 @@
 | 網域移到 Cloudflare | 完成，132 個名稱與 Linode 逐筆比對一致；`www` 用 Proxied＋Worker 路由接到新站 |
 | HTTP 自動轉 HTTPS | 等站主在 Cloudflare 開啟 Always Use HTTPS |
 | 登入信 | 站主選 Brevo，金鑰已設，Brevo 已接受寄出，等站主確認收到。**金鑰 2027-12-27 到期，連續 90 天沒寄信也會失效** |
-| LINE 登入 | 沒設金鑰前頁面顯示「尚未開放」；要在 LINE 後台加 `https://www.weiqi.kids/auth/callback/line/`，並設 `LINE_CHANNEL_ID`、`LINE_CHANNEL_SECRET` |
+| LINE 登入 | 沿用測試站的頻道，`LINE_CHANNEL_ID` 已設到正式站；還差在 LINE 後台登記 `https://www.weiqi.kids/auth/callback/line/`、確認頻道為 Published，並設 `LINE_CHANNEL_SECRET` |
+| 語音中繼、版本審核 | 程式已備妥；還差 `TURN_KEY_ID`、`TURN_KEY_TOKEN`、`GITHUB_TOKEN`（公開 repo 唯讀） |
 | 管理員 | 站主在正式站第一次登入後，把該帳號設為管理員 |
 
 **注意：2026-12-27 實測，`weiqi.kids` 已有 Google 郵件（MX `smtp.google.com`、SPF、`google._domainkey`）。** 9 月的 DNS 盤點寫「沒有 MX」已過時，匯入時這三筆一定要在，也不要開 Cloudflare Email Routing，否則會收不到信。

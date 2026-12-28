@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Article from '../components/mdx/Article.astro';
 import { site, association } from '../data/site.js';
 
-const updated = '2026-12-23';
+const updated = '2026-12-28';
 ---
 <BaseLayout
   title="隱私權政策"
@@ -44,7 +44,7 @@ const updated = '2026-12-23';
       <dt>一手棋與故事</dt><dd>你寫的內容與顯示名稱。協會核可後才公開，你可以隨時修改或撤回故事</dd>
       <dt>直播</dt><dd>直播名稱、棋譜、留言與顯示名稱，結束後留在網站上供人回看。檢舉內容只有協會管理員看得到</dd>
       <dt>成年聲明</dt><dd>留言或說話前要聲明已滿 18 歲，只記錄聲明的時間，不收集生日或證件</dd>
-      <dt>站內語音</dt><dd>聲音由參加者的裝置彼此直接傳送，協會不錄音也不保存。直接連線時，其他參加者的裝置可能看得到你的 IP 位址；不加入語音就不會</dd>
+      <dt>站內語音</dt><dd>聲音由參加者的裝置彼此直接傳送；網路不允許直接連線時，改由 Cloudflare 加密轉送。協會不錄音也不保存。直接連線時，其他參加者的裝置可能看得到你的 IP 位址；不加入語音就不會</dd>
       <dt>找故事</dt><dd>你輸入的處境會送到 Cloudflare Workers AI 比對故事，協會不保存</dd>
     </dl>
 
@@ -64,7 +64,7 @@ const updated = '2026-12-23';
     <dl class="facts">
       <dt>協會管理員</dt><dd>處理報名、核對匯款與管理論壇時會看到報名與帳號資料</dd>
       <dt>同課程成員</dt><dd>只看得到你在該門課論壇的顯示名稱、發言與附件</dd>
-      <dt>Cloudflare</dt><dd>提供網站主機、資料庫（D1）與檔案儲存（R2）</dd>
+      <dt>Cloudflare</dt><dd>提供網站主機、資料庫（D1）、檔案儲存（R2）與站內語音轉送</dd>
       <dt>Google</dt><dd>提供 Google Analytics 4 流量統計，以及圍棋教學影片頁面的 YouTube 縮圖</dd>
       <dt>Brevo</dt><dd>你用電子郵件登入或綁定時，由 Brevo 把登入連結寄到你的信箱</dd>
       <dt>LINE</dt><dd>你選擇以 LINE 登入時，由 LINE 提供使用者識別碼</dd>

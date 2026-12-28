@@ -26,7 +26,8 @@ export function voiceMesh(send: Send, iceUrl: string, onTrouble: (text: string) 
     set self(id: string) { self = id; },
     // 先取得麥克風再告訴直播間，被拒絕就不會占名額。
     async ask(want: '' | 'listen' | 'speak') {
-      if (want && !ice.length) ice = ((await (await fetch(iceUrl)).json()) as { iceServers: RTCIceServer[] }).iceServers;
+      // 每次加入都重新拿，頁面開很久也不會用到過期的憑證。
+      if (want && !mode) ice = ((await (await fetch(iceUrl)).json()) as { iceServers: RTCIceServer[] }).iceServers;
       if (want === 'speak' && !mic) mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
       send({ t: 'voice', mode: want });
     },
