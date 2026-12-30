@@ -132,7 +132,7 @@ flowchart TB
 
 | 工具 | 說明 |
 |------|------|
-| [KaTrain](https://github.com/sanderland/katrain) | 免費開源，整合 KataGo，適合自我訓練 |
+| [KaTrain](/knowledge/ai-go/kata-go/hands-on/katrain/) | 免費開源，整合 KataGo，適合自我訓練 |
 | [Lizzie](https://github.com/featurecat/lizzie) | 經典 AI 分析介面 |
 | [Sabaki](https://sabaki.yichuanshen.de/) | 現代化棋譜編輯器，可整合 AI |
 

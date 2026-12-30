@@ -1,0 +1,105 @@
+---
+title: "KataGo 電腦版怎麼用：KaTrain 下載、中文介面與覆盤"
+description: "不想打指令，就用 KaTrain。下載後 KataGo 和模型都附在裡面，有繁體中文介面，可以跟 AI 下棋、下指導棋、載入棋譜找出虧最多的幾手。"
+path: "/knowledge/ai-go/kata-go/hands-on/katrain/"
+kind: "knowledge"
+order: 1
+keywords: ["KataGo 電腦版", "KataGo 下載", "KaTrain", "圍棋 AI 覆盤", "圍棋 AI 分析"]
+datePublished: "2026-12-30"
+dateModified: "2026-12-30"
+---
+
+import FAQ from '~/components/mdx/FAQ.astro';
+
+KataGo 本身沒有棋盤畫面，下載後只看得到文字視窗。想用滑鼠下棋、看 AI 的建議，要再搭配一個有棋盤的軟體。第一次用，建議從 KaTrain 開始。
+
+<div class="key-answer" data-question="KataGo 電腦版要下載哪一個？">
+<p>一般棋友下載 KaTrain 就好。它是開源軟體，KataGo 和模型都已經附在裡面，不用另外安裝，也有繁體中文介面。Windows 下載 exe，Mac 下載 dmg，Linux 下載 AppImage。</p>
+</div>
+
+## 先看你需要哪一種
+
+| 你想做的事 | 用什麼 |
+|---|---|
+| 跟 AI 下棋、覆盤自己的棋 | KaTrain，看這一頁 |
+| 已經有慣用的棋盤軟體，只缺引擎 | [KataGo 下載與安裝](/knowledge/ai-go/kata-go/hands-on/setup/) |
+| 寫程式串接 KataGo | [整合到你的專案](/knowledge/ai-go/kata-go/hands-on/integration/) |
+
+## 下載和安裝
+
+檔案都在 [KaTrain 官方下載頁](https://github.com/sanderland/katrain/releases)，選最上面的版本，展開 Assets。
+
+| 電腦 | 下載哪一個 | 怎麼開 |
+|---|---|---|
+| Windows | `.exe` | 下載後直接執行 |
+| Mac（M 系列晶片） | 檔名有 `arm64` 的 `.dmg` | 打開後，把 KaTrain 拖進「應用程式」 |
+| Mac（Intel） | 檔名有 `x86_64` 的 `.dmg` | 同上 |
+| Linux | `.AppImage` | 先執行 `chmod +x KaTrain-*.AppImage`，再打開 |
+
+Mac 第一次打開時，可能會說無法確認開發者。先試著打開一次，再到「系統設定」的「隱私權與安全性」，找到 KaTrain，按「強制打開」。
+
+## 換成繁體中文
+
+按鍵盤的 <kbd>Alt</kbd> 打開主選單，在語言那一排選繁體中文的旗子。下面的按鈕名稱都照繁體中文介面寫。
+
+## 跟 AI 下一盤
+
+1. 打開主選單，按「新對局/更改規則」。
+2. 一方選「人類」，另一方選「AI」。
+3. 選 AI 的下法。預設的 KataGo 比職業棋手還強，想要勢均力敵，改選「可變棋力」。
+4. 按「開始新對局」。
+
+AI 的設定裡，調整「可變棋力」時會顯示大約的段級位，可以從接近自己的程度開始。
+
+### 想邊下邊學，選「指導棋」
+
+把自己的對局類型改成「指導棋」。你下了虧損太多的一手，KaTrain 會自動悔棋，告訴你虧了幾目，讓你再試一次。
+
+## 覆盤自己的棋
+
+1. 把棋譜檔拖進 KaTrain 的視窗，支援 `.sgf`、`.gib`、`.ngf`。
+2. 等它跑完整盤。
+3. 按 <kbd>N</kbd>，直接跳到下一個大失誤的前一手。
+4. **先自己想**，這裡該下哪裡？
+5. 按 <kbd>E</kbd> 打開「最佳選點」，看 AI 的建議。滑鼠停在選點上，會看到後面的變化。
+
+棋子上的圓點是 KaTrain 的評語：
+
+- **顏色**：這一手虧了多少。紫色和紅色虧最多。
+- **大小**：對手有沒有抓到這個失誤。點越大，代表真的被懲罰到。
+
+剛開始覆盤，只看又大又紅或又大又紫的點就好。一盤棋先弄懂兩三手，比把每一手都看完有用。
+
+更多方法看[用 AI 學棋](/knowledge/ai/learning-with-ai/)。
+
+## 常用按鍵
+
+| 按鍵 | 作用 |
+|---|---|
+| <kbd>Tab</kbd> | 切換「下棋」和「分析」 |
+| <kbd>←</kbd>、<kbd>→</kbd> | 上一手、下一手 |
+| <kbd>E</kbd> | 最佳選點 |
+| <kbd>T</kbd> | 形勢判斷，看哪裡是誰的地 |
+| <kbd>N</kbd> | 跳到下一個大失誤 |
+| <kbd>F3</kbd> | 表現報告，兩邊下得如何 |
+| <kbd>F8</kbd> | 一般和引擎設定 |
+
+<FAQ items={[
+  { question: '沒有獨立顯卡可以用嗎？', answer: '可以，只是比較慢。如果打開後 KataGo 無法啟動，按 F8 進入「一般和引擎設定」，按「下載多種 KataGo 版本」，再選名稱有 Eigen 的 CPU 版。' },
+  { question: '分析很慢怎麼辦？', answer: '按 F8 進入設定，把每一手的計算次數或時間調低。' },
+  { question: '想換更強的模型怎麼做？', answer: '按 F8 進入設定，按「下載模型」，下載完在選單裡選新的模型。' },
+  { question: '可以在網路對局時開著嗎？', answer: '不可以。對局進行中用 AI 找下一手就是作弊，請等下完再覆盤。' },
+]} />
+
+## 接下來
+
+- 想知道 KataGo 為什麼這麼強：[一篇文章搞懂圍棋 AI](/knowledge/ai-go/how-it-works/)
+- 想看 AI 下過的對局：[找對局](/moves/find/)，擺一個棋形，找出下過同一個形的棋
+- 想看棋裡的道理：[這一手的道理](/moves/)，十個人生處境，看棋盤怎麼回答
+
+## 參考資料
+
+- [KaTrain 使用手冊](https://github.com/sanderland/katrain)（英文，2026 年 12 月 17 日的版本）
+- [KaTrain 安裝說明](https://github.com/sanderland/katrain/blob/master/INSTALL.md)（英文）
+
+本文由 AI 協助整理，按鍵、介面名稱和安裝方式依上面的官方文件與程式的繁體中文語言檔核對。
