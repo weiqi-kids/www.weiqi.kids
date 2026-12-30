@@ -37,6 +37,10 @@ heroCaption: "從規則、術語、禮儀到開局十手，入門要學的四件
 - [對弈禮儀](/knowledge/go/introduction/etiquette/) - 下棋的禮節與態度
 - [開局十手](/knowledge/go/introduction/first-10-moves/) - 佈局的基本方向與概念
 
+### 參加比賽
+
+- [2027 台灣圍棋比賽行事曆](/knowledge/go/tournaments/) - 業餘比賽、升段賽與職業賽程
+
 ### AI 時代
 
 了解人工智慧如何改變圍棋：
