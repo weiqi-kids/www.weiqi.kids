@@ -5,7 +5,7 @@ path: "/knowledge/ai/learning-with-ai/"
 kind: "knowledge"
 order: 2
 datePublished: "2026-02-17"
-dateModified: "2026-06-21"
+dateModified: "2026-12-30"
 legacySource: "docs/learn/ai-era/learning-with-ai.md"
 sourceVerbatim: true
 hero: "ai-learning-with-ai"
@@ -30,6 +30,18 @@ AI 是這個時代業餘棋友最強大的學習工具。善用 AI，可以大�
 - 提供勝率、目差估計、最佳手建議
 
 **適合**：有一定電腦操作能力的棋友
+
+### KaTrain
+
+**簡介**：附好 KataGo 的圍棋軟體，有繁體中文介面，下載後就能用。
+
+**特點**：
+- 不用另外安裝 KataGo
+- 可以跟不同棋力的 AI 下棋
+- 指導棋模式會在你失誤太大時自動悔棋
+- 載入棋譜後，直接跳到虧最多的幾手
+
+**適合**：第一次用 AI 覆盤的棋友。步驟看 [KataGo 電腦版怎麼用](/knowledge/ai-go/kata-go/hands-on/katrain/)
 
 ### Lizzie
 

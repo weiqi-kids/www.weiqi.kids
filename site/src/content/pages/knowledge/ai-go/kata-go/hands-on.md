@@ -5,13 +5,15 @@ path: "/knowledge/ai-go/kata-go/hands-on/"
 kind: "knowledge"
 order: 1
 datePublished: "2026-02-21"
-dateModified: "2026-12-23"
+dateModified: "2026-12-30"
 legacySource: "docs/tech/hands-on/index.md"
 sourceVerbatim: true
 hero: "katago-hands-on"
 heroAlt: "狐狸與狸貓吉祥物站在兩旁，畫面中列出「move D16」、「visits 234」、「winrate 0.5432」、「30 分鐘」"
 heroCaption: "五步驟約 30 分鐘跑起 KataGo 看勝率"
 ---
+
+只想下棋、覆盤，不想打指令，改看 [KataGo 電腦版怎麼用](/knowledge/ai-go/kata-go/hands-on/katrain/)。
 
 這份教學將帶你快速安裝並運行 KataGo。完成後你將能夠：
 

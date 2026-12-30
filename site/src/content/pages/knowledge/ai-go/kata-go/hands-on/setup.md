@@ -5,7 +5,7 @@ path: "/knowledge/ai-go/kata-go/hands-on/setup/"
 kind: "knowledge"
 order: 2
 datePublished: "2026-02-21"
-dateModified: "2026-12-23"
+dateModified: "2026-12-30"
 legacySource: "docs/tech/hands-on/setup.md"
 sourceVerbatim: true
 hero: "katago-setup"
@@ -18,6 +18,8 @@ heroCaption: "依顯卡選 CUDA、OpenCL 或 Eigen 後端"
 <div class="key-answer" data-question="如何安裝 KataGo？">
 <p>先依硬體選版本：NVIDIA 顯卡用 CUDA，AMD 顯卡用 ROCm，Intel 內顯用 ONNX（OpenVINO），Mac 用 Homebrew 安裝的 Metal 版，沒有顯卡用 Eigen AVX2。不確定就先試 OpenCL，相容性最好但較慢。接著下載模型檔、準備設定檔就能執行。</p>
 </div>
+
+只想下棋、覆盤，不想打指令，看 [KataGo 電腦版怎麼用](/knowledge/ai-go/kata-go/hands-on/katrain/)：下載一個檔案就好，KataGo 已經附在裡面。
 
 ## 系統需求
 
@@ -299,5 +301,8 @@ nnCacheSizePowerOfTwo = 20
 
 ## 延伸閱讀
 
+- [KataGo 電腦版怎麼用](/knowledge/ai-go/kata-go/hands-on/katrain/) — 用 KaTrain 下棋和覆盤
+- [用 AI 學棋](/knowledge/ai/learning-with-ai/) — 覆盤的方法
+- [找對局](/moves/find/) — 擺一個棋形，找出下過同一個形的對局
 - [基本使用](/knowledge/ai-go/kata-go/hands-on/basic-usage/) — GTP 與 Analysis Engine
 - [整合到你的專案](/knowledge/ai-go/kata-go/hands-on/integration/) — API 範例
