@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-design.mjs && node scripts/check-content.mjs && node scripts/build-redirects.mjs && node scripts/build-skill-zips.mjs && astro build && node scripts/check-links.mjs",
+    "build": "node scripts/check-design.mjs && node scripts/check-content.mjs && node scripts/build-redirects.mjs && node scripts/build-skill-zips.mjs && astro build && node scripts/check-links.mjs && node scripts/slash-redirects.mjs",
     "preview": "astro preview",
     "deploy": "SHOW_DRAFT_COURSES=1 pnpm build && wrangler deploy",
     "check:design": "node scripts/check-design.mjs",
