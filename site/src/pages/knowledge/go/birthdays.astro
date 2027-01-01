@@ -1,0 +1,188 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Land from '../../../components/Land.astro';
+import PageHead from '../../../components/PageHead.astro';
+import players from '../../../data/player-birthdays.json';
+import type { Player } from '../../../lib/birthdays';
+
+const list = players as Player[];
+const months = Array.from({ length: 12 }, (_, i) => {
+  const mm = String(i + 1).padStart(2, '0');
+  return { n: i + 1, people: list.filter((p) => p.born.slice(5, 7) === mm) };
+});
+const regions = ['台灣', '日本', '韓國', '中國'];
+const checked = '2026 年 12 月 31 日';
+---
+<BaseLayout title="棋士生日：今天是哪位圍棋棋士的生日" description={`${list.length} 位台灣、日本、韓國、中國圍棋職業棋士的生日，可以看今天的壽星，也可以依月份和地區查。生日依海峰棋院、日本棋院、韓國棋院公布的資料。`} breadcrumbs={[{ name: '公開知識', href: '/knowledge/' }, { name: '學圍棋', href: '/knowledge/go/' }, { name: '棋士生日', href: '/knowledge/go/birthdays/' }]} wide>
+  <Land tone="paper" first>
+    <PageHead title="棋士生日" art={{ src: '/media/scroll/tell.webp', width: 900, height: 525 }} alt="狐狸在營火旁說故事，狸貓抱著膝蓋聽">
+      <div id="today" class="today" aria-live="polite">
+        <noscript><p>這裡收錄 {list.length} 位職業棋士的生日，依月份排在下面。</p></noscript>
+      </div>
+    </PageHead>
+  </Land>
+
+  <Land tone="earth" shape={2}>
+    <h2 id="list-title">每個月的壽星</h2>
+    <div class="tools" id="tools" hidden>
+      <div class="months" id="months" role="group" aria-label="選月份">
+        {months.map((m) => <button type="button" aria-pressed="false" data-month={m.n}>{m.n} 月</button>)}
+      </div>
+      <div class="regions" role="group" aria-label="選地區">
+        {['全部', ...regions].map((r, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-region={i === 0 ? '' : r}>{r}</button>)}
+      </div>
+    </div>
+    <div id="all">
+      {months.map((m) => (
+        <section data-month={m.n}>
+          <h3>{m.n} 月</h3>
+          <ul class="people">
+            {m.people.map((p) => (
+              <li data-born={p.born} data-region={p.region} data-died={p.died}>
+                <span class="day" aria-label={`${m.n} 月 ${Number(p.born.slice(8))} 日`}>{Number(p.born.slice(8))}</span>
+                <span class="who"><b>{p.name}</b> {p.rank}<small>{p.note ? `${p.region}・${p.note}` : p.region}・{p.died ? `${p.born.slice(0, 4)}–${p.died}` : `${p.born.slice(0, 4)} 年生`}</small></span>
+                <span class="age">{p.died ? '誕辰' : ''}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+    <p id="none" hidden>這個月沒有這個地區的棋士。</p>
+    <p id="earlier" hidden><button type="button" class="plain-button"></button></p>
+  </Land>
+
+  <Land tone="paper" shape={3}>
+    <h2>名單怎麼來的</h2>
+    <div class="about">
+      <p>收錄台灣的職業棋士，以及日本、韓國、中國較知名的棋士，共 {list.length} 位。官網沒有公布生日的棋士，以及 2009 年以後出生的棋士，沒有列在這裡。</p>
+      <p>生日、段位依<a href="https://www.haifong.org/profession" rel="noopener">海峰棋院</a>、<a href="https://www.nihonkiin.or.jp/player/" rel="noopener">日本棋院</a>和<a href="https://www.baduk.or.kr/record/player.asp" rel="noopener">韓國棋院</a>網站公布的資料，中國棋士依韓國棋院網站。查證日期 {checked}，由 AI 協助整理。段位會變動，以各棋院公告為準。</p>
+      <p>想看今年有哪些比賽，請看<a href="/knowledge/go/tournaments/">圍棋比賽行事曆</a>。</p>
+    </div>
+  </Land>
+</BaseLayout>
+<script>
+  import { birthdaysOn, fmtDay, taipeiToday } from '../../../lib/birthdays';
+  const box = document.getElementById('today')!;
+  const all = document.getElementById('all')!;
+  const title = document.getElementById('list-title')!;
+  const none = document.getElementById('none')!;
+  const earlier = document.getElementById('earlier')!;
+  const strip = document.getElementById('months')!;
+  const rows = [...all.querySelectorAll<HTMLLIElement>('li')].map((el) => ({ el, md: el.dataset.born!.slice(5), year: Number(el.dataset.born!.slice(0, 4)), region: el.dataset.region!, died: !!el.dataset.died }));
+  let today = taipeiToday();
+  let month = Number(today.md.slice(0, 2));
+  let region = '';
+  let showEarlier = false;
+
+  const drawToday = () => {
+    const { md, year, isToday, people } = birthdaysOn(rows, today);
+    const h = document.createElement('h2');
+    h.textContent = isToday ? '今天生日' : '下一位壽星';
+    const when = document.createElement('span');
+    when.textContent = fmtDay(md, year);
+    h.appendChild(when);
+    const stone = document.createElement('span');
+    stone.className = 'stone';
+    stone.setAttribute('aria-hidden', 'true');
+    stone.textContent = String(Number(md.slice(3)));
+    const head = document.createElement('div');
+    head.className = 'today-head';
+    head.appendChild(stone);
+    head.appendChild(h);
+    const ul = document.createElement('ul');
+    ul.className = 'people';
+    people.forEach((p) => {
+      const li = p.el.cloneNode(true) as HTMLLIElement;
+      li.hidden = false;
+      li.querySelector('.day')!.remove();
+      if (!p.died) li.querySelector('.age')!.textContent = `${isToday ? '' : '滿 '}${year - p.year} 歲`;
+      ul.appendChild(li);
+    });
+    box.replaceChildren(head, ul);
+  };
+
+  const drawList = () => {
+    const now = month === Number(today.md.slice(0, 2));
+    const inMonth = rows.filter((r) => Number(r.md.slice(0, 2)) === month && (!region || r.region === region));
+    const past = now ? inMonth.filter((r) => r.md <= today.md) : [];
+    const rest = inMonth.length - past.length;
+    const folded = past.length > 0 && rest > 0 && !showEarlier;
+    all.querySelectorAll<HTMLElement>('section').forEach((s) => { s.hidden = Number(s.dataset.month) !== month; });
+    rows.forEach((r) => { r.el.hidden = !inMonth.includes(r) || (folded && past.includes(r)); });
+    title.textContent = folded ? '這個月還有' : `${month} 月壽星`;
+    none.hidden = inMonth.length > 0;
+    earlier.hidden = !folded;
+    earlier.querySelector('button')!.textContent = `看 ${month} 月整個月（${inMonth.length} 位）`;
+    strip.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.month) === month)));
+  };
+
+  const draw = () => {
+    rows.forEach((r) => { if (!r.died) r.el.querySelector('.age')!.textContent = `${r.md === today.md ? '' : '滿 '}${today.year - r.year} 歲`; });
+    drawToday();
+    drawList();
+  };
+  const centre = () => {
+    const b = strip.querySelector<HTMLElement>('[aria-pressed="true"]')!;
+    strip.scrollLeft = b.offsetLeft - strip.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2;
+  };
+
+  strip.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b) return;
+    month = Number(b.dataset.month);
+    showEarlier = false;
+    drawList();
+  });
+  document.querySelectorAll<HTMLButtonElement>('.regions button').forEach((b, _, group) => b.addEventListener('click', () => {
+    region = b.dataset.region!;
+    group.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    drawList();
+  }));
+  earlier.querySelector('button')!.addEventListener('click', () => { showEarlier = true; drawList(); });
+  // 頁面一直開著，過了午夜回來看時換成新的一天。
+  document.addEventListener('visibilitychange', () => {
+    const t = taipeiToday();
+    if (document.hidden || (t.md === today.md && t.year === today.year)) return;
+    today = t;
+    month = Number(t.md.slice(0, 2));
+    showEarlier = false;
+    draw();
+    centre();
+  });
+
+  all.classList.add('one');
+  document.getElementById('tools')!.hidden = false;
+  draw();
+  centre();
+</script>
+<style>
+  /* 今天的壽星用 JS 填，先留位置，避免下面的內容跳動 */
+  .today { margin-top: var(--space-6); min-height: 13rem; }
+  .today :global(.today-head) { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-4); }
+  .today :global(.stone) { flex: none; display: grid; place-items: center; width: 4.75rem; height: 4.75rem; border-radius: 50%; background: var(--chart-stone-black); color: var(--color-white); font-family: var(--font-display); font-weight: 700; font-size: var(--text-2xl); line-height: 1; }
+  .today :global(h2) { margin: 0; line-height: 1.35; }
+  .today :global(h2 span) { display: block; font-size: var(--text-lg); color: var(--color-ink-soft); }
+  .people, .today :global(.people) { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--color-text); }
+  .people li, .today :global(li) { display: flex; align-items: center; gap: var(--space-4); padding-block: var(--space-3); border-bottom: 1px solid var(--color-wood-line); }
+  .people li[hidden], .today :global(li[hidden]) { display: none; }
+  .day { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--color-white); box-shadow: inset 0 0 0 2px var(--color-ink-muted); font-weight: 700; line-height: 1; }
+  .who { flex: 1; min-width: 0; line-height: 1.5; }
+  .who b { font-size: var(--text-lg); }
+  .who small { display: block; font-size: var(--text-xs); color: var(--color-ink-soft); }
+  .age { flex: none; white-space: nowrap; }
+  h2 { margin-bottom: var(--space-4); }
+  .months { position: relative; display: flex; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--space-4)); padding-inline: var(--space-4); }
+  .regions { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); margin-block: var(--space-2) var(--space-6); }
+  .tools button { flex: none; min-height: 3rem; border: 0; background: none; font: inherit; color: var(--color-primary); cursor: pointer; }
+  .months button { min-width: 4rem; font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg); }
+  .regions button { min-width: 2.75rem; padding: 0; }
+  .tools button[aria-pressed='true'] { color: var(--color-text); font-weight: 700; box-shadow: inset 0 -4px 0 var(--color-text); }
+  .one h3 { display: none; }
+  .plain-button { min-height: 3rem; margin-top: var(--space-4); padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--color-primary); text-decoration: underline; cursor: pointer; }
+  .about { max-width: var(--measure); }
+  @media (min-width: 900px) {
+    .months { flex-wrap: wrap; }
+    .one .people { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-12); }
+  }
+</style>

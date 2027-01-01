@@ -40,6 +40,7 @@ heroCaption: "從規則、術語、禮儀到開局十手，入門要學的四件
 ### 參加比賽
 
 - [2027 台灣圍棋比賽行事曆](/knowledge/go/tournaments/) - 業餘比賽、升段賽與職業賽程
+- [棋士生日](/knowledge/go/birthdays/) - 今天的壽星，以及每個月有哪些棋士生日
 
 ### AI 時代
 
