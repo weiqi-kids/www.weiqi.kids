@@ -53,6 +53,7 @@ ${link('共學營常見問題', '/camp/faq/', '費用、資格與退款')}
 ## 學圍棋
 
 ${list('/knowledge/go/')}
+${link('棋士生日', '/knowledge/go/birthdays/', '台灣、日本、韓國、中國圍棋職業棋士的生日，可依月份和地區查')}
 
 ## 圍棋 AI：AlphaGo 與 KataGo
 
