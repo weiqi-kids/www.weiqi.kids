@@ -13,7 +13,7 @@
 
 ## 現況
 
-- **新站** `site/`：Astro 7，部署在 Cloudflare（帳戶 `weiqi.kids`）。**2026-12-27 起是正式官網**（Worker `weiqi-kids`，`pnpm deploy:production`）；測試站是 `weiqi-kids-staging`（`pnpm run deploy`）。先上測試站檢查，再上正式站。兩邊的資料庫各自獨立，資料庫變更兩邊都要套用。
+- **新站** `site/`：Astro 7，部署在 Cloudflare（帳戶 `weiqi.kids`）。**2026-12-27 起是正式官網**（Worker `weiqi-kids`，`pnpm deploy:production`）；測試站是 `weiqi-kids-staging`（`pnpm run deploy`）。先上測試站檢查，再上正式站。**`site/` 推上 main 就會自動上線**：主機每 10 分鐘檢查一次，測試都過才上測試站，逐頁核對後再上正式站，不用再手動部署；沒過就不上線。兩邊的資料庫各自獨立，資料庫變更兩邊都要套用，套用前不會自動上線。
 - **舊站**：repo 根目錄的 Docusaurus，已由新站取代，GitHub Pages 保留供回退，不再更新內容。回退方法見 `docs/agents/legacy-site.md`。
 - 進度：`revamp/STATUS.md`。名詞與產品規則：`CONTEXT.md`。架構決策：`docs/adr/`。規格入口：`revamp/README.md`。
 
